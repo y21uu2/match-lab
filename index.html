@@ -33,6 +33,8 @@ details summary{cursor:pointer;color:var(--b)}
 <button data-f="all" class="on">الكل</button><button data-f="post">خلصت</button><button data-f="in">لايف</button><button data-f="pre">لسه</button><button data-f="table">📊 الترتيب</button><input id="q" placeholder="ابحث عن فريق" style="flex:1;min-width:120px"></div></header>
 <main id="app"></main>
 <script src="features.js"></script>
+<script src="features2a.js"></script>
+<script src="features2b.js"></script>
 <script src="pitch.js"></script>
 <script>
 const API='https://site.api.espn.com/apis/site/v2/sports/soccer/';
@@ -150,7 +152,13 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
  // 15 standings
  // 9-tools feature batch
  const TN={codex:'Kareem • مؤشرات متقدمة',opencode:'Nour • سياق وفورمة',gemini:'Salma • رسومات',qwen:'Hassan • سرد وحكي',kilo:'Mariam • جودة البيانات',cline:'Omar • تقارير',goose:'Laila • سكريبتات صوتية',hermes:'Tarek • توحيد وتطبيع',aider:'Youssef • عرض وتجميع'};
- let ft=0;const fb=Object.entries(window.FEATS||{}).map(([t,fns])=>{let h='',c=0;fns.forEach(f=>{try{const r=f(s);if(r&&r.html){c++;h+=`<div class="card" style="margin:6px 0"><h3>${r.title||r.key}</h3>${r.html}</div>`}}catch(e){}});ft+=c;return c?`<details><summary>${TN[t]||t} (${c})</summary>${h}</details>`:''}).join('');
+ let ft=0;
+ const BAD=/جماهير|الجماهير|حماس|أجواء|الأجواء|مدرجات|هتاف|صخب|ضجيج|الطقس|طقس|مزاج|ملحمة|ملحمي|لهب|نار|سحر|دراما|ساحرة|تاريخي|لا ينسى|لن ينسى|بكاء|دموع/;
+ const clean=html=>html.replace(/>([^<>]+)</g,(m,t)=>'>'+t.split(/(?<=[.!؟?])\s+/).filter(x=>!BAD.test(x)).join(' ')+'<');
+ const txt=h=>h.replace(/<[^>]*>/g,'').trim();
+ const mk=(src)=>Object.entries(src||{}).map(([t,fns])=>{let h='',c=0;fns.forEach(f=>{try{const r=f(s);if(r&&r.html){let hh=r.html;if(t=='qwen'){hh=clean(hh);if(txt(hh).length<15)return}c++;h+=`<div class="card" style="margin:6px 0"><h3>${r.title||r.key}</h3>${hh}</div>`}}catch(e){}});return {t,c,h}});
+ const FA=mk(window.FEATS),FB=mk(window.FEATS2);
+ const fb=Object.keys(TN).map(t=>{const a=FA.find(x=>x.t==t)||{c:0,h:''},b=FB.find(x=>x.t==t)||{c:0,h:''};const c=a.c+b.c;ft+=c;return c?`<details><summary>${TN[t]||t} (${c})</summary>${a.h}${b.h}</details>`:''}).join('');
  if(ft){S.feat+=ft;out.push(`<div class="card"><h3>🧰 ميزات إضافية من الأدوات التسعة (${ft})</h3>${fb}</div>`)}
  // AI narrative
  const facts=`${hn} ${H.score}-${A.score} ${an}. استحواذ ${pos}. تسديدات ${sh}. على المرمى ${so}. أهداف: ${goals.map(k=>k.clock.displayValue+' '+(k.participants?.[0]?.athlete.displayName||'')).join('، ')}.`;
