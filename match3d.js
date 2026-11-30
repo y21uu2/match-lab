@@ -127,7 +127,7 @@ function start(ov,s){
  $('#hsp').onclick=()=>{S.speedIdx=(S.speedIdx+1)%SPEEDS.length;$('#hsp').textContent=SPEEDS[S.speedIdx]+'x'};
  ui.querySelectorAll('.cm').forEach(b=>b.onclick=()=>{S.cam=b.dataset.c;S.sel=null;$('#hsel').value='';ui.querySelectorAll('.cm').forEach(x=>x.classList.toggle('on',x===b));preset()});
  const goals=plays.filter(p=>isGoal(p)&&p._sd>=0);
- goals.forEach(g0=>{const bt=document.createElement('button');bt.className='b3';bt.textContent='🔁 هدف '+Math.floor(g0.t)+"' "+((g0.participants?.[0]?.athlete.displayName||'').split(' ').slice(-1)[0]);bt.onclick=()=>{S.replay={end:g0.t+0.7,speedIdx:S.speedIdx,cam:S.cam};S.t=Math.max(0,g0.t-0.5);snap=true;S.speedIdx=0;$('#hsp').textContent=SPEEDS[0]+'x';S.playing=true;$('#hp').textContent='⏸';S.cam='broadcast';S.az=Math.PI/2+.5;S.el=.3;S.rad=42;S.sel=null;sel.value='';ui.querySelectorAll('.cm').forEach(x=>x.classList.remove('on'));showBanner('🔁 إعادة الهدف (حركة بطيئة)',2200)};$('#hgoals').appendChild(bt)});
+ goals.forEach(g0=>{const bt=document.createElement('button');bt.className='b3';bt.textContent='🔁 هدف '+Math.ceil(g0.t)+"' "+((g0.participants?.[0]?.athlete.displayName||'').split(' ').slice(-1)[0]);bt.onclick=()=>{S.replay={end:g0.t+0.7,speedIdx:S.speedIdx,cam:S.cam};S.t=Math.max(0,g0.t-0.5);snap=true;S.speedIdx=0;$('#hsp').textContent=SPEEDS[0]+'x';S.playing=true;$('#hp').textContent='⏸';S.cam='broadcast';S.az=Math.PI/2+.5;S.el=.3;S.rad=42;S.sel=null;sel.value='';ui.querySelectorAll('.cm').forEach(x=>x.classList.remove('on'));showBanner('🔁 إعادة الهدف (حركة بطيئة)',2200)};$('#hgoals').appendChild(bt)});
  const sel=$('#hsel');P.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(p.jersey?p.jersey+' ':'')+p.name+' ('+teams[p.ti].name+')';sel.appendChild(o)});
  sel.onchange=()=>{S.sel=sel.value===''?null:+sel.value;if(S.sel!=null){S.cam='follow';ui.querySelectorAll('.cm').forEach(x=>x.classList.remove('on'));S.az=Math.PI/2;S.el=.35;S.rad=16}};
  $('#hq').onclick=()=>{Q=(Q+1)%2;applyQ();$('#hq').textContent='جودة: '+(Q?'متوسطة':'خفيفة')};
@@ -148,10 +148,10 @@ function start(ov,s){
  let snap=true,raf,last=performance.now(),fpsAcc=0,fpsN=0,fpsT=0;
  const bpos={x:52.5,y:34};
  function showBanner(txt,ms){S.banner=txt;S.bannerUntil=performance.now()+ms;const el=$('#hban');el.textContent=txt;el.style.opacity=1}
- function evBanner(p){const n=p.participants?.[0]?.athlete.displayName||'';const tn=p._sd>=0?teams[p._sd].name:'';const m=Math.floor(p.t)+"'";
+ function evBanner(p){const n=p.participants?.[0]?.athlete.displayName||'';const tn=p._sd>=0?teams[p._sd].name:'';const m=Math.ceil(p.t)+"'";
   if(isGoal(p))showBanner('⚽ هدف! '+n+' ('+tn+') '+m,3500);else if(/yellow/.test(p._t))showBanner('🟨 كارت أصفر: '+n+' '+m,2500);else if(/red/.test(p._t))showBanner('🟥 كارت أحمر: '+n+' '+m,3000);else if(p._t=='substitution')showBanner('🔁 تبديل ('+tn+') '+m,2000);else if(/halftime/.test(p._t))showBanner('نهاية الشوط الأول',2500);else if(/end-regular/.test(p._t))showBanner('صافرة النهاية',3000)}
  const key=plays.filter(p=>isGoal(p)||/yellow|red-card|substitution|halftime|end-regular/.test(p._t));
- const comm=(s.commentary||[]).filter(c=>c.text).map(c=>({t:(parseInt(String(c.time?.displayValue||'0'))||0),text:c.text})).sort((a,b)=>a.t-b.t);
+ const comm=(s.commentary||[]).filter(c=>c.text).map(c=>({t:((c.time?.value||0)/60),text:c.text})).sort((a,b)=>a.t-b.t);
  function frame(now){raf=requestAnimationFrame(frame);let dt=(now-last)/1000;last=now;if(dt>.2)dt=.2;if(dt<0)dt=0;
   // fps -> quality
   fpsAcc+=dt;fpsN++;if(fpsAcc>2.5){const fps=fpsN/fpsAcc;if(fps<28&&Q){Q=0;applyQ();$('#hq').textContent='جودة: خفيفة'}fpsAcc=0;fpsN=0}
@@ -159,7 +159,7 @@ function start(ov,s){
   const prev=S.t;if(S.playing){S.t+=dt*BASE*SPEEDS[S.speedIdx]*(S.t<maxT?1:0);if(S.t>=maxT){S.t=maxT;S.playing=false;$('#hp').textContent='▶'}
    key.forEach(p=>{if(p.t>prev&&p.t<=S.t)evBanner(p)})}
   if(S.t<0)S.t=0;const t=S.t;$('#hsl').value=t;
-  const score=sc(t);$('#hs').textContent=score[0]+' - '+score[1];$('#hm').textContent=(t>=maxT?'FT':Math.floor(t)+"'");
+  const score=sc(t);$('#hs').textContent=score[0]+' - '+score[1];$('#hm').textContent=(t>=maxT?'FT':Math.ceil(t)+"'");
   if(S.bannerUntil&&performance.now()>S.bannerUntil){$('#hban').style.opacity=0;S.bannerUntil=0}
   let ct='';for(let i=comm.length-1;i>=0;i--){if(comm[i].t<=t){ct=comm[i].text;break}}$('#hcom').textContent=ct;
   // ball
@@ -171,8 +171,21 @@ function start(ov,s){
   const live=P.filter(p=>p.vis);
   teams.forEach((tm,ti)=>{const dir=ti==0?1:-1;const mine=live.filter(p=>p.ti==ti&&!p.gk);
    const ranked=mine.map(p=>{const ox=p.gk?p.base.x:p.base.x*1.45,bx=ti==0?ox:W-ox,by=ti==0?p.base.y:Hh-p.base.y;return {p,bx,by,d:Math.hypot(bx-b.x,by-b.y)}}).sort((a,c)=>a.d-c.d);
-   ranked.forEach((r,ri)=>{const p=r.p;let tx=r.bx+dir*((poss==ti?7:-3))+(b.x-52.5)*0.32*(p.base.x>30?1.1:.8),ty=r.by+(b.y-34)*.22;
-    if(ri==0){tx+= (b.x-tx)*.7;ty+=(b.y-ty)*.7}else if(ri==1){tx+=(b.x-tx)*.3;ty+=(b.y-ty)*.3}else if(ri==2){tx+=(b.x-tx)*.12;ty+=(b.y-ty)*.12}
+   const att=poss==ti;const side=b.y<34?1:-1; // side: which way is the open space
+   ranked.forEach((r,ri)=>{const p=r.p;
+    // base shape: team block moves with the ball; compact when defending, stretched when attacking
+    let tx=r.bx+dir*(att?9:-6)+(b.x-52.5)*(att?0.34:0.42)*(p.base.x>30?1.1:.85),ty=r.by+(b.y-34)*(att?.2:.4);
+    const mix=(gx,gy,k)=>{tx+=(gx-tx)*k;ty+=(gy-ty)*k};
+    if(att){ // possession: carrier, two passing options (triangle), one forward runner
+     if(ri==0)mix(b.x,b.y,.85);
+     else if(ri==1)mix(b.x-dir*5,b.y+side*9,.8);
+     else if(ri==2)mix(b.x-dir*3,b.y-side*11,.7);
+     else if(ri==3)mix(b.x+dir*15,34-side*12,.55);
+     else if(ri==4)mix(b.x+dir*10,b.y+side*16,.4)}
+    else{ // out of possession: first presser, second presser, cover behind them
+     if(ri==0)mix(b.x,b.y,.8);
+     else if(ri==1)mix(b.x-dir*3,b.y+side*4,.5);
+     else if(ri==2)mix(b.x-dir*8,b.y,.45)}
     tx=Math.max(2,Math.min(W-2,tx));ty=Math.max(2,Math.min(Hh-2,ty));p.tx=tx;p.ty=ty});
    live.filter(p=>p.ti==ti&&p.gk).forEach(p=>{const gx=ti==0?3:W-3;p.tx=gx+(b.x-gx)*(Math.abs(b.x-gx)<30?.08:0)*dir*0;p.ty=34+(b.y-34)*.18;p.tx=gx+dir*Math.min(10,Math.max(0,(ti==0?b.x:W-b.x)<25?(25-(ti==0?b.x:W-b.x))*.25:0))});
   });
