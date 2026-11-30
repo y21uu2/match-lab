@@ -115,7 +115,7 @@ function start(ov,s){
  <div style="position:absolute;bottom:0;left:0;right:0;padding:8px;background:linear-gradient(transparent,#000c);pointer-events:auto">
  <div id="hcom" style="font-size:13px;min-height:34px;margin-bottom:6px;color:#e8eefc"></div>
  <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><button id="hp" class="b3">⏸</button><input id="hsl" type="range" min="0" max="${Math.ceil(maxT)}" step="0.05" value="0" style="flex:1"><button id="hsp" class="b3">1x</button></div>
- <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="b3 cm on" data-c="broadcast">📺 تلفزيون</button><button class="b3 cm" data-c="top">⬆️ فوق</button><button class="b3 cm" data-c="goal">🥅 ورا الجول</button><button class="b3 cm" data-c="free">🖐 حر</button><select id="hsel" class="b3"><option value="">🎯 تابع لاعب</option></select><button class="b3" id="hq">جودة: ${Q?'متوسطة':'خفيفة'}</button></div>
+ <div id="hgoals" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="b3 cm on" data-c="broadcast">📺 تلفزيون</button><button class="b3 cm" data-c="top">⬆️ فوق</button><button class="b3 cm" data-c="goal">🥅 ورا الجول</button><button class="b3 cm" data-c="free">🖐 حر</button><select id="hsel" class="b3"><option value="">🎯 تابع لاعب</option></select><button class="b3" id="hq">جودة: ${Q?'متوسطة':'خفيفة'}</button></div>
  <div style="font-size:10px;color:#9fb0d0;margin-top:5px">إعادة بناء 3D من أحداث الماتش الحقيقية (التشكيلة، النتيجة، أوقات وأماكن التسديدات والأهداف). حركة اللاعبين بين الأحداث تقريبية مش تتبع حقيقي.</div></div>
  <style>.b3{background:#1b2a47;color:#fff;border:1px solid #fff3;border-radius:10px;padding:8px 10px;font-size:13px}.b3.on{background:#35d07f;color:#04210f;font-weight:700}</style>`;
  ov.appendChild(ui);
@@ -126,6 +126,8 @@ function start(ov,s){
  $('#hsl').oninput=e=>{S.t=+e.target.value;snap=true};
  $('#hsp').onclick=()=>{S.speedIdx=(S.speedIdx+1)%SPEEDS.length;$('#hsp').textContent=SPEEDS[S.speedIdx]+'x'};
  ui.querySelectorAll('.cm').forEach(b=>b.onclick=()=>{S.cam=b.dataset.c;S.sel=null;$('#hsel').value='';ui.querySelectorAll('.cm').forEach(x=>x.classList.toggle('on',x===b));preset()});
+ const goals=plays.filter(p=>isGoal(p)&&p._sd>=0);
+ goals.forEach(g0=>{const bt=document.createElement('button');bt.className='b3';bt.textContent='🔁 هدف '+Math.floor(g0.t)+"' "+((g0.participants?.[0]?.athlete.displayName||'').split(' ').slice(-1)[0]);bt.onclick=()=>{S.replay={end:g0.t+0.7,speedIdx:S.speedIdx,cam:S.cam};S.t=Math.max(0,g0.t-0.5);snap=true;S.speedIdx=0;$('#hsp').textContent=SPEEDS[0]+'x';S.playing=true;$('#hp').textContent='⏸';S.cam='broadcast';S.az=Math.PI/2+.5;S.el=.3;S.rad=42;S.sel=null;sel.value='';ui.querySelectorAll('.cm').forEach(x=>x.classList.remove('on'));showBanner('🔁 إعادة الهدف (حركة بطيئة)',2200)};$('#hgoals').appendChild(bt)});
  const sel=$('#hsel');P.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(p.jersey?p.jersey+' ':'')+p.name+' ('+teams[p.ti].name+')';sel.appendChild(o)});
  sel.onchange=()=>{S.sel=sel.value===''?null:+sel.value;if(S.sel!=null){S.cam='follow';ui.querySelectorAll('.cm').forEach(x=>x.classList.remove('on'));S.az=Math.PI/2;S.el=.35;S.rad=16}};
  $('#hq').onclick=()=>{Q=(Q+1)%2;applyQ();$('#hq').textContent='جودة: '+(Q?'متوسطة':'خفيفة')};
@@ -153,6 +155,7 @@ function start(ov,s){
  function frame(now){raf=requestAnimationFrame(frame);let dt=(now-last)/1000;last=now;if(dt>.2)dt=.2;if(dt<0)dt=0;
   // fps -> quality
   fpsAcc+=dt;fpsN++;if(fpsAcc>2.5){const fps=fpsN/fpsAcc;if(fps<28&&Q){Q=0;applyQ();$('#hq').textContent='جودة: خفيفة'}fpsAcc=0;fpsN=0}
+  if(S.replay&&S.t>S.replay.end){S.speedIdx=S.replay.speedIdx;$('#hsp').textContent=SPEEDS[S.speedIdx]+'x';S.cam=S.replay.cam||'broadcast';S.replay=null;preset()}
   const prev=S.t;if(S.playing){S.t+=dt*BASE*SPEEDS[S.speedIdx]*(S.t<maxT?1:0);if(S.t>=maxT){S.t=maxT;S.playing=false;$('#hp').textContent='▶'}
    key.forEach(p=>{if(p.t>prev&&p.t<=S.t)evBanner(p)})}
   if(S.t<0)S.t=0;const t=S.t;$('#hsl').value=t;
