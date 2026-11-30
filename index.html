@@ -35,8 +35,8 @@ details summary{cursor:pointer;color:var(--b)}
 <script src="features.js"></script>
 <script src="features2a.js"></script>
 <script src="features2b.js"></script>
-<script src="pitch.js"></script>
-<script src="match3d.js"></script>
+<script src="pitch.js?v=3"></script>
+<script src="match3d.js?v=3"></script>
 <script>
 const API='https://site.api.espn.com/apis/site/v2/sports/soccer/';
 const LG={'eng.1':'الدوري الإنجليزي','esp.1':'الدوري الإسباني','ita.1':'الدوري الإيطالي','ger.1':'الدوري الألماني','fra.1':'الدوري الفرنسي','uefa.champions':'دوري الأبطال','uefa.europa':'الدوري الأوروبي','egy.1':'الدوري المصري','ksa.1':'الدوري السعودي','eng.2':'التشامبيونشيب','ned.1':'الهولندي','por.1':'البرتغالي'};
@@ -171,5 +171,5 @@ async function ai(){const el=$('#ai');el.textContent='بحمل النموذج (�
  try{const w=await import('https://esm.run/@mlc-ai/web-llm');const e=await w.CreateMLCEngine('Qwen2.5-0.5B-Instruct-q4f16_1-MLC',{initProgressCallback:p=>el.textContent=p.text});
  const r=await e.chat.completions.create({messages:[{role:'system',content:'انت محلل كورة بتشرح بالعربي المصري ببساطة لمتعلم. اعتمد فقط على الحقائق المعطاة ولا تخترع.'},{role:'user',content:'حلل الماتش واشرح الدروس: '+window._facts}]});el.textContent=r.choices[0].message.content}catch(err){el.textContent='متصفحك مش بيدعم تشغيل النموذج (محتاج WebGPU). التحليل اللي فوق شغال عادي.'}}
 chips();location.hash.startsWith('#m')?openM(location.hash.slice(2),1):list();
-</script><script src="leagues.js"></script>
+</script><script src="leagues.js?v=3"></script>
 </body></html>
