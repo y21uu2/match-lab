@@ -100,7 +100,8 @@ function start(ov,s){
  const skin=new T.MeshLambertMaterial({color:0xe0b08a}),legM=new T.MeshLambertMaterial({color:0x222222});
  const bodyGeo=new T.CylinderGeometry(.36,.34,1.0,8),headGeo=new T.SphereGeometry(.24,8,6),legGeo=new T.CylinderGeometry(.11,.11,.9,5),shadowGeo=new T.CircleGeometry(.7,10),shadowM=new T.MeshBasicMaterial({color:0,transparent:true,opacity:.28});
  const kitM=teams.map((t,i)=>new T.MeshLambertMaterial({color:t.col})),gkM=new T.MeshLambertMaterial({color:0xf5a623});
- function label(p){const c=document.createElement('canvas');c.width=192;c.height=96;const x=c.getContext('2d');x.textAlign='center';x.lineWidth=6;x.strokeStyle='#000';x.fillStyle='#fff';x.font='bold 54px system-ui';x.strokeText(p.jersey,96,48);x.fillText(p.jersey,96,48);x.font='bold 26px system-ui';const sn=(p.name.split(' ').slice(-1)[0]||'').slice(0,12);x.strokeText(sn,96,84);x.fillText(sn,96,84);const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthTest:false}));sp.scale.set(4.4,2.2,1);sp.position.y=3.0;sp.renderOrder=5;return sp}
+ function label(p){const mk=(txt,w,h,fs,col)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.textAlign='center';x.textBaseline='middle';x.lineWidth=fs/6;x.strokeStyle='#000';x.fillStyle=col;x.font='bold '+fs+'px system-ui';x.strokeText(txt,w/2,h/2);x.fillText(txt,w/2,h/2);const sp=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),transparent:true,depthTest:false}));sp.renderOrder=5;return sp};
+  const g=new T.Group();const n=mk(String(p.jersey||''),128,64,48,'#fff');n.scale.set(2.6,1.3,1);n.position.y=3.15;g.add(n);const sn=(p.name.split(' ').slice(-1)[0]||'').slice(0,11);const nm=mk(sn,256,56,34,'#e8eefc');nm.scale.set(5.2,1.14,1);nm.position.y=2.45;g.add(nm);g.userData.nm=nm;g.userData.n=n;return g}
  const HR=window._HR;const hex=c=>parseInt(c.replace('#',''),16);
  P.forEach((p,pi)=>{const g=new T.Group();let b;
   if(HR&&HR.createHumanoid){const tm=teams[p.ti];const hm=HR.createHumanoid({kitColor:hex(tm.col),shortsColor:hex(tm.alt&&dist(tm.alt,tm.col)>90?tm.alt:'#111111'),number:parseInt(p.jersey)||0,skinToneIndex:pi%5,isGoalie:p.gk,name:p.name});hm.group.scale.setScalar(1.25);g.add(hm.group);p.hm=hm;b=new T.Mesh(new T.CylinderGeometry(.6,.6,2.4,6),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));b.position.y=1.2;g.add(b)}
@@ -113,11 +114,11 @@ function start(ov,s){
  ui.innerHTML=`<div id="hud-top" style="position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;pointer-events:none"><div style="background:#000a;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;font-size:15px"><span id="hn"></span><span id="hs" style="background:#fff2;padding:2px 10px;border-radius:8px"></span><span id="an"></span><span id="hm" style="color:#35d07f;min-width:42px;text-align:center"></span></div><button id="hx" style="pointer-events:auto;background:#000a;color:#fff;border:1px solid #fff4;border-radius:10px;padding:8px 12px;font-size:15px">✕</button></div>
  <div id="hban" style="position:absolute;top:70px;left:0;right:0;text-align:center;font-size:26px;font-weight:900;text-shadow:0 2px 8px #000;opacity:0;transition:opacity .3s"></div>
  <div style="position:absolute;bottom:0;left:0;right:0;padding:8px;background:linear-gradient(transparent,#000c);pointer-events:auto">
- <div id="hcom" style="font-size:13px;min-height:34px;margin-bottom:6px;color:#e8eefc"></div>
+ <div id="hcom" style="font-size:12px;max-height:3.4em;overflow:hidden;margin-bottom:5px;color:#e8eefc"></div>
  <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><button id="hp" class="b3">⏸</button><input id="hsl" type="range" min="0" max="${Math.ceil(maxT)}" step="0.05" value="0" style="flex:1"><button id="hsp" class="b3">1x</button></div>
- <div id="hgoals" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="b3 cm on" data-c="broadcast">📺 تلفزيون</button><button class="b3 cm" data-c="top">⬆️ فوق</button><button class="b3 cm" data-c="goal">🥅 ورا الجول</button><button class="b3 cm" data-c="free">🖐 حر</button><select id="hsel" class="b3"><option value="">🎯 تابع لاعب</option></select><button class="b3" id="hq">جودة: ${Q?'متوسطة':'خفيفة'}</button></div>
+ <div id="hgoals" style="display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-bottom:6px"></div><div style="display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto"><button class="b3 cm on" data-c="broadcast">📺 تلفزيون</button><button class="b3 cm" data-c="top">⬆️ فوق</button><button class="b3 cm" data-c="goal">🥅 ورا الجول</button><button class="b3 cm" data-c="free">🖐 حر</button><select id="hsel" class="b3"><option value="">🎯 تابع لاعب</option></select><button class="b3" id="hq">جودة: ${Q?'متوسطة':'خفيفة'}</button></div>
  <div style="font-size:10px;color:#9fb0d0;margin-top:5px">إعادة بناء 3D من أحداث الماتش الحقيقية (التشكيلة، النتيجة، أوقات وأماكن التسديدات والأهداف). حركة اللاعبين بين الأحداث تقريبية مش تتبع حقيقي.</div></div>
- <style>.b3{background:#1b2a47;color:#fff;border:1px solid #fff3;border-radius:10px;padding:8px 10px;font-size:13px}.b3.on{background:#35d07f;color:#04210f;font-weight:700}</style>`;
+ <style>#m3d div{scrollbar-width:none}#m3d div::-webkit-scrollbar{display:none}.b3{white-space:nowrap;flex:0 0 auto;background:#1b2a47;color:#fff;border:1px solid #fff3;border-radius:10px;padding:8px 10px;font-size:13px}.b3.on{background:#35d07f;color:#04210f;font-weight:700}</style>`;
  ov.appendChild(ui);
  const $=q=>ui.querySelector(q);
  $('#hn').textContent=teams[0].name;$('#an').textContent=teams[1].name;
@@ -132,7 +133,7 @@ function start(ov,s){
  sel.onchange=()=>{S.sel=sel.value===''?null:+sel.value;if(S.sel!=null){S.cam='follow';ui.querySelectorAll('.cm').forEach(x=>x.classList.remove('on'));S.az=Math.PI/2;S.el=.35;S.rad=16}};
  $('#hq').onclick=()=>{Q=(Q+1)%2;applyQ();$('#hq').textContent='جودة: '+(Q?'متوسطة':'خفيفة')};
  function applyQ(){pr=Q?Math.min(window.devicePixelRatio||1,1.5):0.7;renderer.setPixelRatio(pr);rs_();if(crowd)crowd.visible=!!Q}
- function preset(){if(S.cam=='broadcast'){S.az=Math.PI/2;S.el=.55;S.rad=100}else if(S.cam=='top'){S.az=Math.PI/2;S.el=1.45;S.rad=95}else if(S.cam=='goal'){S.az=0;S.el=.32;S.rad=48}else{S.rad=45}}
+ function preset(){if(S.cam=='broadcast'){S.az=Math.PI/2;S.el=.55;S.rad=100}else if(S.cam=='top'){S.az=camera.aspect>1.2?0:Math.PI/2;S.el=1.5;S.rad=camera.aspect>1.2?92:95}else if(S.cam=='goal'){S.az=0;S.el=.32;S.rad=48}else{S.rad=45}}
  // drag orbit
  let drag=null,pinch=null;
  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:0}});
@@ -142,7 +143,7 @@ function start(ov,s){
  let pd=0;canvas.addEventListener('touchmove',e=>{if(e.touches.length==2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pd)S.rad=Math.max(8,Math.min(130,S.rad*pd/d));pd=d}},{passive:true});canvas.addEventListener('touchend',()=>pd=0);
  const ray=new T.Raycaster(),mv=new T.Vector2();
  function pick(e){const r=canvas.getBoundingClientRect();mv.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(mv,camera);const vs=P.filter(p=>p.vis);const hit=ray.intersectObjects(vs.map(p=>p.body),false)[0];let best=null;if(hit)best=vs.find(p=>p.body===hit.object);if(!best){let bd=.08;vs.forEach(p=>{const v=p.mesh.position.clone();v.y=2;v.project(camera);const d=Math.hypot(v.x-mv.x,v.y-mv.y);if(d<bd){bd=d;best=p}})}if(best){S.sel=P.indexOf(best);sel.value=S.sel;S.cam='follow';ui.querySelectorAll('.cm').forEach(x=>x.classList.remove('on'));S.az=Math.PI/2;S.el=.35;S.rad=16}}
- function rs_(){const w=ov.clientWidth,h=ov.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ function rs_(){const w=ov.clientWidth,h=ov.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;const bt=ui.querySelector('div[style*="bottom:0"]');const bh=bt?bt.offsetHeight:150,th=56;const d=Math.max(0,Math.min(h*.3,(bh-th)/2));camera.setViewOffset(w,h,0,d,w,h);camera.updateProjectionMatrix()}
  window.addEventListener('resize',rs_);rs_();
  // ===== simulation per frame =====
  let snap=true,raf,last=performance.now(),fpsAcc=0,fpsN=0,fpsT=0;
@@ -199,14 +200,15 @@ function start(ov,s){
   live.forEach(p=>{if(jump||p.px==null){p.px=p.tx;p.py=p.ty}else{const k=1-Math.exp(-dt*(S.speedIdx>=3?6:3.2));const nx=p.px+(p.tx-p.px)*k,ny=p.py+(p.ty-p.py)*k;const sp=Math.hypot(nx-p.px,ny-p.py);const mx=11*dt*Math.max(1,SPEEDS[S.speedIdx]);const f=sp>mx?mx/sp:1;const mxp=p.px+(nx-p.px)*f,myp=p.py+(ny-p.py)*f;p.vx=mxp-p.px;p.vy=myp-p.py;p.px=mxp;p.py=myp}
    p.mesh.position.set(p.px-52.5,0,p.py-34);const v=Math.hypot(p.vx||0,p.vy||0)/Math.max(dt,.001);if(p.hm){const cel=p.cel&&t<p.cel;p.hm.setGait(cel?'celebrate':v>6?'sprint':v>3?'jog':v>.8?'walk':'idle',Math.max(.6,v/4));p.hm.update(dt*Math.max(1,SPEEDS[S.speedIdx]>1?1.5:1))}else p.body.position.y=1.4+Math.abs(Math.sin(now*.012+P.indexOf(p)))*Math.min(.12,v*.012);
    if(v>.8)p.mesh.rotation.y=Math.atan2(p.vx,p.vy);else{p.mesh.rotation.y=Math.atan2(b.x-p.px,b.y-p.py)}
-   p.sp.visible=S.cam!='top'||true});
+   {const dd=camera.position.distanceTo(p.mesh.position);const k=Math.max(.55,Math.min(2.4,dd/55));p.sp.scale.setScalar(k);p.sp.userData.nm.visible=dd<58;p.sp.position.y=0}});
   snap=false;
   // camera
   let tg;if(S.cam=='follow'&&S.sel!=null&&P[S.sel].vis){tg=P[S.sel].mesh.position}else{tg=ball.position}
-  S.tgt.lerp(new T.Vector3(tg.x,S.cam=='top'?0:1,tg.z),S.cam=='broadcast'?0.06:0.12);
-  let cx=S.tgt.x+S.rad*Math.cos(S.el)*Math.sin(S.az),cz=S.tgt.z+S.rad*Math.cos(S.el)*Math.cos(S.az),cy=S.tgt.y+S.rad*Math.sin(S.el);
-  if(S.cam=='broadcast'){cx=S.tgt.x*0.85;}
-  S.camPos.lerp(new T.Vector3(cx,cy,cz),.12);camera.position.copy(S.camPos);camera.lookAt(S.tgt);
+  const want=S.cam=='top'?new T.Vector3(0,0,0):new T.Vector3(tg.x,1,tg.z);if(jump||S.camInit!==S.cam){S.tgt.copy(want);S.camPos.set(1e6,0,0);S.camInit=S.cam}else S.tgt.lerp(want,S.cam=='broadcast'?0.08:0.14);
+  const asp=camera.aspect,pull=asp<1.4?Math.pow(1.4/asp,.55):1;const R=S.rad*pull;
+  let cx=S.tgt.x+R*Math.cos(S.el)*Math.sin(S.az),cz=S.tgt.z+R*Math.cos(S.el)*Math.cos(S.az),cy=S.tgt.y+R*Math.sin(S.el);
+  
+  if(S.camPos.x>1e5)S.camPos.set(cx,cy,cz);else S.camPos.lerp(new T.Vector3(cx,cy,cz),.14);camera.position.copy(S.camPos);camera.lookAt(S.tgt);
   renderer.render(scene,camera)}
  const S3=S;if(window._m3dResume!=null){S.t=window._m3dResume=='live'?maxT:window._m3dResume;window._m3dResume=null}window._m3d={P,S,plays,maxT,wp,teams};snap=true;raf=requestAnimationFrame(frame);preset();
  // live refresh for in-progress matches
