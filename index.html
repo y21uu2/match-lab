@@ -30,7 +30,7 @@ details summary{cursor:pointer;color:var(--b)}
 </style></head><body>
 <header><h1>⚽ محلل الماتشات بالذكاء الاصطناعي <span class="mut" id="fc"></span></h1>
 <div class="row" id="lg"></div><div class="row" style="margin-top:6px"><button id="pd">▶</button><input type="date" id="dt"><button id="nd">◀</button>
-<button data-f="all" class="on">الكل</button><button data-f="post">خلصت</button><button data-f="in">لايف</button><button data-f="pre">لسه</button><input id="q" placeholder="ابحث عن فريق" style="flex:1;min-width:120px"></div></header>
+<button data-f="all" class="on">الكل</button><button data-f="post">خلصت</button><button data-f="in">لايف</button><button data-f="pre">لسه</button><button data-f="table">📊 الترتيب</button><input id="q" placeholder="ابحث عن فريق" style="flex:1;min-width:120px"></div></header>
 <main id="app"></main>
 <script>
 const API='https://site.api.espn.com/apis/site/v2/sports/soccer/';
@@ -48,7 +48,9 @@ async function list(){ $('#dt').value=S.date.toISOString().slice(0,10);location.
  $('#app').innerHTML='<div class="card">جاري التحميل...</div>';
  try{const d=await J(`${API}${S.lg}/scoreboard?dates=${ymd(S.date)}`);S.ev=d.events||[]}catch(e){S.ev=[];}
  render()}
-function render(){ if(location.hash.startsWith('#m'))return;const q=$('#q').value.trim().toLowerCase();
+async function table(){const el=$('#app');el.innerHTML='<div class="card">جاري تحميل الترتيب...</div>';try{const d=await J(`https://site.api.espn.com/apis/v2/sports/soccer/${S.lg}/standings`);const en=d.children?.[0]?.standings?.entries||[];const g=(e,k)=>e.stats.find(x=>x.name==k)?.displayValue??'';
+ el.innerHTML=`<div class="card"><h3>جدول ${LG[S.lg]||''}</h3><table><tr><th>#</th><th>الفريق</th><th>لعب</th><th>ف</th><th>ت</th><th>خ</th><th>فارق</th><th>نقاط</th></tr>${en.sort((a,b)=>num(g(a,'rank'))-num(g(b,'rank'))).map(e=>`<tr><td>${g(e,'rank')}</td><td><img src="${e.team.logos?.[0]?.href||''}" style="width:18px;vertical-align:middle"> ${e.team.displayName}</td><td>${g(e,'gamesPlayed')}</td><td>${g(e,'wins')}</td><td>${g(e,'ties')}</td><td>${g(e,'losses')}</td><td>${g(e,'pointDifferential')}</td><td><b>${g(e,'points')}</b></td></tr>`).join('')}</table></div>`}catch(e){el.innerHTML='<div class="card">الترتيب مش متاح للدوري ده.</div>'}}
+function render(){ if(location.hash.startsWith('#m'))return;if(S.f=='table')return table();const q=$('#q').value.trim().toLowerCase();
  const L=S.ev.filter(e=>(S.f=='all'||e.status.type.state==S.f)&&(!q||e.name.toLowerCase().includes(q)));
  $('#app').innerHTML=L.length?L.map(e=>{const c=e.competitions[0],h=c.competitors.find(x=>x.homeAway=='home'),a=c.competitors.find(x=>x.homeAway=='away'),st=e.status.type;
  return `<div class="card m" onclick="openM('${e.id}')"><div class="tm"><img src="${h.team.logo||''}">${h.team.displayName}</div>
@@ -58,11 +60,11 @@ function render(){ if(location.hash.startsWith('#m'))return;const q=$('#q').valu
 window.onhashchange=()=>{if(!location.hash.startsWith('#m'))render();else openM(location.hash.slice(2),1)};
 async function openM(id,nh){ if(!nh)location.hash='m'+id;$('#app').innerHTML='<div class="card">جاري تحليل الماتش...</div>';
  try{const s=await J(`${API}${S.lg}/summary?event=${id}`);$('#app').innerHTML='<button onclick="history.back()">← رجوع</button>'+analyze(s)}catch(e){console.error("ERR",e.stack);$("#app").innerHTML=`<button onclick="history.back()">← رجوع</button><div class="card">مقدرتش أحمل بيانات الماتش.</div>`}}
-const T=(k)=>({goal:'هدف',foul:'خطأ','yellow-card':'كارت أصفر','red-card':'كارت أحمر',substitution:'تبديل',corner:'ركنية','shot-on-target':'تسديدة على المرمى','shot-off-target':'تسديدة برا','shot-blocked':'تسديدة متصدية',save:'تصدي',offside:'تسلل','penalty---scored':'ركلة جزاء (هدف)','penalty---missed':'ركلة جزاء ضائعة','penalty---saved':'ركلة جزاء متصدى لها','own-goal':'هدف عكسي'}[k]||k);
+const T=(k)=>{k=k||'';return /^goal|own-goal/.test(k)?(/own/.test(k)?'هدف عكسي':'هدف'):/corner/.test(k)?'ركنية':/on-target/.test(k)?'تسديدة على المرمى':/off-target/.test(k)?'تسديدة برا':/blocked/.test(k)?'تسديدة متصدية':/save/.test(k)?'تصدي':/penalty/.test(k)?'ركلة جزاء':/shot/.test(k)?'تسديدة':k};
 const mn=c=>Math.floor((c?.value||0)/60);
 function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.push(`<div class="card"><h3>${t}</h3>${b}</div>`)};
  const comp=s.header.competitions[0],cs=comp.competitors,H=cs.find(x=>x.homeAway=='home'),A=cs.find(x=>x.homeAway=='away');
- const hn=H.team.displayName,an=A.team.displayName,hid=H.team.id,aid=A.team.id,state=comp.status.type.state;
+ const hn=H.team.displayName,an=A.team.displayName,N2=[H.team.displayName,A.team.displayName],hid=H.team.id,aid=A.team.id,state=comp.status.type.state;
  const side=id=>id==hid?'h':id==aid?'a':null; const nm=id=>id==hid?hn:an;
  const bt=s.boxscore?.teams||[],stH=bt.find(t=>t.team.id==hid)?.statistics||[],stA=bt.find(t=>t.team.id==aid)?.statistics||[];
  const g=(arr,k)=>num(arr.find(x=>x.name==k)?.displayValue);
@@ -74,7 +76,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
  if(state=='pre'){ const pc=s.pickcenter?.[0]; card('قبل الماتش',`<div class="big">${(s.lastFiveGames||[]).map(t=>`<div>${t.team.displayName}: ${(t.events||[]).map(e=>e.gameResult).join(' ')}</div>`).join('')||'مفيش بيانات تحليل قبل الماتش لسه.'}${pc?`<div class="mut">${pc.provider?.name||''}: ${pc.details||''}</div>`:''}</div>`);
   return out.join('')}
  // 2 stats
- const pairs=stH.map(x=>{const pc=x.label.startsWith('%'),k=pc?100:1;return [x.label,Math.round(num(x.displayValue)*k*10)/10,Math.round(num(stA.find(y=>y.name==x.name)?.displayValue)*k*10)/10]});
+ const pairs=stH.map(x=>{const pc=x.label.trim().startsWith('%'),k=pc?100:1,o=stA.find(y=>y.name==x.name);return [x.label,Math.round(num(x.displayValue)*k*10)/10,Math.round(num(o?.displayValue)*k*10)/10]});
  card('مقارنة الإحصائيات',`<div class="sr"><b>${hn}</b><b>${an}</b></div>`+pairs.map(([l,a,b])=>{const t=(a+b)||1;return `<div class="sr"><span>${a}</span><span class="mut">${l}</span><span>${b}</span></div><div class="bar"><i style="width:${a/t*100}%"></i><b style="width:${b/t*100}%"></b></div>`}).join(''));
  // 3 timeline
  const evs=key.filter(k=>!['kickoff','halftime','start-2nd-half','end-regular-time','start-delay','end-delay'].includes(k.type.type));
@@ -110,7 +112,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
  const seq=[];let cur=[];plays.forEach(p=>{const t=p.type?.type||'';if(/corner|shot|save|goal|penalty/.test(t)){if(cur.length&&(p.team?.displayName!=cur[0].team?.displayName||mn(p.clock)-mn(cur[cur.length-1].clock)>1)){if(cur.length>1)seq.push(cur);cur=[]}cur.push(p)}});if(cur.length>1)seq.push(cur);
  card(`تسلسلات هجومية (${seq.length})`,seq.slice(0,15).map(q=>`<div class="ev">${q[0].clock.displayValue} <b>${q[0].team?.displayName}</b>: ${q.map(p=>T(p.type.type)).join(' ← ')}</div>`).join('')||'مفيش تسلسلات واضحة.');
  // 11 players
- const pl=[];(s.rosters||[]).forEach(r=>(r.roster||[]).forEach(p=>{const st=Object.fromEntries((p.stats||[]).map(x=>[x.name,num(x.value)]));
+ const pl=[];(s.rosters||[]).forEach(r=>(r.roster||[]).forEach(p=>{const st0=Object.fromEntries((p.stats||[]).map(x=>[x.name,num(x.value)]));const st=new Proxy(st0,{get:(o,k)=>o[k]||0});
   let sc=6+st.totalGoals*1.2+st.goalAssists*0.8+st.shotsOnTarget*0.25+st.saves*0.3-st.foulsCommitted*0.1-st.yellowCards*0.4-st.redCards*2-st.ownGoals*1.5+(st.shotsFaced&&!st.goalsConceded?0.6:0);
   pl.push({n:p.athlete.displayName,t:r.team.displayName,pos:p.position?.abbreviation,sc:Math.max(3,Math.min(10,sc)),st,start:p.starter,out:p.subbedOut,inn:p.subbedIn})}));
  if(pl.length){const top=[...pl].sort((a,b)=>b.sc-a.sc).slice(0,8);
@@ -119,6 +121,17 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   const gk=pl.filter(p=>p.pos=='G'&&p.start);card('الحراس',gk.map(p=>`<div class="ev">${p.n} (${p.t}): ${p.st.saves||0} تصدي، استقبل ${p.st.goalsConceded||0}</div>`).join(''))}
  // 12 subs
  const subs=key.filter(k=>k.type.type=='substitution');card(`التبديلات (${subs.length})`,subs.map(k=>`<div class="ev">${k.clock.displayValue} ${k.team.displayName}: دخل ${k.participants?.[0]?.athlete.displayName} مكان ${k.participants?.[1]?.athlete.displayName}</div>`).join('')||'-');
+ // batch2: halves, discipline, strengths, h2h, odds
+ const half=(fn)=>[plays.filter(p=>p.period?.number==1&&fn(p)).length,plays.filter(p=>p.period?.number==2&&fn(p)).length];
+ const hf=half(p=>/shot|goal|save/.test(p.type?.type||'')),ff=half(p=>/foul/.test(p.type?.type||''));
+ card('إيقاع الشوطين',`<table><tr><th></th><th>الشوط 1</th><th>الشوط 2</th></tr><tr><td>محاولات هجومية</td><td>${hf[0]}</td><td>${hf[1]}</td></tr><tr><td>أخطاء</td><td>${ff[0]}</td><td>${ff[1]}</td></tr></table><div class="mut" style="font-size:12px">${hf[1]>hf[0]*1.3?'الماتش سخن في التاني: التغييرات رفعت الإيقاع.':hf[0]>hf[1]*1.3?'الشوط الأول كان أسرع والتاني هدي.':'إيقاع متوازن.'}</div>`);
+ const sw=[0,1].map(i=>{const a=i?stA:stH,b=i?stH:stA,r=[];if(g(a,'possessionPct')>g(b,'possessionPct')+10)r.push('سيطرة على الكورة');if(g(a,'totalShots')>g(b,'totalShots')*1.5)r.push('ضغط هجومي');if(g(a,'wonCorners')>g(b,'wonCorners')+3)r.push('ركنيات كتير');if(g(a,'saves')>=6)r.push('حارس في يومه');if(g(a,'foulsCommitted')>g(b,'foulsCommitted')+5)r.push('خشونة زيادة (نقطة ضعف)');if(g(a,'offsides')>=4)r.push('تسللات كتير (توقيت الانطلاق)');return `<div class="ev"><b>${N2[i]}</b>: ${r.map(x=>`<span class="pill">${x}</span>`).join('')||'<span class="mut">مفيش حاجة بارزة</span>'}</div>`});
+ card('مميزات وعيوب كل فريق',sw.join(''));
+ if(s.seasonseries?.length){card('المواجهات المباشرة',s.seasonseries.map(x=>`<div class="ev">${x.title||''}: ${(x.events||[]).map(e=>e.score||e.name||'').join(' | ')}</div>`).join(''))}
+ const od=s.pickcenter?.[0];if(od)card('توقعات السوق قبل الماتش',`<div class="big mut">${od.provider?.name||''}: ${od.details||''}</div>`);
+ const ld=(s.leaders||[]).flatMap(t=>(t.leaders||[]).map(l=>`${l.displayName||l.name}: ${l.leaders?.[0]?.athlete?.displayName||''} (${l.leaders?.[0]?.displayValue||''})`));if(ld.length)card('قادة الماتش',ld.map(x=>`<div class="ev">${x}</div>`).join(''));
+ card('شارك الدرس',`<button onclick="navigator.share?navigator.share({title:document.title,text:window._facts,url:location.href}):navigator.clipboard.writeText(window._facts+' '+location.href)">📤 شارك ملخص الماتش</button>`);
+ // lessons
  // 13 lessons
  const L=[];const w=gs[0]>gs[1]?0:gs[1]>gs[0]?1:-1,N=[hn,an];
  if(pos[0]&&pos[1]){const pw=pos[0]>pos[1]?0:1;if(Math.abs(pos[0]-pos[1])>=15)L.push(w==-1?`${N[pw]} استحوذ أكتر (${Math.max(...pos)}%) بس النتيجة تعادل: الاستحواذ من غير اختراق مش بيكسب.`:w==pw?`${N[pw]} كسب بالاستحواذ (${Math.max(...pos)}%): السيطرة على الكورة قللت فرص الخصم.`:`${N[1-pw]} كسب رغم استحواذ أقل (${Math.min(...pos)}%): هجمات سريعة وكفاءة عالية بتغلب الاستحواذ.`)}
