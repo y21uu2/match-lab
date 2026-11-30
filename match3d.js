@@ -108,7 +108,7 @@ function start(ov,s){
   else{b=new T.Mesh(bodyGeo,p.gk?gkM:kitM[p.ti]);b.position.y=1.4;g.add(b);const h=new T.Mesh(headGeo,skin);h.position.y=2.2;g.add(h);[-.18,.18].forEach(x=>{const l=new T.Mesh(legGeo,legM);l.position.set(x,.45,0);g.add(l)})}const sh=new T.Mesh(shadowGeo,shadowM);sh.rotation.x=-Math.PI/2;sh.position.y=.03;g.add(sh);const sp=label(p);g.add(sp);p.mesh=g;p.sp=sp;p.body=b;p.px=p.x;p.py=p.y;p.vis=false;g.visible=false;scene.add(g)});
  const ball=new T.Mesh(new T.SphereGeometry(.4,10,8),new T.MeshLambertMaterial({color:0xffffff,emissive:0x333333}));scene.add(ball);const bsh=new T.Mesh(shadowGeo,shadowM);bsh.rotation.x=-Math.PI/2;bsh.position.y=.04;bsh.scale.set(.6,.6,.6);scene.add(bsh);
  // ===== state / HUD =====
- const S={t:0,playing:true,speed:2,cam:'broadcast',az:Math.PI/2,el:.5,rad:100,sel:null,lastT:0,tgt:new T.Vector3(),camPos:new T.Vector3(0,30,60),banner:'',bannerUntil:0};
+ const S={t:0,playing:true,speed:2,cam:'broadcast',az:Math.PI/2,el:.5,rad:70,sel:null,lastT:0,tgt:new T.Vector3(),camPos:new T.Vector3(0,30,60),banner:'',bannerUntil:0};
  const SPEEDS=[0.25,0.5,1,2,4];S.speedIdx=2;const BASE=0.5;
  const ui=document.createElement('div');ui.style.cssText='position:absolute;inset:0;pointer-events:none';
  ui.innerHTML=`<div id="hud-top" style="position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;pointer-events:none"><div style="background:#000a;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;font-size:15px"><span id="hn"></span><span id="hs" style="background:#fff2;padding:2px 10px;border-radius:8px"></span><span id="an"></span><span id="hm" style="color:#35d07f;min-width:42px;text-align:center"></span></div><button id="hx" style="pointer-events:auto;background:#000a;color:#fff;border:1px solid #fff4;border-radius:10px;padding:8px 12px;font-size:15px">✕</button></div>
@@ -133,7 +133,7 @@ function start(ov,s){
  sel.onchange=()=>{S.sel=sel.value===''?null:+sel.value;if(S.sel!=null){S.cam='follow';ui.querySelectorAll('.cm').forEach(x=>x.classList.remove('on'));S.az=Math.PI/2;S.el=.35;S.rad=16}};
  $('#hq').onclick=()=>{Q=(Q+1)%2;applyQ();$('#hq').textContent='جودة: '+(Q?'متوسطة':'خفيفة')};
  function applyQ(){pr=Q?Math.min(window.devicePixelRatio||1,1.5):0.7;renderer.setPixelRatio(pr);rs_();if(crowd)crowd.visible=!!Q}
- function preset(){if(S.cam=='broadcast'){S.az=Math.PI/2;S.el=.55;S.rad=100}else if(S.cam=='top'){S.az=camera.aspect>1.2?0:Math.PI/2;S.el=1.5;S.rad=camera.aspect>1.2?92:95}else if(S.cam=='goal'){S.az=0;S.el=.32;S.rad=48}else{S.rad=45}}
+ function preset(){if(S.cam=='broadcast'){S.az=Math.PI/2;S.el=.5;S.rad=70}else if(S.cam=='top'){S.az=camera.aspect>1.2?0:Math.PI/2;S.el=1.5;S.rad=camera.aspect>1.2?92:95}else if(S.cam=='goal'){S.az=0;S.el=.32;S.rad=48}else{S.rad=45}}
  // drag orbit
  let drag=null,pinch=null;
  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,moved:0}});
@@ -200,7 +200,7 @@ function start(ov,s){
   live.forEach(p=>{if(jump||p.px==null){p.px=p.tx;p.py=p.ty}else{const k=1-Math.exp(-dt*(S.speedIdx>=3?6:3.2));const nx=p.px+(p.tx-p.px)*k,ny=p.py+(p.ty-p.py)*k;const sp=Math.hypot(nx-p.px,ny-p.py);const mx=11*dt*Math.max(1,SPEEDS[S.speedIdx]);const f=sp>mx?mx/sp:1;const mxp=p.px+(nx-p.px)*f,myp=p.py+(ny-p.py)*f;p.vx=mxp-p.px;p.vy=myp-p.py;p.px=mxp;p.py=myp}
    p.mesh.position.set(p.px-52.5,0,p.py-34);const v=Math.hypot(p.vx||0,p.vy||0)/Math.max(dt,.001);if(p.hm){const cel=p.cel&&t<p.cel;p.hm.setGait(cel?'celebrate':v>6?'sprint':v>3?'jog':v>.8?'walk':'idle',Math.max(.6,v/4));p.hm.update(dt*Math.max(1,SPEEDS[S.speedIdx]>1?1.5:1))}else p.body.position.y=1.4+Math.abs(Math.sin(now*.012+P.indexOf(p)))*Math.min(.12,v*.012);
    if(v>.8)p.mesh.rotation.y=Math.atan2(p.vx,p.vy);else{p.mesh.rotation.y=Math.atan2(b.x-p.px,b.y-p.py)}
-   {const dd=camera.position.distanceTo(p.mesh.position);const k=Math.max(.55,Math.min(2.4,dd/55));p.sp.scale.setScalar(k);p.sp.userData.nm.visible=dd<58;p.sp.position.y=0}});
+   {const dd=camera.position.distanceTo(p.mesh.position);const k=Math.max(.5,Math.min(1.6,dd/62));p.sp.scale.setScalar(k);p.sp.userData.nm.visible=dd<58;p.sp.position.y=0}});
   snap=false;
   // camera
   let tg;if(S.cam=='follow'&&S.sel!=null&&P[S.sel].vis){tg=P[S.sel].mesh.position}else{tg=ball.position}
