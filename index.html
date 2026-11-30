@@ -32,6 +32,8 @@ details summary{cursor:pointer;color:var(--b)}
 <div class="row" id="lg"></div><div class="row" style="margin-top:6px"><button id="pd">▶</button><input type="date" id="dt"><button id="nd">◀</button>
 <button data-f="all" class="on">الكل</button><button data-f="post">خلصت</button><button data-f="in">لايف</button><button data-f="pre">لسه</button><button data-f="table">📊 الترتيب</button><input id="q" placeholder="ابحث عن فريق" style="flex:1;min-width:120px"></div></header>
 <main id="app"></main>
+<script src="features.js"></script>
+<script src="pitch.js"></script>
 <script>
 const API='https://site.api.espn.com/apis/site/v2/sports/soccer/';
 const LG={'eng.1':'الدوري الإنجليزي','esp.1':'الدوري الإسباني','ita.1':'الدوري الإيطالي','ger.1':'الدوري الألماني','fra.1':'الدوري الفرنسي','uefa.champions':'دوري الأبطال','uefa.europa':'الدوري الأوروبي','egy.1':'الدوري المصري','ksa.1':'الدوري السعودي','eng.2':'التشامبيونشيب','ned.1':'الهولندي','por.1':'البرتغالي'};
@@ -73,6 +75,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
  // 1 header
  card('ملخص الماتش',`<div class="m"><div class="tm"><img src="${H.team.logo}">${hn}</div><div class="sc">${H.score} - ${A.score}</div><div class="tm e">${an}<img src="${A.team.logo}"></div></div>
  <div class="st">${comp.status.type.description} • ${s.gameInfo?.venue?.fullName||''} ${s.gameInfo?.attendance?'• حضور '+s.gameInfo.attendance.toLocaleString('ar-EG'):''}</div>`);
+ try{const pv=window.pitchView&&window.pitchView(s);if(pv){S.feat++;out.push(pv)}}catch(e){console.error('pitch',e)}
  if(state=='pre'){ const pc=s.pickcenter?.[0]; card('قبل الماتش',`<div class="big">${(s.lastFiveGames||[]).map(t=>`<div>${t.team.displayName}: ${(t.events||[]).map(e=>e.gameResult).join(' ')}</div>`).join('')||'مفيش بيانات تحليل قبل الماتش لسه.'}${pc?`<div class="mut">${pc.provider?.name||''}: ${pc.details||''}</div>`:''}</div>`);
   return out.join('')}
  // 2 stats
@@ -145,6 +148,10 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
  if(s.article?.headline)card('الخبر',`<b>${s.article.headline}</b><div class="big mut">${s.article.description||''}</div>`);
  card(`التعليق الكامل (${(s.commentary||[]).length})`,`<details><summary>اعرض</summary>${(s.commentary||[]).map(c=>`<div class="ev"><bdi>${c.time?.displayValue||''}</bdi> ${c.text}</div>`).join('')}</details>`);
  // 15 standings
+ // 9-tools feature batch
+ const TN={codex:'Kareem • مؤشرات متقدمة',opencode:'Nour • سياق وفورمة',gemini:'Salma • رسومات',qwen:'Hassan • سرد وحكي',kilo:'Mariam • جودة البيانات',cline:'Omar • تقارير',goose:'Laila • سكريبتات صوتية',hermes:'Tarek • توحيد وتطبيع',aider:'Youssef • عرض وتجميع'};
+ let ft=0;const fb=Object.entries(window.FEATS||{}).map(([t,fns])=>{let h='',c=0;fns.forEach(f=>{try{const r=f(s);if(r&&r.html){c++;h+=`<div class="card" style="margin:6px 0"><h3>${r.title||r.key}</h3>${r.html}</div>`}}catch(e){}});ft+=c;return c?`<details><summary>${TN[t]||t} (${c})</summary>${h}</details>`:''}).join('');
+ if(ft){S.feat+=ft;out.push(`<div class="card"><h3>🧰 ميزات إضافية من الأدوات التسعة (${ft})</h3>${fb}</div>`)}
  // AI narrative
  const facts=`${hn} ${H.score}-${A.score} ${an}. استحواذ ${pos}. تسديدات ${sh}. على المرمى ${so}. أهداف: ${goals.map(k=>k.clock.displayValue+' '+(k.participants?.[0]?.athlete.displayName||'')).join('، ')}.`;
  window._facts=facts;
