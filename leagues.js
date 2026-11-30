@@ -38,7 +38,7 @@ window.list=async function(){if(!isT())return _list();
  if(!ev.length){ // fall back to latest + next matches of the league
   for(const ep of ['eventspastleague.php','eventsnextleague.php']){try{const j=await (await fetch(TS+ep+'?id='+tid())).json();ev=ev.concat(j.events||[])}catch(e){}}
   S._note='مفيش ماتشات في اليوم ده. ده آخر وأقرب ماتش للدوري.'}else S._note='';
- S.ev=ev.map(conv);render();if(S._note&&S.ev.length)$('#app').insertAdjacentHTML('afterbegin','<div class="card" style="color:#ffd45a">'+S._note+'</div>')};
+ S.ev=ev.map(conv);window.render();if(S._note&&S.ev.length)$('#app').insertAdjacentHTML('afterbegin','<div class="card" style="color:#ffd45a">'+S._note+'</div>')};
 const _table=window.table;
 window.table=async function(){if(!isT())return _table();const el=$('#app');el.innerHTML='<div class="card">جاري تحميل الترتيب...</div>';
  try{let ss='';const lg=await (await fetch(TS+'lookupleague.php?id='+tid())).json();ss=lg.leagues?.[0]?.strCurrentSeason||'';
