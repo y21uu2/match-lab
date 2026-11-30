@@ -60,5 +60,7 @@ window.openM=async function(id,nh){if(!String(id).startsWith('t'))return _openM(
 for(const k of Object.keys(LG))if(k=='egy.1')delete LG[k];
 const first={'tsdb:4829':'الدوري المصري','tsdb:5185':'كأس الرابطة المصرية','caf.champions':'دوري أبطال أفريقيا'};Object.assign(LG,first,LG);
 const keep=Object.assign({},first,LG);for(const k of Object.keys(LG))delete LG[k];Object.assign(LG,keep);
+const FAV=['tsdb:4829','tsdb:5185','caf.champions','eng.1','esp.1','ita.1','ger.1','fra.1','uefa.champions','uefa.europa','ksa.1','eng.2','ned.1','por.1'];
+window.chips=function(){const ks=[...FAV];if(!ks.includes(S.lg))ks.push(S.lg);$('#lg').innerHTML=ks.map(k=>`<button data-l="${k}" class="${k==S.lg?'on':''}">${LG[k]||k}</button>`).join('')};
 chips();init();
 })();
