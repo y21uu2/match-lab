@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محلل الماتشات بالذكاء الاصطناعي | Match Lab</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1220">
+<style>
+:root{--bg:#0b1220;--card:#131c30;--line:#22304d;--tx:#e8eefc;--mut:#8fa0c4;--a:#35d07f;--b:#4aa8ff;--r:#ff5d6c;--y:#ffd45a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+header{position:sticky;top:0;background:#0b1220ee;backdrop-filter:blur(8px);padding:10px 14px;border-bottom:1px solid var(--line);z-index:5}
+h1{font-size:18px;margin:0 0 8px}main{max-width:900px;margin:auto;padding:12px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button,select,input{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit}
+button.on{background:var(--a);color:#04210f;border-color:var(--a);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.card h3{margin:0 0 8px;font-size:15px;color:var(--b)}
+.m{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.m img,.tl img{width:28px;height:28px;object-fit:contain}.tm{display:flex;align-items:center;gap:8px;flex:1}.tm.e{justify-content:flex-end}
+.sc{font-weight:800;font-size:20px;min-width:70px;text-align:center}.st{font-size:12px;color:var(--mut);text-align:center}
+.live{color:var(--r)}.bar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#0007;margin:3px 0 10px}
+.bar i{display:block;background:var(--a)}.bar b{display:block;background:var(--b)}
+.sr{display:flex;justify-content:space-between;font-size:13px}.mut{color:var(--mut)}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;background:#22304d;font-size:12px;margin:2px}
+.ev{padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.pitch{background:#14532d;border:2px solid #fff4;border-radius:8px;width:100%;aspect-ratio:105/68}
+.mb{display:flex;align-items:flex-end;gap:3px;height:90px}.mb div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:1px}
+.mb i{background:var(--a);display:block}.mb b{background:var(--b);display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px;border-bottom:1px solid var(--line);text-align:right}
+.big{font-size:13px;line-height:1.9}.lesson{border-right:3px solid var(--y);padding:4px 10px;margin:6px 0;background:#ffd45a12}
+details summary{cursor:pointer;color:var(--b)}
+</style></head><body>
+<header><h1>⚽ محلل الماتشات بالذكاء الاصطناعي <span class="mut" id="fc"></span></h1>
+<div class="row" id="lg"></div><div class="row" style="margin-top:6px"><button id="pd">▶</button><input type="date" id="dt"><button id="nd">◀</button>
+<button data-f="all" class="on">الكل</button><button data-f="post">خلصت</button><button data-f="in">لايف</button><button data-f="pre">لسه</button><input id="q" placeholder="ابحث عن فريق" style="flex:1;min-width:120px"></div></header>
+<main id="app"></main>
+<script>
+const API='https://site.api.espn.com/apis/site/v2/sports/soccer/';
+const LG={'eng.1':'الدوري الإنجليزي','esp.1':'الدوري الإسباني','ita.1':'الدوري الإيطالي','ger.1':'الدوري الألماني','fra.1':'الدوري الفرنسي','uefa.champions':'دوري الأبطال','uefa.europa':'الدوري الأوروبي','egy.1':'الدوري المصري','ksa.1':'الدوري السعودي','eng.2':'التشامبيونشيب','ned.1':'الهولندي','por.1':'البرتغالي'};
+const S={lg:'esp.1',date:new Date(),f:'all',ev:[],feat:0};
+const $=s=>document.querySelector(s),ymd=d=>d.toISOString().slice(0,10).replaceAll('-','');
+const J=async u=>{for(const x of [u,u.replace('site.api','site.web.api')]){try{const r=await fetch(x);if(r.ok)return await r.json()}catch(e){}}throw 0};
+const num=v=>parseFloat(v)||0;
+function chips(){ $('#lg').innerHTML=Object.entries(LG).map(([k,v])=>`<button data-l="${k}" class="${k==S.lg?'on':''}">${v}</button>`).join('')}
+$('#lg').onclick=e=>{if(e.target.dataset.l){S.lg=localStorage.lg=e.target.dataset.l;chips();list()}};
+document.querySelector('header').onclick=e=>{const f=e.target.dataset.f;if(f){S.f=f;document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==f));render()}};
+$('#pd').onclick=()=>{S.date=new Date(S.date-864e5);list()};$('#nd').onclick=()=>{S.date=new Date(+S.date+864e5);list()};
+$('#dt').onchange=e=>{S.date=new Date(e.target.value);list()};$('#q').oninput=render;
+async function list(){ $('#dt').value=S.date.toISOString().slice(0,10);location.hash='';
+ $('#app').innerHTML='<div class="card">جاري التحميل...</div>';
+ try{const d=await J(`${API}${S.lg}/scoreboard?dates=${ymd(S.date)}`);S.ev=d.events||[]}catch(e){S.ev=[];}
+ render()}
+function render(){ if(location.hash.startsWith('#m'))return;const q=$('#q').value.trim().toLowerCase();
+ const L=S.ev.filter(e=>(S.f=='all'||e.status.type.state==S.f)&&(!q||e.name.toLowerCase().includes(q)));
+ $('#app').innerHTML=L.length?L.map(e=>{const c=e.competitions[0],h=c.competitors.find(x=>x.homeAway=='home'),a=c.competitors.find(x=>x.homeAway=='away'),st=e.status.type;
+ return `<div class="card m" onclick="openM('${e.id}')"><div class="tm"><img src="${h.team.logo||''}">${h.team.displayName}</div>
+ <div><div class="sc">${st.state=='pre'?new Date(e.date).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):h.score+' - '+a.score}</div>
+ <div class="st ${st.state=='in'?'live':''}">${st.state=='in'?'🔴 '+e.status.displayClock:st.state=='post'?'انتهت':'لم تبدأ'}</div></div>
+ <div class="tm e">${a.team.displayName}<img src="${a.team.logo||''}"></div></div>`}).join(''):'<div class="card">مفيش ماتشات في اليوم ده للدوري ده. جرب يوم تاني.</div>'}
+window.onhashchange=()=>{if(!location.hash.startsWith('#m'))render();else openM(location.hash.slice(2),1)};
+async function openM(id,nh){ if(!nh)location.hash='m'+id;$('#app').innerHTML='<div class="card">جاري تحليل الماتش...</div>';
+ try{const s=await J(`${API}${S.lg}/summary?event=${id}`);$('#app').innerHTML='<button onclick="history.back()">← رجوع</button>'+analyze(s)}catch(e){console.error("ERR",e.stack);$("#app").innerHTML=`<button onclick="history.back()">← رجوع</button><div class="card">مقدرتش أحمل بيانات الماتش.</div>`}}
+const T=(k)=>({goal:'هدف',foul:'خطأ','yellow-card':'كارت أصفر','red-card':'كارت أحمر',substitution:'تبديل',corner:'ركنية','shot-on-target':'تسديدة على المرمى','shot-off-target':'تسديدة برا','shot-blocked':'تسديدة متصدية',save:'تصدي',offside:'تسلل','penalty---scored':'ركلة جزاء (هدف)','penalty---missed':'ركلة جزاء ضائعة','penalty---saved':'ركلة جزاء متصدى لها','own-goal':'هدف عكسي'}[k]||k);
+const mn=c=>Math.floor((c?.value||0)/60);
+function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.push(`<div class="card"><h3>${t}</h3>${b}</div>`)};
+ const comp=s.header.competitions[0],cs=comp.competitors,H=cs.find(x=>x.homeAway=='home'),A=cs.find(x=>x.homeAway=='away');
+ const hn=H.team.displayName,an=A.team.displayName,hid=H.team.id,aid=A.team.id,state=comp.status.type.state;
+ const side=id=>id==hid?'h':id==aid?'a':null; const nm=id=>id==hid?hn:an;
+ const bt=s.boxscore?.teams||[],stH=bt.find(t=>t.team.id==hid)?.statistics||[],stA=bt.find(t=>t.team.id==aid)?.statistics||[];
+ const g=(arr,k)=>num(arr.find(x=>x.name==k)?.displayValue);
+ const key=s.keyEvents||[],com=(s.commentary||[]).filter(c=>c.play).map(c=>c.play);
+ const dup=new Map();com.forEach(p=>dup.set(p.id,p));const plays=[...dup.values()];
+ // 1 header
+ card('ملخص الماتش',`<div class="m"><div class="tm"><img src="${H.team.logo}">${hn}</div><div class="sc">${H.score} - ${A.score}</div><div class="tm e">${an}<img src="${A.team.logo}"></div></div>
+ <div class="st">${comp.status.type.description} • ${s.gameInfo?.venue?.fullName||''} ${s.gameInfo?.attendance?'• حضور '+s.gameInfo.attendance.toLocaleString('ar-EG'):''}</div>`);
+ if(state=='pre'){ const pc=s.pickcenter?.[0]; card('قبل الماتش',`<div class="big">${(s.lastFiveGames||[]).map(t=>`<div>${t.team.displayName}: ${(t.events||[]).map(e=>e.gameResult).join(' ')}</div>`).join('')||'مفيش بيانات تحليل قبل الماتش لسه.'}${pc?`<div class="mut">${pc.provider?.name||''}: ${pc.details||''}</div>`:''}</div>`);
+  return out.join('')}
+ // 2 stats
+ const pairs=stH.map(x=>{const pc=x.label.startsWith('%'),k=pc?100:1;return [x.label,Math.round(num(x.displayValue)*k*10)/10,Math.round(num(stA.find(y=>y.name==x.name)?.displayValue)*k*10)/10]});
+ card('مقارنة الإحصائيات',`<div class="sr"><b>${hn}</b><b>${an}</b></div>`+pairs.map(([l,a,b])=>{const t=(a+b)||1;return `<div class="sr"><span>${a}</span><span class="mut">${l}</span><span>${b}</span></div><div class="bar"><i style="width:${a/t*100}%"></i><b style="width:${b/t*100}%"></b></div>`}).join(''));
+ // 3 timeline
+ const evs=key.filter(k=>!['kickoff','halftime','start-2nd-half','end-regular-time','start-delay','end-delay'].includes(k.type.type));
+ card('تسلسل الأحداث',evs.map(k=>`<div class="ev"><bdi>${k.clock?.displayValue||''}</bdi> ${k.scoringPlay?'⚽':k.type.type.includes('yellow')?'🟨':k.type.type.includes('red')?'🟥':k.type.type=='substitution'?'🔁':'•'} <b>${k.team?.displayName||''}</b> <span class="mut">${k.text||k.type.text}</span></div>`).join('')||'مفيش أحداث.');
+ // 4 goals analysis
+ const goals=key.filter(k=>k.scoringPlay);
+ let hs=0,as=0;const gl=goals.map(k=>{const sd=side(k.team?.id);sd=='h'?hs++:as++;const t=k.type.type,how=t.includes('header')?'بالراس':t.includes('volley')?'فولية':t.includes('penalty')?'ركلة جزاء':t.includes('own')?'هدف عكسي':'من اللعب';
+  const p=k.participants||[];return `<div class="lesson"><bdi>${k.clock.displayValue}</bdi> — ${p[0]?.athlete.displayName||''} (${nm(k.team.id)}) ${how}${p[1]?` • صناعة: ${p[1].athlete.displayName}`:' • بدون صناعة مسجلة'} <span class="pill">${hs}-${as}</span></div>`}).join('');
+ card('تحليل الأهداف',gl||'ماتش من غير أهداف.');
+ // 5 first goal/comeback/lead changes
+ if(goals.length){const f=goals[0],lastT=goals[goals.length-1];card('سيناريو الماتش',`<div class="big">أول هدف: ${nm(f.team.id)} في الدقيقة ${f.clock.displayValue}.<br>آخر هدف: ${nm(lastT.team.id)} في ${lastT.clock.displayValue}.<br>${goals.filter(k=>mn(k.clock)<=45).length} أهداف في الشوط الأول و${goals.filter(k=>mn(k.clock)>45).length} في التاني.<br>${H.winner||A.winner?'اللي كسب: '+(H.winner?hn:an):'تعادل'}${(()=>{let a=0,b=0,lead=null,ch=0;goals.forEach(k=>{side(k.team.id)=='h'?a++:b++;const l=a>b?'h':b>a?'a':null;if(lead&&l&&l!=lead)ch++;if(l)lead=l});return ch?`<br>الصدارة اتغيرت ${ch} مرة (انقلاب).`:''})()}</div>`)}
+ // 6 momentum
+ const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
+ const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
+ card('الزخم (هجمات كل ربع ساعة)',`<div class="mb">${bk.map(b=>`<div><i style="height:${b.h/mx*80}px" title="${hn}"></i><b style="height:${b.a/mx*80}px" title="${an}"></b></div>`).join('')}</div><div class="sr mut"><span>0'</span><span>45'</span><span>90'+</span></div><div class="pill" style="background:var(--a);color:#000">${hn}</div><div class="pill" style="background:var(--b);color:#000">${an}</div>`);
+ // 7 efficiency
+ const sh=[g(stH,'totalShots'),g(stA,'totalShots')],so=[g(stH,'shotsOnTarget'),g(stA,'shotsOnTarget')],gs=[num(H.score),num(A.score)],pos=[g(stH,'possessionPct'),g(stA,'possessionPct')];
+ const eff=i=>sh[i]?Math.round(gs[i]/sh[i]*100):0,acc=i=>sh[i]?Math.round(so[i]/sh[i]*100):0;
+ card('الكفاءة',`<table><tr><th></th><th>${hn}</th><th>${an}</th></tr><tr><td>تسديدات</td><td>${sh[0]}</td><td>${sh[1]}</td></tr><tr><td>دقة التسديد</td><td>${acc(0)}%</td><td>${acc(1)}%</td></tr><tr><td>تحويل التسديد لهدف</td><td>${eff(0)}%</td><td>${eff(1)}%</td></tr><tr><td>تسديدة لكل 1% استحواذ</td><td>${pos[0]?(sh[0]/pos[0]).toFixed(2):'-'}</td><td>${pos[1]?(sh[1]/pos[1]).toFixed(2):'-'}</td></tr></table>`);
+ // 8 shot map & heat from positions
+ const pts=plays.filter(p=>p.fieldPositionX!=null&&p.fieldPositionY!=null);
+ const dots=(types,col)=>pts.filter(p=>types.test(p.type?.type||'')).map(p=>`<circle cx="${p.fieldPositionY*1.05}" cy="${p.fieldPositionX*0.68}" r="1.6" fill="${col}" opacity=".8"/>`).join('');
+ if(pts.length)card('خريطة الأحداث على الملعب (تقريبية)',`<svg class="pitch" viewBox="0 0 105 68"><rect x=".5" y=".5" width="104" height="67" fill="none" stroke="#fff6"/><line x1="52.5" y1="0" x2="52.5" y2="68" stroke="#fff6"/><circle cx="52.5" cy="34" r="9" fill="none" stroke="#fff6"/>${dots(/foul/,'#ffd45a')}${dots(/shot|save/,'#4aa8ff')}${dots(/^goal/,'#fff')}</svg><div class="pill">🟡 أخطاء</div><div class="pill">🔵 تسديدات</div><div class="pill">⚪ أهداف</div>`);
+ // 9 mistakes
+ const cnt=(re,id)=>plays.filter(p=>re.test(p.type?.type||'')&&(p.team?.displayName==id)).length;
+ const mist=[];plays.forEach(p=>{const t=p.type?.type||'',x=p.text||'';const m=p.clock?.displayValue||'';const who=p.team?.displayName||'';
+  if(/yellow|red-card/.test(t))mist.push(`${m} 🟥🟨 ${who}: ${x} — <i>الدرس: الانضباط. كارت بدري بيقيد اللاعب ويخلي المدرب يبدله.</i>`);
+  else if(/own-goal/.test(t))mist.push(`${m} 🥅 ${x} — <i>الدرس: التغطية والتواصل بين الدفاع والحارس.</i>`);
+  else if(/penalty/.test(t)&&!/scored/.test(t))mist.push(`${m} ${x}`);
+  else if(/offside/.test(t))mist.push(`${m} 🚩 ${who}: ${x} — <i>الدرس: توقيت الانطلاق مع خط الدفاع.</i>`)});
+ const mc=mist.slice(0,25);card(`أخطاء وانضباط (${mist.length})`,mc.map(x=>`<div class="ev">${x}</div>`).join('')||'مفيش أخطاء كبيرة مسجلة.');
+ // 10 sequences
+ const seq=[];let cur=[];plays.forEach(p=>{const t=p.type?.type||'';if(/corner|shot|save|goal|penalty/.test(t)){if(cur.length&&(p.team?.displayName!=cur[0].team?.displayName||mn(p.clock)-mn(cur[cur.length-1].clock)>1)){if(cur.length>1)seq.push(cur);cur=[]}cur.push(p)}});if(cur.length>1)seq.push(cur);
+ card(`تسلسلات هجومية (${seq.length})`,seq.slice(0,15).map(q=>`<div class="ev">${q[0].clock.displayValue} <b>${q[0].team?.displayName}</b>: ${q.map(p=>T(p.type.type)).join(' ← ')}</div>`).join('')||'مفيش تسلسلات واضحة.');
+ // 11 players
+ const pl=[];(s.rosters||[]).forEach(r=>(r.roster||[]).forEach(p=>{const st=Object.fromEntries((p.stats||[]).map(x=>[x.name,num(x.value)]));
+  let sc=6+st.totalGoals*1.2+st.goalAssists*0.8+st.shotsOnTarget*0.25+st.saves*0.3-st.foulsCommitted*0.1-st.yellowCards*0.4-st.redCards*2-st.ownGoals*1.5+(st.shotsFaced&&!st.goalsConceded?0.6:0);
+  pl.push({n:p.athlete.displayName,t:r.team.displayName,pos:p.position?.abbreviation,sc:Math.max(3,Math.min(10,sc)),st,start:p.starter,out:p.subbedOut,inn:p.subbedIn})}));
+ if(pl.length){const top=[...pl].sort((a,b)=>b.sc-a.sc).slice(0,8);
+  card('أفضل اللاعبين (تقييم محسوب من الأرقام)',`<table>${top.map(p=>`<tr><td>${p.n}</td><td class="mut">${p.t}</td><td>${p.st.totalGoals?'⚽'.repeat(p.st.totalGoals):''}${p.st.goalAssists?'🅰️'.repeat(p.st.goalAssists):''}</td><td><b>${p.sc.toFixed(1)}</b></td></tr>`).join('')}</table><div class="mut" style="font-size:12px">التقييم دا حساب من أرقام ESPN (أهداف، صناعة، تسديد، تصديات، أخطاء، كروت) مش تقييم رسمي.</div>`);
+  card('كل اللاعبين',(s.rosters||[]).map(r=>`<details><summary>${r.team.displayName} ${r.formation?'• '+r.formation:''}</summary><table>${r.roster.map(p=>{const q=pl.find(x=>x.n==p.athlete.displayName&&x.t==r.team.displayName);return `<tr><td>${p.jersey||''}</td><td>${p.athlete.displayName}</td><td class="mut">${p.position?.abbreviation||''}</td><td>${p.starter?'أساسي':p.subbedIn?'بديل 🔼':'احتياطي'}${p.subbedOut?' 🔽':''}</td><td>${q?q.sc.toFixed(1):''}</td></tr>`}).join('')}</table></details>`).join(''));
+  const gk=pl.filter(p=>p.pos=='G'&&p.start);card('الحراس',gk.map(p=>`<div class="ev">${p.n} (${p.t}): ${p.st.saves||0} تصدي، استقبل ${p.st.goalsConceded||0}</div>`).join(''))}
+ // 12 subs
+ const subs=key.filter(k=>k.type.type=='substitution');card(`التبديلات (${subs.length})`,subs.map(k=>`<div class="ev">${k.clock.displayValue} ${k.team.displayName}: دخل ${k.participants?.[0]?.athlete.displayName} مكان ${k.participants?.[1]?.athlete.displayName}</div>`).join('')||'-');
+ // 13 lessons
+ const L=[];const w=gs[0]>gs[1]?0:gs[1]>gs[0]?1:-1,N=[hn,an];
+ if(pos[0]&&pos[1]){const pw=pos[0]>pos[1]?0:1;if(Math.abs(pos[0]-pos[1])>=15)L.push(w==-1?`${N[pw]} استحوذ أكتر (${Math.max(...pos)}%) بس النتيجة تعادل: الاستحواذ من غير اختراق مش بيكسب.`:w==pw?`${N[pw]} كسب بالاستحواذ (${Math.max(...pos)}%): السيطرة على الكورة قللت فرص الخصم.`:`${N[1-pw]} كسب رغم استحواذ أقل (${Math.min(...pos)}%): هجمات سريعة وكفاءة عالية بتغلب الاستحواذ.`)}
+ [0,1].forEach(i=>{if(sh[i]>=12&&eff(i)<=10)L.push(`${N[i]} سدد ${sh[i]} مرة وسجل ${gs[i]}: مشكلة في اللمسة الأخيرة أو اختيار التسديدة.`);if(sh[i]&&gs[i]>=2&&eff(i)>=30)L.push(`${N[i]} واقعي جدا: ${eff(i)}% من تسديداته بقت أهداف.`)});
+ [0,1].forEach(i=>{const y=g(i?stA:stH,'yellowCards'),r=g(i?stA:stH,'redCards'),f=g(i?stA:stH,'foulsCommitted');if(r)L.push(`${N[i]} لعب بنقص: الكارت الأحمر غيّر الخطة والإيقاع.`);if(f>=15)L.push(`${N[i]} ارتكب ${f} خطأ: ضغط عالي بيجيب أخطاء، والأخطاء القريبة من الصندوق خطر.`)});
+ if(goals.some(k=>mn(k.clock)>=80))L.push('في أهداف متأخرة (بعد الدقيقة 80): اللياقة والتركيز في آخر الماتش بيفرقوا.');
+ if(goals.some(k=>mn(k.clock)<=10))L.push('هدف بدري في أول 10 دقايق: أول ربع ساعة بيحدد شكل الماتش، الاستعداد الذهني مهم.');
+ const hd=goals.filter(k=>/header/.test(k.type.type)).length;if(hd)L.push(`${hd} هدف بالراس: الكرات العرضية والثابتة سلاح، والتمركز الدفاعي في الكرات الهوائية مهم.`);
+ card('دروس مستفادة',L.map(x=>`<div class="lesson">${x}</div>`).join('')||'<div class="lesson">ماتش متوازن من غير فروق كبيرة في الأرقام.</div>');
+ // 14 article & commentary
+ if(s.article?.headline)card('الخبر',`<b>${s.article.headline}</b><div class="big mut">${s.article.description||''}</div>`);
+ card(`التعليق الكامل (${(s.commentary||[]).length})`,`<details><summary>اعرض</summary>${(s.commentary||[]).map(c=>`<div class="ev"><bdi>${c.time?.displayValue||''}</bdi> ${c.text}</div>`).join('')}</details>`);
+ // 15 standings
+ // AI narrative
+ const facts=`${hn} ${H.score}-${A.score} ${an}. استحواذ ${pos}. تسديدات ${sh}. على المرمى ${so}. أهداف: ${goals.map(k=>k.clock.displayValue+' '+(k.participants?.[0]?.athlete.displayName||'')).join('، ')}.`;
+ window._facts=facts;
+ out.push(`<div class="card"><h3>🤖 شرح بالذكاء الاصطناعي (نموذج مفتوح المصدر شغال في متصفحك، مجاني)</h3><button onclick="ai()">اشرحلي الماتش كأني بتعلم</button><div id="ai" class="big"></div></div>`);
+ $('#fc').textContent=`• ${S.feat+1} قسم تحليل`;
+ return out.join('')}
+async function ai(){const el=$('#ai');el.textContent='بحمل النموذج (أول مرة ~400MB) ...';
+ try{const w=await import('https://esm.run/@mlc-ai/web-llm');const e=await w.CreateMLCEngine('Qwen2.5-0.5B-Instruct-q4f16_1-MLC',{initProgressCallback:p=>el.textContent=p.text});
+ const r=await e.chat.completions.create({messages:[{role:'system',content:'انت محلل كورة بتشرح بالعربي المصري ببساطة لمتعلم. اعتمد فقط على الحقائق المعطاة ولا تخترع.'},{role:'user',content:'حلل الماتش واشرح الدروس: '+window._facts}]});el.textContent=r.choices[0].message.content}catch(err){el.textContent='متصفحك مش بيدعم تشغيل النموذج (محتاج WebGPU). التحليل اللي فوق شغال عادي.'}}
+chips();location.hash.startsWith('#m')?openM(location.hash.slice(2),1):list();
+</script></body></html>
