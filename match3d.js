@@ -189,8 +189,13 @@ function start(ov,s){
   if(S.cam=='broadcast'){cx=S.tgt.x*0.85;}
   S.camPos.lerp(new T.Vector3(cx,cy,cz),.12);camera.position.copy(S.camPos);camera.lookAt(S.tgt);
   renderer.render(scene,camera)}
- window._m3d={P,S,plays,maxT,wp,teams};snap=true;raf=requestAnimationFrame(frame);preset();
+ const S3=S;if(window._m3dResume!=null){S.t=window._m3dResume=='live'?maxT:window._m3dResume;window._m3dResume=null}window._m3d={P,S,plays,maxT,wp,teams};snap=true;raf=requestAnimationFrame(frame);preset();
  // live refresh for in-progress matches
- if(state=='in'){const iv=setInterval(async()=>{if(!document.getElementById('m3d')){clearInterval(iv);return}try{const u=location.href;}catch(e){}},30000)}
+ if(state=='in'){const iv=setInterval(async()=>{if(!document.getElementById('m3d')){clearInterval(iv);return}
+  try{const id=(location.hash.match(/m(\d+)/)||[])[1];const lg=window.__lg();if(!id||!lg)return;
+   const u=`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg}/summary?event=${id}`;let d=null;for(const x of [u,u.replace('site.api','site.web.api')]){try{const r=await fetch(x);if(r.ok){d=await r.json();break}}catch(e){}}
+   if(!d)return;const n1=(d.commentary||[]).length,n0=(s.commentary||[]).length;
+   if(n1>n0){const atEnd=S3.t>=maxT-0.5||true;const keep={cam:S3.cam};window._pvSummary=d;window._m3dResume=atEnd?'live':S3.t;clearInterval(iv);cancelAnimationFrame(raf);window.removeEventListener('resize',rs_);renderer.dispose();ov.remove();window.open3D()}
+  }catch(e){}},30000)}
 }
 })();
