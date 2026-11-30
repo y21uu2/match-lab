@@ -24,7 +24,9 @@ function layout(r){ // returns [{p,x,y}] for starters, x in 0..52 (own half), y 
  use.forEach((g,k)=>{const x=n>1?16+k*(34/(n-1)):30;const s=[...g].sort((a,b)=>(RANK[a.position?.abbreviation]??1)-(RANK[b.position?.abbreviation]??1));
   s.forEach((p,j)=>out.push({p,x,y:(j+1)*68/(s.length+1)}))});
  return out}
+window.pvLayout=layout;
 window.pitchView=function(s){
+ window._pvSummary=s;
  const comp=s.header.competitions[0],cs=comp.competitors,H=cs.find(x=>x.homeAway=='home'),A=cs.find(x=>x.homeAway=='away');
  const rs=s.rosters||[];if(rs.length<2||!(rs[0].roster||[]).length)return '';
  const teams=[H,A].map((c,i)=>{const r=rs.find(x=>x.team.id==c.team.id)||rs[i];return {c,r,id:c.team.id,name:c.team.displayName,home:i==0,color:'#'+(c.team.color||(i?'4aa8ff':'35d07f')),L:layout(r)}});
@@ -112,7 +114,7 @@ window.pitchView=function(s){
  return `<div class="card" id="pv"><h3>🏟️ الملعب: التشكيلة والأحداث الحقيقية</h3><div id="pv-bar"></div>
  <div class="row" style="margin:6px 0"><button data-k="shot" class="on" onclick="pvToggle('shot')">🎯 تسديدات</button><button data-k="goal" class="on" onclick="pvToggle('goal')">⚽ أهداف</button><button data-k="foul" class="on" onclick="pvToggle('foul')">🟨 أخطاء</button><button data-k="off" class="on" onclick="pvToggle('off')">🚩 تسلل</button></div>
  <div id="pv-svg"></div>
- <div class="row" style="margin:6px 0"><button id="pv-play" onclick="pvPlay()">▶ شغّل الماتش</button><input id="pv-t" type="range" min="0" max="${maxM}" value="${maxM}" style="flex:1" oninput="pvT(this.value)"><b id="pv-tl">${maxM}'</b></div>
+ <div class="row" style="margin:6px 0"><button id="pv-3d" onclick="window.open3D?open3D():alert('جاري التحميل')" style="background:#35d07f;color:#04210f;font-weight:800">🎥 شاهد الماتش 3D</button><button id="pv-play" onclick="pvPlay()">▶ شغّل الماتش</button><input id="pv-t" type="range" min="0" max="${maxM}" value="${maxM}" style="flex:1" oninput="pvT(this.value)"><b id="pv-tl">${maxM}'</b></div>
  <div id="pv-panel"></div>${bench}
  <div class="mut" style="font-size:11px;margin-top:6px">المصدر: ESPN. أماكن اللاعبين مرسومة من التشكيلة الرسمية (مش تتبع حقيقي لحركتهم). أماكن التسديدات والأخطاء والتسللات إحداثيات حقيقية من تسجيل الماتش. التمريرات ومسار اللاعبين مش متاحين في أي مصدر مجاني.</div></div>`;
 };
