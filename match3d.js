@@ -202,7 +202,7 @@ function start(ov,s){
   let slow=1;for(const e of varEvs){if(S.t>e.t-.12&&S.t<e.t+.55){slow=.3;break}}
   const prev=S.t;if(S.playing){S.t+=dt*BASE*SPEEDS[S.speedIdx]*slow*(S.t<maxT?1:0);if(S.t>=maxT){S.t=maxT;S.playing=false;$('#hp').textContent='▶'}
    key.forEach(p=>{if(p.t>prev&&p.t<=S.t)evBanner(p)})}
-  adT.offset.x=(adT.offset.x+dt*.02)%1;let rtx=null,rtz=null,rEv=refEvs.find(e=>S.t>e.t-.02&&S.t<e.t+.45);if(rEv){let rp=null;if(/foul/.test(rEv._t)){const a1=toP(rEv,'fieldPositionX','fieldPositionY');if(a1)rp={x:a1.x-52.5,y:a1.y-34}}else{const pp=byName[(rEv.participants[0].athlete.displayName||'').trim()];if(pp&&pp.mesh)rp={x:pp.mesh.position.x,y:pp.mesh.position.z}}
+  adT.offset.x=(adT.offset.x+dt*.02)%1;let rtx=null,rtz=null,rEv=refEvs.find(e=>/yellow|red-card/.test(e._t)&&S.t>e.t-.02&&S.t<e.t+.45)||refEvs.find(e=>S.t>e.t-.02&&S.t<e.t+.45);if(rEv){let rp=null;if(/foul/.test(rEv._t)){const a1=toP(rEv,'fieldPositionX','fieldPositionY');if(a1)rp={x:a1.x-52.5,y:a1.y-34}}else{const pp=byName[(rEv.participants[0].athlete.displayName||'').trim()];if(pp&&pp.mesh)rp={x:pp.mesh.position.x,y:pp.mesh.position.z}}
    if(rp){rtx=rp.x+2.4;rtz=rp.y+2.4}else rEv=null}
   refArm.visible=!!rEv;if(rEv){const cardy=/yellow/.test(rEv._t),cardr=/red/.test(rEv._t);refArm.userData.card.visible=cardy||cardr;refArm.userData.card.material.color.set(cardr?0xdc2626:0xfacc15);refArm.rotation.z=(cardy||cardr)?0:-1.2}
   const vo=varEvs.find(e=>S.t>e.t-.05&&S.t<e.t+1.0&&e._t=='offside'&&toP(e,'fieldPositionX','fieldPositionY'));let vLX=null,vLi=0;if(vo){const a0=toP(vo,'fieldPositionX','fieldPositionY');vLX=a0.x-(vo._sd==0?1:-1)*.9-52.5;vLi=Math.abs(offs[1].m.position.x-vLX)<Math.abs(offs[2].m.position.x-vLX)?1:2}
@@ -250,7 +250,7 @@ function start(ov,s){
    if(a&&a.vis){if(/foul/.test(e._t)&&d>-.1&&d<.2)a.act='slide';else if(/handball/.test(e._t)&&d>-.1&&d<.6)a.act='handball';else if(/offside/.test(e._t)&&d>0&&d<.7)a.act='protest';else if(/header/.test(e._t)&&d>-.12&&d<.1)a.act='jump';else if(/^shot|^goal|penalty---scored/.test(e._t)&&d>-.1&&d<.1)a.act='strike'}
    if(o2&&o2.vis&&/foul/.test(e._t)&&d>0&&d<.5)o2.act='fall';
    if(/^shot-on-target|^goal|penalty---scored/.test(e._t)&&d>-.03&&d<.18){const gk2=live.find(q=>q.gk&&q.ti!=e._sd);if(gk2)gk2.act='dive'}});
-  wallEv=null;evs.forEach(e=>{if(!/foul/.test(e._t)||t<e.t-.05||t>e.t+.5)return;const a=toP(e,'fieldPositionX','fieldPositionY');if(!a)return;const nearOwn=e._sd==0?a.x<30:a.x>W-30;if(nearOwn&&Math.abs(a.y-34)<24){wallEv=e;const gx=e._sd==0?0:W;const ang=Math.atan2(34-a.y,gx-a.x);const wx=a.x+Math.cos(ang)*9.15,wy=a.y+Math.sin(ang)*9.15;const px=-Math.sin(ang),py=Math.cos(ang);
+  wallEv=null;evs.forEach(e=>{if(!/foul/.test(e._t)||t<e.t-.05||t>e.t+.5)return;const a=toP(e,'fieldPositionX','fieldPositionY');if(!a)return;const nearOwn=e._sd==0?a.x<30:a.x>W-30;if(nearOwn&&Math.abs(a.y-34)<24){wallEv=e;const gx=e._sd==0?0:W;const ang=Math.atan2(34-a.y,gx-a.x);const wx=a.x+Math.cos(ang)*9.15,wy=a.y+Math.sin(ang)*9.15;const px=-Math.sin(ang),py=Math.cos(ang);window._wd={ball:[+a.x.toFixed(1),+a.y.toFixed(1)],wall:[+wx.toFixed(1),+wy.toFixed(1)],gx,sd:e._sd,t:e.t};
     live.filter(q=>q.ti==e._sd&&!q.gk&&q!==byName[(e.participants[0].athlete.displayName||'').trim()]).map(q=>({q,d:Math.hypot(q.px-wx,q.py-wy)})).sort((u,v)=>u.d-v.d).slice(0,4).forEach((o4,i)=>{o4.q.tx=wx+px*(i-1.5)*.95;o4.q.ty=wy+py*(i-1.5)*.95;o4.q.act='protest'});
     const taker=e.participants[1]&&byName[(e.participants[1].athlete.displayName||'').trim()];if(taker&&taker.vis&&t>e.t+.1){taker.tx=a.x;taker.ty=a.y}}});
   varDef.visible=varAtt.visible=varBand.visible=varRing.visible=false;flagG.visible=flagG2.visible=false;
@@ -273,14 +273,14 @@ function start(ov,s){
   // label de-overlap: stack colliding number labels upward (screen-space greedy, near first)
   {const vs2=live.filter(p=>p.mesh&&p.sp).map(p=>{const v=new T.Vector3(p.mesh.position.x,3.2,p.mesh.position.z).project(camera);return{p,x:v.x,y:v.y,d:camera.position.distanceTo(p.mesh.position)}}).sort((a,b)=>a.d-b.d);const placed=[];vs2.forEach(o=>{let k=0;for(let it=0;it<4;it++){const hit=placed.some(q=>Math.abs(q.x-o.x)<.055&&Math.abs(q.y+q.k*.06-(o.y+k*.06))<.05);if(!hit)break;k++}o.p.sp.position.y=k*.95;placed.push({x:o.x,y:o.y,k})})}
   // camera
-  let tg;if(S.cam=='follow'&&S.sel!=null&&P[S.sel].vis){tg=P[S.sel].mesh.position}else{tg=ball.position}
-  const want=S.cam=='top'?new T.Vector3(0,0,0):new T.Vector3(tg.x,1,tg.z);if(jump||S.camInit!==S.cam){S.tgt.copy(want);S.camPos.set(1e6,0,0);S.camInit=S.cam}else S.tgt.lerp(want,S.cam=='broadcast'?0.08:0.14);
+  let tg;if(S.dbg=='ball'){tg=ball.position}else if(S.dbg=='ref'){tg=offs[0].m.position}else if(S.dbg=='gk'){const g9=P.filter(q=>q.gk&&(S.dbgT==null||q.ti==S.dbgT));tg=(g9[0]||P[0]).mesh.position}else if(S.cam=='follow'&&S.sel!=null&&P[S.sel].vis){tg=P[S.sel].mesh.position}else{tg=ball.position}
+  const want=S.cam=='top'?new T.Vector3(0,0,0):new T.Vector3(tg.x,1,tg.z);if(jump||S.dbg||S.camInit!==S.cam){S.tgt.copy(want);S.camPos.set(1e6,0,0);S.camInit=S.cam}else S.tgt.lerp(want,S.cam=='broadcast'?0.08:0.14);
   const asp=camera.aspect,pull=asp<1.4?Math.pow(1.4/asp,.55):1;{const zt=(vo||varEvs.some(e=>/handball/.test(e._t)&&t>e.t-.05&&t<e.t+.9))?.55:1;S.zk=(S.zk==null?1:S.zk)+(zt-(S.zk==null?1:S.zk))*Math.min(1,dt*3)}const R=S.rad*pull*(S.zk==null?1:S.zk);
   let cx=S.tgt.x+R*Math.cos(S.el)*Math.sin(S.az),cz=S.tgt.z+R*Math.cos(S.el)*Math.cos(S.az),cy=S.tgt.y+R*Math.sin(S.el);
   
   if(S.camPos.x>1e5)S.camPos.set(cx,cy,cz);else S.camPos.lerp(new T.Vector3(cx,cy,cz),.14);camera.position.copy(S.camPos);if(now<shakeUntil){const sd=(shakeUntil-now)/1300,sh=sd*sd*.9;camera.position.x+=Math.sin(now*.061)*sh;camera.position.y+=Math.cos(now*.053)*sh*.6}camera.lookAt(S.tgt);
   renderer.render(scene,camera)}
- const S3=S;if(window._m3dResume!=null){S.t=window._m3dResume=='live'?maxT:window._m3dResume;window._m3dResume=null}window._m3d={P,S,plays,maxT,wp,teams,wave:()=>{waveStart=performance.now();waveUntil=waveStart+4500;waveActive=true}};snap=true;raf=requestAnimationFrame(frame);preset();
+ const S3=S;if(window._m3dResume!=null){S.t=window._m3dResume=='live'?maxT:window._m3dResume;window._m3dResume=null}window._m3d={P,S,offs,refArm,plays,maxT,wp,teams,wave:()=>{waveStart=performance.now();waveUntil=waveStart+4500;waveActive=true}};snap=true;raf=requestAnimationFrame(frame);preset();
  // live refresh for in-progress matches
  if(state=='in'){const iv=setInterval(async()=>{if(!document.getElementById('m3d')){clearInterval(iv);return}
   try{const id=(location.hash.match(/m(\d+)/)||[])[1];const lg=window.__lg();if(!id||!lg)return;
