@@ -98,6 +98,9 @@ function start(ov,s){
  if(crowd){crowd.count=ci;crowd.instanceMatrix.needsUpdate=true;if(crowd.instanceColor)crowd.instanceColor.needsUpdate=true;scene.add(crowd)}
  [[-62,-46],[62,-46],[-62,46],[62,46]].forEach(([x,z])=>{const tw=new T.Mesh(new T.CylinderGeometry(.6,.9,34,6),new T.MeshLambertMaterial({color:0x555555}));tw.position.set(x,17,z);scene.add(tw);const lamp=new T.Mesh(new T.BoxGeometry(5,2.5,1),new T.MeshBasicMaterial({color:0xfff6c8}));lamp.position.set(x,35,z);lamp.lookAt(0,0,0);scene.add(lamp)});
  // players
+ // officials: referee + 2 linesmen (simple figures, simulated positions)
+ const offs=[];const mkOff=(col)=>{const g2=new T.Group();const bd=new T.Mesh(new T.CylinderGeometry(.38,.34,1.1,8),new T.MeshLambertMaterial({color:col}));bd.position.y=1.15;g2.add(bd);const lg=new T.Mesh(new T.CylinderGeometry(.2,.2,.8,6),new T.MeshLambertMaterial({color:0x111111}));lg.position.y=.4;g2.add(lg);const hd=new T.Mesh(new T.SphereGeometry(.26,8,6),new T.MeshLambertMaterial({color:0xe0b08a}));hd.position.y=1.95;g2.add(hd);g2.scale.setScalar(1.3);scene.add(g2);return g2};
+ offs.push({m:mkOff(0xf2d21b),k:'ref'},{m:mkOff(0xff7a00),k:'l1'},{m:mkOff(0xff7a00),k:'l2'});
  // StadiumDetail: sky dome, corner flags, LED ad boards
  const skyc=document.createElement('canvas');skyc.width=512;skyc.height=256;const sg=skyc.getContext('2d');
  const sgr=sg.createLinearGradient(0,0,0,256);sgr.addColorStop(0,'#020617');sgr.addColorStop(.55,'#101a3a');sgr.addColorStop(1,'#27467a');sg.fillStyle=sgr;sg.fillRect(0,0,512,256);
@@ -180,7 +183,7 @@ function start(ov,s){
   if(S.replay&&S.t>S.replay.end){S.speedIdx=S.replay.speedIdx;$('#hsp').textContent=SPEEDS[S.speedIdx]+'x';S.cam=S.replay.cam||'broadcast';S.replay=null;showBanner(narrCel(),2500);preset()}
   const prev=S.t;if(S.playing){S.t+=dt*BASE*SPEEDS[S.speedIdx]*(S.t<maxT?1:0);if(S.t>=maxT){S.t=maxT;S.playing=false;$('#hp').textContent='▶'}
    key.forEach(p=>{if(p.t>prev&&p.t<=S.t)evBanner(p)})}
-  adT.offset.x=(adT.offset.x+dt*.02)%1;const t_now=S.t;nets.forEach(n=>{let k=0;plays.forEach(p=>{if(!isGoal(p))return;const d=t_now-p.t;if(d>0&&d<.12)k=Math.max(k,Math.sin(Math.PI*d/.12))});n.net.scale.x=1+.5*k;n.net.position.x=n.gx+n.sd*(1.1+.55*k)});flags.forEach((f,fi)=>{f.rotation.y=Math.sin(now*.004+fi*1.3)*.3});
+  adT.offset.x=(adT.offset.x+dt*.02)%1;{const bx=ball.position.x,bz=ball.position.z;offs.forEach((o,oi)=>{let tx2,tz2;if(o.k=='ref'){tx2=bx*.8-3;tz2=bz*.7+6}else{tx2=Math.max(-52,Math.min(52,bx*.9+(oi==1?-4:4)));tz2=oi==1?-35.2:35.2}const m=o.m;m.position.x+=(tx2-m.position.x)*Math.min(1,dt*1.6);m.position.z+=(tz2-m.position.z)*Math.min(1,dt*1.6);m.rotation.y=Math.atan2(bx-m.position.x,bz-m.position.z)})}const t_now=S.t;nets.forEach(n=>{let k=0;plays.forEach(p=>{if(!isGoal(p))return;const d=t_now-p.t;if(d>0&&d<.12)k=Math.max(k,Math.sin(Math.PI*d/.12))});n.net.scale.x=1+.5*k;n.net.position.x=n.gx+n.sd*(1.1+.55*k)});flags.forEach((f,fi)=>{f.rotation.y=Math.sin(now*.004+fi*1.3)*.3});
   if(crowd&&waveActive){if(now<waveUntil){for(let wi=0;wi<ci;wi++){const j=Math.max(0,Math.sin((now-waveStart)*.007-(cpx[wi]+cpz[wi])*.06));dm.position.set(cpx[wi],cpy[wi]+j*.7,cpz[wi]);dm.updateMatrix();crowd.setMatrixAt(wi,dm.matrix)}crowd.instanceMatrix.needsUpdate=true}else{for(let wi=0;wi<ci;wi++){dm.position.set(cpx[wi],cpy[wi],cpz[wi]);dm.updateMatrix();crowd.setMatrixAt(wi,dm.matrix)}crowd.instanceMatrix.needsUpdate=true;waveActive=false}}
   if(S.t<0)S.t=0;const t=S.t;$('#hsl').value=t;
   const score=sc(t);$('#hs').textContent=score[0]+' - '+score[1];$('#hm').textContent=(t>=maxT?'FT':Math.ceil(t)+"'");
