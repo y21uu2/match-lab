@@ -10,7 +10,7 @@ window.open3D=async function(){
  ov.style.cssText='position:fixed;inset:0;z-index:100;background:#05080f;color:#fff;font-family:system-ui,Tahoma,sans-serif;direction:rtl;overflow:hidden';
  ov.innerHTML='<div id="m3d-msg" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px">جاري تحميل الملعب 3D...</div>';
  document.body.appendChild(ov);document.body.style.overflow='hidden';
- try{ if(!THREE)THREE=await import(THREE_URL); if(window._HR===undefined){try{window._HR=await import('./humanoid.js?v=2')}catch(e){window._HR=null}} }catch(e){ov.innerHTML='<div style="padding:30px">مقدرتش أحمل مكتبة الـ3D (محتاج إنترنت). <button onclick="document.getElementById(\'m3d\').remove();document.body.style.overflow=\'\'">إغلاق</button></div>';return}
+ try{ if(!THREE)THREE=await import(THREE_URL); if(window._HR===undefined){try{window._HR=await import('./humanoid.js?v=3')}catch(e){window._HR=null}} }catch(e){ov.innerHTML='<div style="padding:30px">مقدرتش أحمل مكتبة الـ3D (محتاج إنترنت). <button onclick="document.getElementById(\'m3d\').remove();document.body.style.overflow=\'\'">إغلاق</button></div>';return}
  try{ start(ov,s) }catch(e){console.error(e);ov.innerHTML='<div style="padding:30px">حصل خطأ في تشغيل الـ3D: '+e.message+' <button onclick="document.getElementById(\'m3d\').remove();document.body.style.overflow=\'\'">إغلاق</button></div>'}
 };
 function hash(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
@@ -67,6 +67,7 @@ function start(ov,s){
  // player event index (for forced targets)
  const evs=plays.filter(p=>/^shot|^goal|penalty---scored|foul|offside|handball/.test(p._t)&&p.participants?.length&&toP(p,'fieldPositionX','fieldPositionY'));
  const varEvs=evs.filter(e=>/offside|handball/.test(e._t));
+ let wallEv=null;
  const sc=(tt)=>{const r=[0,0];plays.forEach(p=>{if(p.t>tt||!isGoal(p)||p._sd<0)return;const sd=/own/.test(p._t)?1-p._sd:p._sd;r[sd]++});return r};
  // ===== three.js scene =====
  const low=(navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory||4)<=3;
@@ -115,6 +116,8 @@ function start(ov,s){
  const varRing=new T.Mesh(new T.RingGeometry(1.1,1.5,24),varMat(0xfacc15,.95));varRing.rotation.x=-Math.PI/2;varRing.position.y=.09;varRing.visible=false;scene.add(varRing);
  const flagG=new T.Group();{const st=new T.Mesh(new T.CylinderGeometry(.04,.04,1.3,4),new T.MeshBasicMaterial({color:0xffffff}));st.position.y=0;flagG.add(st);const fl=new T.Mesh(new T.PlaneGeometry(.9,.6),new T.MeshBasicMaterial({color:0xfacc15,side:T.DoubleSide}));fl.position.set(.45,.4,0);flagG.add(fl)}flagG.position.set(.9,3.3,0);flagG.visible=false;offs[1].m.add(flagG);
  const flagG2=flagG.clone();offs[2].m.add(flagG2);
+ const refArm=new T.Group();{const am=new T.Mesh(new T.CylinderGeometry(.09,.09,.9,5),new T.MeshLambertMaterial({color:0xf2d21b}));am.position.y=.45;refArm.add(am);const cd=new T.Mesh(new T.PlaneGeometry(.4,.55),new T.MeshBasicMaterial({color:0xfacc15,side:T.DoubleSide}));cd.position.set(0,1.15,0);refArm.add(cd);refArm.userData.card=cd}refArm.position.set(.55,1.7,0);refArm.rotation.z=-.25;refArm.visible=false;offs[0].m.add(refArm);
+ const refEvs=plays.filter(p=>/foul|yellow|red-card/.test(p._t)&&p.participants?.length);
  // StadiumDetail: sky dome, corner flags, LED ad boards
  const skyc=document.createElement('canvas');skyc.width=512;skyc.height=256;const sg=skyc.getContext('2d');
  const sgr=sg.createLinearGradient(0,0,0,256);sgr.addColorStop(0,'#020617');sgr.addColorStop(.55,'#101a3a');sgr.addColorStop(1,'#27467a');sg.fillStyle=sgr;sg.fillRect(0,0,512,256);
@@ -199,15 +202,18 @@ function start(ov,s){
   let slow=1;for(const e of varEvs){if(S.t>e.t-.12&&S.t<e.t+.55){slow=.3;break}}
   const prev=S.t;if(S.playing){S.t+=dt*BASE*SPEEDS[S.speedIdx]*slow*(S.t<maxT?1:0);if(S.t>=maxT){S.t=maxT;S.playing=false;$('#hp').textContent='▶'}
    key.forEach(p=>{if(p.t>prev&&p.t<=S.t)evBanner(p)})}
-  adT.offset.x=(adT.offset.x+dt*.02)%1;const vo=varEvs.find(e=>S.t>e.t-.05&&S.t<e.t+1.0&&e._t=='offside'&&toP(e,'fieldPositionX','fieldPositionY'));let vLX=null,vLi=0;if(vo){const a0=toP(vo,'fieldPositionX','fieldPositionY');vLX=a0.x-(vo._sd==0?1:-1)*.9-52.5;vLi=Math.abs(offs[1].m.position.x-vLX)<Math.abs(offs[2].m.position.x-vLX)?1:2}
-  {const bx=ball.position.x,bz=ball.position.z;offs.forEach((o,oi)=>{let tx2,tz2;if(o.k=='ref'){tx2=bx*.8-3;tz2=bz*.7+6}else{tx2=Math.max(-52,Math.min(52,bx*.9+(oi==1?-4:4)));tz2=oi==1?-35.2:35.2;if(vo&&oi==vLi)tx2=vLX}const m=o.m;m.position.x+=(tx2-m.position.x)*Math.min(1,dt*1.6);m.position.z+=(tz2-m.position.z)*Math.min(1,dt*1.6);m.rotation.y=Math.atan2(bx-m.position.x,bz-m.position.z)})}const t_now=S.t;nets.forEach(n=>{let k=0;plays.forEach(p=>{if(!isGoal(p))return;const d=t_now-p.t;if(d>0&&d<.12)k=Math.max(k,Math.sin(Math.PI*d/.12))});n.net.scale.x=1+.5*k;n.net.position.x=n.gx+n.sd*(1.1+.55*k)});flags.forEach((f,fi)=>{f.rotation.y=Math.sin(now*.004+fi*1.3)*.3});
+  adT.offset.x=(adT.offset.x+dt*.02)%1;let rtx=null,rtz=null,rEv=refEvs.find(e=>S.t>e.t-.02&&S.t<e.t+.45);if(rEv){let rp=null;if(/foul/.test(rEv._t)){const a1=toP(rEv,'fieldPositionX','fieldPositionY');if(a1)rp={x:a1.x-52.5,y:a1.y-34}}else{const pp=byName[(rEv.participants[0].athlete.displayName||'').trim()];if(pp&&pp.mesh)rp={x:pp.mesh.position.x,y:pp.mesh.position.z}}
+   if(rp){rtx=rp.x+2.4;rtz=rp.y+2.4}else rEv=null}
+  refArm.visible=!!rEv;if(rEv){const cardy=/yellow/.test(rEv._t),cardr=/red/.test(rEv._t);refArm.userData.card.visible=cardy||cardr;refArm.userData.card.material.color.set(cardr?0xdc2626:0xfacc15);refArm.rotation.z=(cardy||cardr)?0:-1.2}
+  const vo=varEvs.find(e=>S.t>e.t-.05&&S.t<e.t+1.0&&e._t=='offside'&&toP(e,'fieldPositionX','fieldPositionY'));let vLX=null,vLi=0;if(vo){const a0=toP(vo,'fieldPositionX','fieldPositionY');vLX=a0.x-(vo._sd==0?1:-1)*.9-52.5;vLi=Math.abs(offs[1].m.position.x-vLX)<Math.abs(offs[2].m.position.x-vLX)?1:2}
+  {const bx=ball.position.x,bz=ball.position.z;offs.forEach((o,oi)=>{let tx2,tz2;if(o.k=='ref'){tx2=rtx!=null?rtx:bx*.8-3;tz2=rtz!=null?rtz:bz*.7+6}else{tx2=Math.max(-52,Math.min(52,bx*.9+(oi==1?-4:4)));tz2=oi==1?-35.2:35.2;if(vo&&oi==vLi)tx2=vLX}const m=o.m;m.position.x+=(tx2-m.position.x)*Math.min(1,dt*1.6);m.position.z+=(tz2-m.position.z)*Math.min(1,dt*1.6);m.rotation.y=Math.atan2(bx-m.position.x,bz-m.position.z)})}const t_now=S.t;nets.forEach(n=>{let k=0;plays.forEach(p=>{if(!isGoal(p))return;const d=t_now-p.t;if(d>0&&d<.12)k=Math.max(k,Math.sin(Math.PI*d/.12))});n.net.scale.x=1+.5*k;n.net.position.x=n.gx+n.sd*(1.1+.55*k)});flags.forEach((f,fi)=>{f.rotation.y=Math.sin(now*.004+fi*1.3)*.3});
   if(crowd&&waveActive){if(now<waveUntil){for(let wi=0;wi<ci;wi++){const j=Math.max(0,Math.sin((now-waveStart)*.007-(cpx[wi]+cpz[wi])*.06));dm.position.set(cpx[wi],cpy[wi]+j*.7,cpz[wi]);dm.updateMatrix();crowd.setMatrixAt(wi,dm.matrix)}crowd.instanceMatrix.needsUpdate=true}else{for(let wi=0;wi<ci;wi++){dm.position.set(cpx[wi],cpy[wi],cpz[wi]);dm.updateMatrix();crowd.setMatrixAt(wi,dm.matrix)}crowd.instanceMatrix.needsUpdate=true;waveActive=false}}
   if(S.t<0)S.t=0;const t=S.t;$('#hsl').value=t;
   const score=sc(t);$('#hs').textContent=score[0]+' - '+score[1];$('#hm').textContent=(t>=maxT?'FT':Math.ceil(t)+"'");
   if(S.bannerUntil&&performance.now()>S.bannerUntil){$('#hban').style.opacity=0;S.bannerUntil=0}
   let ct='';for(let i=comm.length-1;i>=0;i--){if(comm[i].t<=t){ct=comm[i].text;break}}$('#hcom').textContent=(window.arComm?window.arComm(ct):ct);
   // ball
-  const b=ballAt(t);{const ph=$('#hpass');if(ph){const vhd=varEvs.find(e=>/handball/.test(e._t)&&S.t>e.t-.05&&S.t<e.t+.9);const tx3=vo?'📐 خط VAR: الأوفسايد حقيقي من بيانات الماتش، وموضع خط الدفاع تقريبي (إعادة بناء)':vhd?'✋ لمسة يد حقيقية من بيانات الماتش، حركة الجسم إعادة بناء':b.gen&&b.from&&b.rcv&&b.from.name!=b.rcv?'🤖 '+({cross:'عرضية',long:'كرة طويلة',through:'تمريرة بينية',wing:'لعب على الجناح',throw:'رمية تماس'}[b.kind]||'تمريرة')+' (إعادة بناء): '+b.from.name+' ← '+b.rcv:'';if(ph._v!==tx3){ph._v=tx3;ph.textContent=tx3}}}bpos.x=b.x;bpos.y=b.y;ball.position.set(b.x-52.5,b.z,b.y-34);bsh.position.set(b.x-52.5,.04,b.y-34);
+  const b=ballAt(t);{const ph=$('#hpass');if(ph){const vhd=varEvs.find(e=>/handball/.test(e._t)&&S.t>e.t-.05&&S.t<e.t+.9);const tx3=wallEv&&!vo?'🧱 ضربة حرة حقيقية من بيانات الماتش، وموضع الحيطة إعادة بناء':vo?'📐 خط VAR: الأوفسايد حقيقي من بيانات الماتش، وموضع خط الدفاع تقريبي (إعادة بناء)':vhd?'✋ لمسة يد حقيقية من بيانات الماتش، حركة الجسم إعادة بناء':b.gen&&b.from&&b.rcv&&b.from.name!=b.rcv?'🤖 '+({cross:'عرضية',long:'كرة طويلة',through:'تمريرة بينية',wing:'لعب على الجناح',throw:'رمية تماس'}[b.kind]||'تمريرة')+' (إعادة بناء): '+b.from.name+' ← '+b.rcv:'';if(ph._v!==tx3){ph._v=tx3;ph.textContent=tx3}}}bpos.x=b.x;bpos.y=b.y;ball.position.set(b.x-52.5,b.z,b.y-34);bsh.position.set(b.x-52.5,.04,b.y-34);
   const jump=snap||Math.abs(t-S.lastT)>1.5;S.lastT=t;
   // team shift
   P.forEach(p=>{const on=t>=p.from&&t<p.to;p.vis=on;p.mesh.visible=on});
@@ -242,7 +248,11 @@ function start(ov,s){
   live.forEach(p=>{p.act=null});
   evs.forEach(e=>{const d=t-e.t;if(d<-.15||d>.7)return;const a=byName[(e.participants[0].athlete.displayName||'').trim()];const o2=e.participants[1]&&byName[(e.participants[1].athlete.displayName||'').trim()];
    if(a&&a.vis){if(/foul/.test(e._t)&&d>-.1&&d<.2)a.act='slide';else if(/handball/.test(e._t)&&d>-.1&&d<.6)a.act='handball';else if(/offside/.test(e._t)&&d>0&&d<.7)a.act='protest';else if(/header/.test(e._t)&&d>-.12&&d<.1)a.act='jump';else if(/^shot|^goal|penalty---scored/.test(e._t)&&d>-.1&&d<.1)a.act='strike'}
-   if(o2&&o2.vis&&/foul/.test(e._t)&&d>0&&d<.5)o2.act='fall'});
+   if(o2&&o2.vis&&/foul/.test(e._t)&&d>0&&d<.5)o2.act='fall';
+   if(/^shot-on-target|^goal|penalty---scored/.test(e._t)&&d>-.03&&d<.18){const gk2=live.find(q=>q.gk&&q.ti!=e._sd);if(gk2)gk2.act='dive'}});
+  wallEv=null;evs.forEach(e=>{if(!/foul/.test(e._t)||t<e.t-.05||t>e.t+.5)return;const a=toP(e,'fieldPositionX','fieldPositionY');if(!a)return;const nearOwn=e._sd==0?a.x<30:a.x>W-30;if(nearOwn&&Math.abs(a.y-34)<24){wallEv=e;const gx=e._sd==0?0:W;const ang=Math.atan2(34-a.y,gx-a.x);const wx=a.x+Math.cos(ang)*9.15,wy=a.y+Math.sin(ang)*9.15;const px=-Math.sin(ang),py=Math.cos(ang);
+    live.filter(q=>q.ti==e._sd&&!q.gk&&q!==byName[(e.participants[0].athlete.displayName||'').trim()]).map(q=>({q,d:Math.hypot(q.px-wx,q.py-wy)})).sort((u,v)=>u.d-v.d).slice(0,4).forEach((o4,i)=>{o4.q.tx=wx+px*(i-1.5)*.95;o4.q.ty=wy+py*(i-1.5)*.95;o4.q.act='protest'});
+    const taker=e.participants[1]&&byName[(e.participants[1].athlete.displayName||'').trim()];if(taker&&taker.vis&&t>e.t+.1){taker.tx=a.x;taker.ty=a.y}}});
   varDef.visible=varAtt.visible=varBand.visible=varRing.visible=false;flagG.visible=flagG2.visible=false;
   if(vo){const a0=toP(vo,'fieldPositionX','fieldPositionY');const dir=vo._sd==0?1:-1;
    varDef.visible=varAtt.visible=varBand.visible=true;varDef.position.x=vLX;varBand.position.x=vLX;varAtt.position.x=a0.x-52.5;
@@ -257,7 +267,7 @@ function start(ov,s){
   live.forEach(p=>{if(jump||p.px==null){p.px=p.tx;p.py=p.ty}else{const k=1-Math.exp(-dt*(S.speedIdx>=3?6:3.2));const nx=p.px+(p.tx-p.px)*k,ny=p.py+(p.ty-p.py)*k;const sp=Math.hypot(nx-p.px,ny-p.py);const mx=11*dt*Math.max(1,SPEEDS[S.speedIdx]);const f=sp>mx?mx/sp:1;const mxp=p.px+(nx-p.px)*f,myp=p.py+(ny-p.py)*f;p.vx=mxp-p.px;p.vy=myp-p.py;p.px=mxp;p.py=myp}
    p.mesh.position.set(p.px-52.5,0,p.py-34);const v=Math.hypot(p.vx||0,p.vy||0)/Math.max(dt,.001);if(p.hm){const cel=p.cel&&t<p.cel;p.hm.setGait(p.act&&!cel?p.act:cel?'celebrate':v>6?'sprint':v>3?'jog':v>.8?'walk':'idle',Math.max(.6,v/4));p.hm.update(dt*Math.max(1,SPEEDS[S.speedIdx]>1?1.5:1))}else p.body.position.y=1.4+Math.abs(Math.sin(now*.012+P.indexOf(p)))*Math.min(.12,v*.012);
    if(v>.8)p.mesh.rotation.y=Math.atan2(p.vx,p.vy);else{p.mesh.rotation.y=Math.atan2(b.x-p.px,b.y-p.py)}
-   {let dv=0;if(p.gk)evs.forEach(e=>{if(/^shot|^goal|penalty---scored/.test(e._t)&&e._sd!=p.ti){const d=t-e.t;if(d>0&&d<.15)dv=Math.sin(Math.PI*d/.15)*(hash(e.t)>.5?1:-1)}});p.mesh.rotation.z=dv*1.25;p.mesh.position.y=Math.abs(dv)*.7}
+   {let dv=0;if(p.gk)evs.forEach(e=>{if(/^shot-on-target|^goal|penalty---scored/.test(e._t)&&e._sd!=p.ti){const d=t-e.t;if(d>-.03&&d<.18){const b2=toP(e,'fieldPosition2X','fieldPosition2Y');const sg=b2?Math.sign((b2.y>20&&b2.y<48?b2.y:34)-p.py)*Math.sign(Math.sin(p.mesh.rotation.y))||1:(hash(e.t)>.5?1:-1);const f=Math.max(0,Math.min(1,(d+.03)/.1));dv=Math.sin(Math.PI*Math.min(1,(d+.03)/.21))*sg;}}});p.mesh.rotation.z=dv*1.25;p.mesh.position.y=Math.abs(dv)*.7}
    {const dd=camera.position.distanceTo(p.mesh.position);const k=Math.max(.5,Math.min(1.6,dd/62));p.sp.scale.setScalar(k);p.sp.userData.nm.visible=dd<42;p.sp.position.y=0}});
   snap=false;
   // label de-overlap: stack colliding number labels upward (screen-space greedy, near first)
