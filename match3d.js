@@ -10,7 +10,7 @@ window.open3D=async function(){
  ov.style.cssText='position:fixed;inset:0;z-index:100;background:#05080f;color:#fff;font-family:system-ui,Tahoma,sans-serif;direction:rtl;overflow:hidden';
  ov.innerHTML='<div id="m3d-msg" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:16px">جاري تحميل الملعب 3D...</div>';
  document.body.appendChild(ov);document.body.style.overflow='hidden';
- try{ if(!THREE)THREE=await import(THREE_URL); if(window._HR===undefined){try{window._HR=await import('./humanoid.js?v=1')}catch(e){window._HR=null}} }catch(e){ov.innerHTML='<div style="padding:30px">مقدرتش أحمل مكتبة الـ3D (محتاج إنترنت). <button onclick="document.getElementById(\'m3d\').remove();document.body.style.overflow=\'\'">إغلاق</button></div>';return}
+ try{ if(!THREE)THREE=await import(THREE_URL); if(window._HR===undefined){try{window._HR=await import('./humanoid.js?v=2')}catch(e){window._HR=null}} }catch(e){ov.innerHTML='<div style="padding:30px">مقدرتش أحمل مكتبة الـ3D (محتاج إنترنت). <button onclick="document.getElementById(\'m3d\').remove();document.body.style.overflow=\'\'">إغلاق</button></div>';return}
  try{ start(ov,s) }catch(e){console.error(e);ov.innerHTML='<div style="padding:30px">حصل خطأ في تشغيل الـ3D: '+e.message+' <button onclick="document.getElementById(\'m3d\').remove();document.body.style.overflow=\'\'">إغلاق</button></div>'}
 };
 function hash(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
@@ -66,6 +66,7 @@ function start(ov,s){
   try{wp=window.reconBuild({anchors:wpAnch,P,teams,W,Hh,maxT,seed:parseInt(String(s.header?.id||comp.id||'7').replace(/\D/g,'').slice(-8))||7,share:pc});wp.forEach(w=>{w.x=Math.max(-2,Math.min(W+2,w.x))})}catch(e){console.error('recon',e);wp=oldFill();wp.forEach(w=>{w.x=Math.max(-2,Math.min(W+2,w.x))})}}
  // player event index (for forced targets)
  const evs=plays.filter(p=>/^shot|^goal|penalty---scored|foul|offside|handball/.test(p._t)&&p.participants?.length&&toP(p,'fieldPositionX','fieldPositionY'));
+ const varEvs=evs.filter(e=>/offside|handball/.test(e._t));
  const sc=(tt)=>{const r=[0,0];plays.forEach(p=>{if(p.t>tt||!isGoal(p)||p._sd<0)return;const sd=/own/.test(p._t)?1-p._sd:p._sd;r[sd]++});return r};
  // ===== three.js scene =====
  const low=(navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory||4)<=3;
@@ -107,6 +108,13 @@ function start(ov,s){
  // officials: referee + 2 linesmen (simple figures, simulated positions)
  const offs=[];const mkOff=(col)=>{const g2=new T.Group();const bd=new T.Mesh(new T.CylinderGeometry(.38,.34,1.1,8),new T.MeshLambertMaterial({color:col}));bd.position.y=1.15;g2.add(bd);const lg=new T.Mesh(new T.CylinderGeometry(.2,.2,.8,6),new T.MeshLambertMaterial({color:0x111111}));lg.position.y=.4;g2.add(lg);const hd=new T.Mesh(new T.SphereGeometry(.26,8,6),new T.MeshLambertMaterial({color:0xe0b08a}));hd.position.y=1.95;g2.add(hd);g2.scale.setScalar(1.3);scene.add(g2);return g2};
  offs.push({m:mkOff(0xf2d21b),k:'ref'},{m:mkOff(0xff7a00),k:'l1'},{m:mkOff(0xff7a00),k:'l2'});
+ // v27 VAR layer: offside lines (defender line red, attacker line cyan), handball ring, linesman flag
+ const varMat=(c,o)=>new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,side:T.DoubleSide});
+ const mkLine=(c,w,o)=>{const m=new T.Mesh(new T.PlaneGeometry(w,Hh+2),varMat(c,o));m.rotation.x=-Math.PI/2;m.position.y=.08;m.visible=false;scene.add(m);return m};
+ const varBand=mkLine(0xff2d2d,2.4,.16),varDef=mkLine(0xff2d2d,.35,.95),varAtt=mkLine(0x22d3ee,.3,.95);
+ const varRing=new T.Mesh(new T.RingGeometry(1.1,1.5,24),varMat(0xfacc15,.95));varRing.rotation.x=-Math.PI/2;varRing.position.y=.09;varRing.visible=false;scene.add(varRing);
+ const flagG=new T.Group();{const st=new T.Mesh(new T.CylinderGeometry(.04,.04,1.3,4),new T.MeshBasicMaterial({color:0xffffff}));st.position.y=0;flagG.add(st);const fl=new T.Mesh(new T.PlaneGeometry(.9,.6),new T.MeshBasicMaterial({color:0xfacc15,side:T.DoubleSide}));fl.position.set(.45,.4,0);flagG.add(fl)}flagG.position.set(.9,3.3,0);flagG.visible=false;offs[1].m.add(flagG);
+ const flagG2=flagG.clone();offs[2].m.add(flagG2);
  // StadiumDetail: sky dome, corner flags, LED ad boards
  const skyc=document.createElement('canvas');skyc.width=512;skyc.height=256;const sg=skyc.getContext('2d');
  const sgr=sg.createLinearGradient(0,0,0,256);sgr.addColorStop(0,'#020617');sgr.addColorStop(.55,'#101a3a');sgr.addColorStop(1,'#27467a');sg.fillStyle=sgr;sg.fillRect(0,0,512,256);
@@ -181,23 +189,25 @@ function start(ov,s){
  const NARC=['🎉 احتفال هستيري بالهدف وسط فرحة عارمة للجماهير!','🎉 جري نحو الراية واحتفال جماعي رائع!','🎉 فرحة لا توصف بالهدف!'];
  let narI=0;const narrGoal=(s,m)=>NARG[(narI++)%NARG.length](s,m);const narrCel=()=>NARC[Math.floor(Math.random()*NARC.length)];
  function evBanner(p){const n=p.participants?.[0]?.athlete.displayName||'';const tn=p._sd>=0?teams[p._sd].name:'';const m=Math.ceil(p.t)+"'";
-  if(isGoal(p)){showBanner('⚽ هدف! '+n+' ('+tn+') '+m,3500);waveStart=performance.now();waveUntil=waveStart+4500;waveActive=true;shakeUntil=performance.now()+1300}else if(/yellow/.test(p._t))showBanner('🟨 كارت أصفر: '+n+' '+m,2500);else if(/red/.test(p._t))showBanner('🟥 كارت أحمر: '+n+' '+m,3000);else if(p._t=='substitution')showBanner('🔁 تبديل ('+tn+') '+m,2000);else if(/halftime/.test(p._t))showBanner('نهاية الشوط الأول',2500);else if(/end-regular/.test(p._t))showBanner('صافرة النهاية',3000)}
- const key=plays.filter(p=>isGoal(p)||/yellow|red-card|substitution|halftime|end-regular/.test(p._t));
+  if(isGoal(p)){showBanner('⚽ هدف! '+n+' ('+tn+') '+m,3500);waveStart=performance.now();waveUntil=waveStart+4500;waveActive=true;shakeUntil=performance.now()+1300}else if(p._t=='offside')showBanner('🚩 أوفسايد: '+n+' ('+tn+') '+m,3000);else if(p._t=='handball')showBanner('✋ لمسة يد: '+n+' ('+tn+') '+m,3000);else if(/yellow/.test(p._t))showBanner('🟨 كارت أصفر: '+n+' '+m,2500);else if(/red/.test(p._t))showBanner('🟥 كارت أحمر: '+n+' '+m,3000);else if(p._t=='substitution')showBanner('🔁 تبديل ('+tn+') '+m,2000);else if(/halftime/.test(p._t))showBanner('نهاية الشوط الأول',2500);else if(/end-regular/.test(p._t))showBanner('صافرة النهاية',3000)}
+ const key=plays.filter(p=>isGoal(p)||/yellow|red-card|substitution|halftime|end-regular|offside|handball/.test(p._t));
  const comm=(s.commentary||[]).filter(c=>c.text&&!(c.time?.value==0&&!c.time?.displayValue&&/^(Match ends|Second Half ends|Full time)/.test(c.text))).map(c=>({t:((c.time?.value||0)/60),text:c.text})).sort((a,b)=>a.t-b.t);
  function frame(now){raf=requestAnimationFrame(frame);let dt=(now-last)/1000;last=now;if(dt>.2)dt=.2;if(dt<0)dt=0;
   // fps -> quality
   fpsAcc+=dt;fpsN++;if(fpsAcc>2.5){const fps=fpsN/fpsAcc;lastFps=fps;if(fpsOn&&fpsEl){const ri=renderer.info.render;fpsEl.textContent='FPS '+fps.toFixed(1)+'  tier '+['LOW','MED','HIGH'][Q]+'\nDPR '+(window.devicePixelRatio||1)+' pr '+pr.toFixed(2)+'\ncores '+(navigator.hardwareConcurrency||'?')+' mem '+(navigator.deviceMemory||'?')+'GB\ncalls '+ri.calls+' tris '+ri.triangles+'\nview '+innerWidth+'x'+innerHeight+'  v19+fps'}if(fps<28&&Q>0){Q--;goodW=0;applyQ();$('#hq').textContent='جودة: '+QN[Q]}else if(fps>50&&Q<Q0){if(++goodW>=3){Q++;goodW=0;applyQ();$('#hq').textContent='جودة: '+QN[Q]}}else goodW=0;fpsAcc=0;fpsN=0}
   if(S.replay&&S.t>S.replay.end){S.speedIdx=S.replay.speedIdx;$('#hsp').textContent=SPEEDS[S.speedIdx]+'x';S.cam=S.replay.cam||'broadcast';S.replay=null;showBanner(narrCel(),2500);preset()}
-  const prev=S.t;if(S.playing){S.t+=dt*BASE*SPEEDS[S.speedIdx]*(S.t<maxT?1:0);if(S.t>=maxT){S.t=maxT;S.playing=false;$('#hp').textContent='▶'}
+  let slow=1;for(const e of varEvs){if(S.t>e.t-.12&&S.t<e.t+.55){slow=.3;break}}
+  const prev=S.t;if(S.playing){S.t+=dt*BASE*SPEEDS[S.speedIdx]*slow*(S.t<maxT?1:0);if(S.t>=maxT){S.t=maxT;S.playing=false;$('#hp').textContent='▶'}
    key.forEach(p=>{if(p.t>prev&&p.t<=S.t)evBanner(p)})}
-  adT.offset.x=(adT.offset.x+dt*.02)%1;{const bx=ball.position.x,bz=ball.position.z;offs.forEach((o,oi)=>{let tx2,tz2;if(o.k=='ref'){tx2=bx*.8-3;tz2=bz*.7+6}else{tx2=Math.max(-52,Math.min(52,bx*.9+(oi==1?-4:4)));tz2=oi==1?-35.2:35.2}const m=o.m;m.position.x+=(tx2-m.position.x)*Math.min(1,dt*1.6);m.position.z+=(tz2-m.position.z)*Math.min(1,dt*1.6);m.rotation.y=Math.atan2(bx-m.position.x,bz-m.position.z)})}const t_now=S.t;nets.forEach(n=>{let k=0;plays.forEach(p=>{if(!isGoal(p))return;const d=t_now-p.t;if(d>0&&d<.12)k=Math.max(k,Math.sin(Math.PI*d/.12))});n.net.scale.x=1+.5*k;n.net.position.x=n.gx+n.sd*(1.1+.55*k)});flags.forEach((f,fi)=>{f.rotation.y=Math.sin(now*.004+fi*1.3)*.3});
+  adT.offset.x=(adT.offset.x+dt*.02)%1;const vo=varEvs.find(e=>S.t>e.t-.05&&S.t<e.t+1.0&&e._t=='offside'&&toP(e,'fieldPositionX','fieldPositionY'));let vLX=null,vLi=0;if(vo){const a0=toP(vo,'fieldPositionX','fieldPositionY');vLX=a0.x-(vo._sd==0?1:-1)*.9-52.5;vLi=Math.abs(offs[1].m.position.x-vLX)<Math.abs(offs[2].m.position.x-vLX)?1:2}
+  {const bx=ball.position.x,bz=ball.position.z;offs.forEach((o,oi)=>{let tx2,tz2;if(o.k=='ref'){tx2=bx*.8-3;tz2=bz*.7+6}else{tx2=Math.max(-52,Math.min(52,bx*.9+(oi==1?-4:4)));tz2=oi==1?-35.2:35.2;if(vo&&oi==vLi)tx2=vLX}const m=o.m;m.position.x+=(tx2-m.position.x)*Math.min(1,dt*1.6);m.position.z+=(tz2-m.position.z)*Math.min(1,dt*1.6);m.rotation.y=Math.atan2(bx-m.position.x,bz-m.position.z)})}const t_now=S.t;nets.forEach(n=>{let k=0;plays.forEach(p=>{if(!isGoal(p))return;const d=t_now-p.t;if(d>0&&d<.12)k=Math.max(k,Math.sin(Math.PI*d/.12))});n.net.scale.x=1+.5*k;n.net.position.x=n.gx+n.sd*(1.1+.55*k)});flags.forEach((f,fi)=>{f.rotation.y=Math.sin(now*.004+fi*1.3)*.3});
   if(crowd&&waveActive){if(now<waveUntil){for(let wi=0;wi<ci;wi++){const j=Math.max(0,Math.sin((now-waveStart)*.007-(cpx[wi]+cpz[wi])*.06));dm.position.set(cpx[wi],cpy[wi]+j*.7,cpz[wi]);dm.updateMatrix();crowd.setMatrixAt(wi,dm.matrix)}crowd.instanceMatrix.needsUpdate=true}else{for(let wi=0;wi<ci;wi++){dm.position.set(cpx[wi],cpy[wi],cpz[wi]);dm.updateMatrix();crowd.setMatrixAt(wi,dm.matrix)}crowd.instanceMatrix.needsUpdate=true;waveActive=false}}
   if(S.t<0)S.t=0;const t=S.t;$('#hsl').value=t;
   const score=sc(t);$('#hs').textContent=score[0]+' - '+score[1];$('#hm').textContent=(t>=maxT?'FT':Math.ceil(t)+"'");
   if(S.bannerUntil&&performance.now()>S.bannerUntil){$('#hban').style.opacity=0;S.bannerUntil=0}
   let ct='';for(let i=comm.length-1;i>=0;i--){if(comm[i].t<=t){ct=comm[i].text;break}}$('#hcom').textContent=(window.arComm?window.arComm(ct):ct);
   // ball
-  const b=ballAt(t);{const ph=$('#hpass');if(ph){const tx3=b.gen&&b.from&&b.rcv&&b.from.name!=b.rcv?'🤖 '+({cross:'عرضية',long:'كرة طويلة',through:'تمريرة بينية',wing:'لعب على الجناح',throw:'رمية تماس'}[b.kind]||'تمريرة')+' (إعادة بناء): '+b.from.name+' ← '+b.rcv:'';if(ph._v!==tx3){ph._v=tx3;ph.textContent=tx3}}}bpos.x=b.x;bpos.y=b.y;ball.position.set(b.x-52.5,b.z,b.y-34);bsh.position.set(b.x-52.5,.04,b.y-34);
+  const b=ballAt(t);{const ph=$('#hpass');if(ph){const vhd=varEvs.find(e=>/handball/.test(e._t)&&S.t>e.t-.05&&S.t<e.t+.9);const tx3=vo?'📐 خط VAR: الأوفسايد حقيقي من بيانات الماتش، وموضع خط الدفاع تقريبي (إعادة بناء)':vhd?'✋ لمسة يد حقيقية من بيانات الماتش، حركة الجسم إعادة بناء':b.gen&&b.from&&b.rcv&&b.from.name!=b.rcv?'🤖 '+({cross:'عرضية',long:'كرة طويلة',through:'تمريرة بينية',wing:'لعب على الجناح',throw:'رمية تماس'}[b.kind]||'تمريرة')+' (إعادة بناء): '+b.from.name+' ← '+b.rcv:'';if(ph._v!==tx3){ph._v=tx3;ph.textContent=tx3}}}bpos.x=b.x;bpos.y=b.y;ball.position.set(b.x-52.5,b.z,b.y-34);bsh.position.set(b.x-52.5,.04,b.y-34);
   const jump=snap||Math.abs(t-S.lastT)>1.5;S.lastT=t;
   // team shift
   P.forEach(p=>{const on=t>=p.from&&t<p.to;p.vis=on;p.mesh.visible=on});
@@ -228,11 +238,24 @@ function start(ov,s){
   evs.forEach(e=>{const dtm=t-e.t;if(dtm<-0.4||dtm>0.3)return;const a=toP(e,'fieldPositionX','fieldPositionY');if(!a)return;const act=byName[(e.participants[0].athlete.displayName||'').trim()];if(act&&act.vis){act.tx=a.x;act.ty=a.y}
    const o2=e.participants[1]&&byName[(e.participants[1].athlete.displayName||'').trim()];if(o2&&o2.vis){if(/foul/.test(e._t)){o2.tx=a.x+1.2;o2.ty=a.y+.8}else{o2.tx=a.x-(e._sd==0?1:-1)*8;o2.ty=a.y+(hash(e.t)-.5)*10}}
    if(/^shot|^goal|penalty---scored/.test(e._t)){const gk=live.find(p=>p.gk&&p.ti!=e._sd);if(gk){const b2=toP(e,'fieldPosition2X','fieldPosition2Y');if(b2){gk.ty=Math.max(30,Math.min(38,b2.y));gk.tx=e._sd==0?W-2:2}}}});
+  // v27 body actions + VAR visuals from REAL events (positions of non-event players stay reconstructed)
+  live.forEach(p=>{p.act=null});
+  evs.forEach(e=>{const d=t-e.t;if(d<-.15||d>.7)return;const a=byName[(e.participants[0].athlete.displayName||'').trim()];const o2=e.participants[1]&&byName[(e.participants[1].athlete.displayName||'').trim()];
+   if(a&&a.vis){if(/foul/.test(e._t)&&d>-.1&&d<.2)a.act='slide';else if(/handball/.test(e._t)&&d>-.1&&d<.6)a.act='handball';else if(/offside/.test(e._t)&&d>0&&d<.7)a.act='protest';else if(/header/.test(e._t)&&d>-.12&&d<.1)a.act='jump';else if(/^shot|^goal|penalty---scored/.test(e._t)&&d>-.1&&d<.1)a.act='strike'}
+   if(o2&&o2.vis&&/foul/.test(e._t)&&d>0&&d<.5)o2.act='fall'});
+  varDef.visible=varAtt.visible=varBand.visible=varRing.visible=false;flagG.visible=flagG2.visible=false;
+  if(vo){const a0=toP(vo,'fieldPositionX','fieldPositionY');const dir=vo._sd==0?1:-1;
+   varDef.visible=varAtt.visible=varBand.visible=true;varDef.position.x=vLX;varBand.position.x=vLX;varAtt.position.x=a0.x-52.5;
+   (vLi==1?flagG:flagG2).visible=true;
+   // the deepest 3 defenders hold the line (reconstructed positions; the offside itself is the real event)
+   live.filter(q=>q.ti!=vo._sd&&!q.gk).map(q=>({q,dd:q.base.x})).sort((u,v)=>u.dd-v.dd).slice(0,3).forEach((o3,i)=>{o3.q.tx=vLX+52.5;o3.q.ty=34+(i-1)*10});
+   const act=byName[(vo.participants[0].athlete.displayName||'').trim()];if(act)act.tx=a0.x}
+  {const vh=varEvs.find(e=>/handball/.test(e._t)&&t>e.t-.05&&t<e.t+.9);if(vh){const hp=byName[(vh.participants[0].athlete.displayName||'').trim()];if(hp&&hp.vis){varRing.visible=true;varRing.position.x=hp.mesh.position.x;varRing.position.z=hp.mesh.position.z}}}
   // goal celebration
   plays.forEach(p=>{if(!isGoal(p)||p._sd<0)return;const d=t-p.t;if(d>0.1&&d<0.8){const sc2=byName[(p.participants?.[0]?.athlete.displayName||'').trim()];const a=toP(p,'fieldPositionX','fieldPositionY');if(!a)return;const sx=a.x+(p._sd==0?6:-6),sy=a.y;if(sc2){sc2.cel=p.t+0.8}if(sc2&&sc2.vis){sc2.tx=sx;sc2.ty=sy>34?Math.min(sy,60):Math.max(sy,8)}live.filter(q=>q.ti==p._sd&&q!==sc2&&!q.gk).forEach((q,i)=>{if(i<6){q.tx=sx-(p._sd==0?1:-1)*(3+i);q.ty=sy+(i-3)*2}})}});
   // move
   live.forEach(p=>{if(jump||p.px==null){p.px=p.tx;p.py=p.ty}else{const k=1-Math.exp(-dt*(S.speedIdx>=3?6:3.2));const nx=p.px+(p.tx-p.px)*k,ny=p.py+(p.ty-p.py)*k;const sp=Math.hypot(nx-p.px,ny-p.py);const mx=11*dt*Math.max(1,SPEEDS[S.speedIdx]);const f=sp>mx?mx/sp:1;const mxp=p.px+(nx-p.px)*f,myp=p.py+(ny-p.py)*f;p.vx=mxp-p.px;p.vy=myp-p.py;p.px=mxp;p.py=myp}
-   p.mesh.position.set(p.px-52.5,0,p.py-34);const v=Math.hypot(p.vx||0,p.vy||0)/Math.max(dt,.001);if(p.hm){const cel=p.cel&&t<p.cel;p.hm.setGait(cel?'celebrate':v>6?'sprint':v>3?'jog':v>.8?'walk':'idle',Math.max(.6,v/4));p.hm.update(dt*Math.max(1,SPEEDS[S.speedIdx]>1?1.5:1))}else p.body.position.y=1.4+Math.abs(Math.sin(now*.012+P.indexOf(p)))*Math.min(.12,v*.012);
+   p.mesh.position.set(p.px-52.5,0,p.py-34);const v=Math.hypot(p.vx||0,p.vy||0)/Math.max(dt,.001);if(p.hm){const cel=p.cel&&t<p.cel;p.hm.setGait(p.act&&!cel?p.act:cel?'celebrate':v>6?'sprint':v>3?'jog':v>.8?'walk':'idle',Math.max(.6,v/4));p.hm.update(dt*Math.max(1,SPEEDS[S.speedIdx]>1?1.5:1))}else p.body.position.y=1.4+Math.abs(Math.sin(now*.012+P.indexOf(p)))*Math.min(.12,v*.012);
    if(v>.8)p.mesh.rotation.y=Math.atan2(p.vx,p.vy);else{p.mesh.rotation.y=Math.atan2(b.x-p.px,b.y-p.py)}
    {let dv=0;if(p.gk)evs.forEach(e=>{if(/^shot|^goal|penalty---scored/.test(e._t)&&e._sd!=p.ti){const d=t-e.t;if(d>0&&d<.15)dv=Math.sin(Math.PI*d/.15)*(hash(e.t)>.5?1:-1)}});p.mesh.rotation.z=dv*1.25;p.mesh.position.y=Math.abs(dv)*.7}
    {const dd=camera.position.distanceTo(p.mesh.position);const k=Math.max(.5,Math.min(1.6,dd/62));p.sp.scale.setScalar(k);p.sp.userData.nm.visible=dd<42;p.sp.position.y=0}});
@@ -242,7 +265,7 @@ function start(ov,s){
   // camera
   let tg;if(S.cam=='follow'&&S.sel!=null&&P[S.sel].vis){tg=P[S.sel].mesh.position}else{tg=ball.position}
   const want=S.cam=='top'?new T.Vector3(0,0,0):new T.Vector3(tg.x,1,tg.z);if(jump||S.camInit!==S.cam){S.tgt.copy(want);S.camPos.set(1e6,0,0);S.camInit=S.cam}else S.tgt.lerp(want,S.cam=='broadcast'?0.08:0.14);
-  const asp=camera.aspect,pull=asp<1.4?Math.pow(1.4/asp,.55):1;const R=S.rad*pull;
+  const asp=camera.aspect,pull=asp<1.4?Math.pow(1.4/asp,.55):1;{const zt=(vo||varEvs.some(e=>/handball/.test(e._t)&&t>e.t-.05&&t<e.t+.9))?.55:1;S.zk=(S.zk==null?1:S.zk)+(zt-(S.zk==null?1:S.zk))*Math.min(1,dt*3)}const R=S.rad*pull*(S.zk==null?1:S.zk);
   let cx=S.tgt.x+R*Math.cos(S.el)*Math.sin(S.az),cz=S.tgt.z+R*Math.cos(S.el)*Math.cos(S.az),cy=S.tgt.y+R*Math.sin(S.el);
   
   if(S.camPos.x>1e5)S.camPos.set(cx,cy,cz);else S.camPos.lerp(new T.Vector3(cx,cy,cz),.14);camera.position.copy(S.camPos);if(now<shakeUntil){const sd=(shakeUntil-now)/1300,sh=sd*sd*.9;camera.position.x+=Math.sin(now*.061)*sh;camera.position.y+=Math.cos(now*.053)*sh*.6}camera.lookAt(S.tgt);
