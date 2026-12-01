@@ -280,7 +280,7 @@ export function createHumanoid(opts = {}) {
             }
 
             // Accumulate gait time based on active speed / frequency
-            const timeStep = gait === 'idle' || gait === 'celebrate' || gait === 'slide' ? dt : dt * Math.max(0.5, ud.speed * 0.8);
+            const timeStep = gait === 'idle' || gait === 'celebrate' || gait === 'slide' || gait === 'handball' || gait === 'fall' || gait === 'strike' || gait === 'jump' || gait === 'protest' ? dt : dt * Math.max(0.5, ud.speed * 0.8);
             ud.gaitTime += timeStep * freq;
             const t = ud.gaitTime;
 
@@ -306,6 +306,39 @@ export function createHumanoid(opts = {}) {
                 leftElbow.rotation.x = -0.5;
                 rightElbow.rotation.x = -0.5;
                 headMesh.rotation.y = Math.sin(t) * 0.3;
+            } else if (gait === 'handball') {
+                // one arm out to the side (the real handball moment)
+                rightShoulder.rotation.z = -1.35;
+                rightElbow.rotation.x = -0.25;
+                leftShoulder.rotation.x = 0.3;
+                torsoGroup.rotation.z = 0.08;
+                leftHip.rotation.x = 0.15; rightHip.rotation.x = -0.15;
+            } else if (gait === 'protest') {
+                // both arms out and shaking head: appeals to the referee/linesman
+                leftShoulder.rotation.z = 1.1 + Math.sin(t * 3) * 0.1;
+                rightShoulder.rotation.z = -1.1 - Math.sin(t * 3) * 0.1;
+                leftElbow.rotation.x = -0.7; rightElbow.rotation.x = -0.7;
+                headMesh.rotation.y = Math.sin(t * 2.5) * 0.4;
+            } else if (gait === 'fall') {
+                // fouled player going down
+                pelvis.position.y = 0.2;
+                torsoGroup.rotation.x = -1.35;
+                leftHip.rotation.x = -0.5; rightHip.rotation.x = -0.9;
+                leftKnee.rotation.x = 0.6; rightKnee.rotation.x = 0.4;
+                leftShoulder.rotation.z = 0.9; rightShoulder.rotation.z = -0.9;
+            } else if (gait === 'strike') {
+                // shooting leg swung through the ball
+                torsoGroup.rotation.x = -0.15;
+                rightHip.rotation.x = 1.15; rightKnee.rotation.x = 0.1;
+                leftHip.rotation.x = -0.35; leftKnee.rotation.x = 0.3;
+                leftShoulder.rotation.z = 0.9; rightShoulder.rotation.z = -0.7;
+            } else if (gait === 'jump') {
+                // header: jump with arms out
+                pelvis.position.y = 0.45 + Math.abs(Math.sin(t * 1.2)) * 0.5;
+                torsoGroup.rotation.x = -0.25;
+                leftShoulder.rotation.z = 0.7; rightShoulder.rotation.z = -0.7;
+                leftHip.rotation.x = -0.4; rightHip.rotation.x = -0.2;
+                leftKnee.rotation.x = 0.8; rightKnee.rotation.x = 0.6;
             } else if (gait === 'slide' || gait === 'tackle') {
                 // Slide tackle posture: torso leaned back/down, one leg extended forward
                 pelvis.position.y = 0.25;
