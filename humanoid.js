@@ -280,7 +280,7 @@ export function createHumanoid(opts = {}) {
             }
 
             // Accumulate gait time based on active speed / frequency
-            const timeStep = gait === 'idle' || gait === 'celebrate' || gait === 'slide' || gait === 'handball' || gait === 'fall' || gait === 'strike' || gait === 'jump' || gait === 'protest' ? dt : dt * Math.max(0.5, ud.speed * 0.8);
+            const timeStep = gait === 'idle' || gait === 'celebrate' || gait === 'slide' || gait === 'handball' || gait === 'fall' || gait === 'strike' || gait === 'jump' || gait === 'protest' || gait === 'dive' ? dt : dt * Math.max(0.5, ud.speed * 0.8);
             ud.gaitTime += timeStep * freq;
             const t = ud.gaitTime;
 
@@ -339,6 +339,13 @@ export function createHumanoid(opts = {}) {
                 leftShoulder.rotation.z = 0.7; rightShoulder.rotation.z = -0.7;
                 leftHip.rotation.x = -0.4; rightHip.rotation.x = -0.2;
                 leftKnee.rotation.x = 0.8; rightKnee.rotation.x = 0.6;
+            } else if (gait === 'dive') {
+                // keeper reaching: both arms stretched up and out, knees bent
+                leftShoulder.rotation.z = 2.5; rightShoulder.rotation.z = -2.5;
+                leftElbow.rotation.x = -0.1; rightElbow.rotation.x = -0.1;
+                leftHip.rotation.x = -0.5; rightHip.rotation.x = 0.4;
+                leftKnee.rotation.x = 0.6; rightKnee.rotation.x = 0.3;
+                torsoGroup.rotation.x = 0.15;
             } else if (gait === 'slide' || gait === 'tackle') {
                 // Slide tackle posture: torso leaned back/down, one leg extended forward
                 pelvis.position.y = 0.25;
