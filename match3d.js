@@ -89,10 +89,10 @@ function start(ov,s){
  // stands
  const stand=new T.MeshLambertMaterial({color:0x4a5568}),stand2=new T.MeshLambertMaterial({color:0x2d3748});
  const crowdN=Q?1500:0;const crowdGeo=new T.BoxGeometry(.7,.9,.5);const crowdMat=new T.MeshBasicMaterial({color:0xffffff});
- const crowd=crowdN?new T.InstancedMesh(crowdGeo,crowdMat,crowdN):null;let ci=0;const cc=new T.Color(),dm=new T.Object3D();
+ const crowd=crowdN?new T.InstancedMesh(crowdGeo,crowdMat,crowdN):null;let ci=0;const cpx=[],cpy=[],cpz=[];const cc=new T.Color(),dm=new T.Object3D();
  const cols=[teams[0].col,teams[1].col,'#e2e8f0','#94a3b8','#f1c40f','#ffffff'];
  function tierBox(cx,cz,w,d,i,ax){const h=1.2+i*1.5;const m=new T.Mesh(new T.BoxGeometry(ax?w:d,h,ax?d:w),i%2?stand:stand2);m.position.set(cx,h/2,cz);scene.add(m);
-  if(crowd){const n=Math.floor((ax?w:d)/1.3);for(let k=0;k<n&&ci<crowdN;k+=1){if(hash(ci*3.1)<.18)continue;const u=-(ax?w:d)/2+k*1.3+.6;dm.position.set(ax?cx+u:cx,h+.5,ax?cz:cz+u);dm.updateMatrix();crowd.setMatrixAt(ci,dm.matrix);cc.set(cols[Math.floor(hash(ci*9.7)*cols.length)]);crowd.setColorAt(ci,cc);ci++}}}
+  if(crowd){const n=Math.floor((ax?w:d)/1.3);for(let k=0;k<n&&ci<crowdN;k+=1){if(hash(ci*3.1)<.18)continue;const u=-(ax?w:d)/2+k*1.3+.6;dm.position.set(ax?cx+u:cx,h+.5,ax?cz:cz+u);cpx.push(ax?cx+u:cx);cpy.push(h+.5);cpz.push(ax?cz:cz+u);dm.updateMatrix();crowd.setMatrixAt(ci,dm.matrix);cc.set(cols[Math.floor(hash(ci*9.7)*cols.length)]);crowd.setColorAt(ci,cc);ci++}}}
  for(let i=0;i<6;i++){tierBox(0,-(40+i*2.6),130,2.6,i,true);tierBox(0,40+i*2.6,130,2.6,i,true);tierBox(-(60+i*2.6),0,82,2.6,i,false);tierBox(60+i*2.6,0,82,2.6,i,false)}
  if(crowd){crowd.count=ci;crowd.instanceMatrix.needsUpdate=true;if(crowd.instanceColor)crowd.instanceColor.needsUpdate=true;scene.add(crowd)}
  [[-62,-46],[62,-46],[-62,46],[62,46]].forEach(([x,z])=>{const tw=new T.Mesh(new T.CylinderGeometry(.6,.9,34,6),new T.MeshLambertMaterial({color:0x555555}));tw.position.set(x,17,z);scene.add(tw);const lamp=new T.Mesh(new T.BoxGeometry(5,2.5,1),new T.MeshBasicMaterial({color:0xfff6c8}));lamp.position.set(x,35,z);lamp.lookAt(0,0,0);scene.add(lamp)});
@@ -162,11 +162,11 @@ function start(ov,s){
  function rs_(){const w=ov.clientWidth,h=ov.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;const bt=ui.querySelector('div[style*="bottom:0"]');const bh=bt?bt.offsetHeight:150,th=56;const d=Math.max(0,Math.min(h*.3,(bh-th)/2));camera.setViewOffset(w,h,0,d,w,h);camera.updateProjectionMatrix()}
  window.addEventListener('resize',rs_);rs_();
  // ===== simulation per frame =====
- let snap=true,raf,last=performance.now(),fpsAcc=0,fpsN=0,fpsT=0,goodW=0;
+ let snap=true,raf,last=performance.now(),fpsAcc=0,fpsN=0,fpsT=0,goodW=0,waveStart=0,waveUntil=0,waveActive=false;
  const bpos={x:52.5,y:34};
  function showBanner(txt,ms){S.banner=txt;S.bannerUntil=performance.now()+ms;const el=$('#hban');el.textContent=txt;el.style.opacity=1}
  function evBanner(p){const n=p.participants?.[0]?.athlete.displayName||'';const tn=p._sd>=0?teams[p._sd].name:'';const m=Math.ceil(p.t)+"'";
-  if(isGoal(p))showBanner('⚽ هدف! '+n+' ('+tn+') '+m,3500);else if(/yellow/.test(p._t))showBanner('🟨 كارت أصفر: '+n+' '+m,2500);else if(/red/.test(p._t))showBanner('🟥 كارت أحمر: '+n+' '+m,3000);else if(p._t=='substitution')showBanner('🔁 تبديل ('+tn+') '+m,2000);else if(/halftime/.test(p._t))showBanner('نهاية الشوط الأول',2500);else if(/end-regular/.test(p._t))showBanner('صافرة النهاية',3000)}
+  if(isGoal(p)){showBanner('⚽ هدف! '+n+' ('+tn+') '+m,3500);waveStart=performance.now();waveUntil=waveStart+4500;waveActive=true}else if(/yellow/.test(p._t))showBanner('🟨 كارت أصفر: '+n+' '+m,2500);else if(/red/.test(p._t))showBanner('🟥 كارت أحمر: '+n+' '+m,3000);else if(p._t=='substitution')showBanner('🔁 تبديل ('+tn+') '+m,2000);else if(/halftime/.test(p._t))showBanner('نهاية الشوط الأول',2500);else if(/end-regular/.test(p._t))showBanner('صافرة النهاية',3000)}
  const key=plays.filter(p=>isGoal(p)||/yellow|red-card|substitution|halftime|end-regular/.test(p._t));
  const comm=(s.commentary||[]).filter(c=>c.text).map(c=>({t:((c.time?.value||0)/60),text:c.text})).sort((a,b)=>a.t-b.t);
  function frame(now){raf=requestAnimationFrame(frame);let dt=(now-last)/1000;last=now;if(dt>.2)dt=.2;if(dt<0)dt=0;
@@ -176,6 +176,7 @@ function start(ov,s){
   const prev=S.t;if(S.playing){S.t+=dt*BASE*SPEEDS[S.speedIdx]*(S.t<maxT?1:0);if(S.t>=maxT){S.t=maxT;S.playing=false;$('#hp').textContent='▶'}
    key.forEach(p=>{if(p.t>prev&&p.t<=S.t)evBanner(p)})}
   adT.offset.x=(adT.offset.x+dt*.02)%1;flags.forEach((f,fi)=>{f.rotation.y=Math.sin(now*.004+fi*1.3)*.3});
+  if(crowd&&waveActive){if(now<waveUntil){for(let wi=0;wi<ci;wi++){const j=Math.max(0,Math.sin((now-waveStart)*.007-(cpx[wi]+cpz[wi])*.06));dm.position.set(cpx[wi],cpy[wi]+j*.7,cpz[wi]);dm.updateMatrix();crowd.setMatrixAt(wi,dm.matrix)}crowd.instanceMatrix.needsUpdate=true}else{for(let wi=0;wi<ci;wi++){dm.position.set(cpx[wi],cpy[wi],cpz[wi]);dm.updateMatrix();crowd.setMatrixAt(wi,dm.matrix)}crowd.instanceMatrix.needsUpdate=true;waveActive=false}}
   if(S.t<0)S.t=0;const t=S.t;$('#hsl').value=t;
   const score=sc(t);$('#hs').textContent=score[0]+' - '+score[1];$('#hm').textContent=(t>=maxT?'FT':Math.ceil(t)+"'");
   if(S.bannerUntil&&performance.now()>S.bannerUntil){$('#hban').style.opacity=0;S.bannerUntil=0}
@@ -227,7 +228,7 @@ function start(ov,s){
   
   if(S.camPos.x>1e5)S.camPos.set(cx,cy,cz);else S.camPos.lerp(new T.Vector3(cx,cy,cz),.14);camera.position.copy(S.camPos);camera.lookAt(S.tgt);
   renderer.render(scene,camera)}
- const S3=S;if(window._m3dResume!=null){S.t=window._m3dResume=='live'?maxT:window._m3dResume;window._m3dResume=null}window._m3d={P,S,plays,maxT,wp,teams};snap=true;raf=requestAnimationFrame(frame);preset();
+ const S3=S;if(window._m3dResume!=null){S.t=window._m3dResume=='live'?maxT:window._m3dResume;window._m3dResume=null}window._m3d={P,S,plays,maxT,wp,teams,wave:()=>{waveStart=performance.now();waveUntil=waveStart+4500;waveActive=true}};snap=true;raf=requestAnimationFrame(frame);preset();
  // live refresh for in-progress matches
  if(state=='in'){const iv=setInterval(async()=>{if(!document.getElementById('m3d')){clearInterval(iv);return}
   try{const id=(location.hash.match(/m(\d+)/)||[])[1];const lg=window.__lg();if(!id||!lg)return;
