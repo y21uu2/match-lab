@@ -104,7 +104,7 @@ function start(ov,s){
   const g=new T.Group();const n=mk(String(p.jersey||''),128,64,48,'#fff');n.scale.set(2.6,1.3,1);n.position.y=3.15;g.add(n);const sn=(p.name.split(' ').slice(-1)[0]||'').slice(0,11);const nm=mk(sn,256,56,34,'#e8eefc');nm.scale.set(5.2,1.14,1);nm.position.y=2.45;g.add(nm);g.userData.nm=nm;g.userData.n=n;return g}
  const HR=window._HR;const hex=c=>parseInt(c.replace('#',''),16);
  P.forEach((p,pi)=>{const g=new T.Group();let b;
-  if(HR&&HR.createHumanoid){const tm=teams[p.ti];const hm=HR.createHumanoid({kitColor:hex(tm.col),shortsColor:hex(tm.alt&&dist(tm.alt,tm.col)>90?tm.alt:'#111111'),number:parseInt(p.jersey)||0,skinToneIndex:pi%5,isGoalie:p.gk,name:p.name});hm.group.scale.setScalar(1.25);g.add(hm.group);p.hm=hm;b=new T.Mesh(new T.CylinderGeometry(.6,.6,2.4,6),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));b.position.y=1.2;g.add(b)}
+  if(HR&&HR.createHumanoid){const tm=teams[p.ti];const hm=HR.createHumanoid({kitColor:hex(tm.col),shortsColor:hex(tm.alt&&dist(tm.alt,tm.col)>90?tm.alt:'#111111'),number:parseInt(p.jersey)||0,skinToneIndex:pi%5,isGoalie:p.gk,name:p.name});hm.group.scale.setScalar(1.5);g.add(hm.group);p.hm=hm;b=new T.Mesh(new T.CylinderGeometry(.6,.6,2.4,6),new T.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));b.position.y=1.2;g.add(b)}
   else{b=new T.Mesh(bodyGeo,p.gk?gkM:kitM[p.ti]);b.position.y=1.4;g.add(b);const h=new T.Mesh(headGeo,skin);h.position.y=2.2;g.add(h);[-.18,.18].forEach(x=>{const l=new T.Mesh(legGeo,legM);l.position.set(x,.45,0);g.add(l)})}const sh=new T.Mesh(shadowGeo,shadowM);sh.rotation.x=-Math.PI/2;sh.position.y=.03;g.add(sh);const sp=label(p);g.add(sp);p.mesh=g;p.sp=sp;p.body=b;p.px=p.x;p.py=p.y;p.vis=false;g.visible=false;scene.add(g)});
  const ball=new T.Mesh(new T.SphereGeometry(.4,10,8),new T.MeshLambertMaterial({color:0xffffff,emissive:0x333333}));scene.add(ball);const bsh=new T.Mesh(shadowGeo,shadowM);bsh.rotation.x=-Math.PI/2;bsh.position.y=.04;bsh.scale.set(.6,.6,.6);scene.add(bsh);
  // ===== state / HUD =====
@@ -200,7 +200,7 @@ function start(ov,s){
   live.forEach(p=>{if(jump||p.px==null){p.px=p.tx;p.py=p.ty}else{const k=1-Math.exp(-dt*(S.speedIdx>=3?6:3.2));const nx=p.px+(p.tx-p.px)*k,ny=p.py+(p.ty-p.py)*k;const sp=Math.hypot(nx-p.px,ny-p.py);const mx=11*dt*Math.max(1,SPEEDS[S.speedIdx]);const f=sp>mx?mx/sp:1;const mxp=p.px+(nx-p.px)*f,myp=p.py+(ny-p.py)*f;p.vx=mxp-p.px;p.vy=myp-p.py;p.px=mxp;p.py=myp}
    p.mesh.position.set(p.px-52.5,0,p.py-34);const v=Math.hypot(p.vx||0,p.vy||0)/Math.max(dt,.001);if(p.hm){const cel=p.cel&&t<p.cel;p.hm.setGait(cel?'celebrate':v>6?'sprint':v>3?'jog':v>.8?'walk':'idle',Math.max(.6,v/4));p.hm.update(dt*Math.max(1,SPEEDS[S.speedIdx]>1?1.5:1))}else p.body.position.y=1.4+Math.abs(Math.sin(now*.012+P.indexOf(p)))*Math.min(.12,v*.012);
    if(v>.8)p.mesh.rotation.y=Math.atan2(p.vx,p.vy);else{p.mesh.rotation.y=Math.atan2(b.x-p.px,b.y-p.py)}
-   {const dd=camera.position.distanceTo(p.mesh.position);const k=Math.max(.5,Math.min(1.6,dd/62));p.sp.scale.setScalar(k);p.sp.userData.nm.visible=dd<58;p.sp.position.y=0}});
+   {const dd=camera.position.distanceTo(p.mesh.position);const k=Math.max(.5,Math.min(1.6,dd/62));p.sp.scale.setScalar(k);p.sp.userData.nm.visible=dd<42;p.sp.position.y=0}});
   snap=false;
   // camera
   let tg;if(S.cam=='follow'&&S.sel!=null&&P[S.sel].vis){tg=P[S.sel].mesh.position}else{tg=ball.position}
