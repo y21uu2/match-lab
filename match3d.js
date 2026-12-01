@@ -162,11 +162,11 @@ function start(ov,s){
  function rs_(){const w=ov.clientWidth,h=ov.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;const bt=ui.querySelector('div[style*="bottom:0"]');const bh=bt?bt.offsetHeight:150,th=56;const d=Math.max(0,Math.min(h*.3,(bh-th)/2));camera.setViewOffset(w,h,0,d,w,h);camera.updateProjectionMatrix()}
  window.addEventListener('resize',rs_);rs_();
  // ===== simulation per frame =====
- let snap=true,raf,last=performance.now(),fpsAcc=0,fpsN=0,fpsT=0,goodW=0,waveStart=0,waveUntil=0,waveActive=false;
+ let snap=true,raf,last=performance.now(),fpsAcc=0,fpsN=0,fpsT=0,goodW=0,waveStart=0,waveUntil=0,waveActive=false,shakeUntil=0;
  const bpos={x:52.5,y:34};
  function showBanner(txt,ms){S.banner=txt;S.bannerUntil=performance.now()+ms;const el=$('#hban');el.textContent=txt;el.style.opacity=1}
  function evBanner(p){const n=p.participants?.[0]?.athlete.displayName||'';const tn=p._sd>=0?teams[p._sd].name:'';const m=Math.ceil(p.t)+"'";
-  if(isGoal(p)){showBanner('⚽ هدف! '+n+' ('+tn+') '+m,3500);waveStart=performance.now();waveUntil=waveStart+4500;waveActive=true}else if(/yellow/.test(p._t))showBanner('🟨 كارت أصفر: '+n+' '+m,2500);else if(/red/.test(p._t))showBanner('🟥 كارت أحمر: '+n+' '+m,3000);else if(p._t=='substitution')showBanner('🔁 تبديل ('+tn+') '+m,2000);else if(/halftime/.test(p._t))showBanner('نهاية الشوط الأول',2500);else if(/end-regular/.test(p._t))showBanner('صافرة النهاية',3000)}
+  if(isGoal(p)){showBanner('⚽ هدف! '+n+' ('+tn+') '+m,3500);waveStart=performance.now();waveUntil=waveStart+4500;waveActive=true;shakeUntil=performance.now()+1300}else if(/yellow/.test(p._t))showBanner('🟨 كارت أصفر: '+n+' '+m,2500);else if(/red/.test(p._t))showBanner('🟥 كارت أحمر: '+n+' '+m,3000);else if(p._t=='substitution')showBanner('🔁 تبديل ('+tn+') '+m,2000);else if(/halftime/.test(p._t))showBanner('نهاية الشوط الأول',2500);else if(/end-regular/.test(p._t))showBanner('صافرة النهاية',3000)}
  const key=plays.filter(p=>isGoal(p)||/yellow|red-card|substitution|halftime|end-regular/.test(p._t));
  const comm=(s.commentary||[]).filter(c=>c.text).map(c=>({t:((c.time?.value||0)/60),text:c.text})).sort((a,b)=>a.t-b.t);
  function frame(now){raf=requestAnimationFrame(frame);let dt=(now-last)/1000;last=now;if(dt>.2)dt=.2;if(dt<0)dt=0;
@@ -226,7 +226,7 @@ function start(ov,s){
   const asp=camera.aspect,pull=asp<1.4?Math.pow(1.4/asp,.55):1;const R=S.rad*pull;
   let cx=S.tgt.x+R*Math.cos(S.el)*Math.sin(S.az),cz=S.tgt.z+R*Math.cos(S.el)*Math.cos(S.az),cy=S.tgt.y+R*Math.sin(S.el);
   
-  if(S.camPos.x>1e5)S.camPos.set(cx,cy,cz);else S.camPos.lerp(new T.Vector3(cx,cy,cz),.14);camera.position.copy(S.camPos);camera.lookAt(S.tgt);
+  if(S.camPos.x>1e5)S.camPos.set(cx,cy,cz);else S.camPos.lerp(new T.Vector3(cx,cy,cz),.14);camera.position.copy(S.camPos);if(now<shakeUntil){const sd=(shakeUntil-now)/1300,sh=sd*sd*.9;camera.position.x+=Math.sin(now*.061)*sh;camera.position.y+=Math.cos(now*.053)*sh*.6}camera.lookAt(S.tgt);
   renderer.render(scene,camera)}
  const S3=S;if(window._m3dResume!=null){S.t=window._m3dResume=='live'?maxT:window._m3dResume;window._m3dResume=null}window._m3d={P,S,plays,maxT,wp,teams,wave:()=>{waveStart=performance.now();waveUntil=waveStart+4500;waveActive=true}};snap=true;raf=requestAnimationFrame(frame);preset();
  // live refresh for in-progress matches
