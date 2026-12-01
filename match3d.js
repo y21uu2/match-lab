@@ -229,6 +229,8 @@ function start(ov,s){
    {let dv=0;if(p.gk)evs.forEach(e=>{if(/^shot|^goal|penalty---scored/.test(e._t)&&e._sd!=p.ti){const d=t-e.t;if(d>0&&d<.15)dv=Math.sin(Math.PI*d/.15)*(hash(e.t)>.5?1:-1)}});p.mesh.rotation.z=dv*1.25;p.mesh.position.y=Math.abs(dv)*.7}
    {const dd=camera.position.distanceTo(p.mesh.position);const k=Math.max(.5,Math.min(1.6,dd/62));p.sp.scale.setScalar(k);p.sp.userData.nm.visible=dd<42;p.sp.position.y=0}});
   snap=false;
+  // label de-overlap: stack colliding number labels upward (screen-space greedy, near first)
+  {const vs2=live.filter(p=>p.mesh&&p.sp).map(p=>{const v=new T.Vector3(p.mesh.position.x,3.2,p.mesh.position.z).project(camera);return{p,x:v.x,y:v.y,d:camera.position.distanceTo(p.mesh.position)}}).sort((a,b)=>a.d-b.d);const placed=[];vs2.forEach(o=>{let k=0;for(let it=0;it<4;it++){const hit=placed.some(q=>Math.abs(q.x-o.x)<.055&&Math.abs(q.y+q.k*.06-(o.y+k*.06))<.05);if(!hit)break;k++}o.p.sp.position.y=k*.95;placed.push({x:o.x,y:o.y,k})})}
   // camera
   let tg;if(S.cam=='follow'&&S.sel!=null&&P[S.sel].vis){tg=P[S.sel].mesh.position}else{tg=ball.position}
   const want=S.cam=='top'?new T.Vector3(0,0,0):new T.Vector3(tg.x,1,tg.z);if(jump||S.camInit!==S.cam){S.tgt.copy(want);S.camPos.set(1e6,0,0);S.camInit=S.cam}else S.tgt.lerp(want,S.cam=='broadcast'?0.08:0.14);
