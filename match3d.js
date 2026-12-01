@@ -39,17 +39,19 @@ function start(ov,s){
  let wp=[{t:0,x:52.5,y:34,poss:0}];
  plays.forEach(p=>{const t=p._t;const a=toP(p,'fieldPositionX','fieldPositionY');
   if(/^shot|^goal|penalty---scored|own-goal/.test(t)&&a){const b=toP(p,'fieldPosition2X','fieldPosition2Y')||{x:p._sd==0?W-1:1,y:34};
-   wp.push({t:p.t-0.1,x:a.x,y:a.y,poss:p._sd},{t:p.t,x:a.x,y:a.y,poss:p._sd},{t:p.t+0.06,x:isGoal(p)?(p._sd==0?W+1.2:-1.2):b.x,y:isGoal(p)?(b.y>20&&b.y<48?b.y:34):b.y,poss:p._sd,shot:true});
+   wp.push({t:p.t-0.1,x:a.x,y:a.y,poss:p._sd,pl:p},{t:p.t,x:a.x,y:a.y,poss:p._sd,pl:p},{t:p.t+0.06,x:isGoal(p)?(p._sd==0?W+1.2:-1.2):b.x,y:isGoal(p)?(b.y>20&&b.y<48?b.y:34):b.y,poss:p._sd,shot:true});
    if(isGoal(p))wp.push({t:p.t+0.9,x:52.5,y:34,poss:1-p._sd})}
-  else if(/foul|handball|offside|corner/.test(t)&&a){wp.push({t:p.t,x:a.x,y:a.y,poss:/foul|handball/.test(t)?1-p._sd:p._sd})}
+  else if(/foul|handball|offside|corner/.test(t)&&a){wp.push({t:p.t,x:a.x,y:a.y,poss:/foul|handball/.test(t)?1-p._sd:p._sd,pl:p})}
  });
  wp.push({t:maxT+1,x:52.5,y:34,poss:0});
  wp.sort((a,b)=>a.t-b.t);
- // fill long gaps with roaming waypoints
- const wp2=[];for(let i=0;i<wp.length;i++){wp2.push(wp[i]);const n=wp[i+1];if(!n)break;const dt=n.t-wp[i].t;if(dt>0.45){const k=Math.floor(dt/0.35);for(let j=1;j<k;j++){const f=j/k;wp2.push({t:wp[i].t+dt*f,x:wp[i].x+(n.x-wp[i].x)*f+(hash(i*13+j)-.5)*26,y:Math.max(3,Math.min(65,wp[i].y+(n.y-wp[i].y)*f+(hash(i*7+j*3)-.5)*30)),poss:f<.5?wp[i].poss:n.poss})}}}
- wp=wp2;wp.forEach(w=>{w.x=Math.max(-2,Math.min(W+2,w.x))});
+ // gap fill is done by recon.js (v25) once players exist; fallback below keeps the old random roaming
+ const oldFill=()=>{ const wp2=[];for(let i=0;i<wp.length;i++){wp2.push(wp[i]);const n=wp[i+1];if(!n)break;const dt=n.t-wp[i].t;if(dt>0.45){const k=Math.floor(dt/0.35);for(let j=1;j<k;j++){const f=j/k;wp2.push({t:wp[i].t+dt*f,x:wp[i].x+(n.x-wp[i].x)*f+(hash(i*13+j)-.5)*26,y:Math.max(3,Math.min(65,wp[i].y+(n.y-wp[i].y)*f+(hash(i*7+j*3)-.5)*30)),poss:f<.5?wp[i].poss:n.poss})}}}
+ ;return wp2};
+ const wpAnch=wp.slice();
+ wp=window.reconBuild?wpAnch:oldFill();wp.forEach(w=>{w.x=Math.max(-2,Math.min(W+2,w.x))});
  function ballAt(t){let lo=0,hi=wp.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(wp[m].t<=t)lo=m;else hi=m}const a=wp[lo],b=wp[hi];const f=b.t>a.t?Math.max(0,Math.min(1,(t-a.t)/(b.t-a.t))):1;const e=b.shot?1-Math.pow(1-f,1.6):f;const len=Math.hypot(b.x-a.x,b.y-a.y);
-  return {x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,z:0.35+(b.shot?Math.sin(Math.PI*f)*Math.min(2.2,len*.1):Math.sin(Math.PI*f)*Math.min(3.5,len*.12)),poss:f<.5?a.poss:b.poss}}
+  return {rec:f>.2?(b.rec||null):(a.rec||null),from:a.rec||null,gen:!!b.gen,rcv:b.rcv,x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,z:0.35+(b.shot?Math.sin(Math.PI*f)*Math.min(2.2,len*.1):Math.sin(Math.PI*f)*Math.min(3.5,len*.12)),poss:f<.5?a.poss:b.poss}}
  // players
  const info={};
  const nm=p=>(p.athlete.displayName||'').trim();
@@ -58,6 +60,10 @@ function start(ov,s){
  teams.forEach((t,ti)=>{t.L.forEach((o,k)=>{const pl=o.p;const obj={name:nm(pl),ti,base:o,jersey:pl.jersey||'',pos:pl.position?.abbreviation||'',slot:k,from:0,to:1e9,x:o.x,y:o.y,gk:(pl.position?.abbreviation=='G')};P.push(obj);byName[obj.name]=obj});
   const slotOf={};t.L.forEach((o,k)=>slotOf[nm(o.p)]=o);});
  subs.forEach(p=>{const a=nm(p.participants?.[0]||{athlete:{}}),b=nm(p.participants?.[1]||{athlete:{}});const out=byName[b];if(!out)return;out.to=p.t;const pl=teams[p._sd]?.r.roster.find(x=>nm(x)==a);if(!pl)return;const obj={name:a,ti:out.ti,base:out.base,jersey:pl.jersey||'',pos:pl.position?.abbreviation||'',from:p.t,to:1e9,x:out.base.x,y:out.base.y,gk:false};P.push(obj);byName[a]=obj});
+ // v25 AI reconstruction: full-match pass script anchored on the real events
+ if(window.reconBuild){wpAnch.forEach(w=>{if(w.pl){const a0=w.pl.participants?.[0]?.athlete?.displayName;const o=a0&&byName[a0.trim()];if(o)w.rec=o}});
+  const bt=s.boxscore?.teams||[];const pc=teams.map(t=>{const st=(bt.find(x=>x.team.id==t.id)?.statistics||[]).find(z=>z.name=='possessionPct');return st?num(st.displayValue):50});
+  try{wp=window.reconBuild({anchors:wpAnch,P,teams,W,Hh,maxT,seed:parseInt(String(s.header?.id||comp.id||'7').replace(/\D/g,'').slice(-8))||7,share:pc});wp.forEach(w=>{w.x=Math.max(-2,Math.min(W+2,w.x))})}catch(e){console.error('recon',e);wp=oldFill();wp.forEach(w=>{w.x=Math.max(-2,Math.min(W+2,w.x))})}}
  // player event index (for forced targets)
  const evs=plays.filter(p=>/^shot|^goal|penalty---scored|foul|offside|handball/.test(p._t)&&p.participants?.length&&toP(p,'fieldPositionX','fieldPositionY'));
  const sc=(tt)=>{const r=[0,0];plays.forEach(p=>{if(p.t>tt||!isGoal(p)||p._sd<0)return;const sd=/own/.test(p._t)?1-p._sd:p._sd;r[sd]++});return r};
@@ -134,10 +140,11 @@ function start(ov,s){
  ui.innerHTML=`<div id="hud-top" style="position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;pointer-events:none"><div style="background:#000a;border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:10px;align-items:center;font-size:15px"><span id="hn"></span><span id="hs" style="background:#fff2;padding:2px 10px;border-radius:8px"></span><span id="an"></span><span id="hm" style="color:#35d07f;min-width:42px;text-align:center"></span></div><button id="hx" style="pointer-events:auto;background:#000a;color:#fff;border:1px solid #fff4;border-radius:10px;padding:8px 12px;font-size:15px">✕</button></div>
  <div id="hban" style="position:absolute;top:70px;left:0;right:0;text-align:center;font-size:26px;font-weight:900;text-shadow:0 2px 8px #000;opacity:0;transition:opacity .3s"></div>
  <div style="position:absolute;bottom:0;left:0;right:0;padding:8px;background:linear-gradient(transparent,#000c);pointer-events:auto">
+ <div id="hpass" style="font-size:11px;color:#7dd3fc;min-height:1.3em;margin-bottom:2px"></div>
  <div id="hcom" style="font-size:12px;max-height:3.4em;overflow:hidden;margin-bottom:5px;color:#e8eefc"></div>
  <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><button id="hp" class="b3">⏸</button><input id="hsl" type="range" min="0" max="${Math.ceil(maxT)}" step="0.05" value="0" style="flex:1"><button id="hsp" class="b3">1x</button></div>
  <div id="hgoals" style="display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-bottom:6px"></div><div style="display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto"><button class="b3 cm on" data-c="broadcast">📺 تلفزيون</button><button class="b3 cm" data-c="top">⬆️ فوق</button><button class="b3 cm" data-c="goal">🥅 ورا الجول</button><button class="b3 cm" data-c="free">🖐 حر</button><select id="hsel" class="b3"><option value="">🎯 تابع لاعب</option></select><button class="b3" id="hq">جودة: ${QN[Q]}</button><button class="b3" id="hfb">📊 أداء</button></div>
- <div style="font-size:10px;color:#9fb0d0;margin-top:5px">إعادة بناء 3D من أحداث الماتش الحقيقية (التشكيلة، النتيجة، أوقات وأماكن التسديدات والأهداف). حركة اللاعبين بين الأحداث تقريبية مش تتبع حقيقي.</div></div>
+ <div style="font-size:10px;color:#9fb0d0;margin-top:5px">إعادة بناء 3D من أحداث الماتش الحقيقية (التشكيلة، النتيجة، أوقات وأماكن التسديدات والأهداف). التمريرات والحركة بين الأحداث الحقيقية إعادة بناء بالذكاء الاصطناعي (مولّدة بقواعد تكتيكية، متسقة مع الأحداث الحقيقية)، مش تتبع حقيقي.</div></div>
  <style>#m3d div{scrollbar-width:none}#m3d div::-webkit-scrollbar{display:none}.b3{white-space:nowrap;flex:0 0 auto;background:#1b2a47;color:#fff;border:1px solid #fff3;border-radius:10px;padding:8px 10px;font-size:13px}.b3.on{background:#35d07f;color:#04210f;font-weight:700}</style>`;
  ov.appendChild(ui);
  const $=q=>ui.querySelector(q);
@@ -190,7 +197,7 @@ function start(ov,s){
   if(S.bannerUntil&&performance.now()>S.bannerUntil){$('#hban').style.opacity=0;S.bannerUntil=0}
   let ct='';for(let i=comm.length-1;i>=0;i--){if(comm[i].t<=t){ct=comm[i].text;break}}$('#hcom').textContent=(window.arComm?window.arComm(ct):ct);
   // ball
-  const b=ballAt(t);bpos.x=b.x;bpos.y=b.y;ball.position.set(b.x-52.5,b.z,b.y-34);bsh.position.set(b.x-52.5,.04,b.y-34);
+  const b=ballAt(t);{const ph=$('#hpass');if(ph){const tx3=b.gen&&b.from&&b.rcv&&b.from.name!=b.rcv?'🤖 تمريرة (إعادة بناء): '+b.from.name+' ← '+b.rcv:'';if(ph._v!==tx3){ph._v=tx3;ph.textContent=tx3}}}bpos.x=b.x;bpos.y=b.y;ball.position.set(b.x-52.5,b.z,b.y-34);bsh.position.set(b.x-52.5,.04,b.y-34);
   const jump=snap||Math.abs(t-S.lastT)>1.5;S.lastT=t;
   // team shift
   P.forEach(p=>{const on=t>=p.from&&t<p.to;p.vis=on;p.mesh.visible=on});
@@ -201,10 +208,11 @@ function start(ov,s){
    const att=poss==ti;const side=b.y<34?1:-1; // side: which way is the open space
    ranked.forEach((r,ri)=>{const p=r.p;
     // base shape: team block moves with the ball; compact when defending, stretched when attacking
-    let tx=r.bx+dir*(att?9:-6)+(b.x-52.5)*(att?0.34:0.42)*(p.base.x>30?1.1:.85),ty=r.by+(b.y-34)*(att?.2:.4);
+    let tx=r.bx+dir*(att?9:-6)+dir*Math.sin(t*.28+ti*2.1)*2.6+(b.x-52.5)*(att?0.34:0.42)*(p.base.x>30?1.1:.85),ty=r.by+(b.y-34)*(att?.2:.4);
     const mix=(gx,gy,k)=>{tx+=(gx-tx)*k;ty+=(gy-ty)*k};
     if(att){ // possession: carrier, two passing options (triangle), one forward runner
-     if(ri==0)mix(b.x,b.y,.85);
+     if(b.rec===p)mix(b.x,b.y,.92);
+     else if(ri==0)mix(b.x,b.y,.85);
      else if(ri==1)mix(b.x-dir*5,b.y+side*9,.8);
      else if(ri==2)mix(b.x-dir*3,b.y-side*11,.7);
      else if(ri==3)mix(b.x+dir*15,34-side*12,.55);
