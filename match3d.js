@@ -97,6 +97,22 @@ function start(ov,s){
  if(crowd){crowd.count=ci;crowd.instanceMatrix.needsUpdate=true;if(crowd.instanceColor)crowd.instanceColor.needsUpdate=true;scene.add(crowd)}
  [[-62,-46],[62,-46],[-62,46],[62,46]].forEach(([x,z])=>{const tw=new T.Mesh(new T.CylinderGeometry(.6,.9,34,6),new T.MeshLambertMaterial({color:0x555555}));tw.position.set(x,17,z);scene.add(tw);const lamp=new T.Mesh(new T.BoxGeometry(5,2.5,1),new T.MeshBasicMaterial({color:0xfff6c8}));lamp.position.set(x,35,z);lamp.lookAt(0,0,0);scene.add(lamp)});
  // players
+ // StadiumDetail: sky dome, corner flags, LED ad boards
+ const skyc=document.createElement('canvas');skyc.width=512;skyc.height=256;const sg=skyc.getContext('2d');
+ const sgr=sg.createLinearGradient(0,0,0,256);sgr.addColorStop(0,'#020617');sgr.addColorStop(.55,'#101a3a');sgr.addColorStop(1,'#27467a');sg.fillStyle=sgr;sg.fillRect(0,0,512,256);
+ sg.fillStyle='#fff';for(let si=0;si<70;si++){sg.globalAlpha=.25+hash(si*7.3)*.7;sg.fillRect(hash(si*3.7)*512,hash(si*5.1)*150,1.4,1.4)}sg.globalAlpha=1;
+ scene.add(new T.Mesh(new T.SphereGeometry(320,16,12),new T.MeshBasicMaterial({map:new T.CanvasTexture(skyc),side:T.BackSide,fog:false})));
+ const flags=[];
+ [[-W/2,-Hh/2],[W/2,-Hh/2],[-W/2,Hh/2],[W/2,Hh/2]].forEach(([fx,fz],fi)=>{
+  const pole=new T.Mesh(new T.CylinderGeometry(.04,.04,1.8,5),new T.MeshLambertMaterial({color:0xffe08a}));pole.position.set(fx,.9,fz);scene.add(pole);
+  const fl=new T.Mesh(new T.PlaneGeometry(.7,.45),new T.MeshBasicMaterial({color:fi%2?0xffc531:0xff5d3a,side:T.DoubleSide}));fl.position.set(fx+.35,1.55,fz);scene.add(fl);flags.push(fl)});
+ const adcv=document.createElement('canvas');adcv.width=1024;adcv.height=64;const ag2=adcv.getContext('2d');
+ ag2.fillStyle='#0b2a5b';ag2.fillRect(0,0,1024,64);ag2.font='bold 42px system-ui';ag2.textBaseline='middle';ag2.textAlign='center';
+ ['MATCH LAB','KORA','ماتش لاب','MATCH LAB','KORA','ماتش لاب','MATCH LAB','KORA'].forEach((a,ai)=>{ag2.fillStyle=ai%2?'#ffd45a':'#ffffff';ag2.fillText(a,64+ai*128,34)});
+ const adT=new T.CanvasTexture(adcv);adT.wrapS=T.RepeatWrapping;adT.repeat.set(3,1);
+ const adMat=new T.MeshBasicMaterial({map:adT});
+ [[0,-Hh/2-1.4,W],[0,Hh/2+1.4,W]].forEach(([bx,bz,bl])=>{const bm=new T.Mesh(new T.BoxGeometry(bl,1,.3),adMat);bm.position.set(bx,.5,bz);scene.add(bm)});
+ [[-W/2-1.4,0,Hh],[W/2+1.4,0,Hh]].forEach(([bx,bz,bl])=>{const bm=new T.Mesh(new T.BoxGeometry(.3,1,bl),adMat);bm.position.set(bx,.5,bz);scene.add(bm)});
  const skin=new T.MeshLambertMaterial({color:0xe0b08a}),legM=new T.MeshLambertMaterial({color:0x222222});
  const bodyGeo=new T.CylinderGeometry(.36,.34,1.0,8),headGeo=new T.SphereGeometry(.24,8,6),legGeo=new T.CylinderGeometry(.11,.11,.9,5),shadowGeo=new T.CircleGeometry(.7,10),shadowM=new T.MeshBasicMaterial({color:0,transparent:true,opacity:.28});
  const kitM=teams.map((t,i)=>new T.MeshLambertMaterial({color:t.col})),gkM=new T.MeshLambertMaterial({color:0xf5a623});
@@ -159,6 +175,7 @@ function start(ov,s){
   if(S.replay&&S.t>S.replay.end){S.speedIdx=S.replay.speedIdx;$('#hsp').textContent=SPEEDS[S.speedIdx]+'x';S.cam=S.replay.cam||'broadcast';S.replay=null;preset()}
   const prev=S.t;if(S.playing){S.t+=dt*BASE*SPEEDS[S.speedIdx]*(S.t<maxT?1:0);if(S.t>=maxT){S.t=maxT;S.playing=false;$('#hp').textContent='▶'}
    key.forEach(p=>{if(p.t>prev&&p.t<=S.t)evBanner(p)})}
+  adT.offset.x=(adT.offset.x+dt*.02)%1;flags.forEach((f,fi)=>{f.rotation.y=Math.sin(now*.004+fi*1.3)*.3});
   if(S.t<0)S.t=0;const t=S.t;$('#hsl').value=t;
   const score=sc(t);$('#hs').textContent=score[0]+' - '+score[1];$('#hm').textContent=(t>=maxT?'FT':Math.ceil(t)+"'");
   if(S.bannerUntil&&performance.now()>S.bannerUntil){$('#hban').style.opacity=0;S.bannerUntil=0}
