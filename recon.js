@@ -13,7 +13,7 @@ window.reconBuild=function(c){
  const out=[];
  const push=w=>out.push(w);
  // choose a receiver for team ti at time t given ball position, drifting upfield (dir)
- function pickRec(ti,t,cur,from,fwdBias,tx,ty){
+ function pickRec(ti,t,cur,from,fwdBias,tx,ty,mode){
   const dir=ti==0?1:-1;const cand=live(ti,t).filter(p=>p!==from&&!p.gk);if(!cand.length)return null;
   let best=null,bs=-1e9;
   cand.forEach(p=>{const h=home(p,ti);
@@ -21,6 +21,10 @@ window.reconBuild=function(c){
    const d=Math.hypot(px-cur.x,py-cur.y);let s=-Math.abs(d-16)*.35+dir*(px-cur.x)*.12*fwdBias+R()*3.2;
    if(d<4)s-=6;if(d>38)s-=8;
    if(tx!=null)s-=Math.hypot(px-tx,py-ty)*.12;
+   if(mode=='wing'){s+=Math.abs(py-34)*.45-(Math.abs(py-34)<14?8:0)}
+   else if(mode=='long'){s+=-Math.abs(d-38)*.5+dir*(px-cur.x)*.2;if(d<24)s-=10}
+   else if(mode=='cross'){const gx=ti==0?W-11:11;s=-Math.hypot(px-gx,py-34)*.7+R()*2}
+   else if(mode=='through'){s+=dir*(px-cur.x)*.35;if(dir*(px-cur.x)<8)s-=8}
    if(s>bs){bs=s;best={p,x:px,y:py}}});
   return best;
  }
@@ -34,10 +38,19 @@ window.reconBuild=function(c){
   while(t<endFree){
    const step=.22+R()*.2;t+=step;if(t>=endFree)break;
    const dir=team==0?1:-1;
-   const r=pickRec(team,t,cur,carrier,fwd);
+   const inFinal=dir*(cur.x-52.5)>14,wide=Math.abs(cur.y-34)>17,deep=dir*(cur.x-52.5)<-22;
+   let mode='',kind='pass';
+   if(inFinal&&wide&&R()<.55){mode='cross';kind='cross'}
+   else if((deep||!carrier||carrier.gk)&&R()<.24){mode='long';kind='long'}
+   else if(R()<.22){mode='wing';kind='wing'}
+   else if(R()<.12){mode='through';kind='through'}
+   // throw-in: ball goes out wide and is thrown back in by the nearest team player
+   if(!mode&&wide&&R()<.18){const sy=cur.y<34?.8:67.2;const sx=clampX(cur.x+dir*2);const th=live(team,t).filter(p=>!p.gk&&p!==carrier).map(p=>{const h=home(p,team);return{p,d:Math.hypot(h.x-sx,h.y-sy)}}).sort((u,v)=>u.d-v.d)[0];
+    if(th){t+=.12;push({t,x:sx,y:sy,poss:team,rec:th.p,from:carrier||null,rcv:th.p.name,gen:true,kind:'throw'});cur={x:sx,y:sy>34?66:2};carrier=th.p;continue}}
+   const r=pickRec(team,t,cur,carrier,fwd,null,null,mode);
    if(!r){break}
    const fromName=carrier?carrier.name:null;
-   push({t,x:r.x,y:r.y,poss:team,rec:r.p,from:carrier||null,rcv:r.p.name,gen:true});
+   push({t,x:r.x,y:r.y,poss:team,rec:r.p,from:carrier||null,rcv:r.p.name,gen:true,kind,lob:kind=='cross'||kind=='long'});
    cur={x:r.x,y:r.y};carrier=r.p;chainLeft--;fwd=Math.min(3,fwd+.4);
    // turnover: chain ends (interception, tackle, bad touch, clearance)
    if(chainLeft<=0||(R()<.06)){
