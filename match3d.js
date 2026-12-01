@@ -48,8 +48,8 @@ function start(ov,s){
  // fill long gaps with roaming waypoints
  const wp2=[];for(let i=0;i<wp.length;i++){wp2.push(wp[i]);const n=wp[i+1];if(!n)break;const dt=n.t-wp[i].t;if(dt>0.45){const k=Math.floor(dt/0.35);for(let j=1;j<k;j++){const f=j/k;wp2.push({t:wp[i].t+dt*f,x:wp[i].x+(n.x-wp[i].x)*f+(hash(i*13+j)-.5)*26,y:Math.max(3,Math.min(65,wp[i].y+(n.y-wp[i].y)*f+(hash(i*7+j*3)-.5)*30)),poss:f<.5?wp[i].poss:n.poss})}}}
  wp=wp2;wp.forEach(w=>{w.x=Math.max(-2,Math.min(W+2,w.x))});
- function ballAt(t){let lo=0,hi=wp.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(wp[m].t<=t)lo=m;else hi=m}const a=wp[lo],b=wp[hi];const f=b.t>a.t?Math.max(0,Math.min(1,(t-a.t)/(b.t-a.t))):1;const e=f;const len=Math.hypot(b.x-a.x,b.y-a.y);
-  return {x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,z:0.35+(b.shot?Math.sin(Math.PI*f)*Math.min(2,len*.08):Math.sin(Math.PI*f)*Math.min(3.5,len*.12)),poss:f<.5?a.poss:b.poss}}
+ function ballAt(t){let lo=0,hi=wp.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(wp[m].t<=t)lo=m;else hi=m}const a=wp[lo],b=wp[hi];const f=b.t>a.t?Math.max(0,Math.min(1,(t-a.t)/(b.t-a.t))):1;const e=b.shot?1-Math.pow(1-f,1.6):f;const len=Math.hypot(b.x-a.x,b.y-a.y);
+  return {x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,z:0.35+(b.shot?Math.sin(Math.PI*f)*Math.min(2.2,len*.1):Math.sin(Math.PI*f)*Math.min(3.5,len*.12)),poss:f<.5?a.poss:b.poss}}
  // players
  const info={};
  const nm=p=>(p.athlete.displayName||'').trim();
@@ -81,11 +81,12 @@ function start(ov,s){
  const pitch=new T.Mesh(new T.PlaneGeometry(W,Hh),new T.MeshLambertMaterial({map:pt}));pitch.rotation.x=-Math.PI/2;scene.add(pitch);
  const surround=new T.Mesh(new T.PlaneGeometry(260,200),new T.MeshLambertMaterial({color:0x14602e}));surround.rotation.x=-Math.PI/2;surround.position.y=-0.05;scene.add(surround);
  // goals
+ const nets=[];
  const white=new T.MeshLambertMaterial({color:0xffffff});
  [-1,1].forEach(sd=>{const gx=sd*W/2;const gr=new T.Group();
   [-3.66,3.66].forEach(z=>{const post=new T.Mesh(new T.CylinderGeometry(.12,.12,2.44,6),white);post.position.set(gx,1.22,z);gr.add(post)});
   const bar=new T.Mesh(new T.CylinderGeometry(.12,.12,7.32,6),white);bar.rotation.x=Math.PI/2;bar.position.set(gx,2.44,0);gr.add(bar);
-  const net=new T.Mesh(new T.BoxGeometry(2.2,2.44,7.32),new T.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.25}));net.position.set(gx+sd*1.1,1.22,0);gr.add(net);scene.add(gr)});
+  const net=new T.Mesh(new T.BoxGeometry(2.2,2.44,7.32),new T.MeshBasicMaterial({color:0xffffff,wireframe:true,transparent:true,opacity:.25}));net.position.set(gx+sd*1.1,1.22,0);gr.add(net);nets.push({net,sd,gx});scene.add(gr)});
  // stands
  const stand=new T.MeshLambertMaterial({color:0x4a5568}),stand2=new T.MeshLambertMaterial({color:0x2d3748});
  const crowdN=Q?1500:0;const crowdGeo=new T.BoxGeometry(.7,.9,.5);const crowdMat=new T.MeshBasicMaterial({color:0xffffff});
@@ -179,7 +180,7 @@ function start(ov,s){
   if(S.replay&&S.t>S.replay.end){S.speedIdx=S.replay.speedIdx;$('#hsp').textContent=SPEEDS[S.speedIdx]+'x';S.cam=S.replay.cam||'broadcast';S.replay=null;showBanner(narrCel(),2500);preset()}
   const prev=S.t;if(S.playing){S.t+=dt*BASE*SPEEDS[S.speedIdx]*(S.t<maxT?1:0);if(S.t>=maxT){S.t=maxT;S.playing=false;$('#hp').textContent='▶'}
    key.forEach(p=>{if(p.t>prev&&p.t<=S.t)evBanner(p)})}
-  adT.offset.x=(adT.offset.x+dt*.02)%1;flags.forEach((f,fi)=>{f.rotation.y=Math.sin(now*.004+fi*1.3)*.3});
+  adT.offset.x=(adT.offset.x+dt*.02)%1;const t_now=S.t;nets.forEach(n=>{let k=0;plays.forEach(p=>{if(!isGoal(p))return;const d=t_now-p.t;if(d>0&&d<.12)k=Math.max(k,Math.sin(Math.PI*d/.12))});n.net.scale.x=1+.5*k;n.net.position.x=n.gx+n.sd*(1.1+.55*k)});flags.forEach((f,fi)=>{f.rotation.y=Math.sin(now*.004+fi*1.3)*.3});
   if(crowd&&waveActive){if(now<waveUntil){for(let wi=0;wi<ci;wi++){const j=Math.max(0,Math.sin((now-waveStart)*.007-(cpx[wi]+cpz[wi])*.06));dm.position.set(cpx[wi],cpy[wi]+j*.7,cpz[wi]);dm.updateMatrix();crowd.setMatrixAt(wi,dm.matrix)}crowd.instanceMatrix.needsUpdate=true}else{for(let wi=0;wi<ci;wi++){dm.position.set(cpx[wi],cpy[wi],cpz[wi]);dm.updateMatrix();crowd.setMatrixAt(wi,dm.matrix)}crowd.instanceMatrix.needsUpdate=true;waveActive=false}}
   if(S.t<0)S.t=0;const t=S.t;$('#hsl').value=t;
   const score=sc(t);$('#hs').textContent=score[0]+' - '+score[1];$('#hm').textContent=(t>=maxT?'FT':Math.ceil(t)+"'");
@@ -222,6 +223,7 @@ function start(ov,s){
   live.forEach(p=>{if(jump||p.px==null){p.px=p.tx;p.py=p.ty}else{const k=1-Math.exp(-dt*(S.speedIdx>=3?6:3.2));const nx=p.px+(p.tx-p.px)*k,ny=p.py+(p.ty-p.py)*k;const sp=Math.hypot(nx-p.px,ny-p.py);const mx=11*dt*Math.max(1,SPEEDS[S.speedIdx]);const f=sp>mx?mx/sp:1;const mxp=p.px+(nx-p.px)*f,myp=p.py+(ny-p.py)*f;p.vx=mxp-p.px;p.vy=myp-p.py;p.px=mxp;p.py=myp}
    p.mesh.position.set(p.px-52.5,0,p.py-34);const v=Math.hypot(p.vx||0,p.vy||0)/Math.max(dt,.001);if(p.hm){const cel=p.cel&&t<p.cel;p.hm.setGait(cel?'celebrate':v>6?'sprint':v>3?'jog':v>.8?'walk':'idle',Math.max(.6,v/4));p.hm.update(dt*Math.max(1,SPEEDS[S.speedIdx]>1?1.5:1))}else p.body.position.y=1.4+Math.abs(Math.sin(now*.012+P.indexOf(p)))*Math.min(.12,v*.012);
    if(v>.8)p.mesh.rotation.y=Math.atan2(p.vx,p.vy);else{p.mesh.rotation.y=Math.atan2(b.x-p.px,b.y-p.py)}
+   {let dv=0;if(p.gk)evs.forEach(e=>{if(/^shot|^goal|penalty---scored/.test(e._t)&&e._sd!=p.ti){const d=t-e.t;if(d>0&&d<.15)dv=Math.sin(Math.PI*d/.15)*(hash(e.t)>.5?1:-1)}});p.mesh.rotation.z=dv*1.25;p.mesh.position.y=Math.abs(dv)*.7}
    {const dd=camera.position.distanceTo(p.mesh.position);const k=Math.max(.5,Math.min(1.6,dd/62));p.sp.scale.setScalar(k);p.sp.userData.nm.visible=dd<42;p.sp.position.y=0}});
   snap=false;
   // camera
