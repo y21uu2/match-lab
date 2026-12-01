@@ -51,7 +51,7 @@ function start(ov,s){
  const wpAnch=wp.slice();
  wp=window.reconBuild?wpAnch:oldFill();wp.forEach(w=>{w.x=Math.max(-2,Math.min(W+2,w.x))});
  function ballAt(t){let lo=0,hi=wp.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(wp[m].t<=t)lo=m;else hi=m}const a=wp[lo],b=wp[hi];const f=b.t>a.t?Math.max(0,Math.min(1,(t-a.t)/(b.t-a.t))):1;const e=b.shot?1-Math.pow(1-f,1.6):f;const len=Math.hypot(b.x-a.x,b.y-a.y);
-  return {rec:f>.2?(b.rec||null):(a.rec||null),from:a.rec||null,gen:!!b.gen,rcv:b.rcv,x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,z:0.35+(b.shot?Math.sin(Math.PI*f)*Math.min(2.2,len*.1):Math.sin(Math.PI*f)*Math.min(3.5,len*.12)),poss:f<.5?a.poss:b.poss}}
+  return {kind:b.kind,rec:f>.2?(b.rec||null):(a.rec||null),from:a.rec||null,gen:!!b.gen,rcv:b.rcv,x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e,z:0.35+(b.shot?Math.sin(Math.PI*f)*Math.min(2.2,len*.1):b.lob?Math.sin(Math.PI*f)*Math.min(9,len*.28):Math.sin(Math.PI*f)*Math.min(3.5,len*.12)),poss:f<.5?a.poss:b.poss}}
  // players
  const info={};
  const nm=p=>(p.athlete.displayName||'').trim();
@@ -197,7 +197,7 @@ function start(ov,s){
   if(S.bannerUntil&&performance.now()>S.bannerUntil){$('#hban').style.opacity=0;S.bannerUntil=0}
   let ct='';for(let i=comm.length-1;i>=0;i--){if(comm[i].t<=t){ct=comm[i].text;break}}$('#hcom').textContent=(window.arComm?window.arComm(ct):ct);
   // ball
-  const b=ballAt(t);{const ph=$('#hpass');if(ph){const tx3=b.gen&&b.from&&b.rcv&&b.from.name!=b.rcv?'🤖 تمريرة (إعادة بناء): '+b.from.name+' ← '+b.rcv:'';if(ph._v!==tx3){ph._v=tx3;ph.textContent=tx3}}}bpos.x=b.x;bpos.y=b.y;ball.position.set(b.x-52.5,b.z,b.y-34);bsh.position.set(b.x-52.5,.04,b.y-34);
+  const b=ballAt(t);{const ph=$('#hpass');if(ph){const tx3=b.gen&&b.from&&b.rcv&&b.from.name!=b.rcv?'🤖 '+({cross:'عرضية',long:'كرة طويلة',through:'تمريرة بينية',wing:'لعب على الجناح',throw:'رمية تماس'}[b.kind]||'تمريرة')+' (إعادة بناء): '+b.from.name+' ← '+b.rcv:'';if(ph._v!==tx3){ph._v=tx3;ph.textContent=tx3}}}bpos.x=b.x;bpos.y=b.y;ball.position.set(b.x-52.5,b.z,b.y-34);bsh.position.set(b.x-52.5,.04,b.y-34);
   const jump=snap||Math.abs(t-S.lastT)>1.5;S.lastT=t;
   // team shift
   P.forEach(p=>{const on=t>=p.from&&t<p.to;p.vis=on;p.mesh.visible=on});
