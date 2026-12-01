@@ -162,7 +162,7 @@ function start(ov,s){
   if(S.t<0)S.t=0;const t=S.t;$('#hsl').value=t;
   const score=sc(t);$('#hs').textContent=score[0]+' - '+score[1];$('#hm').textContent=(t>=maxT?'FT':Math.ceil(t)+"'");
   if(S.bannerUntil&&performance.now()>S.bannerUntil){$('#hban').style.opacity=0;S.bannerUntil=0}
-  let ct='';for(let i=comm.length-1;i>=0;i--){if(comm[i].t<=t){ct=comm[i].text;break}}$('#hcom').textContent=ct;
+  let ct='';for(let i=comm.length-1;i>=0;i--){if(comm[i].t<=t){ct=comm[i].text;break}}$('#hcom').textContent=(window.arComm?window.arComm(ct):ct);
   // ball
   const b=ballAt(t);bpos.x=b.x;bpos.y=b.y;ball.position.set(b.x-52.5,b.z,b.y-34);bsh.position.set(b.x-52.5,.04,b.y-34);
   const jump=snap||Math.abs(t-S.lastT)>1.5;S.lastT=t;
