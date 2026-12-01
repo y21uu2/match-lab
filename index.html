@@ -36,7 +36,7 @@ details summary{cursor:pointer;color:var(--b)}
 <script src="features2a.js"></script>
 <script src="features2b.js"></script>
 <script src="pitch.js?v=3"></script>
-<script src="match3d.js?v=18"></script>
+<script src="match3d.js?v=19"></script>
 <script>
 const API='https://site.api.espn.com/apis/site/v2/sports/soccer/';
 const LG={'eng.1':'الدوري الإنجليزي','esp.1':'الدوري الإسباني','ita.1':'الدوري الإيطالي','ger.1':'الدوري الألماني','fra.1':'الدوري الفرنسي','uefa.champions':'دوري الأبطال','uefa.europa':'الدوري الأوروبي','egy.1':'الدوري المصري','ksa.1':'الدوري السعودي','eng.2':'التشامبيونشيب','ned.1':'الهولندي','por.1':'البرتغالي'};
@@ -193,6 +193,7 @@ function arComm(t){if(!t)return t;let m;
  if(m=t.match(/^Second yellow card to\s*(.+?)\s*\((.+?)\)/))return '🟨🟥 إنذار تاني وطرد لـ '+m[1]+' ('+m[2]+')!';
  if(m=t.match(/^First Half ends,\s*(.+?)\s*(\d+),\s*(.+?)\s*(\d+)/))return 'نهاية الشوط الأول: '+m[1]+' '+m[2]+' - '+m[3]+' '+m[4]+'.';
  if(m=t.match(/^Second Half ends,\s*(.+?)\s*(\d+),\s*(.+?)\s*(\d+)/))return 'صافرة النهاية! '+m[1]+' '+m[2]+' - '+m[3]+' '+m[4]+'.';
+ if(m=t.match(/^Match ends,\s*(.+?)\s*(\d+),\s*(.+?)\s*(\d+)/))return 'انتهى الماتش: '+m[1]+' '+m[2]+' - '+m[3]+' '+m[4]+'.';
  if(/^First Half begins/.test(t))return 'بداية الشوط الأول.';
  if(/^Second Half begins/.test(t))return 'بداية الشوط التاني.';
  if(/^Match begins/.test(t))return 'بداية الماتش.';
