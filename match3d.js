@@ -171,7 +171,7 @@ function start(ov,s){
  function evBanner(p){const n=p.participants?.[0]?.athlete.displayName||'';const tn=p._sd>=0?teams[p._sd].name:'';const m=Math.ceil(p.t)+"'";
   if(isGoal(p)){showBanner('⚽ هدف! '+n+' ('+tn+') '+m,3500);waveStart=performance.now();waveUntil=waveStart+4500;waveActive=true;shakeUntil=performance.now()+1300}else if(/yellow/.test(p._t))showBanner('🟨 كارت أصفر: '+n+' '+m,2500);else if(/red/.test(p._t))showBanner('🟥 كارت أحمر: '+n+' '+m,3000);else if(p._t=='substitution')showBanner('🔁 تبديل ('+tn+') '+m,2000);else if(/halftime/.test(p._t))showBanner('نهاية الشوط الأول',2500);else if(/end-regular/.test(p._t))showBanner('صافرة النهاية',3000)}
  const key=plays.filter(p=>isGoal(p)||/yellow|red-card|substitution|halftime|end-regular/.test(p._t));
- const comm=(s.commentary||[]).filter(c=>c.text).map(c=>({t:((c.time?.value||0)/60),text:c.text})).sort((a,b)=>a.t-b.t);
+ const comm=(s.commentary||[]).filter(c=>c.text&&!(c.time?.value==0&&!c.time?.displayValue&&/^(Match ends|Second Half ends|Full time)/.test(c.text))).map(c=>({t:((c.time?.value||0)/60),text:c.text})).sort((a,b)=>a.t-b.t);
  function frame(now){raf=requestAnimationFrame(frame);let dt=(now-last)/1000;last=now;if(dt>.2)dt=.2;if(dt<0)dt=0;
   // fps -> quality
   fpsAcc+=dt;fpsN++;if(fpsAcc>2.5){const fps=fpsN/fpsAcc;if(fps<28&&Q>0){Q--;goodW=0;applyQ();$('#hq').textContent='جودة: '+QN[Q]}else if(fps>50&&Q<Q0){if(++goodW>=3){Q++;goodW=0;applyQ();$('#hq').textContent='جودة: '+QN[Q]}}else goodW=0;fpsAcc=0;fpsN=0}
