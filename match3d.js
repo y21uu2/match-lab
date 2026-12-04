@@ -100,7 +100,13 @@ function start(ov,s){
  const crowdN=Q?1500:0;const crowdGeo=new T.BoxGeometry(.7,.9,.5);const crowdMat=new T.MeshBasicMaterial({color:0xffffff});
  const crowd=crowdN?new T.InstancedMesh(crowdGeo,crowdMat,crowdN):null;let ci=0;const cpx=[],cpy=[],cpz=[];const cc=new T.Color(),dm=new T.Object3D();
  const cols=[teams[0].col,teams[1].col,'#e2e8f0','#94a3b8','#f1c40f','#ffffff'];
- function tierBox(cx,cz,w,d,i,ax){const h=1.2+i*1.5;const m=new T.Mesh(new T.BoxGeometry(ax?w:d,h,ax?d:w),i%2?stand:stand2);m.position.set(cx,h/2,cz);scene.add(m);
+ // v32: crowd painted into the stand faces, so the stadium reads as full even in low quality (no instanced crowd)
+ const crowdCv=document.createElement('canvas');crowdCv.width=256;crowdCv.height=64;const cg2=crowdCv.getContext('2d');
+ cg2.fillStyle='#141c26';cg2.fillRect(0,0,256,64);
+ for(let cr=0;cr<4;cr++){const cy=8+cr*16;for(let cx2=3;cx2<256;cx2+=12){if(hash(cr*97+cx2*3.7)<.14)continue;cg2.fillStyle=cols[Math.floor(hash(cx2*5.3+cr*11.1)*cols.length)];cg2.beginPath();cg2.arc(cx2+(hash(cx2*1.7+cr)*4-2),cy+(hash(cx2*2.9+cr*3)*3-1.5),2.4,0,6.283);cg2.fill()}}
+ const crowdBase=new T.CanvasTexture(crowdCv);crowdBase.wrapS=T.RepeatWrapping;crowdBase.wrapT=T.RepeatWrapping;
+ function standMat(len,hgt){const tx=crowdBase.clone();tx.needsUpdate=true;tx.wrapS=T.RepeatWrapping;tx.wrapT=T.RepeatWrapping;tx.repeat.set(Math.max(1,len/10),Math.max(1,hgt/2.7));return new T.MeshLambertMaterial({color:0xffffff,map:tx})}
+ function tierBox(cx,cz,w,d,i,ax){const h=1.2+i*1.5;const m=new T.Mesh(new T.BoxGeometry(ax?w:d,h,ax?d:w),standMat(ax?w:d,h));m.position.set(cx,h/2,cz);scene.add(m);
   if(crowd){const n=Math.floor((ax?w:d)/1.3);for(let k=0;k<n&&ci<crowdN;k+=1){if(hash(ci*3.1)<.18)continue;const u=-(ax?w:d)/2+k*1.3+.6;dm.position.set(ax?cx+u:cx,h+.5,ax?cz:cz+u);cpx.push(ax?cx+u:cx);cpy.push(h+.5);cpz.push(ax?cz:cz+u);dm.updateMatrix();crowd.setMatrixAt(ci,dm.matrix);cc.set(cols[Math.floor(hash(ci*9.7)*cols.length)]);crowd.setColorAt(ci,cc);ci++}}}
  for(let i=0;i<6;i++){tierBox(0,-(40+i*2.6),130,2.6,i,true);tierBox(0,40+i*2.6,130,2.6,i,true);tierBox(-(60+i*2.6),0,82,2.6,i,false);tierBox(60+i*2.6,0,82,2.6,i,false)}
  if(crowd){crowd.count=ci;crowd.instanceMatrix.needsUpdate=true;if(crowd.instanceColor)crowd.instanceColor.needsUpdate=true;scene.add(crowd)}
@@ -129,7 +135,8 @@ function start(ov,s){
   const fl=new T.Mesh(new T.PlaneGeometry(.7,.45),new T.MeshBasicMaterial({color:fi%2?0xffc531:0xff5d3a,side:T.DoubleSide}));fl.position.set(fx+.35,1.55,fz);scene.add(fl);flags.push(fl)});
  const adcv=document.createElement('canvas');adcv.width=1024;adcv.height=64;const ag2=adcv.getContext('2d');
  ag2.fillStyle='#0b2a5b';ag2.fillRect(0,0,1024,64);ag2.font='bold 42px system-ui';ag2.textBaseline='middle';ag2.textAlign='center';
- ['MATCH LAB','KORA','ماتش لاب','MATCH LAB','KORA','ماتش لاب','MATCH LAB','KORA'].forEach((a,ai)=>{ag2.fillStyle=ai%2?'#ffd45a':'#ffffff';ag2.fillText(a,64+ai*128,34)});
+ ['MATCH LAB','ماتش لاب','KORA','MATCH LAB'].forEach((a,ai)=>{ag2.fillStyle=ai%2?'#ffd45a':'#ffffff';ag2.font='bold 34px system-ui';ag2.fillText(a,128+ai*256,33)});
+ ag2.fillStyle='#0b2a5b';for(let di=1;di<4;di++){ag2.fillRect(di*256-2,6,4,52)}
  const adT=new T.CanvasTexture(adcv);adT.wrapS=T.RepeatWrapping;adT.repeat.set(3,1);
  const adMat=new T.MeshBasicMaterial({map:adT});
  [[0,-Hh/2-1.4,W],[0,Hh/2+1.4,W]].forEach(([bx,bz,bl])=>{const bm=new T.Mesh(new T.BoxGeometry(bl,1,.3),adMat);bm.position.set(bx,.5,bz);scene.add(bm)});
