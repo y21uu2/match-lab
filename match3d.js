@@ -85,6 +85,10 @@ function start(ov,s){
  g.strokeStyle='#fff';g.lineWidth=4;g.strokeRect(5,5,1040,670);g.beginPath();g.moveTo(525,5);g.lineTo(525,675);g.stroke();g.beginPath();g.arc(525,340,91.5,0,7);g.stroke();
  g.strokeRect(5,138,165,403);g.strokeRect(5,248,55,183);g.strokeRect(880,138,165,403);g.strokeRect(990,248,55,183);
  g.fillStyle='#fff';[[110,340],[940,340],[525,340]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,4,0,7);g.fill()});
+ // v33: penalty "D" arcs, corner arcs, finer mowing checks, worn goalmouth patches
+ g.lineWidth=4;g.strokeStyle='#fff';{const a=Math.acos((170-110)/91.5);g.beginPath();g.arc(110,340,91.5,-a,a);g.stroke();g.beginPath();g.arc(940,340,91.5,Math.PI-a,Math.PI+a);g.stroke();[[5,5,0,1.5708],[1045,5,1.5708,3.1416],[5,675,-1.5708,0],[1045,675,3.1416,4.7124]].forEach(([cx,cy,a0,a1])=>{g.beginPath();g.arc(cx,cy,10,a0,a1);g.stroke()})}
+ for(let i=0;i<14;i++)for(let j=0;j<9;j++){if((i+j)%2){g.fillStyle='rgba(255,255,255,.035)';g.fillRect(i*75,j*75.5,75,75.5)}}
+ [[40,340],[1010,340]].forEach(([x,y])=>{const rg=g.createRadialGradient(x,y,2,x,y,55);rg.addColorStop(0,'rgba(120,95,50,.35)');rg.addColorStop(1,'rgba(120,95,50,0)');g.fillStyle=rg;g.fillRect(x-60,y-60,120,120)});
  const pt=new T.CanvasTexture(cv);pt.anisotropy=2;
  const pitch=new T.Mesh(new T.PlaneGeometry(W,Hh),new T.MeshLambertMaterial({map:pt}));pitch.rotation.x=-Math.PI/2;scene.add(pitch);
  const surround=new T.Mesh(new T.PlaneGeometry(260,200),new T.MeshLambertMaterial({color:0x14602e}));surround.rotation.x=-Math.PI/2;surround.position.y=-0.05;scene.add(surround);
