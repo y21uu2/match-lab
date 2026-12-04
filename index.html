@@ -33,12 +33,9 @@ details summary{cursor:pointer;color:var(--b)}
 <div class="row" id="lg"></div><div class="row" style="margin-top:6px"><button id="pd">▶</button><input type="date" id="dt"><button id="nd">◀</button>
 <button data-f="all" class="on">الكل</button><button data-f="post">خلصت</button><button data-f="in">لايف</button><button data-f="pre">لسه</button><button data-f="table">📊 الترتيب</button><input id="q" placeholder="ابحث عن فريق" style="flex:1;min-width:120px"></div></header>
 <main id="app"></main>
-<script src="features.js"></script>
-<script src="features2a.js"></script>
-<script src="features2b.js"></script>
 <script src="pitch.js?v=3"></script>
 <script src="recon.js?v=3"></script>
-<script src="match3d.js?v=34"></script>
+<script src="match3d.js?v=35"></script>
 <script>
 const API='https://site.api.espn.com/apis/site/v2/sports/soccer/';
 const LG={'eng.1':'الدوري الإنجليزي','esp.1':'الدوري الإسباني','ita.1':'الدوري الإيطالي','ger.1':'الدوري الألماني','fra.1':'الدوري الفرنسي','uefa.champions':'دوري الأبطال','uefa.europa':'الدوري الأوروبي','egy.1':'الدوري المصري','ksa.1':'الدوري السعودي','eng.2':'التشامبيونشيب','ned.1':'الهولندي','por.1':'البرتغالي'};
@@ -65,7 +62,10 @@ function render(){ if(location.hash.startsWith('#m'))return;if(S.f=='table')retu
  <div class="st ${st.state=='in'?'live':''}">${st.state=='in'?'🔴 '+e.status.displayClock:st.state=='post'?'انتهت':'لم تبدأ'}</div></div>
  <div class="tm e">${a.team.displayName}<img src="${a.team.logo||''}"></div></div>`}).join(''):'<div class="card">مفيش ماتشات في اليوم ده للدوري ده. جرب يوم تاني.</div>'}
 window.onhashchange=()=>{if(!location.hash.startsWith('#m'))render();else openM(location.hash.slice(2),1)};
-async function openM(id,nh){ if(!nh)location.hash='m'+id;$('#app').innerHTML='<div class="card">جاري تحليل الماتش...</div>';
+// v35: the 3 feature bundles (~270KB) load only when a match is opened, so the match list shows up sooner
+let _featP=null;function loadFeats(){if(window.FEATS&&window.FEATS2&&window.FEATS2.aider)return Promise.resolve();return _featP||(_featP=Promise.all(['features.js','features2a.js','features2b.js'].map(f=>new Promise(r=>{const e=document.createElement('script');e.src=f+'?v=35';e.onload=e.onerror=()=>r();document.head.appendChild(e)}))))}
+setTimeout(()=>{try{loadFeats()}catch(e){}},4000);
+async function openM(id,nh){ if(!nh)location.hash='m'+id;$('#app').innerHTML='<div class="card">جاري تحليل الماتش...</div>';await loadFeats();
  try{const s=await J(`${API}${S.lg}/summary?event=${id}`);$('#app').innerHTML='<button onclick="history.back()">← رجوع</button>'+analyze(s)}catch(e){console.error("ERR",e.stack);$("#app").innerHTML=`<button onclick="history.back()">← رجوع</button><div class="card">مقدرتش أحمل بيانات الماتش.</div>`}}
 const T=(k)=>{k=k||'';return /^goal|own-goal/.test(k)?(/own/.test(k)?'هدف عكسي':'هدف'):/corner/.test(k)?'ركنية':/on-target/.test(k)?'تسديدة على المرمى':/off-target/.test(k)?'تسديدة برا':/blocked/.test(k)?'تسديدة متصدية':/save/.test(k)?'تصدي':/penalty/.test(k)?'ركلة جزاء':/shot/.test(k)?'تسديدة':k};
 const mn=c=>Math.floor((c?.value||0)/60);
