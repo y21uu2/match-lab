@@ -182,6 +182,21 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   const dif=(n,x,g)=>Math.abs(g-x)>=1.2?`<div style="font-size:12px">${n}: ${g>x?'سجّل أكتر من المتوقع بـ '+(g-x).toFixed(1)+' (فعالية عالية أو حظ)':'سجّل أقل من المتوقع بـ '+(x-g).toFixed(1)+' (إهدار أو حارس شاطر)'}</div>`:'';
   const pc=v=>Math.round(v*100)+'%';
   card('🎯 xG تقديري والنتيجة المستحقة',bar(hn,xr.h,gh,'#38bdf8')+bar(an,xr.a,ga,'#34d399')+`<div style="font-size:13px;margin:6px 0">النتيجة المستحقة تقريباً من جودة الفرص: فوز ${hn} ${pc(dv.H)} • تعادل ${pc(dv.D)} • فوز ${an} ${pc(dv.A)}</div>`+dif(hn,xr.h,gh)+dif(an,xr.a,ga)+(pl?'<div style="font-size:12px;margin-top:6px">أخطر مسددين:</div><ul style="margin:4px 0;padding-inline-start:18px;font-size:13px">'+pl+'</ul>':'')+'<div class="mut" style="font-size:11px">تقدير بنموذج بسيط من مكان وزاوية كل تسديدة (ESPN مفيهاش xG رسمي)، مش رقم Opta. العلامة البيضا = الأهداف الفعلية.</div>')}}catch(e){console.error('xg',e)}
+ // v39 cumulative xG timeline (estimate, real shot times)
+ try{const xr=xgCalc(plays,hn,an);if(xr.hs+xr.as>=4){const pm=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const sh=xr.sh.map(o=>({...o,t:pm(o.min)})).sort((a,b)=>a.t-b.t);const T=Math.max(90,...sh.map(o=>o.t))+1;const W=320,H=130,P=22;
+  const cum={};cum[hn]=0;cum[an]=0;const pts={};pts[hn]=[[0,0]];pts[an]=[[0,0]];
+  sh.forEach(o=>{cum[o.tm]+=o.v;pts[o.tm].push([o.t,cum[o.tm]])});
+  const mx=Math.max(cum[hn],cum[an],1)*1.1;const X=t=>P+t/T*(W-P-6),Y=v=>H-14-v/mx*(H-24);
+  const path=(k,c)=>{const a=pts[k].concat([[T,cum[k]]]);let d='M'+X(0)+','+Y(0);let pv=0;a.slice(1).forEach(q=>{d+=` L${X(q[0])},${Y(pv)} L${X(q[0])},${Y(q[1])}`;pv=q[1]});return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2"/>`};
+  const col={};col[hn]='#38bdf8';col[an]='#34d399';
+  const cc={};cc[hn]=0;cc[an]=0;
+  const gm=sh.filter(o=>o.isg).map(o=>{cc[o.tm]+=0;const v=sh.filter(z=>z.tm==o.tm&&z.t<=o.t).reduce((a,z)=>a+z.v,0);return `<circle cx="${X(o.t)}" cy="${Y(v)}" r="4" fill="#fff" stroke="${col[o.tm]}" stroke-width="2"/>`}).join('');
+  const half=`<line x1="${X(45)}" y1="6" x2="${X(45)}" y2="${H-14}" stroke="#334155" stroke-dasharray="3 3"/><text x="${X(45)}" y="${H-3}" fill="#94a3b8" font-size="9" text-anchor="middle">45'</text><text x="${X(90)}" y="${H-3}" fill="#94a3b8" font-size="9" text-anchor="middle">90'</text><text x="${P}" y="${H-3}" fill="#94a3b8" font-size="9">0'</text>`;
+  let lead='';const ls=[[hn,pts[hn]],[an,pts[an]]];const at=(k,t)=>pts[k].filter(q=>q[0]<=t).slice(-1)[0][1];let best=null;for(let t=0;t<=T;t+=15){const d=at(hn,t)-at(an,t);if(best==null||Math.abs(d)>Math.abs(best.d))best={d,t}}
+  const ph=(a,b)=>{const g=k=>sh.filter(o=>o.tm==k&&o.t>a&&o.t<=b).reduce((x,o)=>x+o.v,0);return[g(hn),g(an)]};const f=ph(0,45),sc=ph(45,200);
+  const dom=(n,x,y)=>Math.abs(x-y)<0.25?'متكافئ':(x>y?hn:an)+' أخطر بفارق '+Math.abs(x-y).toFixed(1)+' xG';
+  card('📈 تدفق الخطورة (xG تراكمي)',`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:520px;direction:ltr">${half}${path(hn,col[hn])}${path(an,col[an])}${gm}</svg><div style="font-size:12px"><span style="color:#38bdf8">● ${hn}</span> &nbsp; <span style="color:#34d399">● ${an}</span> &nbsp; ⚪ = هدف</div><div style="font-size:13px;margin-top:6px">الشوط الأول: ${dom('',f[0],f[1])} (${f[0].toFixed(1)} - ${f[1].toFixed(1)})<br>الشوط التاني: ${dom('',sc[0],sc[1])} (${sc[0].toFixed(1)} - ${sc[1].toFixed(1)})</div><div class="mut" style="font-size:11px">الخط بيطلع مع كل تسديدة حسب خطورتها. التقدير من أماكن التسديدات الحقيقية، مش رقم رسمي.</div>`)}}catch(e){console.error('xgt',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
