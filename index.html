@@ -236,6 +236,20 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    const a=st[hn],b=st[an];const eff=o=>o.c?o.xg/o.c:0;const bt=eff(a)>eff(b)?hn:an;
    const note=(a.c+b.c>=6&&Math.abs(eff(a)-eff(b))>0.03)?`<div style="font-size:13px">أخطر استغلال للركنيات: <b>${bt}</b> (${eff(bt==hn?a:b).toFixed(2)} xG لكل ركنية)</div>`:'';
    card('🚩 الكرات الثابتة (الركنيات)',row(hn)+row(an)+note+'<div class="mut" style="font-size:11px">بنحسب أي تسديدة لنفس الفريق في 20 ثانية بعد الركنية في نفس الشوط (من أحداث ESPN الحقيقية). ركنيات وتسديدات الوقت بدل الضايع بتتشال لأن ESPN بيثبّت ساعتها. مفيش بيانات ضربات حرة مباشرة، وxG تقديري.</div>')}}catch(e){console.error('sp',e)}
+ // v44 discipline: fouls, cards, dangerous-zone fouls (real events)
+ try{const tm=p=>p.team&&p.team.displayName;const fo=plays.filter(p=>p.type&&p.type.type=='foul'&&(tm(p)==hn||tm(p)==an));
+  const cd=plays.filter(p=>p.type&&/^(yellow|red)-card/.test(p.type.type)&&(tm(p)==hn||tm(p)==an));
+  if(fo.length+cd.length>=6){const nm=p=>{const a=(p.participants||[])[0];return (a&&a.athlete&&a.athlete.displayName)||(p.shortText||'').replace(/\s*(Yellow|Red).*$/i,'')||'؟'};
+   const dz=p=>p.fieldPositionX!=null&&Math.min(p.fieldPositionX,100-p.fieldPositionX)<=30;
+   const st=n=>{const f=fo.filter(p=>tm(p)==n),c=cd.filter(p=>tm(p)==n);const y=c.filter(p=>/yellow/.test(p.type.type)),r=c.filter(p=>/red/.test(p.type.type));
+    const f1=f.filter(p=>p.period&&p.period.number==1).length,f2=f.filter(p=>p.period&&p.period.number>1).length;
+    const dg=f.filter(dz).length;const withPos=f.filter(p=>p.fieldPositionX!=null).length;
+    return `<div class="lesson"><b>${n}</b>: ${f.length} خطأ (${f1} في الأول / ${f2} في التاني) • 🟨 ${y.length}${r.length?' • 🟥 '+r.length:''}${c.length?'<div style="font-size:12px">'+c.map(p=>`${/red/.test(p.type.type)?'🟥':'🟨'} ${p.clock.displayValue} ${nm(p)}`).join(' • ')+'</div>':''}</div>`};
+   const fa=fo.filter(p=>tm(p)==hn).length,fb=fo.filter(p=>tm(p)==an).length;
+   const rough=fa+fb>=10&&Math.abs(fa-fb)>=Math.max(4,0.25*(fa+fb))?`<div style="font-size:13px">الأعنف: <b>${fa>fb?hn:an}</b> (${Math.max(fa,fb)} خطأ مقابل ${Math.min(fa,fb)})</div>`:'';
+   const early=cd.filter(p=>p.clock.value!=null&&!/\+/.test(p.clock.displayValue)&&p.clock.value<1800&&/yellow/.test(p.type.type));
+   const risk=cd.filter(p=>/yellow/.test(p.type.type)&&p.period&&p.period.number==1&&!/\+/.test(p.clock.displayValue)&&p.clock.value<1800).map(p=>nm(p));
+   card('🟨 الانضباط والكروت',st(hn)+st(an)+rough+(risk.length?`<div style="font-size:12px;color:#fbbf24">كرت أصفر مبكر (قبل 30 د) يحدّ من جرأة اللاعب: ${risk.join('، ')}</div>`:'')+'<div class="mut" style="font-size:11px">من أحداث ESPN الحقيقية.</div>')}}catch(e){console.error('disc',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
