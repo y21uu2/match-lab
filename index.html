@@ -265,6 +265,22 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
      if(o.lead[0]>=20&&ot.trail[0]>=20&&ot.trail[2]-o.lead[2]>=0.4)return `${fn} فضل متقدم لكن الخصم (${first.h?an:hn}) ضغط وخلق فرص أكتر وهو متأخر (${ot.trail[2].toFixed(2)} xG مقابل ${o.lead[2].toFixed(2)})`;
      if(o.lead[0]>=20&&o.lead[2]<=0.3)return `${fn} حافظ على التقدم وقلّل المخاطرة (xG وهو متقدم ${o.lead[2].toFixed(2)} فقط)`;return ''})();
    card('⏱️ سيناريو النتيجة (حالة الماتش)',row(hn,H)+row(an,A)+(rep?`<div style="font-size:13px;color:#7dd3fc">${rep}</div>`:'')+`<div style="font-size:13px">أول هدف: ${first.t}' لـ ${fn}${first.t<=15?' (مبكر، حدد شكل الماتش)':''}</div>`+'<div class="mut" style="font-size:11px">الحالة محسوبة من توقيت الأهداف الحقيقية، والـxG تقديري. وقت بدل الضايع محسوب بدقائقه المكتوبة.</div>')}}catch(e){console.error('gs',e)}
+ // v46 win-probability timeline (retrospective estimate: score + remaining xG at the match's own xG rate)
+ try{const xr=xgCalc(plays,hn,an);const pm=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  if(xr.hs+xr.as>=4&&goals.length){const gs=goals.map(g=>({t:pm(g.clock&&g.clock.displayValue),h:(g.team&&g.team.displayName)==hn,s:(g.shortText||'').replace(/\s*(Goal|Penalty).*$/i,'')})).sort((a,b)=>a.t-b.t);
+   const END=Math.max(90,gs[gs.length-1].t);const rh=Math.max(xr.h,.15)/END,ra=Math.max(xr.a,.15)/END;
+   const wp=t=>{let a=0,b=0;gs.forEach(g=>{if(g.t<=t){g.h?a++:b++}});const rem=Math.max(0,END-t);const lh=rh*rem,la=ra*rem;let H=0,D=0,A=0;for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){const p=pois(lh,i)*pois(la,j);const d=a+i-(b+j);if(d>0)H+=p;else if(d==0)D+=p;else A+=p}const z=H+D+A;return[H/z,D/z,A/z]};
+   const W=320,Ht=120,P=4;const X=t=>P+t/END*(W-2*P),Y=v=>8+(1-v)*(Ht-24);
+   const pts=[];for(let t=0;t<=END;t++){pts.push([t,wp(t)]);if(gs.some(g=>g.t==t))pts.push([t+0.01,wp(t+0.01)])}
+   const hl=pts.map(q=>`${X(q[0]).toFixed(1)},${Y(q[1][0]).toFixed(1)}`),hd=pts.map(q=>`${X(q[0]).toFixed(1)},${Y(q[1][0]+q[1][1]).toFixed(1)}`);
+   const base=Y(0).toFixed(1),top=Y(1).toFixed(1);
+   const areaH=`M${X(0)},${base} L${hl.join(' L')} L${X(END)},${base} Z`;
+   const areaD=`M${hl.map((p,i)=>p).join(' L')} L${hd.slice().reverse().join(' L')} Z`;
+   const areaA=`M${hd.join(' L')} L${X(END)},${top} L${X(0)},${top} Z`;
+   const mk=gs.map(g=>`<line x1="${X(g.t)}" y1="8" x2="${X(g.t)}" y2="${Ht-16}" stroke="#fff" stroke-width=".8" stroke-dasharray="2 2"/><text x="${X(g.t)}" y="${Ht-6}" fill="#e2e8f0" font-size="8" text-anchor="middle">⚽${g.t}'</text>`).join('');
+   let best=null;gs.forEach(g=>{const b=wp(g.t-0.01),a=wp(g.t+0.01);const d=g.h?a[0]-b[0]:a[2]-b[2];if(!best||d>best.d)best={d,g,tn:g.h?hn:an}});
+   const f=wp(0),e=pm('0');
+   card('📉 احتمالية الفوز عبر الماتش (تقدير)',`<svg viewBox="0 0 ${W} ${Ht}" style="width:100%;max-width:520px;direction:ltr"><path d="${areaH}" fill="#38bdf8" opacity=".75"/><path d="${areaD}" fill="#64748b" opacity=".7"/><path d="${areaA}" fill="#34d399" opacity=".75"/>${mk}</svg><div style="font-size:12px"><span style="color:#38bdf8">■ فوز ${hn}</span> &nbsp; <span style="color:#94a3b8">■ تعادل</span> &nbsp; <span style="color:#34d399">■ فوز ${an}</span></div><div style="font-size:13px;margin-top:4px">نقطة التحول: هدف <b>${best.g.s||'؟'}</b> (${best.g.t}') رفع فرصة ${best.tn} بـ ${Math.round(best.d*100)} نقطة مئوية.</div><div class="mut" style="font-size:11px">تقدير بأثر رجعي: النتيجة الحالية + الفرص المتبقية بنفس معدل xG الفريق في الماتش كله (يعني مش توقع لحظي حقيقي). xG تقديري.</div>`)}}catch(e){console.error('wp',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
