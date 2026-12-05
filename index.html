@@ -250,6 +250,21 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    const early=cd.filter(p=>p.clock.value!=null&&!/\+/.test(p.clock.displayValue)&&p.clock.value<1800&&/yellow/.test(p.type.type));
    const risk=cd.filter(p=>/yellow/.test(p.type.type)&&p.period&&p.period.number==1&&!/\+/.test(p.clock.displayValue)&&p.clock.value<1800).map(p=>nm(p));
    card('🟨 الانضباط والكروت',st(hn)+st(an)+rough+(risk.length?`<div style="font-size:12px;color:#fbbf24">كرت أصفر مبكر (قبل 30 د) يحدّ من جرأة اللاعب: ${risk.join('، ')}</div>`:'')+'<div class="mut" style="font-size:11px">من أحداث ESPN الحقيقية.</div>')}}catch(e){console.error('disc',e)}
+ // v45 game state: time leading/tied/trailing and chance quality in each state
+ try{const xr=xgCalc(plays,hn,an);const pm=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  if(xr.hs+xr.as>=4&&goals.length){const gs=goals.map(g=>({t:pm(g.clock&&g.clock.displayValue),h:(g.team&&g.team.displayName)==hn})).sort((a,b)=>a.t-b.t);
+   const END=Math.max(90,...xr.sh.map(o=>pm(o.min)),gs.length?gs[gs.length-1].t:0);
+   const seg=[];let a=0,b=0,t0=0;gs.forEach(g=>{if(g.t>t0)seg.push({a:t0,b:g.t,d:a-b});if(g.h)a++;else b++;t0=Math.max(t0,g.t)});seg.push({a:t0,b:END,d:a-b});
+   const sh=xr.sh.map(o=>({...o,t:pm(o.min)}));
+   const state=t=>{const x=seg.find(z=>t>z.a&&t<=z.b)||seg[seg.length-1];return x.d};
+   const calc=(tn,sgn)=>{const o={lead:[0,0,0],tie:[0,0,0],trail:[0,0,0]};seg.forEach(z=>{const d=z.d*sgn,k=d>0?'lead':d<0?'trail':'tie';o[k][0]+=Math.max(0,z.b-z.a)});
+    sh.filter(x=>x.tm==tn).forEach(x=>{const d=state(x.t)*sgn,k=d>0?'lead':d<0?'trail':'tie';o[k][1]++;o[k][2]+=x.v});return o};
+   const H=calc(hn,1),A=calc(an,-1);
+   const row=(n,o)=>{const L={lead:'متقدم',tie:'متعادل',trail:'متأخر'};return `<div class="lesson"><b>${n}</b>`+['lead','tie','trail'].filter(k=>o[k][0]>0).map(k=>`<div style="font-size:13px">${L[k]} ${o[k][0]} د • ${o[k][1]} تسديدة • ${o[k][2].toFixed(2)} xG</div>`).join('')+'</div>'};
+   const first=gs[0];const fn=first.h?hn:an;const tot=END;const lead=(first.h?H:A).lead[0];const rep=(()=>{const o=first.h?H:A,ot=first.h?A:H;const ex=ot.trail[2];const mine=o.lead[2];
+     if(o.lead[0]>=20&&ot.trail[0]>=20&&ot.trail[2]-o.lead[2]>=0.4)return `${fn} فضل متقدم لكن الخصم (${first.h?an:hn}) ضغط وخلق فرص أكتر وهو متأخر (${ot.trail[2].toFixed(2)} xG مقابل ${o.lead[2].toFixed(2)})`;
+     if(o.lead[0]>=20&&o.lead[2]<=0.3)return `${fn} حافظ على التقدم وقلّل المخاطرة (xG وهو متقدم ${o.lead[2].toFixed(2)} فقط)`;return ''})();
+   card('⏱️ سيناريو النتيجة (حالة الماتش)',row(hn,H)+row(an,A)+(rep?`<div style="font-size:13px;color:#7dd3fc">${rep}</div>`:'')+`<div style="font-size:13px">أول هدف: ${first.t}' لـ ${fn}${first.t<=15?' (مبكر، حدد شكل الماتش)':''}</div>`+'<div class="mut" style="font-size:11px">الحالة محسوبة من توقيت الأهداف الحقيقية، والـxG تقديري. وقت بدل الضايع محسوب بدقائقه المكتوبة.</div>')}}catch(e){console.error('gs',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
