@@ -109,6 +109,27 @@ function defReasons(goals,plays,hn,an){
 }
 
 
+function xgCalc(plays,hn,an){
+ const out={h:0,a:0,hs:0,as:0,sh:[],pl:{}};
+ plays.forEach(p=>{const t=(p.type&&p.type.type)||'';
+  if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t)||/missed|saved/.test(t)&&/^penalty/.test(t)&&false)return;
+  const x=p.fieldPositionX,y=p.fieldPositionY;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return;
+  let v;const pen=/^penalty/.test(t)||/penalty/.test(p.text||'')&&/^goal/.test(t)&&false;
+  if(pen)v=0.78;
+  else{if(x==null||y==null)return;const dx=Math.max(0.5,(100-x)*1.05),dy=(y-50)*0.68;const d=Math.hypot(dx,dy);
+   const ang=Math.atan2(7.32*dx,dx*dx+dy*dy-3.66*3.66);const a=ang<0?ang+Math.PI:ang;
+   v=1/(1+Math.exp(-(-3.0+2.8*a-0.03*d)));
+   if(/header/.test(t))v*=0.6;if(t=='shot-blocked')v*=0.85;v=Math.min(0.6,v)}
+  const isg=/^goal/.test(t)||t=='penalty---scored';
+  const side=tm==hn?'h':'a';out[side]+=v;out[side+'s']++;
+  const nm=(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||(p.shortText||'').replace(/ (Goal|Shot).*$/,'')||'؟';
+  const o=out.pl[nm]=out.pl[nm]||{n:nm,tm,xg:0,s:0,g:0};o.xg+=v;o.s++;if(isg)o.g++;
+  out.sh.push({min:p.clock&&p.clock.displayValue,v,isg,tm})});
+ return out}
+function pois(l,k){let r=Math.exp(-l);for(let i=1;i<=k;i++)r*=l/i;return r}
+function deserved(h,a){let H=0,D=0,A=0;for(let i=0;i<=9;i++)for(let j=0;j<=9;j++){const p=pois(h,i)*pois(a,j);if(i>j)H+=p;else if(i==j)D+=p;else A+=p}const s=H+D+A;return{H:H/s,D:D/s,A:A/s}}
+
+
 function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.push(`<div class="card"><h3>${t}</h3>${b}</div>`)};
  const comp=s.header.competitions[0],cs=comp.competitors,H=cs.find(x=>x.homeAway=='home'),A=cs.find(x=>x.homeAway=='away');
  const hn=H.team.displayName,an=A.team.displayName,N2=[H.team.displayName,A.team.displayName],hid=H.team.id,aid=A.team.id,state=comp.status.type.state;
@@ -154,6 +175,13 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   const cnt={};dr.forEach(r=>{cnt[r.conceder]=cnt[r.conceder]||{};r.all.forEach(k=>{if(KL[k])cnt[r.conceder][k]=(cnt[r.conceder][k]||0)+1})});
   const sum=Object.entries(cnt).map(([t,o])=>{const top=Object.entries(o).sort((x,y)=>y[1]-x[1]).filter(x=>x[1]>=2).slice(0,2);return top.length?`<div class="mut" style="font-size:12px"><b>${t}</b>: النمط المتكرر في الأهداف اللي دخلته: ${top.map(([k,n])=>KL[k]+' ('+n+')').join('، ')}</div>`:''}).join('');
   card('🛡️ أخطاء دفاعية بتفسير',dr.map(r=>`<div class="lesson"><b>${r.g.clock.displayValue} ⚽ ${r.scorer}</b> <span class="pill">${r.score}</span> <span class="mut" style="font-size:12px">دفاع ${r.conceder}</span>${r.why.length?'<ul style="margin:4px 0;padding-inline-start:18px">'+r.why.map(w=>`<li>${w.tx}</li>`).join('')+'</ul>':'<div class="mut" style="font-size:12px">مفيش نمط واضح من البيانات المتاحة.</div>'}${r.lesson.length?`<div style="font-size:12px;color:#7dd3fc">درس: ${r.lesson.join(' • ')}</div>`:''}</div>`).join('')+sum+'<div class="mut" style="font-size:11px">التفسير مبني على نمط الأحداث الحقيقية (توقيت الركنيات والأخطاء والتغييرات ووصف الهدف من ESPN)، فهو احتمال مش حكم نهائي من الفيديو.</div>')}}catch(e){console.error('def',e)}
+ // v38 estimated xG (from real shot coordinates; simple model, labelled estimate)
+ try{const xr=xgCalc(plays,hn,an);if(xr.hs+xr.as>=4){const gh=hs,ga=as;const dv=deserved(xr.h,xr.a);const mx=Math.max(xr.h,xr.a,gh,ga,.5);
+  const bar=(n,x,g,c)=>`<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${n}</b><span>xG ${x.toFixed(2)} • أهداف ${g}</span></div><div style="background:#1e293b;border-radius:4px;height:10px;position:relative"><div style="width:${x/mx*100}%;background:${c};height:10px;border-radius:4px"></div><div style="position:absolute;top:-2px;left:${Math.min(100,g/mx*100)}%;width:2px;height:14px;background:#fff"></div></div></div>`;
+  const pl=Object.values(xr.pl).sort((x,y)=>y.xg-x.xg).slice(0,3).map(o=>`<li>${o.n} (${o.tm}): ${o.xg.toFixed(2)} xG من ${o.s} تسديدات${o.g?' • سجّل '+o.g:''}</li>`).join('');
+  const dif=(n,x,g)=>Math.abs(g-x)>=1.2?`<div style="font-size:12px">${n}: ${g>x?'سجّل أكتر من المتوقع بـ '+(g-x).toFixed(1)+' (فعالية عالية أو حظ)':'سجّل أقل من المتوقع بـ '+(x-g).toFixed(1)+' (إهدار أو حارس شاطر)'}</div>`:'';
+  const pc=v=>Math.round(v*100)+'%';
+  card('🎯 xG تقديري والنتيجة المستحقة',bar(hn,xr.h,gh,'#38bdf8')+bar(an,xr.a,ga,'#34d399')+`<div style="font-size:13px;margin:6px 0">النتيجة المستحقة تقريباً من جودة الفرص: فوز ${hn} ${pc(dv.H)} • تعادل ${pc(dv.D)} • فوز ${an} ${pc(dv.A)}</div>`+dif(hn,xr.h,gh)+dif(an,xr.a,ga)+(pl?'<div style="font-size:12px;margin-top:6px">أخطر مسددين:</div><ul style="margin:4px 0;padding-inline-start:18px;font-size:13px">'+pl+'</ul>':'')+'<div class="mut" style="font-size:11px">تقدير بنموذج بسيط من مكان وزاوية كل تسديدة (ESPN مفيهاش xG رسمي)، مش رقم Opta. العلامة البيضا = الأهداف الفعلية.</div>')}}catch(e){console.error('xg',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
