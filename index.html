@@ -440,6 +440,21 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    const vd=n=>{const a=W[n].a.x+W[n].a.g*0.6,b=W[n].b.x+W[n].b.g*0.6,d=b-a;const c=d>=0.4&&b>=a*1.5?['#34d399','🚀 بيبدأ هادي وبيخلص بقوة']:d<=-0.4&&a>=b*1.5?['#f87171','😴 بيبدأ قوي وبيخف في الآخر']:['#94a3b8','➖ مستواه ثابت من البداية للنهاية'];return `<div style="font-size:12px;color:${c[0]}">${c[1]}</div>`};
    const tA=W[hn].a.x+W[an].a.x,tB=W[hn].b.x+W[an].b.x;
    card('⏳ البداية ضد النهاية',[hn,an].map(n=>`<div class="lesson"><b>${n}</b>${line(n,'a','أول 15 دقيقة')}${line(n,'b','آخر 15 دقيقة')}${vd(n)}</div>`).join('')+`<div style="font-size:13px;margin-top:6px">${tB>=tA*1.4&&tB-tA>=0.5?'📈 الماتش سخن في آخره: '+tB.toFixed(2)+' xG في آخر ربع ساعة مقابل '+tA.toFixed(2)+' في أوله':tA>=tB*1.4&&tA-tB>=0.5?'📉 أقوى فترات الماتش كانت في أوله: '+tA.toFixed(2)+' xG مقابل '+tB.toFixed(2)+' في الآخر':'⚖️ أول الماتش وآخره قريبين ('+tA.toFixed(2)+' - '+tB.toFixed(2)+' xG)'}</div><div class="mut" style="font-size:11px">فترتين بس (أول 15 دقيقة وآخر 15 دقيقة + الوقت بدل الضائع). الـxG تقديري، والأرقام من أحداث ESPN الحقيقية.</div>`)}}catch(e){console.error('startfin',e)}
+ // v61 goal-mouth columns: where shots beat the keeper (left / centre / right) from ESPN shot text
+ try{const Z={};[hn,an].forEach(n=>Z[n]={left:{s:0,g:0},centre:{s:0,g:0},right:{s:0,g:0}});
+  const zm=t=>/left/.test(t)?'left':/right/.test(t)?'right':(/centre|center/.test(t)?'centre':null);
+  const on=plays.filter(p=>p.type&&(p.type.type=='shot-on-target'||/^goal/.test(p.type.type))&&!/own/.test(p.type.type)&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  let mt=0;
+  on.forEach(p=>{const atk=p.team.displayName,def=atk==hn?an:hn;const tx=(p.text||'').replace(/ following .*$/,'');const isG=/^goal/.test(p.type.type);let z=null;
+   if(isG){const m=tx.match(/to the ([a-z ]+?)(?:\.|$)/);if(m)z=zm(m[1])}else{const m=tx.match(/saved in the ([a-z ]+?)(?: by|\.|$)/);if(m)z=zm(m[1])}
+   if(!z)return;mt++;const o=Z[def][z];if(isG)o.g++;else o.s++});
+  if(mt>=6){const nm={left:'شمال',centre:'النص',right:'يمين'};
+   const cell=(k,o)=>{const t=o.s+o.g;const pr=t?o.g/t:0;const bg=pr>=0.5?'#7f1d1d':pr>0?'#3f2a12':'#14351f';return `<div style="flex:1;text-align:center;background:${bg};border-radius:8px;padding:6px 2px;margin:0 2px"><div style="font-size:11px;color:#cbd5e1">${nm[k]}</div><div style="font-size:17px;font-weight:700">${o.g}</div><div class="mut" style="font-size:10px">${o.g} من ${t}</div></div>`};
+   const blk=n=>{const o=Z[n];const g=o.left.g+o.centre.g+o.right.g,s=o.left.s+o.centre.s+o.right.s;return `<div class="lesson"><b>مرمى ${n}</b><div style="display:flex;margin:6px 0">${['left','centre','right'].map(k=>cell(k,o[k])).join('')}</div><div style="font-size:12px" class="mut">استقبل ${g} ${arN(g,'هدف','هدفين','أهداف')} من ${g+s} ${arN(g+s,'تسديدة على المرمى','تسديدتين على المرمى','تسديدات على المرمى')}</div></div>`};
+   const sg=Z[hn].left.g+Z[hn].right.g+Z[an].left.g+Z[an].right.g,cg=Z[hn].centre.g+Z[an].centre.g;
+   const ss=Z[hn].left.s+Z[hn].right.s+Z[an].left.s+Z[an].right.s,cs=Z[hn].centre.s+Z[an].centre.s;
+   const v=sg>cg&&cs>=ss?`🎯 الأهداف بتيجي على الجوانب (${sg} هدف شمال/يمين مقابل ${cg} في النص)، والتصديات أكتر في النص (${cs} تصدي)`:sg>cg?`🎯 الأهداف أكتر على الجوانب (${sg} مقابل ${cg} في النص)`:'➖ التوزيع متقارب بين النص والجوانب';
+   card('🥅 فين بيتصدى وفين بتدخل؟',blk(hn)+blk(an)+`<div style="font-size:13px;margin-top:6px">${v}</div><div class="mut" style="font-size:11px">التقسيم لشمال/نص/يمين من وصف ESPN الحقيقي لكل تسديدة على المرمى (فين اتصدت وفين دخلت). مش بنقسم فوق وتحت لأن الوصف مش بيحددها في كل التسديدات. الأرقام هي التسديدات اللي وصفها فيه المكان بس.</div>`)}}catch(e){console.error('mouth',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
