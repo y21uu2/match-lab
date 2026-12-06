@@ -395,6 +395,18 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    const tot={};all.forEach(o=>{const k=o.t+'|'+o.n;tot[k]=tot[k]||{n:o.n,t:o.t,v:0};tot[k].v+=score(o)});
    const mvp=Object.values(tot).sort((a,b)=>b.v-a.v)[0];
    card('🏅 أحسن لاعب في كل شوط',line(hn,'١')+line(an,'١')+line(hn,'٢')+line(an,'٢')+`<div style="font-size:13px;margin-top:6px">⭐ أحسن لاعب في الماتش بالأرقام: <b>${mvp.n}</b> (${mvp.t})</div><div class="mut" style="font-size:11px">الترتيب = أهداف + xG تقديري + 0.35 لكل فرصة صنعها. مفيش تمريرات أو تتبع لاعبين في بيانات ESPN المجانية، فالترتيب مبني على التسديدات والصناعة والأهداف بس.</div>`)}}catch(e){console.error('half',e)}
+ // v57 first half vs second half per team (real events + my xG)
+ try{const hf=m=>{const q=String(m||'0').match(/(\d+)/);const b=q?+q[1]:0;return b<=45?1:2};
+  const sh=plays.filter(p=>p.type&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  if(sh.length>=15){const H={};[hn,an].forEach(n=>H[n]={1:{x:0,s:0,on:0,g:0,c:0,f:0},2:{x:0,s:0,on:0,g:0,c:0,f:0}});
+   sh.forEach(p=>{const t=p.type.type,tn=p.team.displayName;const o=H[tn][hf(p.clock&&p.clock.displayValue)];
+    if(/^(shot-|goal)/.test(t)&&!/own/.test(t)){const q=xgCalc([p],tn,tn==hn?an:hn);o.x+=q.h+q.a;o.s++;if(t=='shot-on-target'||/^goal/.test(t))o.on++;if(/^goal/.test(t))o.g++}
+    else if(/^corner/.test(t))o.c++;else if(t=='foul')o.f++});
+   const tot1=H[hn][1].x+H[an][1].x,tot2=H[hn][2].x+H[an][2].x;
+   const line=(n,k)=>{const o=H[n][k];return `<div style="font-size:13px;line-height:1.7">الشوط ${k==1?'الأول':'التاني'}: ${o.g} ${arN(o.g,'هدف','هدفين','أهداف')} • ${o.s} ${arN(o.s,'تسديدة','تسديدتين','تسديدات')} (${o.on} على المرمى) • ${o.x.toFixed(2)} xG • ${o.c} ${arN(o.c,'ركنية','ركنيتين','ركنيات')} • ${o.f} ${arN(o.f,'خطأ','خطأين','أخطاء')}</div>`};
+   const verdict=n=>{const a=H[n][1].x,b=H[n][2].x,d=b-a;const c=d>0.4&&b>=a*1.4?['#34d399','خلق خطورة أكتر بعد الاستراحة']:d<-0.4&&a>=b*1.4?['#f87171','خطورته نزلت بعد الاستراحة']:['#94a3b8','نفس مستوى الخطورة في الشوطين'];return `<div style="font-size:12px;color:${c[0]}">${c[1]}</div>`};
+   const mt=tot2>=tot1*1.4&&tot2-tot1>=0.5?`🔓 الماتش اتفتح في الشوط التاني: ${tot2.toFixed(2)} xG مقابل ${tot1.toFixed(2)}`:tot1>=tot2*1.4&&tot1-tot2>=0.5?`🔒 الشوط الأول كان الأخطر: ${tot1.toFixed(2)} xG مقابل ${tot2.toFixed(2)}`:`⚖️ الشوطين قريبين في الخطورة (${tot1.toFixed(2)} - ${tot2.toFixed(2)} xG)`;
+   card('⏱️ الشوط الأول ضد التاني',[hn,an].map(n=>`<div class="lesson"><b>${n}</b>${line(n,1)}${line(n,2)}${verdict(n)}</div>`).join('')+`<div style="font-size:13px;margin-top:6px">${mt}</div><div class="mut" style="font-size:11px">التقسيم على الشوطين من دقايق أحداث ESPN الحقيقية (الوقت بدل الضائع بيتحسب مع شوطه)، والـxG تقديري. مفيش أرقام استحواذ أو تمريرات في البيانات المجانية.</div>`)}}catch(e){console.error('halves',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
