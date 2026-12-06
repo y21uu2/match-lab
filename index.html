@@ -429,6 +429,17 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    const avg=o=>o.rows.reduce((s,r)=>s+r[1],0)/o.rows.length;const A1=d(hn),A2=d(an);const av1=avg(A1),av2=avg(A2);
    const best=av1>=av2?[hn,av1,an,av2]:[an,av2,hn,av1];
    card('📊 تقييم الأقسام (من 10)',block(hn)+block(an)+`<div style="font-size:13px;margin-top:6px">🏆 الأعلى في المتوسط: <b>${best[0]}</b> ${best[1].toFixed(1)} مقابل ${best[3].toFixed(1)} لـ${best[2]}</div><div class="mut" style="font-size:11px">كل قسم محسوب بمعادلة ثابتة من أرقام الماتش الحقيقية والـxG التقديري: الهجوم من الـxG والتسديد على المرمى، الدفاع من الـxG والأهداف اللي دخلت، الثابتة من فرق الخطورة بين الفريقين، الانضباط من الكروت، والفعالية من الأهداف ناقص الـxG. الدرجة للمقارنة بين الفريقين في نفس الماتش، مش تقييم مطلق.</div>`)}}catch(e){console.error('dept',e)}
+ // v60 start vs finish: first 15 minutes vs last 15 (real events + my xG)
+ try{const pm5=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const sh=plays.filter(p=>p.type&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  if(sh.length>=15){const W={};[hn,an].forEach(n=>W[n]={a:{s:0,on:0,g:0,x:0,c:0},b:{s:0,on:0,g:0,x:0,c:0}});
+   sh.forEach(p=>{const t=p.type.type,m=pm5(p.clock&&p.clock.displayValue);const w=m<=15?'a':m>=75?'b':null;if(!w)return;const tn=p.team.displayName;const o=W[tn][w];
+    if(/^(shot-|goal)/.test(t)&&!/own/.test(t)){const q=xgCalc([p],tn,tn==hn?an:hn);o.x+=q.h+q.a;o.s++;if(t=='shot-on-target'||/^goal/.test(t))o.on++;if(/^goal/.test(t))o.g++}
+    else if(/^corner/.test(t))o.c++});
+   const line=(n,w,lab)=>{const o=W[n][w];return `<div style="font-size:13px;line-height:1.7">${lab}: ${o.g} ${arN(o.g,'هدف','هدفين','أهداف')} • ${o.s} ${arN(o.s,'تسديدة','تسديدتين','تسديدات')} (${o.on} على المرمى) • ${o.x.toFixed(2)} xG • ${o.c} ${arN(o.c,'ركنية','ركنيتين','ركنيات')}</div>`};
+   const vd=n=>{const a=W[n].a.x+W[n].a.g*0.6,b=W[n].b.x+W[n].b.g*0.6,d=b-a;const c=d>=0.4&&b>=a*1.5?['#34d399','🚀 بيبدأ هادي وبيخلص بقوة']:d<=-0.4&&a>=b*1.5?['#f87171','😴 بيبدأ قوي وبيخف في الآخر']:['#94a3b8','➖ مستواه ثابت من البداية للنهاية'];return `<div style="font-size:12px;color:${c[0]}">${c[1]}</div>`};
+   const tA=W[hn].a.x+W[an].a.x,tB=W[hn].b.x+W[an].b.x;
+   card('⏳ البداية ضد النهاية',[hn,an].map(n=>`<div class="lesson"><b>${n}</b>${line(n,'a','أول 15 دقيقة')}${line(n,'b','آخر 15 دقيقة')}${vd(n)}</div>`).join('')+`<div style="font-size:13px;margin-top:6px">${tB>=tA*1.4&&tB-tA>=0.5?'📈 الماتش سخن في آخره: '+tB.toFixed(2)+' xG في آخر ربع ساعة مقابل '+tA.toFixed(2)+' في أوله':tA>=tB*1.4&&tA-tB>=0.5?'📉 أقوى فترات الماتش كانت في أوله: '+tA.toFixed(2)+' xG مقابل '+tB.toFixed(2)+' في الآخر':'⚖️ أول الماتش وآخره قريبين ('+tA.toFixed(2)+' - '+tB.toFixed(2)+' xG)'}</div><div class="mut" style="font-size:11px">فترتين بس (أول 15 دقيقة وآخر 15 دقيقة + الوقت بدل الضائع). الـxG تقديري، والأرقام من أحداث ESPN الحقيقية.</div>`)}}catch(e){console.error('startfin',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
