@@ -525,6 +525,30 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    const best=rows.slice().sort((a,b)=>(b.d+b.w.gf*1.5)-(a.d+a.w.gf*1.5))[0];
    card('🔁 أثر التبديلات',blk6(hn)+blk6(an)+(best&&best.d>0.2?`<div style="font-size:13px;color:#7dd3fc">أكتر تبديل غيّر الإيقاع: ${best.on} (${best.tm}) في الدقيقة ${best.m} — فريقه ضغط أكتر بـ ${best.d.toFixed(2)} xG في الربع ساعة اللي بعده.</div>`:'')+'<div class="mut" style="font-size:11px">التبديلات وأوقاتها حقيقية من ESPN. الأرقام بتقيس الربع ساعة اللي بعد كل تبديل (تسديدات + xG تقديري بنموذجي)، فهي ارتباط في التوقيت مش إثبات إن التبديل هو السبب.</div>');
   }}catch(e){console.error('subs',e)}
+ // v67 control by block: which team owned each 15-minute window by shot quality (real shots + estimated xG)
+ try{const X7=xgCalc(plays,hn,an);
+  const isS=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const fs=plays.filter(isS);
+  if(X7.sh.length===fs.length&&fs.length>=8){
+   const pm7=s=>{const q=String(s||'').match(/(\d+)/);return q?+q[1]:0};
+   const SH7=fs.map((p,i)=>({m:pm7(p.clock&&p.clock.displayValue),v:X7.sh[i].v,tm:X7.sh[i].tm,g:X7.sh[i].isg,ty:(p.type&&p.type.type)||'',n:(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||'؟'}));
+   const BL=[[0,15,'0-15'],[15,30,'15-30'],[30,45,'30-45'],[45,60,'45-60'],[60,75,'60-75'],[75,200,'75-90+']];
+   const oc=o=>o.g?'⚽ جول':/on-target/.test(o.ty)||/saved/.test(o.ty)?'🧤 اتصدت':/blocked/.test(o.ty)?'🧱 اتصد':'🎯 برّا المرمى';
+   const rows7=BL.map(([a,b,lb])=>{const inw=SH7.filter(o=>o.m>a&&o.m<=b);
+    const h=inw.filter(o=>o.tm==hn),aw=inw.filter(o=>o.tm!=hn);
+    const xh=h.reduce((s,o)=>s+o.v,0),xa=aw.reduce((s,o)=>s+o.v,0);
+    const top=inw.slice().sort((x,y)=>y.v-x.v)[0];
+    return {lb,a,b,xh,xa,nh:h.length,na:aw.length,top,d:Math.abs(xh-xa),lead:xh>xa?hn:xa>xh?an:''}});
+   const anyx=rows7.some(r=>r.xh+r.xa>0);
+   if(anyx){const mx7=Math.max(.01,...rows7.map(r=>r.xh+r.xa));
+    const body7=rows7.filter(r=>r.nh+r.na>0).map(r=>{const t=(r.xh+r.xa)||1;
+     return `<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;font-size:12px"><span>${r.xh.toFixed(2)}</span><span class="mut">${r.lb}${r.lead?' • '+r.lead:''}</span><span>${r.xa.toFixed(2)}</span></div><div class="bar"><i style="width:${r.xh/mx7*100}%"></i><b style="width:${r.xa/mx7*100}%"></b></div><div class="mut" style="font-size:11px">${r.nh+r.na} تسديدة (${r.nh} لـ${hn} / ${r.na} لـ${an})${r.top?` • أخطرها: ${r.top.n} د ${r.top.m}' — xG ${r.top.v.toFixed(2)}، ${oc(r.top)}`:''}</div></div>`}).join('');
+    const best7=rows7.slice().sort((x,y)=>y.d-x.d)[0];
+    const cnt7=t=>SH7.filter(o=>o.tm==t).length;
+    card('⏱️ مين سيطر في كل ربع ساعة',body7+
+     (best7&&best7.d>=0.3?`<div style="font-size:13px;color:#7dd3fc">أوضح ربع ساعة: ${best7.lb} — ${best7.lead} كان أخطر بفارق ${best7.d.toFixed(2)} xG.</div>`:'')+
+     `<div class="mut" style="font-size:11px">كل رقم هنا من تسديدات ESPN الحقيقية وأوقاتها؛ العمود الشمال لـ${hn} واليمين لـ${an}. الـxG تقدير بنموذجي (مسافة وزاوية التسديدة)، والتقسيم 15 دقيقة.</div>`)}
+  }}catch(e){console.error('blocks',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
