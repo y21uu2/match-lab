@@ -129,6 +129,7 @@ function xgCalc(plays,hn,an){
 function pois(l,k){let r=Math.exp(-l);for(let i=1;i<=k;i++)r*=l/i;return r}
 function deserved(h,a){let H=0,D=0,A=0;for(let i=0;i<=9;i++)for(let j=0;j<=9;j++){const p=pois(h,i)*pois(a,j);if(i>j)H+=p;else if(i==j)D+=p;else A+=p}const s=H+D+A;return{H:H/s,D:D/s,A:A/s}}
 function arN(n,s1,s2,sp){n=Math.abs(n);return n==1?s1:n==2?s2:(n>=3&&n<=10?sp:s1)}
+function arPh(n,s1,s2,sp){n=Math.abs(n);return n==2?s2:(n+' '+(n>=3&&n<=10?sp:s1))}
 
 
 function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.push(`<div class="card"><h3>${t}</h3>${b}</div>`)};
@@ -343,14 +344,14 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   const miss=M.filter(o=>!o.isG);
   if(sh.length>=8&&miss.filter(o=>o.v>=0.15).length>=1){
    const row=n=>{const t=miss.filter(o=>o.tn==n).sort((a,b)=>b.v-a.v);const wasted=t.reduce((x,y)=>x+y.v,0);const bg=t.filter(o=>o.v>=0.25).length;
-    return `<div class="lesson"><b>${n}</b><div style="font-size:13px;line-height:1.7">${t.length?t.slice(0,3).map(o=>`${o.m} — ${o.nm}: ${o.v.toFixed(2)} xG (${o.out})`).join('<br>'):'مفيش تسديدات ضائعة مسجلة'}</div>${t.length?`<div class="mut" style="font-size:12px">ضيّع ${wasted.toFixed(2)} xG في ${t.length} ${arN(t.length,'تسديدة','تسديدتين','تسديدات')} من غير هدف${bg?' • منها '+bg+' '+(bg==1?'فرصة كبيرة':'فرص كبيرة'):''}</div>`:''}</div>`};
+    return `<div class="lesson"><b>${n}</b><div style="font-size:13px;line-height:1.7">${t.length?t.slice(0,3).map(o=>`${o.m} — ${o.nm}: ${o.v.toFixed(2)} xG (${o.out})`).join('<br>'):'مفيش تسديدات ضائعة مسجلة'}</div>${t.length?`<div class="mut" style="font-size:12px">ضيّع ${wasted.toFixed(2)} xG في ${arPh(t.length,'تسديدة','تسديدتين','تسديدات')} من غير هدف${bg?' • منها '+bg+' '+(bg==1?'فرصة كبيرة':'فرص كبيرة'):''}</div>`:''}</div>`};
    const best=miss.slice().sort((a,b)=>b.v-a.v)[0];const big=miss.filter(o=>o.v>=0.25);
    card('😱 الفرص اللي ضاعت',row(hn)+row(an)+`<div style="font-size:13px;margin-top:6px">🔎 أخطر فرصة ضاعت: <b>${best.nm}</b> (${best.tn}) في ${best.m} — ${best.v.toFixed(2)} xG ونهايتها ${best.out}</div>`+(big.length?`<div class="mut" style="font-size:12px;margin-top:4px">لو الفرص الكبيرة (0.25 xG أو أكتر) دخلت، النتيجة كانت هتبقى ${(+H.score)+big.filter(o=>o.tn==hn).length}-${(+A.score)+big.filter(o=>o.tn==an).length} — سيناريو افتراضي مش النتيجة الحقيقية.</div>`:'')+'<div class="mut" style="font-size:11px">xG تقديري من المسافة والزاوية (مش زاوية التصويب جوه المرمى). الأسماء والدقايق ونوع النهاية من أحداث ESPN الحقيقية.</div>')}}catch(e){console.error('bigch',e)}
  // v53 individual finishing: goals vs my estimated xG per player
  try{const xr=xgCalc(plays,hn,an);const pls=Object.values(xr.pl).filter(o=>o.s>=2&&o.xg>0);
   if(pls.length>=3){const dd=o=>o.g-o.xg;const over=pls.filter(o=>dd(o)>0.15).sort((a,b)=>dd(b)-dd(a)).slice(0,3);
    const under=pls.filter(o=>dd(o)<-0.15).sort((a,b)=>dd(a)-dd(b)).slice(0,3);
-   const line=(o,c)=>`<div style="font-size:13px;line-height:1.6">${o.n} <span class="mut">(${o.tm})</span>: ${o.g} ${arN(o.g,'هدف','هدفين','أهداف')} من ${o.xg.toFixed(2)} xG في ${o.s} ${arN(o.s,'تسديدة','تسديدتين','تسديدات')} <b style="color:${c}">${dd(o)>0?'+':''}${dd(o).toFixed(2)}</b></div>`;
+   const line=(o,c)=>`<div style="font-size:13px;line-height:1.6">${o.n} <span class="mut">(${o.tm})</span>: ${arPh(o.g,'هدف','هدفين','أهداف')} من ${o.xg.toFixed(2)} xG في ${arPh(o.s,'تسديدة','تسديدتين','تسديدات')} <b style="color:${c}">${dd(o)>0?'+':''}${dd(o).toFixed(2)}</b></div>`;
    const ok=pls.length-over.length-under.length;
    if(over.length||under.length)card('🎯 مين أنهى أحسن من المتوقع؟',(over.length?`<div class="lesson" style="border-inline-start:3px solid #34d399"><b style="color:#34d399">فوق المتوقع</b>${over.map(o=>line(o,'#34d399')).join('')}</div>`:'')+(under.length?`<div class="lesson" style="border-inline-start:3px solid #f87171"><b style="color:#f87171">تحت المتوقع</b>${under.map(o=>line(o,'#f87171')).join('')}</div>`:'')+`<div class="mut" style="font-size:12px;margin-top:4px">${ok} لاعب تانيين في حدود المتوقع (±0.15). الفارق = الأهداف ناقص الـxG التقديري لكل لاعب من تسديداته.</div><div class="mut" style="font-size:11px">الفارق مش حكم على مهارة اللاعب: تسديدة واحدة صعبة دخلت بترفع الرقم. الـxG تقديري من المسافة والزاوية.</div>`)}}catch(e){console.error('fin',e)}
  // v54 where the danger came from: set pieces, headers, long range (real ESPN shot text + my xG)
@@ -362,7 +363,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     if(/from outside the box|from long range/i.test(tx)){b.out+=v;b.outn++}});
    const pct=(a,t)=>t>0?Math.round(a/t*100):0;
    const bar=(lab,cnt,v,tot,col)=>`<div style="display:flex;align-items:center;gap:6px;font-size:12px;margin:3px 0"><span style="width:118px;white-space:nowrap">${lab} <span class="mut">(${cnt})</span></span><div style="flex:1;background:#1e293b;height:8px;border-radius:4px"><div style="width:${pct(v,tot)}%;background:${col};height:8px;border-radius:4px"></div></div><b style="width:42px;text-align:left;white-space:nowrap">${pct(v,tot)}%</b></div>`;
-   const row=n=>{const b=B[n];return `<div class="lesson"><b>${n}</b>${bar('كرات ثابتة',b.spn,b.sp,b.tot,'#f59e0b')}${bar('رأسيات',b.hdn,b.hd,b.tot,'#a78bfa')}${bar('من برا المنطقة',b.outn,b.out,b.tot,'#38bdf8')}<div class="mut" style="font-size:11px">إجمالي ${b.tot.toFixed(2)} xG من ${b.cnt} ${arN(b.cnt,'تسديدة','تسديدتين','تسديدات')}</div></div>`};
+   const row=n=>{const b=B[n];return `<div class="lesson"><b>${n}</b>${bar('كرات ثابتة',b.spn,b.sp,b.tot,'#f59e0b')}${bar('رأسيات',b.hdn,b.hd,b.tot,'#a78bfa')}${bar('من برا المنطقة',b.outn,b.out,b.tot,'#38bdf8')}<div class="mut" style="font-size:11px">إجمالي ${b.tot.toFixed(2)} xG من ${arPh(b.cnt,'تسديدة','تسديدتين','تسديدات')}</div></div>`};
    const V=[];[hn,an].forEach(n=>{const b=B[n];const s1=pct(b.sp,b.tot),s2=pct(b.out,b.tot),s3=pct(b.hd,b.tot);
     if(b.spn>=2&&s1>=35)V.push(`⚙️ ${n}: ${s1}% من خطورته من كرات ثابتة (${b.spn} تسديدة)`);
     if(b.outn>=3&&s2>=35)V.push(`🚀 ${n}: ${s2}% من برا المنطقة (${b.outn} تسديدة بعيدة)`);
@@ -375,9 +376,25 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   if(gs.length>=2&&sh.length>=8){
    const calc=(a,b)=>{const w=sh.filter(p=>{const t=pm3(p.clock&&p.clock.displayValue);return t>a&&t<=b});const o={};[hn,an].forEach(n=>o[n]={c:0,x:0});w.forEach(p=>{const tn=p.team.displayName;const q=xgCalc([p],tn,tn==hn?an:hn);o[tn].c++;o[tn].x+=q.h+q.a});return o};
    const R=gs.slice(0,4).map(g=>{const o=calc(g.t,g.t+10);const con=g.tm==hn?an:hn;return{g,o,con,cd:o[con].x-o[g.tm].x}});
-   const line=r=>{const g=r.g;const other=g.tm==hn?an:hn;return `<div class="lesson" style="border-inline-start:3px solid ${r.cd>0?'#34d399':'#94a3b8'}"><b>${g.t}'</b> هدف ${g.tm}${g.sc?' — '+g.sc:''}<div style="font-size:13px;line-height:1.7">بعديه 10 دقايق: ${other} ${r.o[other].c} ${arN(r.o[other].c,'تسديدة','تسديدتين','تسديدات')} (${r.o[other].x.toFixed(2)} xG) • ${g.tm} ${r.o[g.tm].c} ${arN(r.o[g.tm].c,'تسديدة','تسديدتين','تسديدات')} (${r.o[g.tm].x.toFixed(2)} xG)</div><div style="font-size:12px;color:${r.cd>0.15?'#34d399':'#94a3b8'}">${(r.o[hn].c+r.o[an].c)===0?'مفيش ولا تسديدة في الـ10 دقايق اللي بعد الهدف':r.cd>0.15?other+' رد بقوة بعد ما دخل عليه':r.cd<-0.15?g.tm+' كمّل ضغطه بعد الهدف':'مفيش أفضلية واضحة لحد بعد الهدف'}</div></div>`};
+   const line=r=>{const g=r.g;const other=g.tm==hn?an:hn;return `<div class="lesson" style="border-inline-start:3px solid ${r.cd>0?'#34d399':'#94a3b8'}"><b>${g.t}'</b> هدف ${g.tm}${g.sc?' — '+g.sc:''}<div style="font-size:13px;line-height:1.7">بعديه 10 دقايق: ${other} ${arPh(r.o[other].c,'تسديدة','تسديدتين','تسديدات')} (${r.o[other].x.toFixed(2)} xG) • ${g.tm} ${arPh(r.o[g.tm].c,'تسديدة','تسديدتين','تسديدات')} (${r.o[g.tm].x.toFixed(2)} xG)</div><div style="font-size:12px;color:${r.cd>0.15?'#34d399':'#94a3b8'}">${(r.o[hn].c+r.o[an].c)===0?'مفيش ولا تسديدة في الـ10 دقايق اللي بعد الهدف':r.cd>0.15?other+' رد بقوة بعد ما دخل عليه':r.cd<-0.15?g.tm+' كمّل ضغطه بعد الهدف':'مفيش أفضلية واضحة لحد بعد الهدف'}</div></div>`};
    const best=R.slice().sort((a,b)=>b.cd-a.cd)[0];
    card('⚡ الرد بعد الهدف',R.map(line).join('')+(best&&best.cd>0.15?`<div style="font-size:13px;margin-top:6px">🏅 أقوى رد في الماتش: <b>${best.con}</b> بعد هدف ${best.g.tm} في ${best.g.t}'</div>`:'')+(gs.length>4?`<div class="mut" style="font-size:11px">بنعرض أول ${R.length} أهداف من ${gs.length}.</div>`:'')+'<div class="mut" style="font-size:11px">التسديدات والدقايق من أحداث ESPN الحقيقية، والـxG تقديري. الأهداف في آخر 5 دقايق أو قرب نهاية الشوط الأول مش بنحسب لها نافذة.</div>')}}catch(e){console.error('resp',e)}
+ // v56 best player in each half (real events + my xG)
+ try{const pm4=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const ev=plays.filter(p=>p.participants&&p.participants.length&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  const P={};const nmOf=x=>x&&x.athlete&&x.athlete.displayName;
+  const get=(n,t,h)=>P[h+'|'+t+'|'+n]=P[h+'|'+t+'|'+n]||{n,t,h,sh:0,on:0,g:0,xg:0,kp:0};
+  ev.forEach(p=>{const t=p.type.type,m=p.clock.displayValue;const h=/\+/.test(String(m))||pm4(m)<45?'١':'٢';const tn=p.team.displayName;const pa=p.participants||[];const a=nmOf(pa[0]);if(!a)return;
+   if(/^(shot-|goal)/.test(t)&&!/own/.test(t)){const o=get(a,tn,h);const q=xgCalc([p],tn,tn==hn?an:hn);o.sh++;o.xg+=q.h+q.a;if(t=='shot-on-target'||/^goal/.test(t))o.on++;if(/^goal/.test(t))o.g++;
+    const mm=(p.text||'').match(/Assisted by ([^.]*?)(?: with|\.|$)/);if(mm){const a2=mm[1].replace(/\s+following .*$/,'').trim();const o2=get(a2,tn,h);o2.kp++}}});
+  const all=Object.values(P).filter(o=>o.sh+o.kp>0);
+  const score=o=>o.g*1.2+o.xg+o.kp*0.35;
+  if(all.length>=6){const best=(n,h)=>{const l=all.filter(o=>o.t==n&&o.h==h).sort((a,b)=>score(b)-score(a));return l[0]||null};
+   const line=(n,h)=>{const o=best(n,h);if(!o)return `<div style="font-size:13px;line-height:1.7"><b>${n}</b> — الشوط ${h=='١'?'الأول':'التاني'}: مفيش بيانات كفاية</div>`;
+    return `<div style="font-size:13px;line-height:1.7"><b>${n}</b> — الشوط ${h=='١'?'الأول':'التاني'}: <b>${o.n}</b> (${arPh(o.sh,'تسديدة','تسديدتين','تسديدات')} • ${o.xg.toFixed(2)} xG${o.g?' • '+o.g+' '+arN(o.g,'هدف','هدفين','أهداف'):''}${o.kp?' • صنع '+o.kp:''})</div>`};
+   const tot={};all.forEach(o=>{const k=o.t+'|'+o.n;tot[k]=tot[k]||{n:o.n,t:o.t,v:0};tot[k].v+=score(o)});
+   const mvp=Object.values(tot).sort((a,b)=>b.v-a.v)[0];
+   card('🏅 أحسن لاعب في كل شوط',line(hn,'١')+line(an,'١')+line(hn,'٢')+line(an,'٢')+`<div style="font-size:13px;margin-top:6px">⭐ أحسن لاعب في الماتش بالأرقام: <b>${mvp.n}</b> (${mvp.t})</div><div class="mut" style="font-size:11px">الترتيب = أهداف + xG تقديري + 0.35 لكل فرصة صنعها. مفيش تمريرات أو تتبع لاعبين في بيانات ESPN المجانية، فالترتيب مبني على التسديدات والصناعة والأهداف بس.</div>`)}}catch(e){console.error('half',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
