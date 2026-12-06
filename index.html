@@ -455,6 +455,21 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    const ss=Z[hn].left.s+Z[hn].right.s+Z[an].left.s+Z[an].right.s,cs=Z[hn].centre.s+Z[an].centre.s;
    const v=sg>cg&&cs>=ss?`🎯 الأهداف بتيجي على الجوانب (${sg} هدف شمال/يمين مقابل ${cg} في النص)، والتصديات أكتر في النص (${cs} تصدي)`:sg>cg?`🎯 الأهداف أكتر على الجوانب (${sg} مقابل ${cg} في النص)`:'➖ التوزيع متقارب بين النص والجوانب';
    card('🥅 فين بيتصدى وفين بتدخل؟',blk(hn)+blk(an)+`<div style="font-size:13px;margin-top:6px">${v}</div><div class="mut" style="font-size:11px">التقسيم لشمال/نص/يمين من وصف ESPN الحقيقي لكل تسديدة على المرمى (فين اتصدت وفين دخلت). مش بنقسم فوق وتحت لأن الوصف مش بيحددها في كل التسديدات. الأرقام هي التسديدات اللي وصفها فيه المكان بس.</div>`)}}catch(e){console.error('mouth',e)}
+ // v62 match strip: goals, shots (sized by my xG) and cards on one timeline
+ try{const pm6=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const sh=plays.filter(p=>p.type&&/^(shot-|goal)/.test(p.type.type)&&!/own/.test(p.type.type)&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  if(sh.length>=10){const W=720,Hh=132,X=m=>24+Math.min(90,m)/90*672,y=n=>n==hn?44:86;
+   const colT=n=>n==hn?'#38bdf8':'#34d399';
+   let el='';
+   for(let m=0;m<=90;m+=15){el+=`<line x1="${X(m)}" y1="24" x2="${X(m)}" y2="108" stroke="#1e293b" stroke-width="1"/><text x="${X(m)}" y="124" fill="#64748b" font-size="10" text-anchor="middle">${m}'</text>`}
+   el+=`<line x1="${X(45)}" y1="20" x2="${X(45)}" y2="108" stroke="#475569" stroke-width="1" stroke-dasharray="3 3"/><text x="${X(45)+4}" y="16" fill="#94a3b8" font-size="9">استراحة</text>`;
+   sh.forEach(p=>{const t=p.type.type,tn=p.team.displayName,m=pm6(p.clock&&p.clock.displayValue),cx=X(m),cy=y(tn),c=colT(tn);
+    const q=xgCalc([p],tn,tn==hn?an:hn);const v=q.h+q.a;const isG=/^goal/.test(t);
+    el+=`<circle cx="${cx}" cy="${cy}" r="${isG?6:Math.min(7,1.6+v*11)}" fill="${isG?'#fff':c}" stroke="${isG?c:'none'}" stroke-width="2" opacity="${isG?1:.55}"><title>${m}' ${tn}${isG?' هدف':''} ${v.toFixed(2)} xG</title></circle>`;
+    if(isG)el+=`<text x="${cx}" y="${cy-9}" fill="#e2e8f0" font-size="9" text-anchor="middle">${p.clock.displayValue}</text>`});
+   plays.filter(p=>p.type&&/^(yellow-card|red-card)/.test(p.type.type)&&p.team&&(p.team.displayName==hn||p.team.displayName==an)).forEach(p=>{const red=/^red-card/.test(p.type.type);const cy=y(p.team.displayName)+13;el+=`<rect x="${X(pm6(p.clock&&p.clock.displayValue))-2.5}" y="${cy}" width="5" height="7" rx="1" fill="${red?'#ef4444':'#facc15'}"/>`});
+   el+=`<text x="24" y="${y(hn)-14}" fill="${colT(hn)}" font-size="11">${hn}</text><text x="24" y="${y(an)-14}" fill="${colT(an)}" font-size="11">${an}</text>`;
+   card('🎞️ شريط الماتش',`<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;direction:ltr">${el}</svg><div class="mut" style="font-size:11px">دايرة كبيرة بيضا = هدف، الدواير الملوّنة = تسديدات وحجمها على قد الـxG التقديري، المربعات الصغيرة = كروت (أصفر/أحمر). كل حاجة من أحداث ESPN الحقيقية، والـxG تقديري.</div>`)}}catch(e){console.error('strip',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
