@@ -607,6 +607,32 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    const A9=blk9(hn),B9=blk9(an);
    if(A9||B9)card('📊 الأداء حسب حالة النتيجة',(A9||'')+(B9||'')+'<div class="mut" style="font-size:11px">الحالة محسوبة من ترتيب أهداف الماتش الحقيقية ودقايقها؛ التسديدات وxG التقديري بتتوزع على الحالة اللي كانت شغالة في دقيقة التسديدة. «xG كل 15 دقيقة» معدّل عشان الدقايق مش متساوية، وبيتحسب بس لو الفريق قعد في الحالة 5 دقايق أو أكتر.</div>');
   }}catch(e){console.error('state',e)}
+ // v70 five numbers that explain the match: computed extremes from real shots and goals
+ try{const X10=xgCalc(plays,hn,an);
+  const isS10=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const fs10=plays.filter(isS10);
+  if(X10.sh.length===fs10.length&&fs10.length>=6){
+   const pm10=s=>{const q=String(s||'').match(/(\d+)/);return q?+q[1]:0};
+   const S10=fs10.map((p,i)=>({m:pm10(p.clock&&p.clock.displayValue),v:X10.sh[i].v,tm:X10.sh[i].tm,g:X10.sh[i].isg,
+    n:(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||'؟',
+    ty:(p.type&&p.type.type)||''})).sort((a,b)=>a.m-b.m);
+   const L10=[];
+   const gf=goals.map(g=>({m:pm10(g.clock&&g.clock.displayValue),tm:g.team&&g.team.displayName,sc:(g.participants&&g.participants[0]&&g.participants[0].athlete&&g.participants[0].athlete.displayName)||''})).filter(g=>g.tm==hn||g.tm==an);
+   if(gf.length){const f=gf.slice().sort((a,b)=>a.m-b.m)[0];
+    L10.push({ic:'⚡',t:`أول هدف في الدقيقة ${f.m}'`,d:`${f.sc||'؟'} (${f.tm}) — ${f.m<=15?'هدف بدري بيفتح الماتش بدري ويغيّر خطة الخصم.':'أول هدف في الماتش، وهو اللي كسر التعادل وفتح اللعب.'}`})}
+   const mx10=S10.slice().sort((a,b)=>b.v-a.v)[0];
+   if(mx10)L10.push({ic:'🎯',t:`أكبر فرصة: ${mx10.v.toFixed(2)} xG`,d:`${mx10.n} (${mx10.tm}) في الدقيقة ${mx10.m}' — ${mx10.g?'دخلت':/on-target/.test(mx10.ty)?'اتصدت':'ضاعت'}.`});
+   const byP={};S10.forEach(o=>{const k=o.n+'|'+o.tm;byP[k]=byP[k]||{n:o.n,tm:o.tm,c:0,xg:0,g:0};byP[k].c++;byP[k].xg+=o.v;if(o.g)byP[k].g++});
+   const mp=Object.values(byP).sort((a,b)=>b.c-a.c||b.xg-a.xg)[0];
+   if(mp&&mp.c>=2)L10.push({ic:'🔫',t:`أكتر لاعب سدّد: ${mp.n}`,d:`${mp.c} تسديدة (xG ${mp.xg.toFixed(2)}${mp.g?'، '+arPh(mp.g,'هدف','هدفين','أهداف'):''}) لـ${mp.tm}.`});
+   let run={c:0,tm:''},bestRun={c:0,tm:'',a:0,b:0};
+   S10.forEach(o=>{if(o.tm==run.tm){run.c++}else{run={c:1,tm:o.tm,a:o.m};run.a=o.m}run.b=o.m;if(run.c>bestRun.c)bestRun={...run}});
+   if(bestRun.c>=3)L10.push({ic:'🔥',t:`أطول سلسلة تسديدات: ${bestRun.c} لـ${bestRun.tm}`,d:`${bestRun.c} تسديدة ورا بعض من الدقيقة ${bestRun.a}' لـ ${bestRun.b}'، من غير تسديدة واحدة للخصم في النص.`});
+   const gaps=[];let prev=0;S10.forEach(o=>{gaps.push(o.m-prev);prev=o.m});gaps.push(90-prev);
+   const gi=gaps.indexOf(Math.max(...gaps));const gapEnd=gi<S10.length?S10[gi].m:90;const gapStart=gi===0?0:S10[gi-1].m;
+   if(Math.max(...gaps)>=15)L10.push({ic:'😴',t:`أطول فترة من غير تسديد: ${Math.max(...gaps)} دقيقة`,d:`من الدقيقة ${gapStart}' لـ ${gapEnd}' — مفيش تسديدة من أي فريق في الفترة دي.`});
+   if(L10.length>=3)card('🔎 أرقام تشرح الماتش',L10.slice(0,5).map(o=>`<div class="lesson"><b>${o.ic} ${o.t}</b><div class="mut" style="font-size:12px;line-height:1.7">${o.d}</div></div>`).join('')+'<div class="mut" style="font-size:11px">كل رقم محسوب من تسديدات وأهداف ESPN الحقيقية ودقايقها؛ القيمة xG تقديرية بنموذجي (مسافة وزاوية).</div>');
+  }}catch(e){console.error('nums',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
