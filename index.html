@@ -579,6 +579,34 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     if(B8.wide>=55)V8.push(`${an}: ${Math.round(B8.wide)}% من الأطراف`);
     card('🧭 بروفايل الفرص: عمق ولا أطراف',blk8(hn)+blk8(an)+(V8.length?`<ul style="margin:6px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.7">${V8.map(x=>`<li>${x}</li>`).join('')}</ul>`:'')+'<div class="mut" style="font-size:11px">التقسيم من إحداثيات تسديدات ESPN الحقيقية: «داخل المنطقة» يعني على بعد 16 متر أو أقل من المرمى، و«عمق» يعني في ثلث الملعب الأوسط. الأرقام xG تقديري بنموذجي (مسافة وزاوية)، والنسب محسوبة على الـxG مش على عدد التسديدات.</div>');
   }}catch(e){console.error('profile',e)}
+ // v69 performance by scoreline state: shots and xG while level, leading and trailing (real goals + shots)
+ try{const X9=xgCalc(plays,hn,an);
+  const isS9=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const fs9=plays.filter(isS9);
+  if(X9.sh.length===fs9.length&&fs9.length>=8){
+   const pm9=s=>{const q=String(s||'').match(/(\d+)/);return q?+q[1]:0};
+   const gl9=goals.map(g=>({m:pm9(g.clock&&g.clock.displayValue),sd:side(g.team&&g.team.id)})).filter(g=>g.sd).sort((a,b)=>a.m-b.m);
+   const segs=[];let a9=0,s9=0;
+   gl9.forEach(g=>{segs.push({a:a9,b:g.m,s:s9});s9+=g.sd=='h'?1:-1;a9=g.m});
+   segs.push({a:a9,b:96,s:s9});
+   const stAt=(t,m)=>{let sv=0;for(const sg of segs){if(m>=sg.a&&m<sg.b){sv=sg.s;break}}const rel=t=='h'?sv:-sv;return rel>0?'lead':rel<0?'trail':'level'};
+   const mins=t=>{const o={lead:0,level:0,trail:0};segs.forEach(sg=>{const d=Math.max(0,sg.b-sg.a);const rel=t=='h'?sg.s:-sg.s;if(rel>0)o.lead+=d;else if(rel<0)o.trail+=d;else o.level+=d});return o};
+   const SH9=fs9.map((p,i)=>({m:pm9(p.clock&&p.clock.displayValue),v:X9.sh[i].v,tm:X9.sh[i].tm,g:X9.sh[i].isg}));
+   const agg=t=>{const o={lead:{n:0,xg:0,g:0},level:{n:0,xg:0,g:0},trail:{n:0,xg:0,g:0}};
+    SH9.filter(s=>s.tm==t).forEach(s=>{const k=stAt(t==hn?'h':'a',s.m);o[k].n++;o[k].xg+=s.v;if(s.g)o[k].g++});return o};
+   const MN={lead:'متقدم',level:'متعادل',trail:'متأخر'};
+   const blk9=t=>{const ag=agg(t),mi=mins(t==hn?'h':'a');const tot=ag.lead.xg+ag.level.xg+ag.trail.xg||0.0001;
+    const order=['lead','level','trail'].filter(k=>mi[k]>0||ag[k].n>0);
+    if(!order.length)return '';
+    const rate=k=>mi[k]>=5?ag[k].xg/mi[k]*15:null;
+    const rows=order.map(k=>{const r=rate(k);
+     return `<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-top:1px solid #1e293b"><span style="min-width:52px"><b>${MN[k]}</b></span><span class="mut">${mi[k]} دقيقة</span><span>${ag[k].n} تسديدة</span><span>xG ${ag[k].xg.toFixed(2)}</span><span>${r!=null?r.toFixed(2)+' /15د':'—'}</span><span>${ag[k].g?'⚽ '+ag[k].g:'—'}</span></div>`}).join('');
+    const bestk=order.slice().sort((x,y)=>((rate(y)??-1)-(rate(x)??-1)))[0];const bR=bestk?rate(bestk):null;
+    const topK=order.slice().sort((x,y)=>ag[y].xg-ag[x].xg)[0];const topPct=topK?Math.round(ag[topK].xg/tot*100):0;
+    return `<div class="lesson"><b>${t}</b><span class="mut" style="font-size:12px">${topPct>0?' '+topPct+'% من خطورته وهو '+MN[topK]:''}</span>${rows}${bR!=null?`<div style="font-size:12px;color:#7dd3fc">أخطر فترة: وهو ${MN[bestk]} — ${bR.toFixed(2)} xG كل 15 دقيقة.</div>`:''}</div>`};
+   const A9=blk9(hn),B9=blk9(an);
+   if(A9||B9)card('📊 الأداء حسب حالة النتيجة',(A9||'')+(B9||'')+'<div class="mut" style="font-size:11px">الحالة محسوبة من ترتيب أهداف الماتش الحقيقية ودقايقها؛ التسديدات وxG التقديري بتتوزع على الحالة اللي كانت شغالة في دقيقة التسديدة. «xG كل 15 دقيقة» معدّل عشان الدقايق مش متساوية، وبيتحسب بس لو الفريق قعد في الحالة 5 دقايق أو أكتر.</div>');
+  }}catch(e){console.error('state',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
