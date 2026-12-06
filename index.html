@@ -633,6 +633,27 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    if(Math.max(...gaps)>=15)L10.push({ic:'😴',t:`أطول فترة من غير تسديد: ${Math.max(...gaps)} دقيقة`,d:`من الدقيقة ${gapStart}' لـ ${gapEnd}' — مفيش تسديدة من أي فريق في الفترة دي.`});
    if(L10.length>=3)card('🔎 أرقام تشرح الماتش',L10.slice(0,5).map(o=>`<div class="lesson"><b>${o.ic} ${o.t}</b><div class="mut" style="font-size:12px;line-height:1.7">${o.d}</div></div>`).join('')+'<div class="mut" style="font-size:11px">كل رقم محسوب من تسديدات وأهداف ESPN الحقيقية ودقايقها؛ القيمة xG تقديرية بنموذجي (مسافة وزاوية).</div>');
   }}catch(e){console.error('nums',e)}
+ // v72 substitute impact at the player level: what each sub did himself after coming on (real events)
+ try{const X12=xgCalc(plays,hn,an);
+  const isS12=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const fs12=plays.filter(isS12);
+  const subs=plays.filter(p=>p.type&&p.type.type=='substitution'&&p.participants&&p.participants.length>=2&&p.team&&(p.team.displayName==hn||p.team.displayName==an))
+   .map(p=>({m:mn(p.clock),tm:p.team.displayName,on:(p.participants[0].athlete&&p.participants[0].athlete.displayName)||'',off:(p.participants[1].athlete&&p.participants[1].athlete.displayName)||''}));
+  if(X12.sh.length===fs12.length&&subs.length>=2){
+   const SH12=fs12.map((p,i)=>({m:mn(p.clock),v:X12.sh[i].v,g:X12.sh[i].isg,n:(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||''}));
+   const AS12=goals.map(g=>({m:mn(g.clock),n:(g.participants&&g.participants[1]&&g.participants[1].athlete&&g.participants[1].athlete.displayName)||''})).filter(o=>o.n);
+   const rows=subs.map(s=>{const sh=SH12.filter(o=>o.n==s.on&&o.m>s.m);
+    const xg=sh.reduce((a,o)=>a+o.v,0),gg=sh.filter(o=>o.g).length,aa=AS12.filter(o=>o.n==s.on&&o.m>=s.m).length;
+    return {...s,ns:sh.length,xg,gg,aa,score:gg*3+xg+aa*1.5}});
+   const shown=rows.filter(r=>r.ns>0||r.aa>0||r.gg>0).sort((a,b)=>b.score-a.score||a.m-b.m).slice(0,5);
+   const best=rows.slice().sort((a,b)=>b.score-a.score)[0];
+   if(shown.length&&(best.score>0.2||rows.some(r=>r.gg))){
+    const line=r=>`<div style="display:flex;justify-content:space-between;gap:6px;font-size:12px;padding:4px 0;border-top:1px solid #1e293b"><span><bdi>${r.m}'</bdi> <b>${r.on}</b></span><span class="mut" style="font-size:11px">${r.tm}</span><span>${r.ns} تسديدة</span><span>xG ${r.xg.toFixed(2)}</span><span>${r.gg?'⚽ '+r.gg:'—'}</span><span>${r.aa?'🅰️ '+r.aa:'—'}</span></div>`;
+    card('🔁 البدلاء: مين عمل فرق بنفسه',shown.map(line).join('')+
+     (best&&best.score>0.2?`<div style="font-size:13px;color:#7dd3fc;margin-top:6px">أحسن بديل: ${best.on} (${best.tm}) دخل ${best.m}' — ${best.ns} تسديدة، xG ${best.xg.toFixed(2)}${best.gg?'، '+best.gg+' هدف':''}${best.aa?'، صناعة '+best.aa:''}.</div>`:'')+
+     `<div class="mut" style="font-size:11px">كل الأرقام للاعب نفسه بعد ما دخل بس (تسديدات، xG تقديري، أهداف، صناعة) من أحداث ESPN الحقيقية. مش بيتقاس أثر التبديل على الفريق كله — ده في كارت «أثر التبديلات» فوق.</div>`);
+   }
+  }}catch(e){console.error('subimpact',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
