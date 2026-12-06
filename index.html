@@ -549,6 +549,36 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
      (best7&&best7.d>=0.3?`<div style="font-size:13px;color:#7dd3fc">أوضح ربع ساعة: ${best7.lb} — ${best7.lead} كان أخطر بفارق ${best7.d.toFixed(2)} xG.</div>`:'')+
      `<div class="mut" style="font-size:11px">كل رقم هنا من تسديدات ESPN الحقيقية وأوقاتها؛ العمود الشمال لـ${hn} واليمين لـ${an}. الـxG تقدير بنموذجي (مسافة وزاوية التسديدة)، والتقسيم 15 دقيقة.</div>`)}
   }}catch(e){console.error('blocks',e)}
+ // v68 chance profile: central vs wide, inside vs outside the box, from real shot coordinates + estimated xG
+ try{const X8=xgCalc(plays,hn,an);
+  const isS8=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const fs8=plays.filter(isS8);
+  if(X8.sh.length===fs8.length&&fs8.length>=8){
+   const S8=fs8.map((p,i)=>({x:p.fieldPositionX,y:p.fieldPositionY,v:X8.sh[i].v,tm:X8.sh[i].tm,g:X8.sh[i].isg,
+    n:(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||'؟'}));
+   const Q=(o,k)=>{const ins=o.x!=null&&o.x>=84;const cen=o.y!=null&&Math.abs(o.y-50)<=13;
+    return k==='ci'?ins&&cen:k==='cw'?ins&&!cen:k==='oi'?!ins&&cen:!ins&&!cen};
+   const QN={ci:'داخل المنطقة • عمق',cw:'داخل المنطقة • طرف',oi:'برّا المنطقة • عمق',ow:'برّا المنطقة • طرف'};
+   const blk8=t=>{const mine=S8.filter(o=>o.tm==t);if(!mine.length)return '';
+    const tot=mine.reduce((s,o)=>s+o.v,0)||0.0001;
+    const cells=['ci','cw','oi','ow'].map(k=>{const a=mine.filter(o=>Q(o,k));const xg=a.reduce((s,o)=>s+o.v,0);
+     const top=a.slice().sort((p,q)=>q.v-p.v)[0];
+     return {k,xg,n:a.length,g:a.filter(o=>o.g).length,pct:xg/tot*100,top}});
+    const best=cells.slice().sort((a,b)=>b.xg-a.xg)[0];
+    return `<div class="lesson"><b>${t}</b><span class="mut" style="font-size:12px"> ${mine.length} تسديدة • xG ${tot.toFixed(2)}</span>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0">${cells.map(c=>`<div style="background:#0b1220;border:1px solid #1e293b;border-radius:8px;padding:6px"><div style="font-size:11px;color:#94a3b8">${QN[c.k]}</div><div style="font-size:13px;font-weight:700">${c.xg.toFixed(2)} xG <span class="mut" style="font-size:11px">${Math.round(c.pct)}%</span></div><div class="mut" style="font-size:11px">${c.n} تسديدة${c.g?' • '+c.g+' هدف':''}</div><div style="background:#1e293b;border-radius:3px;height:4px;margin-top:3px"><div style="width:${Math.min(100,c.pct)}%;background:#38bdf8;height:4px;border-radius:3px"></div></div>${c.top?`<div class="mut" style="font-size:11px;margin-top:2px">أخطرها: ${c.top.n} (${c.top.v.toFixed(2)})</div>`:''}</div>`).join('')}</div>
+     ${best?`<div style="font-size:12px;color:#7dd3fc">أكبر مصدر خطورة: ${QN[best.k]} — ${Math.round(best.pct)}% من الـxG.</div>`:''}</div>`};
+    const mk8=t=>{const mine=S8.filter(o=>o.tm==t);const tot=mine.reduce((s,o)=>s+o.v,0)||0.0001;
+     const out=mine.filter(o=>!(o.x!=null&&o.x>=84)).reduce((s,o)=>s+o.v,0);
+     const wide=mine.filter(o=>!(o.y!=null&&Math.abs(o.y-50)<=13)).reduce((s,o)=>s+o.v,0);
+     return {out:out/tot*100,wide:wide/tot*100}};
+    const A8=mk8(hn),B8=mk8(an);const V8=[];
+    if(A8.out>=55)V8.push(`${hn}: ${Math.round(A8.out)}% من خطورته من برّا المنطقة`);
+    if(B8.out>=55)V8.push(`${an}: ${Math.round(B8.out)}% من خطورته من برّا المنطقة`);
+    if(A8.wide>=55)V8.push(`${hn}: ${Math.round(A8.wide)}% من الأطراف`);
+    if(B8.wide>=55)V8.push(`${an}: ${Math.round(B8.wide)}% من الأطراف`);
+    card('🧭 بروفايل الفرص: عمق ولا أطراف',blk8(hn)+blk8(an)+(V8.length?`<ul style="margin:6px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.7">${V8.map(x=>`<li>${x}</li>`).join('')}</ul>`:'')+'<div class="mut" style="font-size:11px">التقسيم من إحداثيات تسديدات ESPN الحقيقية: «داخل المنطقة» يعني على بعد 16 متر أو أقل من المرمى، و«عمق» يعني في ثلث الملعب الأوسط. الأرقام xG تقديري بنموذجي (مسافة وزاوية)، والنسب محسوبة على الـxG مش على عدد التسديدات.</div>');
+  }}catch(e){console.error('profile',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
