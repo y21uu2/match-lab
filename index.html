@@ -128,6 +128,7 @@ function xgCalc(plays,hn,an){
  return out}
 function pois(l,k){let r=Math.exp(-l);for(let i=1;i<=k;i++)r*=l/i;return r}
 function deserved(h,a){let H=0,D=0,A=0;for(let i=0;i<=9;i++)for(let j=0;j<=9;j++){const p=pois(h,i)*pois(a,j);if(i>j)H+=p;else if(i==j)D+=p;else A+=p}const s=H+D+A;return{H:H/s,D:D/s,A:A/s}}
+function arN(n,s1,s2,sp){n=Math.abs(n);return n==1?s1:n==2?s2:(n>=3&&n<=10?sp:s1)}
 
 
 function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.push(`<div class="card"><h3>${t}</h3>${b}</div>`)};
@@ -342,9 +343,16 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   const miss=M.filter(o=>!o.isG);
   if(sh.length>=8&&miss.filter(o=>o.v>=0.15).length>=1){
    const row=n=>{const t=miss.filter(o=>o.tn==n).sort((a,b)=>b.v-a.v);const wasted=t.reduce((x,y)=>x+y.v,0);const bg=t.filter(o=>o.v>=0.25).length;
-    return `<div class="lesson"><b>${n}</b><div style="font-size:13px;line-height:1.7">${t.length?t.slice(0,3).map(o=>`${o.m} — ${o.nm}: ${o.v.toFixed(2)} xG (${o.out})`).join('<br>'):'مفيش تسديدات ضائعة مسجلة'}</div>${t.length?`<div class="mut" style="font-size:12px">ضيّع ${wasted.toFixed(2)} xG في ${t.length} تسديدة من غير هدف${bg?' • منها '+bg+' فرصة كبيرة':''}</div>`:''}</div>`};
+    return `<div class="lesson"><b>${n}</b><div style="font-size:13px;line-height:1.7">${t.length?t.slice(0,3).map(o=>`${o.m} — ${o.nm}: ${o.v.toFixed(2)} xG (${o.out})`).join('<br>'):'مفيش تسديدات ضائعة مسجلة'}</div>${t.length?`<div class="mut" style="font-size:12px">ضيّع ${wasted.toFixed(2)} xG في ${t.length} ${arN(t.length,'تسديدة','تسديدتين','تسديدات')} من غير هدف${bg?' • منها '+bg+' '+(bg==1?'فرصة كبيرة':'فرص كبيرة'):''}</div>`:''}</div>`};
    const best=miss.slice().sort((a,b)=>b.v-a.v)[0];const big=miss.filter(o=>o.v>=0.25);
    card('😱 الفرص اللي ضاعت',row(hn)+row(an)+`<div style="font-size:13px;margin-top:6px">🔎 أخطر فرصة ضاعت: <b>${best.nm}</b> (${best.tn}) في ${best.m} — ${best.v.toFixed(2)} xG ونهايتها ${best.out}</div>`+(big.length?`<div class="mut" style="font-size:12px;margin-top:4px">لو الفرص الكبيرة (0.25 xG أو أكتر) دخلت، النتيجة كانت هتبقى ${(+H.score)+big.filter(o=>o.tn==hn).length}-${(+A.score)+big.filter(o=>o.tn==an).length} — سيناريو افتراضي مش النتيجة الحقيقية.</div>`:'')+'<div class="mut" style="font-size:11px">xG تقديري من المسافة والزاوية (مش زاوية التصويب جوه المرمى). الأسماء والدقايق ونوع النهاية من أحداث ESPN الحقيقية.</div>')}}catch(e){console.error('bigch',e)}
+ // v53 individual finishing: goals vs my estimated xG per player
+ try{const xr=xgCalc(plays,hn,an);const pls=Object.values(xr.pl).filter(o=>o.s>=2&&o.xg>0);
+  if(pls.length>=3){const dd=o=>o.g-o.xg;const over=pls.filter(o=>dd(o)>0.15).sort((a,b)=>dd(b)-dd(a)).slice(0,3);
+   const under=pls.filter(o=>dd(o)<-0.15).sort((a,b)=>dd(a)-dd(b)).slice(0,3);
+   const line=(o,c)=>`<div style="font-size:13px;line-height:1.6">${o.n} <span class="mut">(${o.tm})</span>: ${o.g} ${arN(o.g,'هدف','هدفين','أهداف')} من ${o.xg.toFixed(2)} xG في ${o.s} ${arN(o.s,'تسديدة','تسديدتين','تسديدات')} <b style="color:${c}">${dd(o)>0?'+':''}${dd(o).toFixed(2)}</b></div>`;
+   const ok=pls.length-over.length-under.length;
+   if(over.length||under.length)card('🎯 مين أنهى أحسن من المتوقع؟',(over.length?`<div class="lesson" style="border-inline-start:3px solid #34d399"><b style="color:#34d399">فوق المتوقع</b>${over.map(o=>line(o,'#34d399')).join('')}</div>`:'')+(under.length?`<div class="lesson" style="border-inline-start:3px solid #f87171"><b style="color:#f87171">تحت المتوقع</b>${under.map(o=>line(o,'#f87171')).join('')}</div>`:'')+`<div class="mut" style="font-size:12px;margin-top:4px">${ok} لاعب تانيين في حدود المتوقع (±0.15). الفارق = الأهداف ناقص الـxG التقديري لكل لاعب من تسديداته.</div><div class="mut" style="font-size:11px">الفارق مش حكم على مهارة اللاعب: تسديدة واحدة صعبة دخلت بترفع الرقم. الـxG تقديري من المسافة والزاوية.</div>`)}}catch(e){console.error('fin',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
