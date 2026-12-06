@@ -505,6 +505,26 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     const su=subs.filter(p=>ros.some(x=>x.athlete.displayName==nmOf(p.participants[0])));
     return `<div class="lesson"><b>${t}</b>${r.formation?`<span class="mut" style="font-size:12px"> خطة ${r.formation}</span>`:''}<div style="font-size:12px;line-height:1.9">${list||'مفيش تشكيلة متاحة'}</div>${su.length?`<div style="font-size:12px;margin-top:4px">🔄 ${su.map(p=>`${p.clock.displayValue} ${shN(nmOf(p.participants[0]))} دخل بدل ${shN(nmOf(p.participants[1]))}`).join(' • ')}</div>`:''}</div>`};
    card('📋 التشكيلة والخطة',R.map(blk).join('')+'<div class="mut" style="font-size:11px">الأسماء والأرقام والخطة والتبديلات من بيانات ESPN الحقيقية. ESPN مش بيوفر مراكز اللاعبين في ماتش معيّن، فالتشكيلة الأساسية بتظهر كقائمة من غير تقسيم لخطوط.</div>')}}catch(e){console.error('lineup',e)}
+ // v66 substitution impact: what changed in the 15 minutes after each change (real sub events + real shot data)
+ try{const SBS=plays.filter(p=>p.type&&p.type.type=='substitution'&&p.participants&&p.participants.length>=2).map(p=>({m:mn(p.clock),tm:p.team?.displayName||'',on:p.participants[0].athlete?.displayName||'',off:p.participants[1].athlete?.displayName||''})).filter(x=>x.tm==hn||x.tm==an).sort((a,b)=>a.m-b.m);
+  if(SBS.length>=2){
+   const X6=xgCalc(plays,hn,an),pm=s=>{const q=String(s||'').match(/(\d+)/);return q?+q[1]:0};
+   const SH=X6.sh.map(o=>({t:pm(o.min),v:o.v,tm:o.tm}));
+   const gt=g=>g.team?.displayName||'';
+   const wins=x=>{const a=x.m,b=Math.min(x.m+15,96);const f=SH.filter(o=>o.tm==x.tm&&o.t>a&&o.t<=b),ag=SH.filter(o=>o.tm!=x.tm&&o.t>a&&o.t<=b);
+    const gf=goals.filter(g=>gt(g)==x.tm&&mn(g.clock)>a&&mn(g.clock)<=b).length,ga=goals.filter(g=>gt(g)!=x.tm&&mn(g.clock)>a&&mn(g.clock)<=b).length;
+    const sc=goals.filter(g=>mn(g.clock)>a&&mn(g.clock)<=b&&(g.participants||[]).some(pp=>pp.athlete?.displayName==x.on)).length;
+    return{a,b,xf:f.reduce((s,o)=>s+o.v,0),xa:ag.reduce((s,o)=>s+o.v,0),sf:f.length,gf,ga,sc}};
+   const grp={};SBS.forEach(x=>{const kk=x.tm+'|'+x.m;grp[kk]=grp[kk]||{m:x.m,tm:x.tm,ins:[],outs:[]};grp[kk].ins.push(x.on);grp[kk].outs.push(x.off)});
+   const rows=Object.values(grp).map(x=>{x.on=x.ins.join('، ');const w=wins(x),d=w.xf-w.xa;
+    const v=w.gf>w.ga?['🟢','غيّر الماتش لصالحه']:w.gf<w.ga?['🔴','دخل هدف في مرماه بعد التبديل']:d>=0.35?['🟢','ضغط أعلى بعد التبديل']:d<=-0.35?['🟠','الفريق تراجع بعد التبديل']:['⚪','مفيش فرق واضح'];
+    return{...x,w,d,ic:v[0],vd:v[1]}});
+   const blk6=t=>{const rr=rows.filter(r=>r.tm==t);if(!rr.length)return '';
+    const xf=rr.reduce((s,r)=>s+r.w.xf,0),xa=rr.reduce((s,r)=>s+r.w.xa,0);
+    return `<div class="lesson"><b>${t}</b><span class="mut" style="font-size:12px"> ${rr.length} ${arN(rr.length,'تبديل','تبديلين','تبديلات')} • في الربع ساعة بعدهم: xG ${xf.toFixed(2)} ليه و${xa.toFixed(2)} عليه</span>${rr.map(r=>`<div style="font-size:12px;margin:5px 0;line-height:1.7">${r.ic} <bdi>${r.m}'</bdi> <b>${r.on}</b> ← ${r.outs.join('، ')} — ${r.vd}<div class="mut">من ${r.w.a}' لـ ${r.w.b}': ${r.w.sf} تسديدة (xG ${r.w.xf.toFixed(2)}) • ${r.w.gf} هدف ليه و${r.w.ga} عليه${r.w.sc?' • '+r.on+' سجّل في الفترة دي':''}</div></div>`).join('')}</div>`};
+   const best=rows.slice().sort((a,b)=>(b.d+b.w.gf*1.5)-(a.d+a.w.gf*1.5))[0];
+   card('🔁 أثر التبديلات',blk6(hn)+blk6(an)+(best&&best.d>0.2?`<div style="font-size:13px;color:#7dd3fc">أكتر تبديل غيّر الإيقاع: ${best.on} (${best.tm}) في الدقيقة ${best.m} — فريقه ضغط أكتر بـ ${best.d.toFixed(2)} xG في الربع ساعة اللي بعده.</div>`:'')+'<div class="mut" style="font-size:11px">التبديلات وأوقاتها حقيقية من ESPN. الأرقام بتقيس الربع ساعة اللي بعد كل تبديل (تسديدات + xG تقديري بنموذجي)، فهي ارتباط في التوقيت مش إثبات إن التبديل هو السبب.</div>');
+  }}catch(e){console.error('subs',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
