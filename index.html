@@ -764,6 +764,33 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     (act?`<div style="font-size:13px;margin-top:6px">النتيجة اللي حصلت فعلاً (${H.score}-${A.score}) كان احتمالها ${pc(act.p)}% من نفس النموذج.</div>`:'')+
     '<div class="mut" style="font-size:11px">النموذج بسيط: توزيع بواسون على الـxG التقديري لكل فريق (مسافة وزاوية التسديدات)، مش توقع ولا نصيحة مراهنات. الأرقام بتفترض إن مستوى الفرص هو نفسه في كل مرة.</div>');
   }}catch(e){console.error('likely',e)}
+ // v81 form: the two teams' real last-5 results from ESPN lastFiveGames, and how that lined up with this result
+ try{const LF=(s.lastFiveGames||[]).filter(t=>t&&t.team&&(t.events||[]).length);
+  const pick=nm=>(LF.find(t=>t.team.displayName==nm)||null);
+  const A81=pick(hn),B81=pick(an);
+  if((A81&&A81.events.length>=3)||(B81&&B81.events.length>=3)){
+   const f81=(t)=>{const evs=(t.events||[]).slice(0,5);let gf=0,ga=0,pts=0;
+    const rows=evs.map(e=>{const th=String(e.homeTeamId)===String(t.team.id);
+     const f=+(th?e.homeTeamScore:e.awayTeamScore)||0,ag=+(th?e.awayTeamScore:e.homeTeamScore)||0;
+     gf+=f;ga+=ag;pts+=e.gameResult=='W'?3:e.gameResult=='D'?1:0;
+     const cp=(e.competitionName||'').replace(/^\d{4}-\d{2}\s/,'');
+     const dt=(e.gameDate||'').slice(5,10).replace('-','/');
+     const col=e.gameResult=='W'?'#34d399':e.gameResult=='D'?'#fbbf24':'#f87171';
+     return `<div style="display:flex;justify-content:space-between;gap:6px;font-size:12px;padding:3px 0;border-top:1px solid #1e293b"><span><b style="color:${col}">${e.gameResult||'-'}</b> <bdi>${f}-${ag}</bdi> <span class="mut">${e.atVs=='@'?'بره':'على أرضه'} ${e.opponent?.abbreviation||e.opponent?.displayName||''}</span></span><span class="mut" style="font-size:11px;text-align:end">${cp} • ${dt}</span></div>`}).join('');
+    return {h:`<div class="lesson"><b>${t.team.displayName}</b> <span class="pill">${pts} من ${evs.length*3} نقطة</span><div style="font-size:12px;margin:4px 0 5px">سجل ${gf} واستقبل ${ga} في آخر ${evs.length} — معدل ${(gf/evs.length).toFixed(1)} هدف للماتش</div>${rows}</div>`,pts,gf,ga,n:evs.length};
+   };
+   const X=A81?f81(A81):null,Y=B81?f81(B81):null;
+   const w81=+H.score>+A.score?hn:+A.score>+H.score?an:'';
+   let v81='';
+   if(X&&Y){const lead=X.pts>Y.pts?hn:Y.pts>X.pts?an:'';const hi=Math.max(X.pts,Y.pts),lo=Math.min(X.pts,Y.pts);
+    if(!lead)v81=`⚖️ الفريقين دخلوا الماتش بنفس رصيد الفورمة (${X.pts} نقطة لكل واحد من آخر ${X.n} و${Y.n} ماتش).`;
+    else if(!w81)v81=`↔️ ${lead} كان جاي بفورمة أحسن (${hi} مقابل ${lo} نقطة) والماتش انتهى بتعادل.`;
+    else if(lead===w81)v81=`✅ ${lead} كان جاي بفورمة أحسن (${hi} مقابل ${lo} نقطة) وكسب فعلاً.`;
+    else v81=`⚠️ ${lead} كان جاي بفورمة أحسن (${hi} مقابل ${lo} نقطة) لكن ${w81} هو اللي كسب — الفورمة مكانتش مقياس للماتش ده.`;
+   }
+   card('📉 الفورمة: آخر 5 ماتشات قبل الماتش ده',(X?X.h:'')+(Y?Y.h:'')+(v81?`<div style="font-size:13px;margin-top:6px">${v81}</div>`:'')+
+    '<div class="mut" style="font-size:11px">آخر 5 نتايج لكل فريق من ESPN (حقيقية، مش تقدير): النقاط بتحسب 3 للفوز و1 للتعادل، والماتشات ممكن تشمل الكأس أو الودّي زي ما هي في القايمة. الفورمة سياق قبل الماتش، مش سبب النتيجة.</div>');
+  }}catch(e){console.error('form',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
