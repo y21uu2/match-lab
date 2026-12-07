@@ -962,6 +962,30 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     `<div style="font-size:13px;margin-top:14px;clear:both">التشكيلة ${nh} من <bdi>${hn}</bdi> و${na} من <bdi>${an}</bdi>. أعلى تقييم: <b>${best.n}</b> (${best.t}) بـ${best.sc.toFixed(1)}.</div>`+
     '<div class="mut" style="font-size:11px">التقييم حساب من أرقام ESPN الحقيقية (أهداف، صناعة، تسديد على المرمى، تصديات، أخطاء، كروت، أهداف عكسية) مش تقييم رسمي من أي جهة. الاختيار 1 حارس + 4 دفاع + 3 وسط + 3 هجوم، والأساسي بيكسب الأولوية على البديل، ولو مركز ناقص في بيانات ESPN بنكمّل بأعلى تقييم فاضل.</div>');
   }}catch(e){console.error('xi89',e)}
+ // v91 shot distance bands: where each team's threat actually comes from
+ try{const ty91=p=>((p.type&&p.type.type)||'');
+  const bands91=[[0,6,'0-6 م'],[6,12,'6-12 م'],[12,18,'12-18 م'],[18,25,'18-25 م'],[25,99,'25+ م']];
+  const B91=bands91.map(b=>({lab:b[2],h:{s:0,x:0,g:0},a:{s:0,x:0,g:0}}));
+  let tot91=0;
+  plays.forEach(p=>{const t=ty91(p);if(!/^(shot-|goal)/.test(t)||/own/.test(t))return;
+   const tm=p.team&&p.team.displayName;if(tm!==hn&&tm!==an)return;
+   const x=p.fieldPositionX,y=p.fieldPositionY;if(x==null||y==null)return;
+   const dx=Math.max(0.5,(100-x)*1.05),dy=(y-50)*0.68,d=Math.hypot(dx,dy);
+   const bi=bands91.findIndex(b=>d>=b[0]&&d<b[1]);if(bi<0)return;
+   const q=xgCalc([p],tm,tm===hn?an:hn),v=q.h+q.a,side=tm===hn?'h':'a';
+   B91[bi][side].s++;B91[bi][side].x+=v;if(/^goal/.test(t))B91[bi][side].g++;tot91+=v});
+  if(tot91>=1){
+   const cell91=o=>o.s?o.s+' ('+o.x.toFixed(2)+' xG'+(o.g?' • '+o.g+' هدف':'')+')':'—';
+   const row91=b=>`<tr><td>${b.lab}</td><td>${cell91(b.h)}</td><td>${cell91(b.a)}</td></tr>`;
+   const inH=B91.slice(0,3).reduce((s2,b)=>s2+b.h.x,0),outH=B91.slice(3).reduce((s2,b)=>s2+b.h.x,0);
+   const inA=B91.slice(0,3).reduce((s2,b)=>s2+b.a.x,0),outA=B91.slice(3).reduce((s2,b)=>s2+b.a.x,0);
+   const shareH=(inH+outH)>0?inH/(inH+outH):0,shareA=(inA+outA)>0?inA/(inA+outA):0;
+   const deep=shareH>=shareA?hn:an,far=shareH>=shareA?an:hn,farPct=Math.round((1-Math.min(shareH,shareA))*100);
+   card('📏 من أي مسافة بتجيلك الخطورة','<table style="margin-bottom:14px"><tr><th>المسافة من المرمى</th><th>'+hn+'</th><th>'+an+'</th></tr>'+B91.map(row91).join('')+'</table>'+
+    `<div style="font-size:13px;margin-top:12px">جوه المنطقة (أقل من 18 متر): <bdi>${hn}</bdi> ${(shareH*100).toFixed(0)}% من خطورته، و<bdi>${an}</bdi> ${(shareA*100).toFixed(0)}%.</div>`+
+    `<div style="font-size:13px;margin-top:4px"><bdi>${deep}</bdi> أكتر فريق بيوصل للمنطقة، و<bdi>${far}</bdi> بيعتمد على التسديد من بره أكتر (${farPct}% من خطورته من 18 متر وطالع).</div>`+
+    '<div class="mut" style="font-size:11px">المسافات محسوبة من إحداثيات كل تسديدة في ESPN، والـxG تقديري بنموذجي من المسافة والزاوية، مش رقم رسمي. التسديدات اللي من غير إحداثيات مش داخلة في الجدول.</div>');
+  }}catch(e){console.error('dist91',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
