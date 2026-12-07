@@ -948,8 +948,10 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    const nh=xi89.filter(x=>x.t===hn).length,na=xi89.filter(x=>x.t===an).length;
    const best=xi89.slice().sort((a,b)=>b.sc-a.sc)[0];
    const lab89={GK:'حارس',DEF:'دفاع',MID:'وسط',FWD:'هجوم'};
-   const line89=g=>xi89.filter(x=>x.g===g).map(x=>`<div class="ev"><b>${x.n}</b> <span class="mut">${x.t}${x.start?'':' • دخل بديل'}</span> <span class="pill">${x.sc.toFixed(1)}</span></div>`).join('');
-   card('🥇 تشكيلة الماتش (أفضل 11 من الفريقين)',['GK','DEF','MID','FWD'].map(g=>`<div style="font-size:12px;margin:6px 0 2px" class="mut">${lab89[g]}</div>${line89(g)}`).join('')+
+
+   const row89=g=>xi89.filter(x=>x.g===g).map(x=>`<tr><td>${x.start?'':'🔼'}</td><td>${x.n}</td><td class="mut">${x.t}</td><td><b>${x.sc.toFixed(1)}</b></td></tr>`).join('');
+   const grp89h=g=>`<tr><td colspan="4" class="mut" style="font-size:11px">${lab89[g]}</td></tr>`;
+   card('🥇 تشكيلة الماتش (أفضل 11 من الفريقين)','<table><tr><th></th><th>لاعب</th><th>فريق</th><th>تقييم</th></tr>'+['GK','DEF','MID','FWD'].map(g=>grp89h(g)+row89(g)).join('')+'</table>'+
     `<div style="font-size:13px;margin-top:6px">التشكيلة ${nh} من <bdi>${hn}</bdi> و${na} من <bdi>${an}</bdi>. أعلى تقييم: <b>${best.n}</b> (${best.t}) بـ${best.sc.toFixed(1)}.</div>`+
     '<div class="mut" style="font-size:11px">التقييم حساب من أرقام ESPN الحقيقية (أهداف، صناعة، تسديد على المرمى، تصديات، أخطاء، كروت، أهداف عكسية) مش تقييم رسمي من أي جهة. الاختيار 1 حارس + 4 دفاع + 3 وسط + 3 هجوم، والأساسي بيكسب الأولوية على البديل، ولو مركز ناقص في بيانات ESPN بنكمّل بأعلى تقييم فاضل.</div>');
   }}catch(e){console.error('xi89',e)}
