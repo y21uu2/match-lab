@@ -1052,7 +1052,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     rows94.map(r=>`<tr><td>${r.ch}</td><td>${cell(r.in)}</td><td>${cell(r.out)}</td></tr>`).join('')+'</table>'+
     `<div style="font-size:13px"><bdi>${loser94}</bdi> استقبل ${Math.round(tot94*100)/100} xG من <bdi>${att94}</bdi>، وأكبر مصدر كان من ناحية <b>${worst.ch}</b>، <b>${worst.zone}</b>: ${worst.s} تسديدة بـ${worst.x.toFixed(2)} xG (${share}% من الإجمالي).</div>`+
     (top.length?`<div style="font-size:13px;margin-top:6px">أخطر تسديدتين عليه: ${top.map(o=>`<bdi>${o.who||'؟'}</bdi> د ${o.m} — ${o.v.toFixed(2)} xG${o.isg?' ⚽':''}`).join(' • ')}</div>`:'')+
-    '<div class="mut" style="font-size:11px">الخاسر هنا هو الفريق اللي خسر النتيجة (ولو تعادل، اللي استقبل xG أكتر). الجهات من إحداثيات كل تسديدة في ESPN، والـxG تقديري بنموذجي من المسافة والزاوية، مش رقم رسمي.</div>');
+    '<div class="mut" style="font-size:11px">الخاسر هنا هو الفريق اللي خسر النتيجة (ولو تعادل، اللي استقبل xG أكتر). الجهات من إحداثيات كل تسديدة في ESPN ومحسوبة من ناحية الفريق اللي بيسدد، والـxG تقديري بنموذجي من المسافة والزاوية، مش رقم رسمي.</div>');
   }}catch(e){console.error('def94',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
