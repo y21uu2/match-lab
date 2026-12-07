@@ -862,6 +862,27 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     `<div style="font-size:13px;margin-top:6px">${set84?`${set84} من ${G84.length} أهداف جت بعد كرة ثابتة مباشرة (ركنية أو خطأ أو بينالتي)`:G84.length+' أهداف كلها جت بعد لعب مفتوح حسب الأحداث المسجلة'}</div>`+
     '<div class="mut" style="font-size:11px">التسلسل من أحداث ESPN الحقيقية (ركنيات وتسديدات وتصديات وأخطاء) في آخر دقيقتين قبل الهدف، وبيتوقف عند أول لمسة للخصم. ESPN مش بتسجّل كل تمريرة، فده «آخر الأحداث المسجلة قبل الهدف» مش الهجمة كاملة.</div>');
   }}catch(e){console.error('buildup',e)}
+ // v86 playing style: pass / long-ball / cross / tackle profile from the real boxscore team stats
+ try{const S86=(arr)=>{const o={};['accuratePasses','totalPasses','totalLongBalls','accurateLongBalls','totalCrosses','accurateCrosses','totalTackles','effectiveTackles','interceptions','totalClearance','blockedShots'].forEach(k=>{const x=arr.find(y=>y.name==k);o[k]=x?num(x.displayValue):0});return o};
+  const A86=S86(stH),B86=S86(stA);
+  if(A86.totalPasses>=80&&B86.totalPasses>=80){
+   const r86=o=>({acc:o.accuratePasses/o.totalPasses,long:o.totalLongBalls/o.totalPasses,cross:o.totalCrosses/o.totalPasses});
+   const ra=r86(A86),rb=r86(B86);
+   const tags86=(o,r)=>{const L=[];
+    if(r.acc>=.85)L.push('بناء من الخلف بكرة قصيرة');
+    if(r.long>=.28)L.push('بيلعب كرات طويلة');
+    if(r.cross>=.055)L.push('بيعتمد على العرضيات');
+    if(o.totalClearance>=18)L.push('بيشتى ويدافع متكتل');
+    if(o.totalTackles+o.interceptions>=30)L.push('ضغط واستخلاص في النص');
+    return L.length?L.slice(0,2):['أسلوب متوازن']};
+   const blk86=(n,o,r)=>`<div class="lesson"><b>${n}</b> <span class="pill">${tags86(o,r).join(' • ')}</span>
+    <div style="font-size:13px;line-height:1.8">دقة التمرير: <b>${Math.round(r.acc*100)}%</b> (${o.accuratePasses} من ${o.totalPasses})<br>كرات طويلة: ${o.totalLongBalls} (${Math.round(r.long*100)}% من تمريراته)<br>عرضيات: ${o.totalCrosses} (${o.accurateCrosses} وصلت)<br>تدخلات: ${o.totalTackles} (${o.effectiveTackles} ناجحة) • استخلاصات: ${o.interceptions} • تشتيت: ${o.totalClearance}</div></div>`;
+   const dAcc=Math.round((ra.acc-rb.acc)*100),dLong=Math.round((ra.long-rb.long)*100);
+   const v86=(dAcc>=0?`${hn} أدق في التمرير بـ ${Math.abs(dAcc)} نقطة`:`${an} أدق في التمرير بـ ${Math.abs(dAcc)} نقطة`)+'، '+
+    (Math.abs(dLong)>=3?(dLong>=0?`و${hn} بيلعب كرات طويلة أكتر (${Math.round(ra.long*100)}% مقابل ${Math.round(rb.long*100)}%)`:`و${an} بيلعب كرات طويلة أكتر (${Math.round(rb.long*100)}% مقابل ${Math.round(ra.long*100)}%)`):'والفريقين قريبين في نسبة الكرات الطويلة');
+   card('🧠 أسلوب اللعب',blk86(hn,A86,ra)+blk86(an,B86,rb)+`<div style="font-size:13px;margin-top:6px">${v86}.</div>`+
+    '<div class="mut" style="font-size:11px">الأرقام من إحصائيات ESPN الحقيقية للماتش (تمريرات، طويلة، عرضيات، تدخلات، تشتيت). التصنيف اللي فوق (كرة قصيرة/طويلة/عرضيات) من عتبات ثابتة عندي، مش تصنيف رسمي، وبيوصف أسلوب الماتش ده بس.</div>');
+  }}catch(e){console.error('style',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
