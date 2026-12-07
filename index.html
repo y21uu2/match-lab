@@ -929,6 +929,30 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     `<div style="font-size:13px;margin-top:6px">أكبر تحول في الماتش كان في الدقيقة ${big.lab} لصالح <b>${who}</b> (${Math.abs(big.d).toFixed(2)} xG فرق). ${win88>winA?hn:winA>win88?an:'الفريقين'} كان الأحسن في ${Math.max(win88,winA)} من 6 أرباع.</div>`+
     '<div class="mut" style="font-size:11px">الأرباع 15 دقيقة (0-15 … 75-90 + الوقت بدل الضائع في الربع الأخير). الـxG تقديري بنموذجي من مسافة وزاوية كل تسديدة، مش رقم رسمي، والفرق أقل من 0.15 xG بيتقرأ «متكافئ».</div>');
   }}catch(e){console.error('turning',e)}
+ // v89 combined XI: the best eleven across both teams from ESPN player numbers (my own score, not an official rating)
+ try{const num89=v=>{const x=parseFloat(String(v==null?'':v).replace(/[^\d.\-]/g,''));return isNaN(x)?0:x};
+  const grp89=p=>{const nm=((p.position&&p.position.name)||'').toLowerCase(),ab=((p.position&&p.position.abbreviation)||'').toUpperCase();
+   if(/goal/.test(nm)||ab==='G')return 'GK';if(/defend/.test(nm)||/^(D|CD|LB|RB|CB|LWB|RWB)/.test(ab))return 'DEF';
+   if(/mid/.test(nm)||/^(M|CM|DM|AM|LM|RM)/.test(ab))return 'MID';if(/forward|striker|attack/.test(nm)||/^(F|CF|ST|LW|RW)/.test(ab))return 'FWD';return 'MID'};
+  const all89=[];
+  (s.rosters||[]).forEach(r=>(r.roster||[]).forEach(p=>{
+   const st0=Object.fromEntries((p.stats||[]).map(x=>[x.name,num89(x.value)]));
+   const st=new Proxy(st0,{get:(o,k)=>o[k]||0});
+   let sc=6+st.totalGoals*1.2+st.goalAssists*0.8+st.shotsOnTarget*0.25+st.saves*0.3-st.foulsCommitted*0.1-st.yellowCards*0.4-st.redCards*2-st.ownGoals*1.5+(st.shotsFaced&&!st.goalsConceded?0.6:0);
+   all89.push({n:p.athlete.displayName,t:r.team.displayName,g:grp89(p),sc:Math.max(3,Math.min(10,sc)),start:!!p.starter,st});
+  }));
+  const xi89=[],used89=new Set(),pick89=(g,n)=>{const pool=all89.filter(x=>x.g===g&&!used89.has(x)).sort((a,b)=>(b.start-a.start)||(b.sc-a.sc));pool.slice(0,n).forEach(x=>{xi89.push(x);used89.add(x)})};
+  if(all89.length>=14){
+   pick89('GK',1);pick89('DEF',4);pick89('MID',3);pick89('FWD',3);
+   while(xi89.length<11){const rest=all89.filter(x=>!used89.has(x)).sort((a,b)=>b.sc-a.sc);if(!rest.length)break;xi89.push(rest[0]);used89.add(rest[0])}
+   const nh=xi89.filter(x=>x.t===hn).length,na=xi89.filter(x=>x.t===an).length;
+   const best=xi89.slice().sort((a,b)=>b.sc-a.sc)[0];
+   const lab89={GK:'حارس',DEF:'دفاع',MID:'وسط',FWD:'هجوم'};
+   const line89=g=>xi89.filter(x=>x.g===g).map(x=>`<div class="ev"><b>${x.n}</b> <span class="mut">${x.t}${x.start?'':' • دخل بديل'}</span> <span class="pill">${x.sc.toFixed(1)}</span></div>`).join('');
+   card('🥇 تشكيلة الماتش (أفضل 11 من الفريقين)',['GK','DEF','MID','FWD'].map(g=>`<div style="font-size:12px;margin:6px 0 2px" class="mut">${lab89[g]}</div>${line89(g)}`).join('')+
+    `<div style="font-size:13px;margin-top:6px">التشكيلة ${nh} من <bdi>${hn}</bdi> و${na} من <bdi>${an}</bdi>. أعلى تقييم: <b>${best.n}</b> (${best.t}) بـ${best.sc.toFixed(1)}.</div>`+
+    '<div class="mut" style="font-size:11px">التقييم حساب من أرقام ESPN الحقيقية (أهداف، صناعة، تسديد على المرمى، تصديات، أخطاء، كروت، أهداف عكسية) مش تقييم رسمي من أي جهة. الاختيار 1 حارس + 4 دفاع + 3 وسط + 3 هجوم، والأساسي بيكسب الأولوية على البديل، ولو مركز ناقص في بيانات ESPN بنكمّل بأعلى تقييم فاضل.</div>');
+  }}catch(e){console.error('xi89',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
