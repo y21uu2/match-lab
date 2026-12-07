@@ -883,6 +883,30 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    card('🧠 أسلوب اللعب',blk86(hn,A86,ra)+blk86(an,B86,rb)+`<div style="font-size:13px;margin-top:6px">${v86}.</div>`+
     '<div class="mut" style="font-size:11px">الأرقام من إحصائيات ESPN الحقيقية للماتش (تمريرات، طويلة، عرضيات، تدخلات، تشتيت). التصنيف اللي فوق (كرة قصيرة/طويلة/عرضيات) من عتبات ثابتة عندي، مش تصنيف رسمي، وبيوصف أسلوب الماتش ده بس.</div>');
   }}catch(e){console.error('style',e)}
+ // v87 how the goals went in: each goal classified by the shot itself (header / free kick / penalty / from outside the box), per team
+ try{const pm87=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const ty87=p=>((p.type&&p.type.type)||'');
+  const gs87=plays.filter(p=>/^goal/.test(ty87(p))||ty87(p)=='penalty---scored');
+  if(gs87.length){
+   const cls87=g=>{const t=ty87(g),tx=(g.text||'').toLowerCase();
+    if(/header/.test(t)||/header/.test(tx))return 'رأسية';
+    if(/free-kick/.test(t))return 'كرة ثابتة';
+    if(/penalty/.test(t))return 'بينالتي';
+    if(/volley/.test(t))return 'تسديدة مباشرة';
+    const x=g.fieldPositionX,y=g.fieldPositionY;
+    if(x==null||y==null)return 'مش محدد';
+    const d=Math.hypot(Math.max(.5,(100-x)*1.05),(y-50)*.68);
+    return d>18?'من برا المنطقة':'من جوه المنطقة'};
+   const sh87=g=>{const a=g.participants&&g.participants[0]&&g.participants[0].athlete;return (a&&a.displayName)||((g.text||'').replace(/^Goal!\s*/,'').split(/[,(]/)[0]||'').trim()};
+   const G87=gs87.map(g=>({g,tm:(g.team&&g.team.displayName)||'',m:g.clock&&g.clock.displayValue||'',who:sh87(g),k:cls87(g)}));
+   const blk87=t=>{const mine=G87.filter(o=>o.tm!==t);if(!mine.length)return `<div class="lesson"><b>${t}</b><div style="font-size:13px">ما دخلش عليه ولا هدف.</div></div>`;
+    const c={};mine.forEach(o=>c[o.k]=(c[o.k]||0)+1);
+    const ents=Object.entries(c).sort((a,b)=>b[1]-a[1]),top=ents[0],tied=ents.filter(e=>e[1]===top[1]).length>1;
+    const sum87=tied?('التوزيع: '+ents.map(e=>e[0]+' ('+e[1]+')').join(' • ')):('أغلب اللي دخل عليه: '+top[0]+' ('+top[1]+')');
+    return `<div class="lesson"><b>${t}</b> <span class="pill">دخل عليه ${mine.length}</span><div style="font-size:13px;line-height:1.8">${mine.map(o=>`<div><bdi>${o.m}</bdi> ${o.who||'؟'} — <span class="mut">${o.k}</span></div>`).join('')}</div><div class="mut" style="font-size:12px">${sum87}</div></div>`};
+   card('🚨 إزاي دخلت الأهداف',blk87(hn)+blk87(an)+
+    '<div class="mut" style="font-size:11px">كل هدف متصنّف من نوع التسديدة الحقيقي في ESPN (رأسية / كرة ثابتة / بينالتي / تسديدة مباشرة)، ولو النوع مش مذكور فالمسافة من إحداثيات التسديدة بتحدد إذا كانت من جوه المنطقة (أقل من 18 متر) أو من براها. «مش محدد» يعني التسديدة من غير إحداثيات.</div>');
+  }}catch(e){console.error('goals87',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
