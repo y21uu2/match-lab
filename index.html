@@ -753,6 +753,17 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     `<div style="font-size:13px;margin-top:6px">${(+A.rank<+B.rank?hn:an)} أعلى في الجدول${gap?` بفارق ${gap} نقطة`:''} — ده سياق الماتش قبل ما يبدأ، مش تفسير للنتيجة.</div>`+
     '<div class="mut" style="font-size:11px">الجدول من ESPN وقت الماتش (الموسم الحالي للدوري اللي فيه الماتش). الأرقام دي مش محسوبة مني.</div>');
   }}catch(e){console.error('table',e)}
+ // v80 most likely scorelines: Poisson on the estimated xG (a model, clearly labelled)
+ try{const xr80=xgCalc(plays,hn,an);
+  if(xr80.h+xr80.a>=1.5){
+   const L80=[];for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const p=pois(xr80.h,i)*pois(xr80.a,j);L80.push({i,j,p})}
+   L80.sort((a,b)=>b.p-a.p);const top3=L80.slice(0,3);
+   const act=L80.find(o=>o.i==(+H.score)&&o.j==(+A.score));
+   const pc=v=>Math.round(v*1000)/10;
+   card('🎲 لو الماتش اتلعب تاني',top3.map((o,k)=>`<div class="lesson"><b>${k+1}. ${hn} ${o.i} - ${o.j} ${an}</b> <span class="pill">${pc(o.p)}%</span><div class="mut" style="font-size:12px">احتمال النتيجة دي لو الفريقين كرروا نفس مستوى الفرص.</div></div>`).join('')+
+    (act?`<div style="font-size:13px;margin-top:6px">النتيجة اللي حصلت فعلاً (${H.score}-${A.score}) كان احتمالها ${pc(act.p)}% من نفس النموذج.</div>`:'')+
+    '<div class="mut" style="font-size:11px">النموذج بسيط: توزيع بواسون على الـxG التقديري لكل فريق (مسافة وزاوية التسديدات)، مش توقع ولا نصيحة مراهنات. الأرقام بتفترض إن مستوى الفرص هو نفسه في كل مرة.</div>');
+  }}catch(e){console.error('likely',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
