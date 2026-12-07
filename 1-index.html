@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"><link rel="modulepreload" href="humanoid.js?v=3"><link rel="preconnect" href="https://site.api.espn.com" crossorigin><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محلل الماتشات بالذكاء الاصطناعي | Match Lab</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1220">
+<style>
+:root{--bg:#0b1220;--card:#131c30;--line:#22304d;--tx:#e8eefc;--mut:#8fa0c4;--a:#35d07f;--b:#4aa8ff;--r:#ff5d6c;--y:#ffd45a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,sans-serif}
+header{position:sticky;top:0;background:#0b1220ee;backdrop-filter:blur(8px);padding:10px 14px;border-bottom:1px solid var(--line);z-index:5}
+h1{font-size:18px;margin:0 0 8px}main{max-width:900px;margin:auto;padding:12px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button,select,input{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit}
+button.on{background:var(--a);color:#04210f;border-color:var(--a);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.card h3{margin:0 0 8px;font-size:15px;color:var(--b)}
+.m{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.m img,.tl img{width:28px;height:28px;object-fit:contain}.tm{display:flex;align-items:center;gap:8px;flex:1}.tm.e{justify-content:flex-end}
+.sc{font-weight:800;font-size:20px;min-width:70px;text-align:center}.st{font-size:12px;color:var(--mut);text-align:center}
+.live{color:var(--r)}.bar{display:flex;height:8px;border-radius:5px;overflow:hidden;background:#0007;margin:3px 0 10px}
+.bar i{display:block;background:var(--a)}.bar b{display:block;background:var(--b)}
+.sr{display:flex;justify-content:space-between;font-size:13px}.mut{color:var(--mut)}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;background:#22304d;font-size:12px;margin:2px}
+.ev{padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.pitch{background:#14532d;border:2px solid #fff4;border-radius:8px;width:100%;aspect-ratio:105/68}
+.mb{display:flex;align-items:flex-end;gap:3px;height:90px}.mb div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:1px}
+.mb i{background:var(--a);display:block}.mb b{background:var(--b);display:block}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px;border-bottom:1px solid var(--line);text-align:right}
+.big{font-size:13px;line-height:1.9}.lesson{border-right:3px solid var(--y);padding:4px 10px;margin:6px 0;background:#ffd45a12}
+details summary{cursor:pointer;color:var(--b)}
+</style></head><body>
+<header><h1>⚽ محلل الماتشات بالذكاء الاصطناعي <span class="mut" id="fc"></span></h1>
+<div class="row" id="lg"></div><div class="row" style="margin-top:6px"><button id="pd">▶</button><input type="date" id="dt"><button id="nd">◀</button>
+<button data-f="all" class="on">الكل</button><button data-f="post">خلصت</button><button data-f="in">لايف</button><button data-f="pre">لسه</button><button data-f="table">📊 الترتيب</button><input id="q" placeholder="ابحث عن فريق" style="flex:1;min-width:120px"></div></header>
+<main id="app"></main>
+<script src="pitch.js?v=3"></script>
+<script src="recon.js?v=3"></script>
+<script src="match3d.js?v=37"></script>
+<script>
+const API='https://site.api.espn.com/apis/site/v2/sports/soccer/';
+const LG={'eng.1':'الدوري الإنجليزي','esp.1':'الدوري الإسباني','ita.1':'الدوري الإيطالي','ger.1':'الدوري الألماني','fra.1':'الدوري الفرنسي','uefa.champions':'دوري الأبطال','uefa.europa':'الدوري الأوروبي','egy.1':'الدوري المصري','ksa.1':'الدوري السعودي','eng.2':'التشامبيونشيب','ned.1':'الهولندي','por.1':'البرتغالي'};
+const S={lg:'esp.1',date:new Date(),f:'all',ev:[],feat:0};window.__lg=()=>S.lg;
+const $=s=>document.querySelector(s),ymd=d=>d.toISOString().slice(0,10).replaceAll('-','');
+const J=async u=>{for(const x of [u,u.replace('site.api','site.web.api')]){try{const r=await fetch(x);if(r.ok)return await r.json()}catch(e){}}throw 0};
+const num=v=>parseFloat(v)||0;
+function chips(){ $('#lg').innerHTML=Object.entries(LG).map(([k,v])=>`<button data-l="${k}" class="${k==S.lg?'on':''}">${v}</button>`).join('')}
+$('#lg').onclick=e=>{if(e.target.dataset.l){S.lg=localStorage.lg=e.target.dataset.l;chips();list()}};
+document.querySelector('header').onclick=e=>{const f=e.target.dataset.f;if(f){S.f=f;document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f==f));render()}};
+$('#pd').onclick=()=>{S.date=new Date(S.date-864e5);list()};$('#nd').onclick=()=>{S.date=new Date(+S.date+864e5);list()};
+$('#dt').onchange=e=>{S.date=new Date(e.target.value);list()};$('#q').oninput=render;
+async function list(){ $('#dt').value=S.date.toISOString().slice(0,10);location.hash='';
+ $('#app').innerHTML='<div class="card">جاري التحميل...</div>';
+ try{const d=await J(`${API}${S.lg}/scoreboard?dates=${ymd(S.date)}`);S.ev=d.events||[]}catch(e){S.ev=[];}
+ render()}
+async function table(){const el=$('#app');el.innerHTML='<div class="card">جاري تحميل الترتيب...</div>';try{const d=await J(`https://site.api.espn.com/apis/v2/sports/soccer/${S.lg}/standings`);const en=d.children?.[0]?.standings?.entries||[];const g=(e,k)=>e.stats.find(x=>x.name==k)?.displayValue??'';
+ el.innerHTML=`<div class="card"><h3>جدول ${LG[S.lg]||''}</h3><table><tr><th>#</th><th>الفريق</th><th>لعب</th><th>ف</th><th>ت</th><th>خ</th><th>فارق</th><th>نقاط</th></tr>${en.sort((a,b)=>num(g(a,'rank'))-num(g(b,'rank'))).map(e=>`<tr><td>${g(e,'rank')}</td><td><img src="${e.team.logos?.[0]?.href||''}" style="width:18px;vertical-align:middle"> ${e.team.displayName}</td><td>${g(e,'gamesPlayed')}</td><td>${g(e,'wins')}</td><td>${g(e,'ties')}</td><td>${g(e,'losses')}</td><td>${g(e,'pointDifferential')}</td><td><b>${g(e,'points')}</b></td></tr>`).join('')}</table></div>`}catch(e){el.innerHTML='<div class="card">الترتيب مش متاح للدوري ده.</div>'}}
+function render(){ if(location.hash.startsWith('#m'))return;if(S.f=='table')return table();const q=$('#q').value.trim().toLowerCase();
+ const L=S.ev.filter(e=>(S.f=='all'||e.status.type.state==S.f)&&(!q||e.name.toLowerCase().includes(q)));
+ $('#app').innerHTML=L.length?L.map(e=>{const c=e.competitions[0],h=c.competitors.find(x=>x.homeAway=='home'),a=c.competitors.find(x=>x.homeAway=='away'),st=e.status.type;
+ return `<div class="card m" onclick="openM('${e.id}')"><div class="tm"><img src="${h.team.logo||''}">${h.team.displayName}</div>
+ <div><div class="sc">${st.state=='pre'?new Date(e.date).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):h.score+' - '+a.score}</div>
+ <div class="st ${st.state=='in'?'live':''}">${st.state=='in'?'🔴 '+e.status.displayClock:st.state=='post'?'انتهت':'لم تبدأ'}</div></div>
+ <div class="tm e">${a.team.displayName}<img src="${a.team.logo||''}"></div></div>`}).join(''):'<div class="card">مفيش ماتشات في اليوم ده للدوري ده. جرب يوم تاني.</div>'}
+window.onhashchange=()=>{if(!location.hash.startsWith('#m'))render();else openM(location.hash.slice(2),1)};
+// v35: the 3 feature bundles (~270KB) load only when a match is opened, so the match list shows up sooner
+let _featP=null;function loadFeats(){if(window.FEATS&&window.FEATS2&&window.FEATS2.aider)return Promise.resolve();return _featP||(_featP=Promise.all(['features.js','features2a.js','features2b.js'].map(f=>new Promise(r=>{const e=document.createElement('script');e.src=f+'?v=35';e.onload=e.onerror=()=>r();document.head.appendChild(e)}))))}
+setTimeout(()=>{try{loadFeats()}catch(e){}},4000);
+async function openM(id,nh){ if(!nh)location.hash='m'+id;$('#app').innerHTML='<div class="card">جاري تحليل الماتش...</div>';await loadFeats();
+ try{const s=await J(`${API}${S.lg}/summary?event=${id}`);$('#app').innerHTML='<button onclick="history.back()">← رجوع</button>'+analyze(s)}catch(e){console.error("ERR",e.stack);$("#app").innerHTML=`<button onclick="history.back()">← رجوع</button><div class="card">مقدرتش أحمل بيانات الماتش.</div>`}}
+const T=(k)=>{k=k||'';return /^goal|own-goal/.test(k)?(/own/.test(k)?'هدف عكسي':'هدف'):/corner/.test(k)?'ركنية':/on-target/.test(k)?'تسديدة على المرمى':/off-target/.test(k)?'تسديدة برا':/blocked/.test(k)?'تسديدة متصدية':/save/.test(k)?'تصدي':/penalty/.test(k)?'ركلة جزاء':/shot/.test(k)?'تسديدة':k};
+const mn=c=>Math.floor((c?.value||0)/60);
+// v37 defensive-errors explainer. Inputs are REAL events only (goals from keyEvents, neighbours from commentary plays).
+// Output is an explanation by pattern (probable cause), NOT a video verdict.
+function defReasons(goals,plays,hn,an){
+ const mnt=k=>(k.clock?.value||0)/60,sec=k=>k.clock?.value||0;
+ const tn=k=>k.team?.displayName||'';
+ const gs=goals.slice().sort((a,b)=>sec(a)-sec(b));
+ const stp=k=>/\+/.test((k.clock&&k.clock.displayValue)||'');const near=(g,rx,win,sameTeam,beforeOnly=true)=>plays.filter(p=>{const d=sec(g)-sec(p);if(d<0||d>win||stp(g)||stp(p))return false;if(p.period?.number!=g.period?.number)return false;
+  if(!rx.test(p.type?.type||''))return false;const pt=p.team?.displayName;if(sameTeam===true&&pt!==tn(g))return false;if(sameTeam===false&&pt===tn(g))return false;return true});
+ const res=[];let hs=0,as=0;
+ gs.forEach((g,i)=>{
+  const scorer=tn(g),conceder=scorer===hn?an:hn;const t=g.type?.type||'',tx=(g.text||'');const why=[],lesson=[],keys=[];const W=(k,tx2,pr)=>{why.push({k,tx:tx2,pr});keys.push(k)};
+  const gx=g.fieldPositionX,gy=g.fieldPositionY;
+  const own=/own/.test(t);
+  if(own){W('own','هدف عكسي',1);lesson.push('تفاهم بين المدافع والحارس وتأمين التمريرات العرضية')}
+  else{
+   if(/penalty/.test(t)||/penalty/.test(tx.slice(0,60))&&/penalty/.test(t)){W('pen','ركلة جزاء: غالباً تدخل أو لمسة يد داخل المنطقة',1);lesson.push('تفادي التدخل المتهور داخل المنطقة')}
+   if(near(g,/corner/,30,true).length){W('corner','جه بعد ركنية بثواني: الكرة الثابتة',2);lesson.push('تمركز ومراقبة الرجل على الكرات الثابتة')}
+   if(near(g,/foul/,25,false).length&&!/penalty/.test(t)){const f=near(g,/foul/,25,false)[0];const fx=f.fieldPositionX;if(fx==null||Math.min(fx,100-fx)<38){W('foul','بعد خطأ من '+conceder+' قريب من مرماه',3)}else{W('foulfar','بعد خطأ من '+conceder+' (بعيد عن المرمى، تأثيره محدود)',8)}lesson.push('الانضباط في التدخلات قرب المنطقة، وتنظيم الحيطة والمراقبة على الكرة الثابتة')}
+   if(/with a cross/.test(tx)||/header/.test(t)&&/cross/.test(tx)){W('cross','جه من عرضية: مسدد حر في منطقة الجزاء',4);lesson.push('مراقبة اللاعب داخل المنطقة، مش الكرة بس')}
+   else if(/header/.test(t)){W('header','ضربة راس: غلبة جوية للمهاجم',5);lesson.push('التمركز الصح وقت الكرات العالية')}
+   if(/outside the box|from outside|long range|more than 20|from long/i.test(tx)){W('long','تسديدة من برا المنطقة: ضغط ضعيف على المسدد',5);lesson.push('تقليل المساحة قدام حامل الكرة قبل التسديد')}
+   if(/counter|breakaway|one-on-one/i.test(tx)){W('counter','هجمة مرتدة سريعة',4);lesson.push('التوازن الدفاعي عند فقدان الكرة')}
+   if(!(g.participants||[])[1]&&!/penalty/.test(t)&&!own){}
+   }
+  const m=mnt(g),per=g.period?.number||1;
+  if(per==1&&m<10){W('early','هدف مبكر (قبل الدقيقة 10)',6);lesson.push('التركيز في أول دقايق')}
+  if(per==2&&m<48.5){W('restart','هدف في أول دقايق الشوط التاني',6);lesson.push('التركيز بعد الاستراحة')}
+  if((per==1&&m>=43.5)||(per==2&&m>=88.5)){W('late','هدف في آخر دقايق الشوط',6);lesson.push('إدارة آخر دقايق الشوط')}
+  const prev=gs.slice(0,i).reverse().find(x=>tn(x)===scorer);
+  const prevAny=gs[i-1];
+  if(prevAny&&!stp(g)&&!stp(prevAny)&&tn(prevAny)===scorer&&sec(g)-sec(prevAny)<=300&&prevAny.period?.number==per){W('collapse','هدف تاني لنفس الفريق في أقل من 5 دقايق',4);lesson.push('الرد النفسي بعد استقبال هدف')}
+  const sub=plays.filter(p=>/substitution/.test(p.type?.type||'')&&p.team?.displayName===conceder&&!stp(g)&&!stp(p)&&sec(g)-sec(p)>0&&sec(g)-sec(p)<=240&&p.period?.number==per);
+  if(sub.length){W('sub','بعد تغيير في '+conceder+' بدقايق (توقيت بس، مش سبب مؤكد)',9)}
+  scorer===hn?hs++:as++;
+  why.sort((a,b)=>a.pr-b.pr);res.push({g,scorer,conceder,why:why.slice(0,3),all:keys,lesson:[...new Set(lesson)].slice(0,2),score:hs+'-'+as,m});
+ });
+ return res;
+}
+
+
+const __xgM=new WeakMap();
+function xgCalc(plays,hn,an){
+ const __k=hn+'|'+an,__e=__xgM.get(plays);
+ if(__e&&__e[__k])return __e[__k];
+ const out={h:0,a:0,hs:0,as:0,sh:[],pl:{}};
+ plays.forEach(p=>{const t=(p.type&&p.type.type)||'';
+  if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t)||/missed|saved/.test(t)&&/^penalty/.test(t)&&false)return;
+  const x=p.fieldPositionX,y=p.fieldPositionY;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return;
+  let v;const pen=/^penalty/.test(t)||/penalty/.test(p.text||'')&&/^goal/.test(t)&&false;
+  if(pen)v=0.78;
+  else{if(x==null||y==null)return;const dx=Math.max(0.5,(100-x)*1.05),dy=(y-50)*0.68;const d=Math.hypot(dx,dy);
+   const ang=Math.atan2(7.32*dx,dx*dx+dy*dy-3.66*3.66);const a=ang<0?ang+Math.PI:ang;
+   v=1/(1+Math.exp(-(-3.0+2.8*a-0.03*d)));
+   if(/header/.test(t))v*=0.6;if(t=='shot-blocked')v*=0.85;v=Math.min(0.6,v)}
+  const isg=/^goal/.test(t)||t=='penalty---scored';
+  const side=tm==hn?'h':'a';out[side]+=v;out[side+'s']++;
+  const nm=(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||(p.shortText||'').replace(/ (Goal|Shot).*$/,'')||'؟';
+  const o=out.pl[nm]=out.pl[nm]||{n:nm,tm,xg:0,s:0,g:0};o.xg+=v;o.s++;if(isg)o.g++;
+  out.sh.push({min:p.clock&&p.clock.displayValue,v,isg,tm})});
+ if(__e)__e[__k]=out;else __xgM.set(plays,{[__k]:out});
+ return out}
+function pois(l,k){let r=Math.exp(-l);for(let i=1;i<=k;i++)r*=l/i;return r}
+function deserved(h,a){let H=0,D=0,A=0;for(let i=0;i<=9;i++)for(let j=0;j<=9;j++){const p=pois(h,i)*pois(a,j);if(i>j)H+=p;else if(i==j)D+=p;else A+=p}const s=H+D+A;return{H:H/s,D:D/s,A:A/s}}
+function arN(n,s1,s2,sp){n=Math.abs(n);return n==1?s1:n==2?s2:(n>=3&&n<=10?sp:s1)}
+function arPh(n,s1,s2,sp){n=Math.abs(n);return n==2?s2:(n+' '+(n>=3&&n<=10?sp:s1))}
+
+
+function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.push(`<div class="card"><h3>${t}</h3>${b}</div>`)};
+ const comp=s.header.competitions[0],cs=comp.competitors,H=cs.find(x=>x.homeAway=='home'),A=cs.find(x=>x.homeAway=='away');
+ const hn=H.team.displayName,an=A.team.displayName,N2=[H.team.displayName,A.team.displayName],hid=H.team.id,aid=A.team.id,state=comp.status.type.state;
+ const side=id=>id==hid?'h':id==aid?'a':null; const nm=id=>id==hid?hn:an;
+ const bt=s.boxscore?.teams||[],stH=bt.find(t=>t.team.id==hid)?.statistics||[],stA=bt.find(t=>t.team.id==aid)?.statistics||[];
+ const g=(arr,k)=>num(arr.find(x=>x.name==k)?.displayValue);
+ const key=s.keyEvents||[],com=(s.commentary||[]).filter(c=>c.play).map(c=>c.play);
+ const dup=new Map();com.forEach(p=>dup.set(p.id,p));const plays=[...dup.values()];
+ // 1 header
+ card('ملخص الماتش',`<div class="m"><div class="tm"><img src="${H.team.logo}">${hn}</div><div class="sc">${H.score} - ${A.score}</div><div class="tm e">${an}<img src="${A.team.logo}"></div></div>
+ <div class="st">${comp.status.type.description} • ${s.gameInfo?.venue?.fullName||''} ${s.gameInfo?.attendance?'• حضور '+s.gameInfo.attendance.toLocaleString('ar-EG'):''}</div>`);
+ try{const pv=window.pitchView&&window.pitchView(s);if(pv){S.feat++;out.push(pv)}}catch(e){console.error('pitch',e)}
+ if(state=='pre'){ const pc=s.pickcenter?.[0]; card('قبل الماتش',`<div class="big">${(s.lastFiveGames||[]).map(t=>`<div>${t.team.displayName}: ${(t.events||[]).map(e=>e.gameResult).join(' ')}</div>`).join('')||'مفيش بيانات تحليل قبل الماتش لسه.'}${pc?`<div class="mut">${pc.provider?.name||''}: ${pc.details||''}</div>`:''}</div>`);
+  return out.join('')}
+ // 2 stats
+ const pairs=stH.map(x=>{const pc=x.label.trim().startsWith('%'),k=pc?100:1,o=stA.find(y=>y.name==x.name);return [x.label,Math.round(num(x.displayValue)*k*10)/10,Math.round(num(o?.displayValue)*k*10)/10]});
+ card('مقارنة الإحصائيات',`<div class="sr"><b>${hn}</b><b>${an}</b></div>`+pairs.map(([l,a,b])=>{const t=(a+b)||1;return `<div class="sr"><span>${a}</span><span class="mut">${l}</span><span>${b}</span></div><div class="bar"><i style="width:${a/t*100}%"></i><b style="width:${b/t*100}%"></b></div>`}).join(''));
+ // 3 timeline
+ const evs=key.filter(k=>!['kickoff','halftime','start-2nd-half','end-regular-time','start-delay','end-delay'].includes(k.type.type));
+ card('تسلسل الأحداث',evs.map(k=>`<div class="ev"><bdi>${k.clock?.displayValue||''}</bdi> ${k.scoringPlay?'⚽':k.type.type.includes('yellow')?'🟨':k.type.type.includes('red')?'🟥':k.type.type=='substitution'?'🔁':'•'} <b>${k.team?.displayName||''}</b> <span class="mut">${k.text||k.type.text}</span></div>`).join('')||'مفيش أحداث.');
+ // 4 goals analysis
+ const goals=key.filter(k=>k.scoringPlay);
+ let hs=0,as=0;const gl=goals.map(k=>{const sd=side(k.team?.id);sd=='h'?hs++:as++;const t=k.type.type,how=t.includes('header')?'بالراس':t.includes('volley')?'فولية':t.includes('penalty')?'ركلة جزاء':t.includes('own')?'هدف عكسي':'من اللعب';
+  const p=k.participants||[];return `<div class="lesson"><bdi>${k.clock.displayValue}</bdi> — ${p[0]?.athlete.displayName||''} (${nm(k.team.id)}) ${how}${p[1]?` • صناعة: ${p[1].athlete.displayName}`:' • بدون صناعة مسجلة'} <span class="pill">${hs}-${as}</span></div>`}).join('');
+ card('تحليل الأهداف',gl||'ماتش من غير أهداف.');
+ // 5 first goal/comeback/lead changes
+ if(goals.length){const f=goals[0],lastT=goals[goals.length-1];card('سيناريو الماتش',`<div class="big">أول هدف: ${nm(f.team.id)} في الدقيقة ${f.clock.displayValue}.<br>آخر هدف: ${nm(lastT.team.id)} في ${lastT.clock.displayValue}.<br>${goals.filter(k=>mn(k.clock)<=45).length} أهداف في الشوط الأول و${goals.filter(k=>mn(k.clock)>45).length} في التاني.<br>${H.winner||A.winner?'اللي كسب: '+(H.winner?hn:an):'تعادل'}${(()=>{let a=0,b=0,lead=null,ch=0;goals.forEach(k=>{side(k.team.id)=='h'?a++:b++;const l=a>b?'h':b>a?'a':null;if(lead&&l&&l!=lead)ch++;if(l)lead=l});return ch?`<br>الصدارة اتغيرت ${ch} مرة (انقلاب).`:''})()}</div>`)}
+ // v36 top-3 moments: ranked from REAL events only (goals, cards, shots on target); the reasons are computed from the real score line and minute
+ try{const mnt=k=>(k.clock?.value||0)/60;const tn=k=>k.team?.displayName||'';
+  const gs=goals.slice().sort((x,y)=>mnt(x)-mnt(y));let sh=0,sa=0;const cand=[];
+  gs.forEach(k=>{const hh=tn(k)==hn;const pb=hh?sh-sa:sa-sh;hh?sh++:sa++;const m=mnt(k),t=k.type.type,why=[];let sc=10;
+   if(pb==0&&sh+sa==1){sc+=3;why.push('فتح التسجيل')}else if(pb==-1){sc+=6;why.push('هدف التعادل')}else if(pb<-1){sc+=3;why.push('تقليل الفارق')}else if(pb==0){sc+=5;why.push('هدف يقلب النتيجة')}
+   if(m>=80){sc+=3;why.push('هدف متأخر')}if(/penalty/.test(t)){sc+=1;why.push('ركلة جزاء')}if(/own/.test(t)){why.push('هدف عكسي')}
+   cand.push({m,sc,k,ic:'⚽',ttl:`هدف ${tn(k)}: ${k.participants?.[0]?.athlete.displayName||''}`,why,score:`${sh}-${sa}`})});
+  const seen=new Set();plays.forEach(p=>{const t=p.type?.type||'';const m=mnt(p);if(/red-card/.test(t)){cand.push({m,sc:9,k:p,ic:'🟥',ttl:`طرد ${p.team?.displayName||''}: ${p.participants?.[0]?.athlete.displayName||''}`,why:['طرد غيّر شكل الماتش'],score:''})}
+   else if(t=='shot-on-target'||t=='shot-blocked'&&false){const x=p.fieldPositionX,y=p.fieldPositionY;if(x==null)return;const tm=p.team?.displayName==hn;const dist=Math.min(Math.hypot(100-x,50-y),Math.hypot(x,50-y));let sc=3+Math.max(0,(30-dist)/6);const why=['تسديدة على المرمى'];if(dist<18){why.push('من داخل المنطقة تقريباً')}
+    if(!seen.has(p.id)&&!goals.some(g=>Math.abs(mnt(g)-m)<.2)){seen.add(p.id);cand.push({m,sc,k:p,ic:'🧤',ttl:`فرصة خطيرة لـ${p.team?.displayName||''}: ${p.participants?.[0]?.athlete.displayName||''}`,why,score:''})}}});
+  cand.sort((a,b)=>b.sc-a.sc);const top=[];cand.forEach(c=>{if(top.length<3&&top.every(o=>Math.abs(o.m-c.m)>=3))top.push(c)});top.sort((a,b)=>a.m-b.m);
+  if(top.length){card('🌟 أهم 3 لحظات في الماتش',top.map((c,i)=>`<div class="lesson"><b>${i+1}. ${c.ic} ${c.k.clock?.displayValue||Math.floor(c.m)+"'"} — ${c.ttl}</b>${c.score?` <span class="pill">${c.score}</span>`:''}<div class="mut" style="font-size:12px">ليه؟ ${c.why.join(' + ')}${c.ic=='⚽'&&c.k.participants?.[1]?'<br>صناعة: '+c.k.participants[1].athlete.displayName:''}</div><button class="b3" onclick="window._m3dResume=${Math.max(0,c.m-.4).toFixed(2)};var b=document.getElementById('pv-3d');if(b)b.click()">▶ شوفها في الـ3D</button></div>`).join('')+'<div class="mut" style="font-size:11px">الترتيب محسوب من أحداث الماتش الحقيقية (الأهداف، الكروت، التسديدات على المرمى) ونتيجة الماتش في وقتها. أما الحركة في الـ3D فإعادة بناء.</div>')}
+ }catch(e){console.error('top3',e)}
+ // v37 defensive errors explained (pattern-based, from REAL events; probable cause, not a video verdict)
+ try{const dr=defReasons(goals,plays,hn,an);if(dr.length){const KL={corner:'كرات ثابتة (ركنيات)',foul:'أخطاء قرب المرمى',cross:'عرضيات',header:'ضربات راس',long:'تسديدات من بعيد',counter:'مرتدات',early:'أهداف مبكرة',restart:'بداية الشوط التاني',late:'آخر دقايق الشوط',collapse:'انهيار بعد هدف',pen:'ركلات جزاء',own:'أهداف عكسية'};
+  const cnt={};dr.forEach(r=>{cnt[r.conceder]=cnt[r.conceder]||{};r.all.forEach(k=>{if(KL[k])cnt[r.conceder][k]=(cnt[r.conceder][k]||0)+1})});
+  const sum=Object.entries(cnt).map(([t,o])=>{const top=Object.entries(o).sort((x,y)=>y[1]-x[1]).filter(x=>x[1]>=2).slice(0,2);return top.length?`<div class="mut" style="font-size:12px"><b>${t}</b>: النمط المتكرر في الأهداف اللي دخلته: ${top.map(([k,n])=>KL[k]+' ('+n+')').join('، ')}</div>`:''}).join('');
+  card('🛡️ أخطاء دفاعية بتفسير',dr.map(r=>`<div class="lesson"><b>${r.g.clock.displayValue} ⚽ ${r.scorer}</b> <span class="pill">${r.score}</span> <span class="mut" style="font-size:12px">دفاع ${r.conceder}</span>${r.why.length?'<ul style="margin:4px 0;padding-inline-start:18px">'+r.why.map(w=>`<li>${w.tx}</li>`).join('')+'</ul>':'<div class="mut" style="font-size:12px">مفيش نمط واضح من البيانات المتاحة.</div>'}${r.lesson.length?`<div style="font-size:12px;color:#7dd3fc">درس: ${r.lesson.join(' • ')}</div>`:''}</div>`).join('')+sum+'<div class="mut" style="font-size:11px">التفسير مبني على نمط الأحداث الحقيقية (توقيت الركنيات والأخطاء والتغييرات ووصف الهدف من ESPN)، فهو احتمال مش حكم نهائي من الفيديو.</div>')}}catch(e){console.error('def',e)}
+ // v38 estimated xG (from real shot coordinates; simple model, labelled estimate)
+ try{const xr=xgCalc(plays,hn,an);if(xr.hs+xr.as>=4){const gh=hs,ga=as;const dv=deserved(xr.h,xr.a);const mx=Math.max(xr.h,xr.a,gh,ga,.5);
+  const bar=(n,x,g,c)=>`<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${n}</b><span>xG ${x.toFixed(2)} • أهداف ${g}</span></div><div style="background:#1e293b;border-radius:4px;height:10px;position:relative"><div style="width:${x/mx*100}%;background:${c};height:10px;border-radius:4px"></div><div style="position:absolute;top:-2px;left:${Math.min(100,g/mx*100)}%;width:2px;height:14px;background:#fff"></div></div></div>`;
+  const pl=Object.values(xr.pl).sort((x,y)=>y.xg-x.xg).slice(0,3).map(o=>`<li>${o.n} (${o.tm}): ${o.xg.toFixed(2)} xG من ${o.s} تسديدات${o.g?' • سجّل '+o.g:''}</li>`).join('');
+  const dif=(n,x,g)=>Math.abs(g-x)>=1.2?`<div style="font-size:12px">${n}: ${g>x?'سجّل أكتر من المتوقع بـ '+(g-x).toFixed(1)+' (فعالية عالية أو حظ)':'سجّل أقل من المتوقع بـ '+(x-g).toFixed(1)+' (إهدار أو حارس شاطر)'}</div>`:'';
+  const pc=v=>Math.round(v*100)+'%';
+  card('🎯 xG تقديري والنتيجة المستحقة',bar(hn,xr.h,gh,'#38bdf8')+bar(an,xr.a,ga,'#34d399')+`<div style="font-size:13px;margin:6px 0">النتيجة المستحقة تقريباً من جودة الفرص: فوز ${hn} ${pc(dv.H)} • تعادل ${pc(dv.D)} • فوز ${an} ${pc(dv.A)}</div>`+dif(hn,xr.h,gh)+dif(an,xr.a,ga)+(pl?'<div style="font-size:12px;margin-top:6px">أخطر مسددين:</div><ul style="margin:4px 0;padding-inline-start:18px;font-size:13px">'+pl+'</ul>':'')+'<div class="mut" style="font-size:11px">تقدير بنموذج بسيط من مكان وزاوية كل تسديدة (ESPN مفيهاش xG رسمي)، مش رقم Opta. العلامة البيضا = الأهداف الفعلية.</div>')}}catch(e){console.error('xg',e)}
+ // v39 cumulative xG timeline (estimate, real shot times)
+ try{const xr=xgCalc(plays,hn,an);if(xr.hs+xr.as>=4){const pm=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const sh=xr.sh.map(o=>({...o,t:pm(o.min)})).sort((a,b)=>a.t-b.t);const T=Math.max(90,...sh.map(o=>o.t))+1;const W=320,H=130,P=22;
+  const cum={};cum[hn]=0;cum[an]=0;const pts={};pts[hn]=[[0,0]];pts[an]=[[0,0]];
+  sh.forEach(o=>{cum[o.tm]+=o.v;pts[o.tm].push([o.t,cum[o.tm]])});
+  const mx=Math.max(cum[hn],cum[an],1)*1.1;const X=t=>P+t/T*(W-P-6),Y=v=>H-14-v/mx*(H-24);
+  const path=(k,c)=>{const a=pts[k].concat([[T,cum[k]]]);let d='M'+X(0)+','+Y(0);let pv=0;a.slice(1).forEach(q=>{d+=` L${X(q[0])},${Y(pv)} L${X(q[0])},${Y(q[1])}`;pv=q[1]});return `<path d="${d}" fill="none" stroke="${c}" stroke-width="2"/>`};
+  const col={};col[hn]='#38bdf8';col[an]='#34d399';
+  const cc={};cc[hn]=0;cc[an]=0;
+  const gm=sh.filter(o=>o.isg).map(o=>{cc[o.tm]+=0;const v=sh.filter(z=>z.tm==o.tm&&z.t<=o.t).reduce((a,z)=>a+z.v,0);return `<circle cx="${X(o.t)}" cy="${Y(v)}" r="4" fill="#fff" stroke="${col[o.tm]}" stroke-width="2"/>`}).join('');
+  const half=`<line x1="${X(45)}" y1="6" x2="${X(45)}" y2="${H-14}" stroke="#334155" stroke-dasharray="3 3"/><text x="${X(45)}" y="${H-3}" fill="#94a3b8" font-size="9" text-anchor="middle">45'</text><text x="${X(90)}" y="${H-3}" fill="#94a3b8" font-size="9" text-anchor="middle">90'</text><text x="${P}" y="${H-3}" fill="#94a3b8" font-size="9">0'</text>`;
+  let lead='';const ls=[[hn,pts[hn]],[an,pts[an]]];const at=(k,t)=>pts[k].filter(q=>q[0]<=t).slice(-1)[0][1];let best=null;for(let t=0;t<=T;t+=15){const d=at(hn,t)-at(an,t);if(best==null||Math.abs(d)>Math.abs(best.d))best={d,t}}
+  const ph=(a,b)=>{const g=k=>sh.filter(o=>o.tm==k&&o.t>a&&o.t<=b).reduce((x,o)=>x+o.v,0);return[g(hn),g(an)]};const f=ph(0,45),sc=ph(45,200);
+  const dom=(n,x,y)=>Math.abs(x-y)<0.25?'متكافئ':(x>y?hn:an)+' أخطر بفارق '+Math.abs(x-y).toFixed(1)+' xG';
+  card('📈 تدفق الخطورة (xG تراكمي)',`<svg viewBox="0 0 ${W} ${H}" style="width:100%;direction:ltr">${half}${path(hn,col[hn])}${path(an,col[an])}${gm}</svg><div style="font-size:12px"><span style="color:#38bdf8">● ${hn}</span> &nbsp; <span style="color:#34d399">● ${an}</span> &nbsp; ⚪ = هدف</div><div style="font-size:13px;margin-top:6px">الشوط الأول: ${dom('',f[0],f[1])} (${f[0].toFixed(1)} - ${f[1].toFixed(1)})<br>الشوط التاني: ${dom('',sc[0],sc[1])} (${sc[0].toFixed(1)} - ${sc[1].toFixed(1)})</div><div class="mut" style="font-size:11px">الخط بيطلع مع كل تسديدة حسب خطورتها. التقدير من أماكن التسديدات الحقيقية، مش رقم رسمي.</div>`)}}catch(e){console.error('xgt',e)}
+ // v40 substitution impact (xG before/after, real sub minutes; indicator only)
+ try{const xr=xgCalc(plays,hn,an);const pm=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const subs=plays.filter(p=>p.type&&p.type.type=='substitution'&&p.team);
+  if(subs.length&&xr.hs+xr.as>=4){const sh=xr.sh.map(o=>({...o,t:pm(o.min)}));const T=Math.max(90,...sh.map(o=>o.t),...subs.map(p=>pm(p.clock&&p.clock.displayValue)));
+   const grp=[];subs.sort((a,b)=>pm(a.clock.displayValue)-pm(b.clock.displayValue)).forEach(p=>{const t=pm(p.clock.displayValue),tm=p.team.displayName;const g=grp.find(x=>x.tm==tm&&Math.abs(x.t-t)<=2);const nm=(p.participants||[]).map(z=>z.athlete&&z.athlete.displayName);const ln=nm.length>=2?`${nm[0]} بدل ${nm[1]}`:'';if(g)g.l.push(ln);else grp.push({tm,t,l:[ln]})});
+   const rows=grp.filter(g=>g.t>=46||g.t>0).map(g=>{const w=(a,b)=>{const f=sh.filter(o=>o.tm==g.tm&&o.t>a&&o.t<=b).reduce((x,o)=>x+o.v,0),ag=sh.filter(o=>o.tm!=g.tm&&o.t>a&&o.t<=b).reduce((x,o)=>x+o.v,0);return[f,ag]};
+    const b0=Math.max(0,g.t-15),be=g.t-b0,ae=Math.min(T,g.t+15)-g.t;if(be<5||ae<5)return null;
+    const B=w(b0,g.t),A=w(g.t,g.t+15);const nb=(B[0]-B[1])/be*15,na=(A[0]-A[1])/ae*15,d=na-nb;
+    const v=d>=0.3?['✅ التغيير نفع','#34d399']:d<=-0.3?['⚠️ الفريق نزل بعد التغيير','#f87171']:['➖ تأثير محايد','#94a3b8'];
+    return `<div class="lesson" style="border-inline-start:3px solid ${v[1]}"><b>${g.t}' ${g.tm}</b> <span class="mut" style="font-size:12px">${g.l.filter(Boolean).join(' • ')}</span><div style="font-size:13px">قبل (آخر ${be} د): له ${B[0].toFixed(2)} / عليه ${B[1].toFixed(2)} xG<br>بعد (${ae} د): له ${A[0].toFixed(2)} / عليه ${A[1].toFixed(2)} xG</div><div style="font-size:13px;color:${v[1]}">${v[0]} (صافي الخطورة ${d>=0?'+':''}${d.toFixed(2)} لكل 15 د)</div></div>`}).filter(Boolean);
+   if(rows.length)card('🔄 تأثير التبديلات',rows.join('')+'<div class="mut" style="font-size:11px">مؤشر مش حكم: بنقارن خطورة الفريق (xG التقديري) قبل وبعد التبديل بنفس المدة، وده بيتأثر كمان بنتيجة الماتش وإرهاق الخصم. المدة الأقل من 5 دقايق بتتشال.</div>')}}catch(e){console.error('sub',e)}
+ // v41 shot map sized by xG, one half-pitch per team (real coordinates, estimated xG)
+ try{const shp=plays.filter(p=>p.type&&/^(shot-|goal)/.test(p.type.type)&&!/own/.test(p.type.type)&&p.fieldPositionX!=null&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  if(shp.length>=4){const mk=(tn,c)=>{const L=shp.filter(p=>p.team.displayName==tn);const W=170,H=120;const X=y=>8+y/100*(W-16),Y=x=>8+(100-x)/50*(H-16)*1.0;let tot=0,on=0,g=0;
+   const dots=L.map(p=>{const t=p.type.type,r=xgCalc([p],tn,tn==hn?an:hn),v=(r.h+r.a);tot+=v;const isg=/^goal/.test(t);if(isg)g++;if(t=='shot-on-target'||isg)on++;const rad=3+Math.sqrt(v)*13;const fill=isg?'#fff':t=='shot-on-target'?c:t=='shot-blocked'?'none':c;const op=isg?1:.55;return `<circle cx="${X(p.fieldPositionY)}" cy="${Y(p.fieldPositionX)}" r="${rad.toFixed(1)}" fill="${fill}" fill-opacity="${op}" stroke="${isg?c:c}" stroke-width="${isg?2.5:1.2}" ${t=='shot-off-target'?'stroke-dasharray="2 2"':''}><title>${p.clock.displayValue} ${v.toFixed(2)}xG</title></circle>`}).join('');
+   const pit=`<rect x="8" y="8" width="${W-16}" height="${H-16}" fill="#14532d" stroke="#86efac" stroke-width="1"/><rect x="${X(21)}" y="8" width="${X(79)-X(21)}" height="${Y(84)-8}" fill="none" stroke="#86efac" stroke-width="1"/><rect x="${X(37)}" y="8" width="${X(63)-X(37)}" height="${Y(94.5)-8}" fill="none" stroke="#86efac" stroke-width="1"/>`;
+   return `<div style="flex:1;min-width:150px"><div style="font-size:13px"><b style="color:${c}">${tn}</b></div><svg viewBox="0 0 ${W} ${H}" style="width:100%;direction:ltr">${pit}${dots}</svg><div style="font-size:12px">${L.length} تسديدة • ${on} على المرمى • ${g} هدف • xG ${tot.toFixed(2)}</div></div>`};
+   card('🎯 خريطة التسديدات (حجم الدايرة = خطورة الفرصة)','<div style="display:flex;gap:10px;flex-wrap:wrap">'+mk(hn,'#38bdf8')+mk(an,'#34d399')+'</div><div style="font-size:12px;margin-top:6px">⚪ هدف • دايرة ملونة = على المرمى • دايرة فاضية = اتصدت • خط متقطع = برا المرمى. المرمى فوق.</div><div class="mut" style="font-size:11px">الأماكن حقيقية من ESPN، والحجم من xG تقديري (نموذج بسيط، مش رقم رسمي). مفيش بيانات تمريرات.</div>')}}catch(e){console.error('shotmap',e)}
+ // v42 shareable text report (copy / WhatsApp)
+ try{const xr=xgCalc(plays,hn,an),dv=deserved(xr.h,xr.a),pc=v=>Math.round(v*100)+'%';
+  const L=[`⚽ ${hn} ${hs}-${as} ${an}`,''];
+  if(goals.length){L.push('الأهداف:');goals.forEach(g=>{const sc=(g.shortText||'').replace(/\s*(Goal|Penalty).*$/i,'')||'؟';L.push(`• ${g.clock.displayValue} ${sc} (${g.team&&g.team.displayName||''})`)});L.push('')}
+  if(xr.hs+xr.as>=4){L.push(`xG تقديري: ${hn} ${xr.h.toFixed(2)} - ${xr.a.toFixed(2)} ${an}`,`النتيجة المستحقة: ${hn} ${pc(dv.H)} • تعادل ${pc(dv.D)} • ${an} ${pc(dv.A)}`,`تسديدات: ${xr.hs} - ${xr.as}`);const top=Object.values(xr.pl).sort((a,b)=>b.xg-a.xg)[0];if(top)L.push(`أخطر مسدد: ${top.n} (${top.xg.toFixed(2)} xG)`);L.push('')}
+  try{const dr=defReasons(goals,plays,hn,an);const lines=dr.filter(r=>r.why.length).slice(0,3).map(r=>`• ${r.g.clock.displayValue} (دفاع ${r.conceder}): ${r.why[0].tx}`);if(lines.length){L.push('أبرز أسباب الأهداف (نمط من الأحداث):',...lines,'')}}catch(e){}
+  L.push('تحليل تلقائي من بيانات ESPN الحقيقية. xG والأسباب تقدير مش رقم رسمي.','https://y21uu2.github.io/match-lab/');
+  const txt=L.join('\n');const esc=txt.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  card('📤 تقرير الماتش للمشاركة',`<textarea id="rpt" readonly style="width:100%;min-height:150px;background:#0b1220;color:#e2e8f0;border:1px solid #334155;border-radius:8px;padding:8px;font-size:13px;direction:ltr;unicode-bidi:plaintext;text-align:start">${esc}</textarea><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><button class="chip" onclick="const t=document.getElementById('rpt');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand('copy')}this.textContent='✅ اتنسخ'">📋 انسخ التقرير</button><a class="chip" style="text-decoration:none;color:#fff;background:#16a34a;padding:8px 12px;border-radius:8px;display:inline-block" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">💬 ابعته واتساب</a></div><div class="mut" style="font-size:11px">التقرير بيتبني من نفس أرقام الصفحة.</div>`)}catch(e){console.error('rpt',e)}
+ // v43 set pieces: corners and what came from them (real events, 20s window)
+ try{const T=p=>p.clock&&p.clock.value!=null?p.clock.value+(p.period&&p.period.number>1?0:0):null;
+  const stq=k=>/\+/.test((k.clock&&k.clock.displayValue)||'');const cs=plays.filter(p=>p.type&&p.type.type=='corner-awarded'&&p.team&&T(p)!=null&&!stq(p));
+  if(cs.length>=3){const st={};[hn,an].forEach(n=>st[n]={c:0,sh:0,on:0,g:0,xg:0,ex:[]});
+   const sp=plays.filter(p=>p.type&&/^(shot-|goal)/.test(p.type.type)&&!/own/.test(p.type.type)&&p.team&&T(p)!=null);
+   cs.forEach(c=>{const n=c.team.displayName;if(!st[n])return;const o=st[n];o.c++;const t=T(c);
+    const f=sp.filter(x=>!stq(x)&&x.team.displayName==n&&x.period&&c.period&&x.period.number==c.period.number&&T(x)>=t&&T(x)-t<=20);
+    if(f.length){o.sh+=f.length;f.forEach(x=>{const r=xgCalc([x],n,n==hn?an:hn);o.xg+=r.h+r.a;if(/^goal/.test(x.type.type)){o.g++;o.ex.push(x.clock.displayValue+' '+((x.shortText||'').replace(/\s*Goal.*/,'')))}else if(x.type.type=='shot-on-target')o.on++})}});
+   const row=n=>{const o=st[n];return `<div class="lesson"><b>${n}</b>: ${o.c} ركنية → ${o.sh} تسديدة (${o.on} على المرمى) • ${o.g} هدف • ${o.xg.toFixed(2)} xG${o.ex.length?'<div style="font-size:12px;color:#7dd3fc">⚽ '+o.ex.join(' • ')+'</div>':''}</div>`};
+   const a=st[hn],b=st[an];const eff=o=>o.c?o.xg/o.c:0;const bt=eff(a)>eff(b)?hn:an;
+   const note=(a.c+b.c>=6&&Math.abs(eff(a)-eff(b))>0.03)?`<div style="font-size:13px">أخطر استغلال للركنيات: <b>${bt}</b> (${eff(bt==hn?a:b).toFixed(2)} xG لكل ركنية)</div>`:'';
+   card('🚩 الكرات الثابتة (الركنيات)',row(hn)+row(an)+note+'<div class="mut" style="font-size:11px">بنحسب أي تسديدة لنفس الفريق في 20 ثانية بعد الركنية في نفس الشوط (من أحداث ESPN الحقيقية). ركنيات وتسديدات الوقت بدل الضايع بتتشال لأن ESPN بيثبّت ساعتها. مفيش بيانات ضربات حرة مباشرة، وxG تقديري.</div>')}}catch(e){console.error('sp',e)}
+ // v44 discipline: fouls, cards, dangerous-zone fouls (real events)
+ try{const tm=p=>p.team&&p.team.displayName;const fo=plays.filter(p=>p.type&&p.type.type=='foul'&&(tm(p)==hn||tm(p)==an));
+  const cd=plays.filter(p=>p.type&&/^(yellow|red)-card/.test(p.type.type)&&(tm(p)==hn||tm(p)==an));
+  if(fo.length+cd.length>=6){const nm=p=>{const a=(p.participants||[])[0];return (a&&a.athlete&&a.athlete.displayName)||(p.shortText||'').replace(/\s*(Yellow|Red).*$/i,'')||'؟'};
+   const dz=p=>p.fieldPositionX!=null&&Math.min(p.fieldPositionX,100-p.fieldPositionX)<=30;
+   const st=n=>{const f=fo.filter(p=>tm(p)==n),c=cd.filter(p=>tm(p)==n);const y=c.filter(p=>/yellow/.test(p.type.type)),r=c.filter(p=>/red/.test(p.type.type));
+    const f1=f.filter(p=>p.period&&p.period.number==1).length,f2=f.filter(p=>p.period&&p.period.number>1).length;
+    const dg=f.filter(dz).length;const withPos=f.filter(p=>p.fieldPositionX!=null).length;
+    return `<div class="lesson"><b>${n}</b>: ${f.length} خطأ (${f1} في الأول / ${f2} في التاني) • 🟨 ${y.length}${r.length?' • 🟥 '+r.length:''}${c.length?'<div style="font-size:12px">'+c.map(p=>`${/red/.test(p.type.type)?'🟥':'🟨'} ${p.clock.displayValue} ${nm(p)}`).join(' • ')+'</div>':''}</div>`};
+   const fa=fo.filter(p=>tm(p)==hn).length,fb=fo.filter(p=>tm(p)==an).length;
+   const rough=fa+fb>=10&&Math.abs(fa-fb)>=Math.max(4,0.25*(fa+fb))?`<div style="font-size:13px">الأعنف: <b>${fa>fb?hn:an}</b> (${Math.max(fa,fb)} خطأ مقابل ${Math.min(fa,fb)})</div>`:'';
+   const early=cd.filter(p=>p.clock.value!=null&&!/\+/.test(p.clock.displayValue)&&p.clock.value<1800&&/yellow/.test(p.type.type));
+   const risk=cd.filter(p=>/yellow/.test(p.type.type)&&p.period&&p.period.number==1&&!/\+/.test(p.clock.displayValue)&&p.clock.value<1800).map(p=>nm(p));
+   card('🟨 الانضباط والكروت',st(hn)+st(an)+rough+(risk.length?`<div style="font-size:12px;color:#fbbf24">كرت أصفر مبكر (قبل 30 د) يحدّ من جرأة اللاعب: ${risk.join('، ')}</div>`:'')+'<div class="mut" style="font-size:11px">من أحداث ESPN الحقيقية.</div>')}}catch(e){console.error('disc',e)}
+ // v45 game state: time leading/tied/trailing and chance quality in each state
+ try{const xr=xgCalc(plays,hn,an);const pm=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  if(xr.hs+xr.as>=4&&goals.length){const gs=goals.map(g=>({t:pm(g.clock&&g.clock.displayValue),h:(g.team&&g.team.displayName)==hn})).sort((a,b)=>a.t-b.t);
+   const END=Math.max(90,...xr.sh.map(o=>pm(o.min)),gs.length?gs[gs.length-1].t:0);
+   const seg=[];let a=0,b=0,t0=0;gs.forEach(g=>{if(g.t>t0)seg.push({a:t0,b:g.t,d:a-b});if(g.h)a++;else b++;t0=Math.max(t0,g.t)});seg.push({a:t0,b:END,d:a-b});
+   const sh=xr.sh.map(o=>({...o,t:pm(o.min)}));
+   const state=t=>{const x=seg.find(z=>t>z.a&&t<=z.b)||seg[seg.length-1];return x.d};
+   const calc=(tn,sgn)=>{const o={lead:[0,0,0],tie:[0,0,0],trail:[0,0,0]};seg.forEach(z=>{const d=z.d*sgn,k=d>0?'lead':d<0?'trail':'tie';o[k][0]+=Math.max(0,z.b-z.a)});
+    sh.filter(x=>x.tm==tn).forEach(x=>{const d=state(x.t)*sgn,k=d>0?'lead':d<0?'trail':'tie';o[k][1]++;o[k][2]+=x.v});return o};
+   const H=calc(hn,1),A=calc(an,-1);
+   const row=(n,o)=>{const L={lead:'متقدم',tie:'متعادل',trail:'متأخر'};return `<div class="lesson"><b>${n}</b>`+['lead','tie','trail'].filter(k=>o[k][0]>0).map(k=>`<div style="font-size:13px">${L[k]} ${o[k][0]} د • ${o[k][1]} تسديدة • ${o[k][2].toFixed(2)} xG</div>`).join('')+'</div>'};
+   const first=gs[0];const fn=first.h?hn:an;const tot=END;const lead=(first.h?H:A).lead[0];const rep=(()=>{const o=first.h?H:A,ot=first.h?A:H;const ex=ot.trail[2];const mine=o.lead[2];
+     if(o.lead[0]>=20&&ot.trail[0]>=20&&ot.trail[2]-o.lead[2]>=0.4)return `${fn} فضل متقدم لكن الخصم (${first.h?an:hn}) ضغط وخلق فرص أكتر وهو متأخر (${ot.trail[2].toFixed(2)} xG مقابل ${o.lead[2].toFixed(2)})`;
+     if(o.lead[0]>=20&&o.lead[2]<=0.3)return `${fn} حافظ على التقدم وقلّل المخاطرة (xG وهو متقدم ${o.lead[2].toFixed(2)} فقط)`;return ''})();
+   card('⏱️ سيناريو النتيجة (حالة الماتش)',row(hn,H)+row(an,A)+(rep?`<div style="font-size:13px;color:#7dd3fc">${rep}</div>`:'')+`<div style="font-size:13px">أول هدف: ${first.t}' لـ ${fn}${first.t<=15?' (مبكر، حدد شكل الماتش)':''}</div>`+'<div class="mut" style="font-size:11px">الحالة محسوبة من توقيت الأهداف الحقيقية، والـxG تقديري. وقت بدل الضايع محسوب بدقائقه المكتوبة.</div>')}}catch(e){console.error('gs',e)}
+ // v46 win-probability timeline (retrospective estimate: score + remaining xG at the match's own xG rate)
+ try{const xr=xgCalc(plays,hn,an);const pm=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  if(xr.hs+xr.as>=4&&goals.length){const gs=goals.map(g=>({t:pm(g.clock&&g.clock.displayValue),h:(g.team&&g.team.displayName)==hn,s:(g.shortText||'').replace(/\s*(Goal|Penalty).*$/i,'')})).sort((a,b)=>a.t-b.t);
+   const END=Math.max(90,gs[gs.length-1].t);const rh=Math.max(xr.h,.15)/END,ra=Math.max(xr.a,.15)/END;
+   const wp=t=>{let a=0,b=0;gs.forEach(g=>{if(g.t<=t){g.h?a++:b++}});const rem=Math.max(0,END-t);const lh=rh*rem,la=ra*rem;let H=0,D=0,A=0;for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){const p=pois(lh,i)*pois(la,j);const d=a+i-(b+j);if(d>0)H+=p;else if(d==0)D+=p;else A+=p}const z=H+D+A;return[H/z,D/z,A/z]};
+   const W=320,Ht=120,P=4;const X=t=>P+t/END*(W-2*P),Y=v=>8+(1-v)*(Ht-24);
+   const pts=[];for(let t=0;t<=END;t++){pts.push([t,wp(t)]);if(gs.some(g=>g.t==t))pts.push([t+0.01,wp(t+0.01)])}
+   const hl=pts.map(q=>`${X(q[0]).toFixed(1)},${Y(q[1][0]).toFixed(1)}`),hd=pts.map(q=>`${X(q[0]).toFixed(1)},${Y(q[1][0]+q[1][1]).toFixed(1)}`);
+   const base=Y(0).toFixed(1),top=Y(1).toFixed(1);
+   const areaH=`M${X(0)},${base} L${hl.join(' L')} L${X(END)},${base} Z`;
+   const areaD=`M${hl.map((p,i)=>p).join(' L')} L${hd.slice().reverse().join(' L')} Z`;
+   const areaA=`M${hd.join(' L')} L${X(END)},${top} L${X(0)},${top} Z`;
+   const mk=gs.map(g=>`<line x1="${X(g.t)}" y1="8" x2="${X(g.t)}" y2="${Ht-16}" stroke="#fff" stroke-width=".8" stroke-dasharray="2 2"/><text x="${X(g.t)}" y="${Ht-6}" fill="#e2e8f0" font-size="8" text-anchor="middle">⚽${g.t}'</text>`).join('');
+   let best=null;gs.forEach(g=>{const b=wp(g.t-0.01),a=wp(g.t+0.01);const d=g.h?a[0]-b[0]:a[2]-b[2];if(!best||d>best.d)best={d,g,tn:g.h?hn:an}});
+   const f=wp(0),e=pm('0');
+   card('📉 احتمالية الفوز عبر الماتش (تقدير)',`<svg viewBox="0 0 ${W} ${Ht}" style="width:100%;direction:ltr"><path d="${areaH}" fill="#38bdf8" opacity=".75"/><path d="${areaD}" fill="#64748b" opacity=".7"/><path d="${areaA}" fill="#34d399" opacity=".75"/>${mk}</svg><div style="font-size:12px"><span style="color:#38bdf8">■ فوز ${hn}</span> &nbsp; <span style="color:#94a3b8">■ تعادل</span> &nbsp; <span style="color:#34d399">■ فوز ${an}</span></div><div style="font-size:13px;margin-top:4px">نقطة التحول: هدف <b>${best.g.s||'؟'}</b> (${best.g.t}') رفع فرصة ${best.tn} بـ ${Math.round(best.d*100)} نقطة مئوية.</div><div class="mut" style="font-size:11px">تقدير بأثر رجعي: النتيجة الحالية + الفرص المتبقية بنفس معدل xG الفريق في الماتش كله (يعني مش توقع لحظي حقيقي). xG تقديري.</div>`)}}catch(e){console.error('wp',e)}
+ // v47 why-the-match-went-this-way: rule-based verdict from the numbers above
+ try{const xr=xgCalc(plays,hn,an);if(xr.hs+xr.as>=4){const pm=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const B=[];const dv=deserved(xr.h,xr.a);const win=hs>as?hn:as>hs?an:null;const xw=win==hn?xr.h:xr.a,xl=win==hn?xr.a:xr.h;const lose=win==hn?an:hn;
+  if(win){if(xw-xl>=0.5)B.push(`✅ ${win} كسب ومعاه الأفضلية في الفرص: ${xw.toFixed(2)} xG مقابل ${xl.toFixed(2)}`);else if(xl-xw>=0.5)B.push(`⚠️ ${win} كسب رغم إن ${lose} خلق فرص أكتر (${xl.toFixed(2)} مقابل ${xw.toFixed(2)} xG): الفوز جه من الفعالية والحظ`);else B.push(`⚖️ الفرص كانت متقاربة (${xw.toFixed(2)} مقابل ${xl.toFixed(2)} xG) والتفاصيل حسمت لـ${win}`)}
+  else B.push(Math.abs(xr.h-xr.a)<0.5?`⚖️ تعادل منطقي: الفرص متقاربة (${xr.h.toFixed(2)} - ${xr.a.toFixed(2)} xG)`:`⚠️ تعادل ظالم لـ${xr.h>xr.a?hn:an}: خلق ${Math.max(xr.h,xr.a).toFixed(2)} xG مقابل ${Math.min(xr.h,xr.a).toFixed(2)}`);
+  [[hn,xr.h,hs],[an,xr.a,as]].forEach(([n,x,g])=>{if(g-x>=1.2)B.push(`🎯 ${n} سجّل ${g} من ${x.toFixed(2)} xG: تسجيل فوق المتوقع بـ ${(g-x).toFixed(1)}`);else if(x-g>=1.2)B.push(`🧱 ${n} أهدر: ${x.toFixed(2)} xG ومسجّل ${g} فقط (إهدار أو حارس شاطر)`)});
+  const reds=plays.filter(p=>p.type&&/^red-card/.test(p.type.type)&&p.team);reds.forEach(p=>{B.push(`🟥 كرت أحمر لـ${p.team.displayName} في ${p.clock.displayValue}: لعب بعدها بنقص`)});
+  if(goals.length){const g0=goals[0],t0=pm(g0.clock.displayValue);if(t0<=15)B.push(`⏱️ هدف مبكر في ${g0.clock.displayValue} لـ${g0.team&&g0.team.displayName}: حدد شكل الماتش من بدايته`)}
+  const late=goals.filter(g=>pm(g.clock.displayValue)>=85);if(late.length)B.push(`🕘 ${late.length} ${late.length>1?'أهداف':'هدف'} في آخر 5 دقايق`+(win&&late.some(g=>(g.team&&g.team.displayName)!=null)?'':''));
+  const top=Object.values(xr.pl).sort((a,b)=>b.xg-a.xg)[0];if(top&&top.xg>=0.8)B.push(`⭐ ${top.n} (${top.tm}) صاحب أكبر خطورة: ${top.xg.toFixed(2)} xG من ${top.s} تسديدات`);
+  card('🧠 ليه الماتش اتحسم كده؟',`<ul style="margin:4px 0;padding-inline-start:18px;font-size:13px;line-height:1.7">${B.slice(0,5).map(x=>`<li>${x}</li>`).join('')}</ul><div class="mut" style="font-size:11px">خلاصة بقواعد ثابتة من أرقام الماتش الحقيقية وxG التقديري، مش تحليل فيديو.</div>`)}}catch(e){console.error('why',e)}
+ // v48 chance creators: assists/key passes parsed from ESPN shot text (real), xG created is estimated
+ try{const sp=plays.filter(p=>p.type&&/^(shot-|goal)/.test(p.type.type)&&!/own/.test(p.type.type)&&p.team&&(p.team.displayName==hn||p.team.displayName==an)&&/Assisted by/.test(p.text||''));
+  if(sp.length>=4){const C={};const how=t=>/through ball/.test(t)?'تمريرة بينية':/cross/.test(t)?'عرضية':/corner/.test(t)?'ركنية':/set piece/.test(t)?'كرة ثابتة':'تمريرة';
+   sp.forEach(p=>{const m=(p.text||'').match(/Assisted by ([^.]*?)(?: with (?:a|an) ([^.]*))?\./);if(!m)return;const nm=m[1].replace(/\s+following .*$/,'').trim();const tn=p.team.displayName;const r=xgCalc([p],tn,tn==hn?an:hn);const v=r.h+r.a;const k=tn+'|'+nm;const o=C[k]=C[k]||{n:nm,tm:tn,k:0,xg:0,g:0,ty:{}};o.k++;o.xg+=v;if(/^goal/.test(p.type.type))o.g++;const h=how(m[2]||'');o.ty[h]=(o.ty[h]||0)+1});
+   const L=Object.values(C).sort((a,b)=>b.xg-a.xg||b.k-a.k);
+   const rows=n=>{const l=L.filter(o=>o.tm==n).slice(0,3);return `<div class="lesson"><b>${n}</b>${l.length?l.map(o=>`<div style="font-size:13px">${o.n}: ${o.k} فرصة صنعها • ${o.xg.toFixed(2)} xG${o.g?' • '+o.g+' أسيست':''} <span class="mut" style="font-size:11px">(${Object.entries(o.ty).sort((a,b)=>b[1]-a[1]).map(([h,c])=>h+' '+c).join('، ')})</span></div>`).join(''):'<div class="mut" style="font-size:12px">مفيش تمريرات حاسمة مسجلة</div>'}</div>`};
+   const pairs={};sp.filter(p=>/^goal/.test(p.type.type)).forEach(p=>{const m=(p.text||'').match(/\)\s*.*?Assisted by ([^.]*?)(?: with|\.)/);const sc=(p.shortText||'').replace(/\s*Goal.*$/,'');if(m)pairs[m[1].replace(/\s+following .*$/,'').trim()+' → '+sc]=p.clock.displayValue});
+   const pl=Object.entries(pairs).map(([k,v])=>`<li>${v} ${k}</li>`).join('');
+   card('🧩 صنّاع الفرص (تمريرات المفتاح)',rows(hn)+rows(an)+(pl?'<div style="font-size:12px;margin-top:6px">أهداف بصناعة: </div><ul style="margin:4px 0;padding-inline-start:18px;font-size:13px">'+pl+'</ul>':'')+'<div class="mut" style="font-size:11px">الأسماء ونوع التمريرة من وصف ESPN الحقيقي لكل تسديدة. الـxG المصنوع تقدير. التمريرات العادية غير المنتهية بتسديدة مش متاحة.</div>')}}catch(e){console.error('cre',e)}
+ // v49 keeper performance: xG of on-target shots faced vs goals conceded (estimate)
+ try{const on=plays.filter(p=>p.type&&(p.type.type=='shot-on-target'||/^goal/.test(p.type.type))&&!/own/.test(p.type.type)&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  if(on.length>=3){const K={};[hn,an].forEach(n=>K[n]={faced:0,xg:0,g:0,sv:0,names:{}});
+   const vv=on.map(p=>{const q=xgCalc([p],p.team.displayName,p.team.displayName==hn?an:hn);return q.h+q.a});const mv=vv.reduce((x,y)=>x+y,0)/vv.length||.1;
+   on.forEach((p,ix)=>{const atk=p.team.displayName,def=atk==hn?an:hn;const v=Math.min(.95,.30*vv[ix]/mv);const o=K[def];o.faced++;o.xg+=v;if(/^goal/.test(p.type.type))o.g++;else{o.sv++;const m=(p.text||'').match(/saved[^.]*? by ([^()]+?) \(/);if(m){const nm=m[1].trim();o.names[nm]=(o.names[nm]||0)+1}}});
+   const row=n=>{const o=K[n];const nm=Object.entries(o.names).sort((a,b)=>b[1]-a[1])[0];const d=o.xg-o.g;const v=o.faced<3?['عدد قليل من التسديدات للحكم','#94a3b8']:d>=0.6?['🧤 أنقذ أكتر من المتوقع (+'+d.toFixed(1)+' هدف)','#34d399']:d<=-0.6?['⚠️ دخل عليه أكتر من المتوقع ('+d.toFixed(1)+' هدف)','#f87171']:['➖ في حدود المتوقع','#94a3b8'];
+    return `<div class="lesson" style="border-inline-start:3px solid ${v[1]}"><b>حارس ${n}</b>${nm?' <span class="mut" style="font-size:12px">'+nm[0]+'</span>':''}<div style="font-size:13px">واجه ${o.faced} تسديدة على المرمى • ${o.sv} تصدي • ${o.g} هدف • xG المتوقع ${o.xg.toFixed(2)}</div><div style="font-size:13px;color:${v[1]}">${v[0]}</div></div>`};
+   card('🧤 أداء الحراس (xG المواجه)',row(hn)+row(an)+'<div class="mut" style="font-size:11px">بنقارن الأهداف اللي دخلت بالمتوقع من التسديدات على المرمى: متوسط التحويل المرجعي حوالي 30% موزّع حسب خطورة مكان كل تسديدة (تقدير مني، مش زاوية التصويب جوه المرمى). فارق أقل من 0.6 هدف مش بيتحسب.</div>')}}catch(e){console.error('gk',e)}
+ // v50 player spotlight: pick a player, see his real event involvement + estimated xG
+ try{const ev=plays.filter(p=>p.participants&&p.participants.length&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  const P={};const nmOf=x=>x&&x.athlete&&x.athlete.displayName;
+  const get=(n,t)=>P[t+'|'+n]=P[t+'|'+n]||{n,t,sh:0,on:0,g:0,xg:0,as:0,kp:0,xa:0,fc:0,fs:0,y:0,r:0,off:0,ev:[]};
+  ev.forEach(p=>{const t=p.type.type,tn=p.team.displayName,m=p.clock.displayValue,pa=p.participants||[];const a=nmOf(pa[0]);if(!a)return;
+   if(/^(shot-|goal)/.test(t)&&!/own/.test(t)){const o=get(a,tn),q=xgCalc([p],tn,tn==hn?an:hn),v=q.h+q.a;o.sh++;o.xg+=v;if(t=='shot-on-target'||/^goal/.test(t))o.on++;if(/^goal/.test(t)){o.g++;o.ev.push(m+' ⚽ هدف')}else o.ev.push(m+' تسديدة ('+(t=='shot-on-target'?'على المرمى':t=='shot-blocked'?'اتصدت':t=='shot-hit-woodwork'?'قائم/عارضة':'برا')+', '+v.toFixed(2)+' xG)');
+    const mm=(p.text||'').match(/Assisted by ([^.]*?)(?: with|\.|$)/);if(mm){const an2=mm[1].replace(/\s+following .*$/,'').trim();const o2=get(an2,tn);o2.kp++;o2.xa+=v;if(/^goal/.test(t)){o2.as++;o2.ev.push(m+' 🅰️ أسيست')}else o2.ev.push(m+' صنع فرصة ('+v.toFixed(2)+' xG)')}}
+   else if(t=='foul'){get(a,tn).fc++;if(pa[1]&&nmOf(pa[1])){const o=get(nmOf(pa[1]),tn==hn?an:hn);o.fs++}}
+   else if(/^yellow-card/.test(t)){const o=get(a,tn);o.y++;o.ev.push(m+' 🟨')}else if(/^red-card/.test(t)){const o=get(a,tn);o.r++;o.ev.push(m+' 🟥')}
+   else if(t=='offside'){get(a,tn).off++}
+   else if(t=='substitution'){const o=get(a,tn);o.ev.push(m+' 🔄 دخل بدل '+(nmOf(pa[1])||'؟'));if(pa[1]&&nmOf(pa[1]))get(nmOf(pa[1]),tn).ev.push(m+' 🔄 خرج')}});
+  const L=Object.values(P).filter(o=>o.sh+o.kp+o.fc+o.y+o.r+o.g>0).sort((a,b)=>(b.xg+b.xa)-(a.xg+a.xa)||b.sh-a.sh);
+  if(L.length>=4){window._spot=L;window._spotShow=function(i){const o=window._spot[i];const e=document.getElementById('spot-out');if(!o||!e)return;const ev=o.ev.slice().sort((a,b)=>parseInt(a)-parseInt(b));e.innerHTML=`<div style="font-size:14px"><b>${o.n}</b> <span class="mut">${o.t}</span></div><div style="font-size:13px;line-height:1.7">تسديدات ${o.sh} (${o.on} على المرمى) • أهداف ${o.g} • xG ${o.xg.toFixed(2)}<br>فرص صنعها ${o.kp} (${o.xa.toFixed(2)} xG) • أسيست ${o.as}<br>أخطاء ارتكبها ${o.fc} • اتعمل عليه ${o.fs} • أوفسايد ${o.off} • 🟨 ${o.y}${o.r?' • 🟥 '+o.r:''}</div>${ev.length?'<div style="font-size:12px;margin-top:4px;color:#7dd3fc">'+ev.join(' • ')+'</div>':''}`};
+   setTimeout(()=>{try{window._spotShow(0)}catch(e){}},0);
+   card('🔍 ركّز على لاعب',`<select id="spot-sel" onchange="_spotShow(this.value)" style="width:100%;padding:8px;border-radius:8px;background:#0b1220;color:#e2e8f0;border:1px solid #334155;font-size:14px">${L.map((o,i)=>`<option value="${i}">${o.n} (${o.t})</option>`).join('')}</select><div id="spot-out" style="margin-top:8px"></div><div class="mut" style="font-size:11px">كل رقم من أحداث ESPN الحقيقية (التسديدات والأخطاء والكروت والتبديلات والتمريرات اللي انتهت بتسديدة). xG تقديري. مفيش لمسات أو تمريرات عادية.</div>`)}}catch(e){console.error('spot',e)}
+ // v51 match excitement score (transparent rule-based, 0-10)
+ try{const xr=xgCalc(plays,hn,an);if(xr.hs+xr.as>=4&&goals.length){const pm=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const gs=goals.map(g=>({t:pm(g.clock&&g.clock.displayValue),h:(g.team&&g.team.displayName)==hn})).sort((a,b)=>a.t-b.t);
+  let a=0,b=0,lc=0,prev=0;gs.forEach(g=>{g.h?a++:b++;const d=Math.sign(a-b);if(prev!==0&&d!==prev)lc++;if(d!==0||prev!==0)prev=d||prev;if(d===0)prev=0});
+  let ld=0;{let aa=0,bb=0,last=0;gs.forEach(g=>{g.h?aa++:bb++;const d=Math.sign(aa-bb);if(d!==0&&last!==0&&d!==last)ld++;if(d!==0)last=d})}
+  const tot=gs.length,xt=xr.h+xr.a,margin=Math.abs(hs-as),late=gs.filter(g=>g.t>=80).length;
+  const reds=plays.filter(p=>p.type&&/^red-card/.test(p.type.type)).length;
+  const items=[['أهداف',Math.min(3,tot*0.6),tot+' هدف'],['خطورة الفرص',Math.min(2.5,xt*0.7),'مجموع xG '+xt.toFixed(1)],['تبادل التقدم',Math.min(2,ld*1.0),ld+' مرة اتغير فيها المتقدم'],['قرب النتيجة',margin==0?1.5:margin==1?1.2:margin==2?0.5:0,'فارق '+margin],['أهداف متأخرة',Math.min(1,late*0.5),late+' بعد الدقيقة 80'],['كروت حمرا',Math.min(0.5,reds*0.5),reds+' كرت']];
+  const sc=Math.min(10,items.reduce((x,y)=>x+y[1],0));const lab=sc>=7.5?'🔥 ماتش نار':sc>=5.5?'👍 ماتش حلو':sc>=3.5?'😐 عادي':'😴 هادي';
+  card('🔥 مقياس حماس الماتش',`<div style="font-size:26px;font-weight:700">${sc.toFixed(1)} <span style="font-size:14px">/ 10 ${lab}</span></div><div style="background:#1e293b;border-radius:6px;height:10px;margin:6px 0"><div style="width:${sc*10}%;background:linear-gradient(90deg,#38bdf8,#f97316);height:10px;border-radius:6px"></div></div>${items.map(i=>`<div style="display:flex;justify-content:space-between;font-size:12px"><span>${i[0]}: ${i[2]}</span><b>+${i[1].toFixed(1)}</b></div>`).join('')}<div class="mut" style="font-size:11px;margin-top:4px">معادلة بسيطة ومكشوفة من أحداث الماتش الحقيقية وxG التقديري، مش رأي. مفيش حساب للأداء الفني أو الإيقاع.</div>`)}}catch(e){console.error('exc',e)}
+ // v52 missed chances: every shot that died, ranked by my xG model (estimate)
+ try{const sh=plays.filter(p=>p.type&&/^(shot-|goal)/.test(p.type.type)&&!/own/.test(p.type.type)&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  const M=sh.map(p=>{const tn=p.team.displayName;const q=xgCalc([p],tn,tn==hn?an:hn);const v=q.h+q.a;const t=p.type.type;const isG=/^goal/.test(t);
+   const out=isG?'⚽ هدف':t=='shot-on-target'?'اتصدت':t=='shot-blocked'?'اتقفلت':t=='shot-hit-woodwork'?'قائم/عارضة':'برا';
+   const nm=(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||'لاعب';return{tn,nm,v,isG,out,m:p.clock.displayValue}});
+  const miss=M.filter(o=>!o.isG);
+  if(sh.length>=8&&miss.filter(o=>o.v>=0.15).length>=1){
+   const row=n=>{const t=miss.filter(o=>o.tn==n).sort((a,b)=>b.v-a.v);const wasted=t.reduce((x,y)=>x+y.v,0);const bg=t.filter(o=>o.v>=0.25).length;
+    return `<div class="lesson"><b>${n}</b><div style="font-size:13px;line-height:1.7">${t.length?t.slice(0,3).map(o=>`${o.m} — ${o.nm}: ${o.v.toFixed(2)} xG (${o.out})`).join('<br>'):'مفيش تسديدات ضائعة مسجلة'}</div>${t.length?`<div class="mut" style="font-size:12px">ضيّع ${wasted.toFixed(2)} xG في ${arPh(t.length,'تسديدة','تسديدتين','تسديدات')} من غير هدف${bg?' • منها '+bg+' '+(bg==1?'فرصة كبيرة':'فرص كبيرة'):''}</div>`:''}</div>`};
+   const best=miss.slice().sort((a,b)=>b.v-a.v)[0];const big=miss.filter(o=>o.v>=0.25);
+   card('😱 الفرص اللي ضاعت',row(hn)+row(an)+`<div style="font-size:13px;margin-top:6px">🔎 أخطر فرصة ضاعت: <b>${best.nm}</b> (${best.tn}) في ${best.m} — ${best.v.toFixed(2)} xG ونهايتها ${best.out}</div>`+(big.length?`<div class="mut" style="font-size:12px;margin-top:4px">لو الفرص الكبيرة (0.25 xG أو أكتر) دخلت، النتيجة كانت هتبقى ${(+H.score)+big.filter(o=>o.tn==hn).length}-${(+A.score)+big.filter(o=>o.tn==an).length} — سيناريو افتراضي مش النتيجة الحقيقية.</div>`:'')+'<div class="mut" style="font-size:11px">xG تقديري من المسافة والزاوية (مش زاوية التصويب جوه المرمى). الأسماء والدقايق ونوع النهاية من أحداث ESPN الحقيقية.</div>')}}catch(e){console.error('bigch',e)}
+ // v53 individual finishing: goals vs my estimated xG per player
+ try{const xr=xgCalc(plays,hn,an);const pls=Object.values(xr.pl).filter(o=>o.s>=2&&o.xg>0);
+  if(pls.length>=3){const dd=o=>o.g-o.xg;const over=pls.filter(o=>dd(o)>0.15).sort((a,b)=>dd(b)-dd(a)).slice(0,3);
+   const under=pls.filter(o=>dd(o)<-0.15).sort((a,b)=>dd(a)-dd(b)).slice(0,3);
+   const line=(o,c)=>`<div style="font-size:13px;line-height:1.6">${o.n} <span class="mut">(${o.tm})</span>: ${arPh(o.g,'هدف','هدفين','أهداف')} من ${o.xg.toFixed(2)} xG في ${arPh(o.s,'تسديدة','تسديدتين','تسديدات')} <b style="color:${c}">${dd(o)>0?'+':''}${dd(o).toFixed(2)}</b></div>`;
+   const ok=pls.length-over.length-under.length;
+   if(over.length||under.length)card('🎯 مين أنهى أحسن من المتوقع؟',(over.length?`<div class="lesson" style="border-inline-start:3px solid #34d399"><b style="color:#34d399">فوق المتوقع</b>${over.map(o=>line(o,'#34d399')).join('')}</div>`:'')+(under.length?`<div class="lesson" style="border-inline-start:3px solid #f87171"><b style="color:#f87171">تحت المتوقع</b>${under.map(o=>line(o,'#f87171')).join('')}</div>`:'')+`<div class="mut" style="font-size:12px;margin-top:4px">${ok} لاعب تانيين في حدود المتوقع (±0.15). الفارق = الأهداف ناقص الـxG التقديري لكل لاعب من تسديداته.</div><div class="mut" style="font-size:11px">الفارق مش حكم على مهارة اللاعب: تسديدة واحدة صعبة دخلت بترفع الرقم. الـxG تقديري من المسافة والزاوية.</div>`)}}catch(e){console.error('fin',e)}
+ // v54 where the danger came from: set pieces, headers, long range (real ESPN shot text + my xG)
+ try{const sh=plays.filter(p=>p.type&&/^(shot-|goal)/.test(p.type.type)&&!/own/.test(p.type.type)&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  if(sh.length>=8){const B={};[hn,an].forEach(n=>B[n]={tot:0,sp:0,hd:0,out:0,spn:0,hdn:0,outn:0,cnt:0});
+   sh.forEach(p=>{const tn=p.team.displayName;const q=xgCalc([p],tn,tn==hn?an:hn);const v=q.h+q.a;const tx=p.text||'';const b=B[tn];b.tot+=v;b.cnt++;
+    if(/following a corner|from a corner|from a free kick|following a free kick|set piece|from a penalty/i.test(tx)){b.sp+=v;b.spn++}
+    if(/header/i.test(tx)){b.hd+=v;b.hdn++}
+    if(/from outside the box|from long range/i.test(tx)){b.out+=v;b.outn++}});
+   const pct=(a,t)=>t>0?Math.round(a/t*100):0;
+   const bar=(lab,cnt,v,tot,col)=>`<div style="display:flex;align-items:center;gap:6px;font-size:12px;margin:3px 0"><span style="width:118px;white-space:nowrap">${lab} <span class="mut">(${cnt})</span></span><div style="flex:1;background:#1e293b;height:8px;border-radius:4px"><div style="width:${pct(v,tot)}%;background:${col};height:8px;border-radius:4px"></div></div><b style="width:42px;text-align:left;white-space:nowrap">${pct(v,tot)}%</b></div>`;
+   const row=n=>{const b=B[n];return `<div class="lesson"><b>${n}</b>${bar('كرات ثابتة',b.spn,b.sp,b.tot,'#f59e0b')}${bar('رأسيات',b.hdn,b.hd,b.tot,'#a78bfa')}${bar('من برا المنطقة',b.outn,b.out,b.tot,'#38bdf8')}<div class="mut" style="font-size:11px">إجمالي ${b.tot.toFixed(2)} xG من ${arPh(b.cnt,'تسديدة','تسديدتين','تسديدات')}</div></div>`};
+   const V=[];[hn,an].forEach(n=>{const b=B[n];const s1=pct(b.sp,b.tot),s2=pct(b.out,b.tot),s3=pct(b.hd,b.tot);
+    if(b.spn>=2&&s1>=35)V.push(`⚙️ ${n}: ${s1}% من خطورته من كرات ثابتة (${b.spn} تسديدة)`);
+    if(b.outn>=3&&s2>=35)V.push(`🚀 ${n}: ${s2}% من برا المنطقة (${b.outn} تسديدة بعيدة)`);
+    if(b.hdn>=3&&s3>=30)V.push(`🎯 ${n}: ${s3}% من رأسيات (${b.hdn} تسديدة بالرأس)`)});
+   card('🎯 من فين جت الخطورة؟',row(hn)+row(an)+(V.length?`<ul style="margin:6px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.7">${V.map(x=>`<li>${x}</li>`).join('')}</ul>`:'')+'<div class="mut" style="font-size:11px">التصنيف من وصف ESPN الحقيقي لكل تسديدة (ركنية/كرة ثابتة، رأس، من برا المنطقة). النسب محسوبة على xG التقديري مش عدد التسديدات، عشان تسديدة واحدة خطيرة توزن أكتر من كذا تسديدة ضعيفة.</div>')}}catch(e){console.error('src',e)}
+ // v55 response after each goal: shots and xG in the next 10 minutes (real events + my xG)
+ try{const pm3=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const sh=plays.filter(p=>p.type&&/^(shot-|goal)/.test(p.type.type)&&!/own/.test(p.type.type)&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  const gs=goals.map(g=>({t:pm3(g.clock&&g.clock.displayValue),tm:g.team&&g.team.displayName,sc:(g.shortText||'').replace(/\s*Goal.*$/,'').trim()})).filter(g=>(g.tm==hn||g.tm==an)&&g.t<=85&&!(g.t>40&&g.t<48)).sort((a,b)=>a.t-b.t);
+  if(gs.length>=2&&sh.length>=8){
+   const calc=(a,b)=>{const w=sh.filter(p=>{const t=pm3(p.clock&&p.clock.displayValue);return t>a&&t<=b});const o={};[hn,an].forEach(n=>o[n]={c:0,x:0});w.forEach(p=>{const tn=p.team.displayName;const q=xgCalc([p],tn,tn==hn?an:hn);o[tn].c++;o[tn].x+=q.h+q.a});return o};
+   const R=gs.slice(0,4).map(g=>{const o=calc(g.t,g.t+10);const con=g.tm==hn?an:hn;return{g,o,con,cd:o[con].x-o[g.tm].x}});
+   const line=r=>{const g=r.g;const other=g.tm==hn?an:hn;return `<div class="lesson" style="border-inline-start:3px solid ${r.cd>0?'#34d399':'#94a3b8'}"><b>${g.t}'</b> هدف ${g.tm}${g.sc?' — '+g.sc:''}<div style="font-size:13px;line-height:1.7">بعديه 10 دقايق: ${other} ${arPh(r.o[other].c,'تسديدة','تسديدتين','تسديدات')} (${r.o[other].x.toFixed(2)} xG) • ${g.tm} ${arPh(r.o[g.tm].c,'تسديدة','تسديدتين','تسديدات')} (${r.o[g.tm].x.toFixed(2)} xG)</div><div style="font-size:12px;color:${r.cd>0.15?'#34d399':'#94a3b8'}">${(r.o[hn].c+r.o[an].c)===0?'مفيش ولا تسديدة في الـ10 دقايق اللي بعد الهدف':r.cd>0.15?other+' رد بقوة بعد ما دخل عليه':r.cd<-0.15?g.tm+' كمّل ضغطه بعد الهدف':'مفيش أفضلية واضحة لحد بعد الهدف'}</div></div>`};
+   const best=R.slice().sort((a,b)=>b.cd-a.cd)[0];
+   card('⚡ الرد بعد الهدف',R.map(line).join('')+(best&&best.cd>0.15?`<div style="font-size:13px;margin-top:6px">🏅 أقوى رد في الماتش: <b>${best.con}</b> بعد هدف ${best.g.tm} في ${best.g.t}'</div>`:'')+(gs.length>4?`<div class="mut" style="font-size:11px">بنعرض أول ${R.length} أهداف من ${gs.length}.</div>`:'')+'<div class="mut" style="font-size:11px">التسديدات والدقايق من أحداث ESPN الحقيقية، والـxG تقديري. الأهداف في آخر 5 دقايق أو قرب نهاية الشوط الأول مش بنحسب لها نافذة.</div>')}}catch(e){console.error('resp',e)}
+ // v56 best player in each half (real events + my xG)
+ try{const pm4=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const ev=plays.filter(p=>p.participants&&p.participants.length&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  const P={};const nmOf=x=>x&&x.athlete&&x.athlete.displayName;
+  const get=(n,t,h)=>P[h+'|'+t+'|'+n]=P[h+'|'+t+'|'+n]||{n,t,h,sh:0,on:0,g:0,xg:0,kp:0};
+  ev.forEach(p=>{const t=p.type.type,m=p.clock.displayValue;const h=/\+/.test(String(m))||pm4(m)<45?'١':'٢';const tn=p.team.displayName;const pa=p.participants||[];const a=nmOf(pa[0]);if(!a)return;
+   if(/^(shot-|goal)/.test(t)&&!/own/.test(t)){const o=get(a,tn,h);const q=xgCalc([p],tn,tn==hn?an:hn);o.sh++;o.xg+=q.h+q.a;if(t=='shot-on-target'||/^goal/.test(t))o.on++;if(/^goal/.test(t))o.g++;
+    const mm=(p.text||'').match(/Assisted by ([^.]*?)(?: with|\.|$)/);if(mm){const a2=mm[1].replace(/\s+following .*$/,'').trim();const o2=get(a2,tn,h);o2.kp++}}});
+  const all=Object.values(P).filter(o=>o.sh+o.kp>0);
+  const score=o=>o.g*1.2+o.xg+o.kp*0.35;
+  if(all.length>=6){const best=(n,h)=>{const l=all.filter(o=>o.t==n&&o.h==h).sort((a,b)=>score(b)-score(a));return l[0]||null};
+   const line=(n,h)=>{const o=best(n,h);if(!o)return `<div style="font-size:13px;line-height:1.7"><b>${n}</b> — الشوط ${h=='١'?'الأول':'التاني'}: مفيش بيانات كفاية</div>`;
+    return `<div style="font-size:13px;line-height:1.7"><b>${n}</b> — الشوط ${h=='١'?'الأول':'التاني'}: <b>${o.n}</b> (${arPh(o.sh,'تسديدة','تسديدتين','تسديدات')} • ${o.xg.toFixed(2)} xG${o.g?' • '+o.g+' '+arN(o.g,'هدف','هدفين','أهداف'):''}${o.kp?' • صنع '+o.kp:''})</div>`};
+   const tot={};all.forEach(o=>{const k=o.t+'|'+o.n;tot[k]=tot[k]||{n:o.n,t:o.t,v:0};tot[k].v+=score(o)});
+   const mvp=Object.values(tot).sort((a,b)=>b.v-a.v)[0];
+   card('🏅 أحسن لاعب في كل شوط',line(hn,'١')+line(an,'١')+line(hn,'٢')+line(an,'٢')+`<div style="font-size:13px;margin-top:6px">⭐ أحسن لاعب في الماتش بالأرقام: <b>${mvp.n}</b> (${mvp.t})</div><div class="mut" style="font-size:11px">الترتيب = أهداف + xG تقديري + 0.35 لكل فرصة صنعها. مفيش تمريرات أو تتبع لاعبين في بيانات ESPN المجانية، فالترتيب مبني على التسديدات والصناعة والأهداف بس.</div>`)}}catch(e){console.error('half',e)}
+ // v57 first half vs second half per team (real events + my xG)
+ try{const hf=m=>{const q=String(m||'0').match(/(\d+)/);const b=q?+q[1]:0;return b<=45?1:2};
+  const sh=plays.filter(p=>p.type&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  if(sh.length>=15){const H={};[hn,an].forEach(n=>H[n]={1:{x:0,s:0,on:0,g:0,c:0,f:0},2:{x:0,s:0,on:0,g:0,c:0,f:0}});
+   sh.forEach(p=>{const t=p.type.type,tn=p.team.displayName;const o=H[tn][hf(p.clock&&p.clock.displayValue)];
+    if(/^(shot-|goal)/.test(t)&&!/own/.test(t)){const q=xgCalc([p],tn,tn==hn?an:hn);o.x+=q.h+q.a;o.s++;if(t=='shot-on-target'||/^goal/.test(t))o.on++;if(/^goal/.test(t))o.g++}
+    else if(/^corner/.test(t))o.c++;else if(t=='foul')o.f++});
+   const tot1=H[hn][1].x+H[an][1].x,tot2=H[hn][2].x+H[an][2].x;
+   const line=(n,k)=>{const o=H[n][k];return `<div style="font-size:13px;line-height:1.7">الشوط ${k==1?'الأول':'التاني'}: ${o.g} ${arN(o.g,'هدف','هدفين','أهداف')} • ${o.s} ${arN(o.s,'تسديدة','تسديدتين','تسديدات')} (${o.on} على المرمى) • ${o.x.toFixed(2)} xG • ${o.c} ${arN(o.c,'ركنية','ركنيتين','ركنيات')} • ${o.f} ${arN(o.f,'خطأ','خطأين','أخطاء')}</div>`};
+   const verdict=n=>{const a=H[n][1].x,b=H[n][2].x,d=b-a;const c=d>0.4&&b>=a*1.4?['#34d399','خلق خطورة أكتر بعد الاستراحة']:d<-0.4&&a>=b*1.4?['#f87171','خطورته نزلت بعد الاستراحة']:['#94a3b8','نفس مستوى الخطورة في الشوطين'];return `<div style="font-size:12px;color:${c[0]}">${c[1]}</div>`};
+   const mt=tot2>=tot1*1.4&&tot2-tot1>=0.5?`🔓 الماتش اتفتح في الشوط التاني: ${tot2.toFixed(2)} xG مقابل ${tot1.toFixed(2)}`:tot1>=tot2*1.4&&tot1-tot2>=0.5?`🔒 الشوط الأول كان الأخطر: ${tot1.toFixed(2)} xG مقابل ${tot2.toFixed(2)}`:`⚖️ الشوطين قريبين في الخطورة (${tot1.toFixed(2)} - ${tot2.toFixed(2)} xG)`;
+   card('⏱️ الشوط الأول ضد التاني',[hn,an].map(n=>`<div class="lesson"><b>${n}</b>${line(n,1)}${line(n,2)}${verdict(n)}</div>`).join('')+`<div style="font-size:13px;margin-top:6px">${mt}</div><div class="mut" style="font-size:11px">التقسيم على الشوطين من دقايق أحداث ESPN الحقيقية (الوقت بدل الضائع بيتحسب مع شوطه)، والـxG تقديري. مفيش أرقام استحواذ أو تمريرات في البيانات المجانية.</div>`)}}catch(e){console.error('halves',e)}
+ // v58 set-piece defence: corners won/conceded and danger conceded from set pieces (real events + my xG)
+ try{const sh=plays.filter(p=>p.type&&/^(shot-|goal)/.test(p.type.type)&&!/own/.test(p.type.type)&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  const cor=plays.filter(p=>p.type&&/^corner/.test(p.type.type)&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  const isSP=p=>/following a corner|from a corner|from a free kick|following a free kick|set piece|from a penalty/i.test(p.text||'');
+  if(sh.length>=8&&cor.length>=6){const D={};[hn,an].forEach(n=>D[n]={won:0,con:0,x:0,n:0,g:0});
+   cor.forEach(p=>{const t=p.team.displayName;D[t].won++;D[t==hn?an:hn].con++});
+   sh.filter(isSP).forEach(p=>{const atk=p.team.displayName,def=atk==hn?an:hn;const q=xgCalc([p],atk,def);D[def].x+=q.h+q.a;D[def].n++;if(/^goal/.test(p.type.type))D[def].g++});
+   const row=n=>{const o=D[n];const bad=(o.g>=1&&o.x>=0.35)||o.x>=0.6;const v=bad?['#f87171','⚠️ الكرات الثابتة كانت مصدر قلق على مرماه']:o.n>=3&&o.x<=0.25&&o.g===0?['#34d399','🧱 دفاع قوي في الكرات الثابتة']:['#94a3b8','➖ في الحدود الطبيعية'];
+    return `<div class="lesson" style="border-inline-start:3px solid ${v[0]}"><b>${n}</b><div style="font-size:13px;line-height:1.7">كسب ${o.won} ${arN(o.won,'ركنية','ركنيتين','ركنيات')} • استقبل ${o.con} ${arN(o.con,'ركنية','ركنيتين','ركنيات')}<br>خطورة من كرات ثابتة على مرماه: ${o.x.toFixed(2)} xG من ${o.n} ${arN(o.n,'تسديدة','تسديدتين','تسديدات')}${o.g?' • دخل عليه '+o.g+' '+arN(o.g,'هدف','هدفين','أهداف'):''}</div><div style="font-size:12px;color:${v[0]}">${v[1]}</div></div>`};
+   card('🧱 الدفاع في الكرات الثابتة',row(hn)+row(an)+'<div class="mut" style="font-size:11px">الركنيات والأهداف من أحداث ESPN الحقيقية، والتصنيف ككرة ثابتة جاي من وصف التسديدة نفسه (بعد ركنية/كرة حرة). الـxG تقديري. عدد الركنيات في الماتش صغير، فالأرقام بتتقرأ كإشارة مش حكم نهائي.</div>')}}catch(e){console.error('spdef',e)}
+ // v59 department scorecard 0-10: attack, defence, set pieces, discipline, finishing (my transparent formula)
+ try{const xr=xgCalc(plays,hn,an);
+  const cnt=(n,re)=>plays.filter(p=>p.type&&re.test(p.type.type)&&p.team&&p.team.displayName==n).length;
+  const onT=n=>plays.filter(p=>p.type&&(p.type.type=='shot-on-target'||/^goal/.test(p.type.type))&&!/own/.test(p.type.type)&&p.team&&p.team.displayName==n).length;
+  const spX=n=>{let s=0;plays.filter(p=>p.type&&/^(shot-|goal)/.test(p.type.type)&&!/own/.test(p.type.type)&&p.team&&p.team.displayName==n&&/following a corner|from a corner|from a free kick|following a free kick|set piece|from a penalty/i.test(p.text||'')).forEach(p=>{const q=xgCalc([p],n,n==hn?an:hn);s+=q.h+q.a});return s};
+  if(xr.hs+xr.as>=8){const cl=v=>Math.max(0,Math.min(10,v));const col=v=>v>=7?'#34d399':v>=5?'#facc15':'#f87171';
+   const d=n=>{const isH=n==hn;const xf=isH?xr.h:xr.a,xa=isH?xr.a:xr.h;const gf=isH?+H.score:+A.score,ga=isH?+A.score:+H.score;const spf=spX(n),spa=spX(isH?an:hn);
+    return{n,spf,spa,rows:[['هجوم',cl(xf*2.2+onT(n)*0.25),xf.toFixed(2)+' xG و'+onT(n)+' تسديدة على المرمى'],['دفاع',cl(10-ga*1.6-xa*1.2),'استقبل '+xa.toFixed(2)+' xG و'+(ga?ga+' '+arN(ga,'هدف','هدفين','أهداف'):'مفيش أهداف')],['كرات ثابتة',cl(5+(spf-spa)*2.5),'خطورة ثابتة له '+spf.toFixed(2)+' وعليه '+spa.toFixed(2)],['انضباط',cl(10-cnt(n,/^yellow-card/)-cnt(n,/^red-card/)*4),cnt(n,/^yellow-card/)+' أصفر'+(cnt(n,/^red-card/)?' و'+cnt(n,/^red-card/)+' أحمر':'')],['فعالية',cl(5+(gf-xf)*2),(gf?gf+' '+arN(gf,'هدف','هدفين','أهداف'):'مسجلش')+' من '+xf.toFixed(2)+' xG']]}};
+   const block=n=>{const o=d(n);return `<div class="lesson"><b>${o.n}</b>${o.rows.map(r=>`<div style="display:flex;align-items:center;gap:6px;font-size:12px;margin:4px 0 0"><span style="width:70px;white-space:nowrap">${r[0]}</span><div style="flex:1;background:#1e293b;height:8px;border-radius:4px"><div style="width:${r[1]*10}%;background:${col(r[1])};height:8px;border-radius:4px"></div></div><b style="width:26px;text-align:left;white-space:nowrap">${r[1].toFixed(1)}</b></div><div class="mut" style="font-size:11px;margin-bottom:2px">${r[2]}</div>`).join('')}</div>`};
+   const avg=o=>o.rows.reduce((s,r)=>s+r[1],0)/o.rows.length;const A1=d(hn),A2=d(an);const av1=avg(A1),av2=avg(A2);
+   const best=av1>=av2?[hn,av1,an,av2]:[an,av2,hn,av1];
+   card('📊 تقييم الأقسام (من 10)',block(hn)+block(an)+`<div style="font-size:13px;margin-top:6px">🏆 الأعلى في المتوسط: <b>${best[0]}</b> ${best[1].toFixed(1)} مقابل ${best[3].toFixed(1)} لـ${best[2]}</div><div class="mut" style="font-size:11px">كل قسم محسوب بمعادلة ثابتة من أرقام الماتش الحقيقية والـxG التقديري: الهجوم من الـxG والتسديد على المرمى، الدفاع من الـxG والأهداف اللي دخلت، الثابتة من فرق الخطورة بين الفريقين، الانضباط من الكروت، والفعالية من الأهداف ناقص الـxG. الدرجة للمقارنة بين الفريقين في نفس الماتش، مش تقييم مطلق.</div>`)}}catch(e){console.error('dept',e)}
+ // v60 start vs finish: first 15 minutes vs last 15 (real events + my xG)
+ try{const pm5=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const sh=plays.filter(p=>p.type&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  if(sh.length>=15){const W={};[hn,an].forEach(n=>W[n]={a:{s:0,on:0,g:0,x:0,c:0},b:{s:0,on:0,g:0,x:0,c:0}});
+   sh.forEach(p=>{const t=p.type.type,m=pm5(p.clock&&p.clock.displayValue);const w=m<=15?'a':m>=75?'b':null;if(!w)return;const tn=p.team.displayName;const o=W[tn][w];
+    if(/^(shot-|goal)/.test(t)&&!/own/.test(t)){const q=xgCalc([p],tn,tn==hn?an:hn);o.x+=q.h+q.a;o.s++;if(t=='shot-on-target'||/^goal/.test(t))o.on++;if(/^goal/.test(t))o.g++}
+    else if(/^corner/.test(t))o.c++});
+   const line=(n,w,lab)=>{const o=W[n][w];return `<div style="font-size:13px;line-height:1.7">${lab}: ${o.g} ${arN(o.g,'هدف','هدفين','أهداف')} • ${o.s} ${arN(o.s,'تسديدة','تسديدتين','تسديدات')} (${o.on} على المرمى) • ${o.x.toFixed(2)} xG • ${o.c} ${arN(o.c,'ركنية','ركنيتين','ركنيات')}</div>`};
+   const vd=n=>{const a=W[n].a.x+W[n].a.g*0.6,b=W[n].b.x+W[n].b.g*0.6,d=b-a;const c=d>=0.4&&b>=a*1.5?['#34d399','🚀 بيبدأ هادي وبيخلص بقوة']:d<=-0.4&&a>=b*1.5?['#f87171','😴 بيبدأ قوي وبيخف في الآخر']:['#94a3b8','➖ مستواه ثابت من البداية للنهاية'];return `<div style="font-size:12px;color:${c[0]}">${c[1]}</div>`};
+   const tA=W[hn].a.x+W[an].a.x,tB=W[hn].b.x+W[an].b.x;
+   card('⏳ البداية ضد النهاية',[hn,an].map(n=>`<div class="lesson"><b>${n}</b>${line(n,'a','أول 15 دقيقة')}${line(n,'b','آخر 15 دقيقة')}${vd(n)}</div>`).join('')+`<div style="font-size:13px;margin-top:6px">${tB>=tA*1.4&&tB-tA>=0.5?'📈 الماتش سخن في آخره: '+tB.toFixed(2)+' xG في آخر ربع ساعة مقابل '+tA.toFixed(2)+' في أوله':tA>=tB*1.4&&tA-tB>=0.5?'📉 أقوى فترات الماتش كانت في أوله: '+tA.toFixed(2)+' xG مقابل '+tB.toFixed(2)+' في الآخر':'⚖️ أول الماتش وآخره قريبين ('+tA.toFixed(2)+' - '+tB.toFixed(2)+' xG)'}</div><div class="mut" style="font-size:11px">فترتين بس (أول 15 دقيقة وآخر 15 دقيقة + الوقت بدل الضائع). الـxG تقديري، والأرقام من أحداث ESPN الحقيقية.</div>`)}}catch(e){console.error('startfin',e)}
+ // v61 goal-mouth columns: where shots beat the keeper (left / centre / right) from ESPN shot text
+ try{const Z={};[hn,an].forEach(n=>Z[n]={left:{s:0,g:0},centre:{s:0,g:0},right:{s:0,g:0}});
+  const zm=t=>/left/.test(t)?'left':/right/.test(t)?'right':(/centre|center/.test(t)?'centre':null);
+  const on=plays.filter(p=>p.type&&(p.type.type=='shot-on-target'||/^goal/.test(p.type.type))&&!/own/.test(p.type.type)&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  let mt=0;
+  on.forEach(p=>{const atk=p.team.displayName,def=atk==hn?an:hn;const tx=(p.text||'').replace(/ following .*$/,'');const isG=/^goal/.test(p.type.type);let z=null;
+   if(isG){const m=tx.match(/to the ([a-z ]+?)(?:\.|$)/);if(m)z=zm(m[1])}else{const m=tx.match(/saved in the ([a-z ]+?)(?: by|\.|$)/);if(m)z=zm(m[1])}
+   if(!z)return;mt++;const o=Z[def][z];if(isG)o.g++;else o.s++});
+  if(mt>=6){const nm={left:'شمال',centre:'النص',right:'يمين'};
+   const cell=(k,o)=>{const t=o.s+o.g;const pr=t?o.g/t:0;const bg=pr>=0.5?'#7f1d1d':pr>0?'#3f2a12':'#14351f';return `<div style="flex:1;text-align:center;background:${bg};border-radius:8px;padding:6px 2px;margin:0 2px"><div style="font-size:11px;color:#cbd5e1">${nm[k]}</div><div style="font-size:17px;font-weight:700">${o.g}</div><div class="mut" style="font-size:10px">من ${t} ${arN(t,'تسديدة','تسديدتين','تسديدات')}</div></div>`};
+   const blk=n=>{const o=Z[n];const g=o.left.g+o.centre.g+o.right.g,s=o.left.s+o.centre.s+o.right.s;return `<div class="lesson"><b>مرمى ${n}</b><div style="display:flex;margin:6px 0">${['left','centre','right'].map(k=>cell(k,o[k])).join('')}</div><div style="font-size:12px" class="mut">استقبل ${g} ${arN(g,'هدف','هدفين','أهداف')} من ${g+s} ${arN(g+s,'تسديدة على المرمى','تسديدتين على المرمى','تسديدات على المرمى')}</div></div>`};
+   const sg=Z[hn].left.g+Z[hn].right.g+Z[an].left.g+Z[an].right.g,cg=Z[hn].centre.g+Z[an].centre.g;
+   const ss=Z[hn].left.s+Z[hn].right.s+Z[an].left.s+Z[an].right.s,cs=Z[hn].centre.s+Z[an].centre.s;
+   const v=sg>cg&&cs>=ss?`🎯 الأهداف بتيجي على الجوانب (${sg} هدف شمال/يمين مقابل ${cg} في النص)، والتصديات أكتر في النص (${cs} تصدي)`:sg>cg?`🎯 الأهداف أكتر على الجوانب (${sg} مقابل ${cg} في النص)`:'➖ التوزيع متقارب بين النص والجوانب';
+   card('🥅 فين بيتصدى وفين بتدخل؟',blk(hn)+blk(an)+`<div style="font-size:13px;margin-top:6px">${v}</div><div class="mut" style="font-size:11px">التقسيم لشمال/نص/يمين من وصف ESPN الحقيقي لكل تسديدة على المرمى (فين اتصدت وفين دخلت). مش بنقسم فوق وتحت لأن الوصف مش بيحددها في كل التسديدات. الأرقام هي التسديدات اللي وصفها فيه المكان بس.</div>`)}}catch(e){console.error('mouth',e)}
+ // v62 match strip: goals, shots (sized by my xG) and cards on one timeline
+ try{const pm6=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const sh=plays.filter(p=>p.type&&/^(shot-|goal)/.test(p.type.type)&&!/own/.test(p.type.type)&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
+  if(sh.length>=10){const W=720,Hh=132,X=m=>24+Math.min(90,m)/90*672,y=n=>n==hn?44:86;
+   const colT=n=>n==hn?'#38bdf8':'#34d399';
+   let el='';
+   for(let m=0;m<=90;m+=15){el+=`<line x1="${X(m)}" y1="24" x2="${X(m)}" y2="108" stroke="#1e293b" stroke-width="1"/><text x="${X(m)}" y="124" fill="#64748b" font-size="10" text-anchor="middle">${m}'</text>`}
+   el+=`<line x1="${X(45)}" y1="20" x2="${X(45)}" y2="108" stroke="#475569" stroke-width="1" stroke-dasharray="3 3"/><text x="${X(45)+4}" y="16" fill="#94a3b8" font-size="9">استراحة</text>`;
+   sh.forEach(p=>{const t=p.type.type,tn=p.team.displayName,m=pm6(p.clock&&p.clock.displayValue),cx=X(m),cy=y(tn),c=colT(tn);
+    const q=xgCalc([p],tn,tn==hn?an:hn);const v=q.h+q.a;const isG=/^goal/.test(t);
+    el+=`<circle cx="${cx}" cy="${cy}" r="${isG?6:Math.min(7,1.6+v*11)}" fill="${isG?'#fff':c}" stroke="${isG?c:'none'}" stroke-width="2" opacity="${isG?1:.55}"><title>${m}' ${tn}${isG?' هدف':''} ${v.toFixed(2)} xG</title></circle>`;
+    if(isG)el+=`<text x="${cx}" y="${cy-9}" fill="#e2e8f0" font-size="9" text-anchor="middle">${p.clock.displayValue}</text>`});
+   plays.filter(p=>p.type&&/^(yellow-card|red-card)/.test(p.type.type)&&p.team&&(p.team.displayName==hn||p.team.displayName==an)).forEach(p=>{const red=/^red-card/.test(p.type.type);const cy=y(p.team.displayName)+13;el+=`<rect x="${X(pm6(p.clock&&p.clock.displayValue))-2.5}" y="${cy}" width="5" height="7" rx="1" fill="${red?'#ef4444':'#facc15'}"/>`});
+   el+=`<text x="24" y="${y(hn)-14}" fill="${colT(hn)}" font-size="11">${hn}</text><text x="24" y="${y(an)-14}" fill="${colT(an)}" font-size="11">${an}</text>`;
+   card('🎞️ شريط الماتش',`<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;direction:ltr">${el}</svg><div class="mut" style="font-size:11px">دايرة كبيرة بيضا = هدف، الدواير الملوّنة = تسديدات وحجمها على قد الـxG التقديري، المربعات الصغيرة = كروت (أصفر/أحمر). كل حاجة من أحداث ESPN الحقيقية، والـxG تقديري.</div>`)}}catch(e){console.error('strip',e)}
+ // v63 deadliest duos: assistant -> shooter pairs (real ESPN shot text + my xG)
+ try{const sp=plays.filter(p=>p.type&&/^(shot-|goal)/.test(p.type.type)&&!/own/.test(p.type.type)&&p.team&&(p.team.displayName==hn||p.team.displayName==an)&&p.participants&&p.participants.length&&/Assisted by/.test(p.text||''));
+  if(sp.length>=6){const P={};
+   sp.forEach(p=>{const m=(p.text||'').match(/Assisted by ([^.]*?)(?: with (?:a|an) ([^.]*))?\./);if(!m)return;
+    const as=m[1].replace(/\s+following .*$/,'').trim();const sh=(p.participants[0].athlete||{}).displayName||'';if(!as||!sh||as==sh)return;
+    const tn=p.team.displayName;const q=xgCalc([p],tn,tn==hn?an:hn);const v=q.h+q.a;const k=tn+'|'+as+'|'+sh;
+    const o=P[k]=P[k]||{tn,as,sh,n:0,x:0,g:0,ty:{}};o.n++;o.x+=v;if(/^goal/.test(p.type.type))o.g++;const how=/through ball/.test(m[2]||'')?'بينية':/cross/.test(m[2]||'')?'عرضية':/corner/.test(m[2]||'')?'ركنية':'تمريرة';o.ty[how]=(o.ty[how]||0)+1});
+   const L=Object.values(P).sort((a,b)=>b.x-a.x||b.n-a.n);
+   if(L.length>=2){const row=n=>{const t=L.filter(o=>o.tn==n).slice(0,3);return `<div class="lesson"><b>${n}</b>${t.length?t.map(o=>`<div style="font-size:13px;line-height:1.7">${o.as} مرّر لـ${o.sh}: ${o.n} ${arN(o.n,'تسديدة','تسديدتين','تسديدات')} • ${o.x.toFixed(2)} xG${o.g?' • '+o.g+' '+arN(o.g,'هدف','هدفين','أهداف'):''} <span class="mut" style="font-size:11px">(${Object.entries(o.ty).sort((a,b)=>b[1]-a[1]).map(([k,c])=>k+' '+c).join('، ')})</span></div>`).join(''):'<div class="mut" style="font-size:12px">مفيش ثنائيات مسجلة</div>'}</div>`};
+    const top=L[0];
+    card('🤝 أخطر الثنائيات',row(hn)+row(an)+`<div style="font-size:13px;margin-top:6px">⭐ أقوى ثنائية في الماتش: <b>${top.as} مرّر لـ${top.sh}</b> (${top.tn}) بـ${top.x.toFixed(2)} xG من ${top.n} ${arN(top.n,'تسديدة','تسديدتين','تسديدات')}</div><div class="mut" style="font-size:11px">الثنائية = مين مرّر ومين سدّد، من وصف ESPN الحقيقي لكل تسديدة فيها "Assisted by". الـxG تقديري. التسديدات اللي وصفها مفيهوش اسم الممرر مش داخلة.</div>`)}}}catch(e){console.error('duos',e)}
+ // v64 compare two players side by side (reuses the player table built by the spotlight card)
+ try{const L=window._spot;
+  if(L&&L.length>=4){const opts=L.map((o,i)=>`<option value="${i}">${o.n} (${o.t})</option>`).join('');
+   window._cmpShow=function(){const ea=document.getElementById('cmp-a'),eb=document.getElementById('cmp-b'),e=document.getElementById('cmp-out');if(!ea||!eb||!e)return;
+    const a=L[+ea.value],b=L[+eb.value];if(!a||!b)return;
+    const rows=[['تسديدات',a.sh,b.sh,1],['على المرمى',a.on,b.on,1],['أهداف',a.g,b.g,1],['xG تقديري',a.xg,b.xg,1,1],['فرص صنعها',a.kp,b.kp,1],['xG صنعها',a.xa,b.xa,1,1],['أسيست',a.as,b.as,1],['أخطاء',a.fc,b.fc,-1],['كروت',a.y+a.r*2,b.y+b.r*2,-1]];
+    const fmt=(v,f)=>f?v.toFixed(2):v;
+    const line=r=>{const[lab,ra,rb,dir,f]=r;const d=dir*(ra-rb);const ca=d>0?'#34d399':d<0?'#94a3b8':'#e2e8f0',cb=d<0?'#34d399':d>0?'#94a3b8':'#e2e8f0';
+     return `<div style="display:flex;align-items:center;font-size:12px;padding:3px 0;border-bottom:1px solid #1e293b"><span style="width:34%;text-align:right;color:${ca};font-weight:${d>0?700:400}">${fmt(ra,f)}</span><span class="mut" style="width:32%;text-align:center;font-size:11px">${lab}</span><span style="width:34%;text-align:left;color:${cb};font-weight:${d<0?700:400}">${fmt(rb,f)}</span></div>`};
+    const imp=o=>o.xg+o.xa;const w=imp(a)>=imp(b)?a:b;const w2=imp(a)>=imp(b)?b:a;
+    e.innerHTML=`<div style="display:flex;font-size:12px;font-weight:700;padding:4px 0"><span style="width:34%;text-align:right">${a.n}</span><span style="width:32%;text-align:center" class="mut">${a.t==b.t?'نفس الفريق':'مقارنة'}</span><span style="width:34%;text-align:left">${b.n}</span></div>`+rows.map(line).join('')+`<div style="font-size:12px;margin-top:6px">⭐ الأكتر تأثيرًا: <b>${w.n}</b> (${imp(w).toFixed(2)} مقابل ${imp(w2).toFixed(2)} من xG + xG صناعة)</div>`};
+   setTimeout(()=>{try{window._cmpShow()}catch(e){}},0);
+   card('⚖️ قابل لاعبين',`<div style="display:flex;gap:6px;flex-wrap:wrap"><select id="cmp-a" onchange="_cmpShow()" style="flex:1;min-width:0;padding:8px;border-radius:8px;background:#0b1220;color:#e2e8f0;border:1px solid #334155;font-size:13px">${opts}</select><select id="cmp-b" onchange="_cmpShow()" style="flex:1;min-width:0;padding:8px;border-radius:8px;background:#0b1220;color:#e2e8f0;border:1px solid #334155;font-size:13px">${L.map((o,i)=>`<option value="${i}"${i===1?' selected':''}>${o.n} (${o.t})</option>`).join('')}</select></div><div id="cmp-out" style="margin-top:8px"></div><div class="mut" style="font-size:11px">اختار لاعب من كل قايمة والباقي بيتحسب لوحده. الأرقام من أحداث ESPN الحقيقية (تسديدات، فرص صنعها، أخطاء، كروت) والـxG تقديري. اللاعبين اللي مالهمش أي حدث مسجل مش موجودين في القايمة.</div>`)}}
+ catch(e){console.error('cmp',e)}
+ // v65 lineups and formation from the real ESPN rosters
+ try{const R=(s.rosters||[]).filter(r=>r.team&&(r.team.displayName==hn||r.team.displayName==an));
+  if(R.length===2){const nmOf=x=>x&&x.athlete&&x.athlete.displayName;
+   const subs=plays.filter(p=>p.type&&p.type.type=='substitution'&&p.participants&&p.participants.length>=2);
+   const shN=n=>{for(const r of R){const q=(r.roster||[]).find(x=>x.athlete.displayName==n);if(q)return q.athlete.shortName||n}return n||'؟'};
+   const blk=r=>{const t=r.team.displayName;const ros=r.roster||[];const st=ros.filter(p=>p.starter);
+    const list=st.map(p=>`${p.jersey?'#'+p.jersey+' ':''}${p.athlete.shortName||p.athlete.displayName}`).join(' • ');
+    const su=subs.filter(p=>ros.some(x=>x.athlete.displayName==nmOf(p.participants[0])));
+    return `<div class="lesson"><b>${t}</b>${r.formation?`<span class="mut" style="font-size:12px"> خطة ${r.formation}</span>`:''}<div style="font-size:12px;line-height:1.9">${list||'مفيش تشكيلة متاحة'}</div>${su.length?`<div style="font-size:12px;margin-top:4px">🔄 ${su.map(p=>`${p.clock.displayValue} ${shN(nmOf(p.participants[0]))} دخل بدل ${shN(nmOf(p.participants[1]))}`).join(' • ')}</div>`:''}</div>`};
+   card('📋 التشكيلة والخطة',R.map(blk).join('')+'<div class="mut" style="font-size:11px">الأسماء والأرقام والخطة والتبديلات من بيانات ESPN الحقيقية. ESPN مش بيوفر مراكز اللاعبين في ماتش معيّن، فالتشكيلة الأساسية بتظهر كقائمة من غير تقسيم لخطوط.</div>')}}catch(e){console.error('lineup',e)}
+ // v66 substitution impact: what changed in the 15 minutes after each change (real sub events + real shot data)
+ try{const SBS=plays.filter(p=>p.type&&p.type.type=='substitution'&&p.participants&&p.participants.length>=2).map(p=>({m:mn(p.clock),tm:p.team?.displayName||'',on:p.participants[0].athlete?.displayName||'',off:p.participants[1].athlete?.displayName||''})).filter(x=>x.tm==hn||x.tm==an).sort((a,b)=>a.m-b.m);
+  if(SBS.length>=2){
+   const X6=xgCalc(plays,hn,an),pm=s=>{const q=String(s||'').match(/(\d+)/);return q?+q[1]:0};
+   const SH=X6.sh.map(o=>({t:pm(o.min),v:o.v,tm:o.tm}));
+   const gt=g=>g.team?.displayName||'';
+   const wins=x=>{const a=x.m,b=Math.min(x.m+15,96);const f=SH.filter(o=>o.tm==x.tm&&o.t>a&&o.t<=b),ag=SH.filter(o=>o.tm!=x.tm&&o.t>a&&o.t<=b);
+    const gf=goals.filter(g=>gt(g)==x.tm&&mn(g.clock)>a&&mn(g.clock)<=b).length,ga=goals.filter(g=>gt(g)!=x.tm&&mn(g.clock)>a&&mn(g.clock)<=b).length;
+    const sc=goals.filter(g=>mn(g.clock)>a&&mn(g.clock)<=b&&(g.participants||[]).some(pp=>pp.athlete?.displayName==x.on)).length;
+    return{a,b,xf:f.reduce((s,o)=>s+o.v,0),xa:ag.reduce((s,o)=>s+o.v,0),sf:f.length,gf,ga,sc}};
+   const grp={};SBS.forEach(x=>{const kk=x.tm+'|'+x.m;grp[kk]=grp[kk]||{m:x.m,tm:x.tm,ins:[],outs:[]};grp[kk].ins.push(x.on);grp[kk].outs.push(x.off)});
+   const rows=Object.values(grp).map(x=>{x.on=x.ins.join('، ');const w=wins(x),d=w.xf-w.xa;
+    const v=w.gf>w.ga?['🟢','غيّر الماتش لصالحه']:w.gf<w.ga?['🔴','دخل هدف في مرماه بعد التبديل']:d>=0.35?['🟢','ضغط أعلى بعد التبديل']:d<=-0.35?['🟠','الفريق تراجع بعد التبديل']:['⚪','مفيش فرق واضح'];
+    return{...x,w,d,ic:v[0],vd:v[1]}});
+   const blk6=t=>{const rr=rows.filter(r=>r.tm==t);if(!rr.length)return '';
+    const xf=rr.reduce((s,r)=>s+r.w.xf,0),xa=rr.reduce((s,r)=>s+r.w.xa,0);
+    return `<div class="lesson"><b>${t}</b><span class="mut" style="font-size:12px"> ${rr.length} ${arN(rr.length,'تبديل','تبديلين','تبديلات')} • في الربع ساعة بعدهم: xG ${xf.toFixed(2)} ليه و${xa.toFixed(2)} عليه</span>${rr.map(r=>`<div style="font-size:12px;margin:5px 0;line-height:1.7">${r.ic} <bdi>${r.m}'</bdi> <b>${r.on}</b> ← ${r.outs.join('، ')} — ${r.vd}<div class="mut">من ${r.w.a}' لـ ${r.w.b}': ${r.w.sf} تسديدة (xG ${r.w.xf.toFixed(2)}) • ${r.w.gf} هدف ليه و${r.w.ga} عليه${r.w.sc?' • '+r.on+' سجّل في الفترة دي':''}</div></div>`).join('')}</div>`};
+   const best=rows.slice().sort((a,b)=>(b.d+b.w.gf*1.5)-(a.d+a.w.gf*1.5))[0];
+   card('🔁 أثر التبديلات',blk6(hn)+blk6(an)+(best&&best.d>0.2?`<div style="font-size:13px;color:#7dd3fc">أكتر تبديل غيّر الإيقاع: ${best.on} (${best.tm}) في الدقيقة ${best.m} — فريقه ضغط أكتر بـ ${best.d.toFixed(2)} xG في الربع ساعة اللي بعده.</div>`:'')+'<div class="mut" style="font-size:11px">التبديلات وأوقاتها حقيقية من ESPN. الأرقام بتقيس الربع ساعة اللي بعد كل تبديل (تسديدات + xG تقديري بنموذجي)، فهي ارتباط في التوقيت مش إثبات إن التبديل هو السبب.</div>');
+  }}catch(e){console.error('subs',e)}
+ // v67 control by block: which team owned each 15-minute window by shot quality (real shots + estimated xG)
+ try{const X7=xgCalc(plays,hn,an);
+  const isS=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const fs=plays.filter(isS);
+  if(X7.sh.length===fs.length&&fs.length>=8){
+   const pm7=s=>{const q=String(s||'').match(/(\d+)/);return q?+q[1]:0};
+   const SH7=fs.map((p,i)=>({m:pm7(p.clock&&p.clock.displayValue),v:X7.sh[i].v,tm:X7.sh[i].tm,g:X7.sh[i].isg,ty:(p.type&&p.type.type)||'',n:(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||'؟'}));
+   const BL=[[0,15,'0-15'],[15,30,'15-30'],[30,45,'30-45'],[45,60,'45-60'],[60,75,'60-75'],[75,200,'75-90+']];
+   const oc=o=>o.g?'⚽ جول':/on-target/.test(o.ty)||/saved/.test(o.ty)?'🧤 اتصدت':/blocked/.test(o.ty)?'🧱 اتصد':'🎯 برّا المرمى';
+   const rows7=BL.map(([a,b,lb])=>{const inw=SH7.filter(o=>o.m>a&&o.m<=b);
+    const h=inw.filter(o=>o.tm==hn),aw=inw.filter(o=>o.tm!=hn);
+    const xh=h.reduce((s,o)=>s+o.v,0),xa=aw.reduce((s,o)=>s+o.v,0);
+    const top=inw.slice().sort((x,y)=>y.v-x.v)[0];
+    return {lb,a,b,xh,xa,nh:h.length,na:aw.length,top,d:Math.abs(xh-xa),lead:xh>xa?hn:xa>xh?an:''}});
+   const anyx=rows7.some(r=>r.xh+r.xa>0);
+   if(anyx){const mx7=Math.max(.01,...rows7.map(r=>r.xh+r.xa));
+    const body7=rows7.filter(r=>r.nh+r.na>0).map(r=>{const t=(r.xh+r.xa)||1;
+     return `<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;font-size:12px"><span>${r.xh.toFixed(2)}</span><span class="mut">${r.lb}${r.lead?' • '+r.lead:''}</span><span>${r.xa.toFixed(2)}</span></div><div class="bar"><i style="width:${r.xh/mx7*100}%"></i><b style="width:${r.xa/mx7*100}%"></b></div><div class="mut" style="font-size:11px">${r.nh+r.na} تسديدة (${r.nh} لـ${hn} / ${r.na} لـ${an})${r.top?` • أخطرها: ${r.top.n} د ${r.top.m}' — xG ${r.top.v.toFixed(2)}، ${oc(r.top)}`:''}</div></div>`}).join('');
+    const best7=rows7.slice().sort((x,y)=>y.d-x.d)[0];
+    const cnt7=t=>SH7.filter(o=>o.tm==t).length;
+    card('⏱️ مين سيطر في كل ربع ساعة',body7+
+     (best7&&best7.d>=0.3?`<div style="font-size:13px;color:#7dd3fc">أوضح ربع ساعة: ${best7.lb} — ${best7.lead} كان أخطر بفارق ${best7.d.toFixed(2)} xG.</div>`:'')+
+     `<div class="mut" style="font-size:11px">كل رقم هنا من تسديدات ESPN الحقيقية وأوقاتها؛ العمود الشمال لـ${hn} واليمين لـ${an}. الـxG تقدير بنموذجي (مسافة وزاوية التسديدة)، والتقسيم 15 دقيقة.</div>`)}
+  }}catch(e){console.error('blocks',e)}
+ // v68 chance profile: central vs wide, inside vs outside the box, from real shot coordinates + estimated xG
+ try{const X8=xgCalc(plays,hn,an);
+  const isS8=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const fs8=plays.filter(isS8);
+  if(X8.sh.length===fs8.length&&fs8.length>=8){
+   const S8=fs8.map((p,i)=>({x:p.fieldPositionX,y:p.fieldPositionY,v:X8.sh[i].v,tm:X8.sh[i].tm,g:X8.sh[i].isg,
+    n:(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||'؟'}));
+   const Q=(o,k)=>{const ins=o.x!=null&&o.x>=84;const cen=o.y!=null&&Math.abs(o.y-50)<=13;
+    return k==='ci'?ins&&cen:k==='cw'?ins&&!cen:k==='oi'?!ins&&cen:!ins&&!cen};
+   const QN={ci:'داخل المنطقة • عمق',cw:'داخل المنطقة • طرف',oi:'برّا المنطقة • عمق',ow:'برّا المنطقة • طرف'};
+   const blk8=t=>{const mine=S8.filter(o=>o.tm==t);if(!mine.length)return '';
+    const tot=mine.reduce((s,o)=>s+o.v,0)||0.0001;
+    const cells=['ci','cw','oi','ow'].map(k=>{const a=mine.filter(o=>Q(o,k));const xg=a.reduce((s,o)=>s+o.v,0);
+     const top=a.slice().sort((p,q)=>q.v-p.v)[0];
+     return {k,xg,n:a.length,g:a.filter(o=>o.g).length,pct:xg/tot*100,top}});
+    const best=cells.slice().sort((a,b)=>b.xg-a.xg)[0];
+    return `<div class="lesson"><b>${t}</b><span class="mut" style="font-size:12px"> ${mine.length} تسديدة • xG ${tot.toFixed(2)}</span>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0">${cells.map(c=>`<div style="background:#0b1220;border:1px solid #1e293b;border-radius:8px;padding:6px"><div style="font-size:11px;color:#94a3b8">${QN[c.k]}</div><div style="font-size:13px;font-weight:700">${c.xg.toFixed(2)} xG <span class="mut" style="font-size:11px">${Math.round(c.pct)}%</span></div><div class="mut" style="font-size:11px">${c.n} تسديدة${c.g?' • '+c.g+' هدف':''}</div><div style="background:#1e293b;border-radius:3px;height:4px;margin-top:3px"><div style="width:${Math.min(100,c.pct)}%;background:#38bdf8;height:4px;border-radius:3px"></div></div>${c.top?`<div class="mut" style="font-size:11px;margin-top:2px">أخطرها: ${c.top.n} (${c.top.v.toFixed(2)})</div>`:''}</div>`).join('')}</div>
+     ${best?`<div style="font-size:12px;color:#7dd3fc">أكبر مصدر خطورة: ${QN[best.k]} — ${Math.round(best.pct)}% من الـxG.</div>`:''}</div>`};
+    const mk8=t=>{const mine=S8.filter(o=>o.tm==t);const tot=mine.reduce((s,o)=>s+o.v,0)||0.0001;
+     const out=mine.filter(o=>!(o.x!=null&&o.x>=84)).reduce((s,o)=>s+o.v,0);
+     const wide=mine.filter(o=>!(o.y!=null&&Math.abs(o.y-50)<=13)).reduce((s,o)=>s+o.v,0);
+     return {out:out/tot*100,wide:wide/tot*100}};
+    const A8=mk8(hn),B8=mk8(an);const V8=[];
+    if(A8.out>=55)V8.push(`${hn}: ${Math.round(A8.out)}% من خطورته من برّا المنطقة`);
+    if(B8.out>=55)V8.push(`${an}: ${Math.round(B8.out)}% من خطورته من برّا المنطقة`);
+    if(A8.wide>=55)V8.push(`${hn}: ${Math.round(A8.wide)}% من الأطراف`);
+    if(B8.wide>=55)V8.push(`${an}: ${Math.round(B8.wide)}% من الأطراف`);
+    card('🧭 بروفايل الفرص: عمق ولا أطراف',blk8(hn)+blk8(an)+(V8.length?`<ul style="margin:6px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.7">${V8.map(x=>`<li>${x}</li>`).join('')}</ul>`:'')+'<div class="mut" style="font-size:11px">التقسيم من إحداثيات تسديدات ESPN الحقيقية: «داخل المنطقة» يعني على بعد 16 متر أو أقل من المرمى، و«عمق» يعني في ثلث الملعب الأوسط. الأرقام xG تقديري بنموذجي (مسافة وزاوية)، والنسب محسوبة على الـxG مش على عدد التسديدات.</div>');
+  }}catch(e){console.error('profile',e)}
+ // v69 performance by scoreline state: shots and xG while level, leading and trailing (real goals + shots)
+ try{const X9=xgCalc(plays,hn,an);
+  const isS9=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const fs9=plays.filter(isS9);
+  if(X9.sh.length===fs9.length&&fs9.length>=8){
+   const pm9=s=>{const q=String(s||'').match(/(\d+)/);return q?+q[1]:0};
+   const gl9=goals.map(g=>({m:pm9(g.clock&&g.clock.displayValue),sd:side(g.team&&g.team.id)})).filter(g=>g.sd).sort((a,b)=>a.m-b.m);
+   const segs=[];let a9=0,s9=0;
+   gl9.forEach(g=>{segs.push({a:a9,b:g.m,s:s9});s9+=g.sd=='h'?1:-1;a9=g.m});
+   segs.push({a:a9,b:96,s:s9});
+   const stAt=(t,m)=>{let sv=0;for(const sg of segs){if(m>=sg.a&&m<sg.b){sv=sg.s;break}}const rel=t=='h'?sv:-sv;return rel>0?'lead':rel<0?'trail':'level'};
+   const mins=t=>{const o={lead:0,level:0,trail:0};segs.forEach(sg=>{const d=Math.max(0,sg.b-sg.a);const rel=t=='h'?sg.s:-sg.s;if(rel>0)o.lead+=d;else if(rel<0)o.trail+=d;else o.level+=d});return o};
+   const SH9=fs9.map((p,i)=>({m:pm9(p.clock&&p.clock.displayValue),v:X9.sh[i].v,tm:X9.sh[i].tm,g:X9.sh[i].isg}));
+   const agg=t=>{const o={lead:{n:0,xg:0,g:0},level:{n:0,xg:0,g:0},trail:{n:0,xg:0,g:0}};
+    SH9.filter(s=>s.tm==t).forEach(s=>{const k=stAt(t==hn?'h':'a',s.m);o[k].n++;o[k].xg+=s.v;if(s.g)o[k].g++});return o};
+   const MN={lead:'متقدم',level:'متعادل',trail:'متأخر'};
+   const blk9=t=>{const ag=agg(t),mi=mins(t==hn?'h':'a');const tot=ag.lead.xg+ag.level.xg+ag.trail.xg||0.0001;
+    const order=['lead','level','trail'].filter(k=>mi[k]>0||ag[k].n>0);
+    if(!order.length)return '';
+    const rate=k=>mi[k]>=5?ag[k].xg/mi[k]*15:null;
+    const rows=order.map(k=>{const r=rate(k);
+     return `<div style="display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-top:1px solid #1e293b"><span style="min-width:52px"><b>${MN[k]}</b></span><span class="mut">${mi[k]} دقيقة</span><span>${ag[k].n} تسديدة</span><span>xG ${ag[k].xg.toFixed(2)}</span><span>${r!=null?r.toFixed(2)+' /15د':'—'}</span><span>${ag[k].g?'⚽ '+ag[k].g:'—'}</span></div>`}).join('');
+    const bestk=order.slice().sort((x,y)=>((rate(y)??-1)-(rate(x)??-1)))[0];const bR=bestk?rate(bestk):null;
+    const topK=order.slice().sort((x,y)=>ag[y].xg-ag[x].xg)[0];const topPct=topK?Math.round(ag[topK].xg/tot*100):0;
+    return `<div class="lesson"><b>${t}</b><span class="mut" style="font-size:12px">${topPct>0?' '+topPct+'% من خطورته وهو '+MN[topK]:''}</span>${rows}${bR!=null?`<div style="font-size:12px;color:#7dd3fc">أخطر فترة: وهو ${MN[bestk]} — ${bR.toFixed(2)} xG كل 15 دقيقة.</div>`:''}</div>`};
+   const A9=blk9(hn),B9=blk9(an);
+   if(A9||B9)card('📊 الأداء حسب حالة النتيجة',(A9||'')+(B9||'')+'<div class="mut" style="font-size:11px">الحالة محسوبة من ترتيب أهداف الماتش الحقيقية ودقايقها؛ التسديدات وxG التقديري بتتوزع على الحالة اللي كانت شغالة في دقيقة التسديدة. «xG كل 15 دقيقة» معدّل عشان الدقايق مش متساوية، وبيتحسب بس لو الفريق قعد في الحالة 5 دقايق أو أكتر.</div>');
+  }}catch(e){console.error('state',e)}
+ // v70 five numbers that explain the match: computed extremes from real shots and goals
+ try{const X10=xgCalc(plays,hn,an);
+  const isS10=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const fs10=plays.filter(isS10);
+  if(X10.sh.length===fs10.length&&fs10.length>=6){
+   const pm10=s=>{const q=String(s||'').match(/(\d+)/);return q?+q[1]:0};
+   const S10=fs10.map((p,i)=>({m:pm10(p.clock&&p.clock.displayValue),v:X10.sh[i].v,tm:X10.sh[i].tm,g:X10.sh[i].isg,
+    n:(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||'؟',
+    ty:(p.type&&p.type.type)||''})).sort((a,b)=>a.m-b.m);
+   const L10=[];
+   const gf=goals.map(g=>({m:pm10(g.clock&&g.clock.displayValue),tm:g.team&&g.team.displayName,sc:(g.participants&&g.participants[0]&&g.participants[0].athlete&&g.participants[0].athlete.displayName)||''})).filter(g=>g.tm==hn||g.tm==an);
+   if(gf.length){const f=gf.slice().sort((a,b)=>a.m-b.m)[0];
+    L10.push({ic:'⚡',t:`أول هدف في الدقيقة ${f.m}'`,d:`${f.sc||'؟'} (${f.tm}) — ${f.m<=15?'هدف بدري بيفتح الماتش بدري ويغيّر خطة الخصم.':'أول هدف في الماتش، وهو اللي كسر التعادل وفتح اللعب.'}`})}
+   const mx10=S10.slice().sort((a,b)=>b.v-a.v)[0];
+   if(mx10)L10.push({ic:'🎯',t:`أكبر فرصة: ${mx10.v.toFixed(2)} xG`,d:`${mx10.n} (${mx10.tm}) في الدقيقة ${mx10.m}' — ${mx10.g?'دخلت':/on-target/.test(mx10.ty)?'اتصدت':'ضاعت'}.`});
+   const byP={};S10.forEach(o=>{const k=o.n+'|'+o.tm;byP[k]=byP[k]||{n:o.n,tm:o.tm,c:0,xg:0,g:0};byP[k].c++;byP[k].xg+=o.v;if(o.g)byP[k].g++});
+   const mp=Object.values(byP).sort((a,b)=>b.c-a.c||b.xg-a.xg)[0];
+   if(mp&&mp.c>=2)L10.push({ic:'🔫',t:`أكتر لاعب سدّد: ${mp.n}`,d:`${mp.c} تسديدة (xG ${mp.xg.toFixed(2)}${mp.g?'، '+arPh(mp.g,'هدف','هدفين','أهداف'):''}) لـ${mp.tm}.`});
+   let run={c:0,tm:''},bestRun={c:0,tm:'',a:0,b:0};
+   S10.forEach(o=>{if(o.tm==run.tm){run.c++}else{run={c:1,tm:o.tm,a:o.m};run.a=o.m}run.b=o.m;if(run.c>bestRun.c)bestRun={...run}});
+   if(bestRun.c>=3)L10.push({ic:'🔥',t:`أطول سلسلة تسديدات: ${bestRun.c} لـ${bestRun.tm}`,d:`${bestRun.c} تسديدة ورا بعض من الدقيقة ${bestRun.a}' لـ ${bestRun.b}'، من غير تسديدة واحدة للخصم في النص.`});
+   const gaps=[];let prev=0;S10.forEach(o=>{gaps.push(o.m-prev);prev=o.m});gaps.push(90-prev);
+   const gi=gaps.indexOf(Math.max(...gaps));const gapEnd=gi<S10.length?S10[gi].m:90;const gapStart=gi===0?0:S10[gi-1].m;
+   if(Math.max(...gaps)>=15)L10.push({ic:'😴',t:`أطول فترة من غير تسديد: ${Math.max(...gaps)} دقيقة`,d:`من الدقيقة ${gapStart}' لـ ${gapEnd}' — مفيش تسديدة من أي فريق في الفترة دي.`});
+   if(L10.length>=3)card('🔎 أرقام تشرح الماتش',L10.slice(0,5).map(o=>`<div class="lesson"><b>${o.ic} ${o.t}</b><div class="mut" style="font-size:12px;line-height:1.7">${o.d}</div></div>`).join('')+'<div class="mut" style="font-size:11px">كل رقم محسوب من تسديدات وأهداف ESPN الحقيقية ودقايقها؛ القيمة xG تقديرية بنموذجي (مسافة وزاوية).</div>');
+  }}catch(e){console.error('nums',e)}
+ // v72 substitute impact at the player level: what each sub did himself after coming on (real events)
+ try{const X12=xgCalc(plays,hn,an);
+  const isS12=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const fs12=plays.filter(isS12);
+  const subs=plays.filter(p=>p.type&&p.type.type=='substitution'&&p.participants&&p.participants.length>=2&&p.team&&(p.team.displayName==hn||p.team.displayName==an))
+   .map(p=>({m:mn(p.clock),tm:p.team.displayName,on:(p.participants[0].athlete&&p.participants[0].athlete.displayName)||'',off:(p.participants[1].athlete&&p.participants[1].athlete.displayName)||''}));
+  if(X12.sh.length===fs12.length&&subs.length>=2){
+   const SH12=fs12.map((p,i)=>({m:mn(p.clock),v:X12.sh[i].v,g:X12.sh[i].isg,n:(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||''}));
+   const AS12=goals.map(g=>({m:mn(g.clock),n:(g.participants&&g.participants[1]&&g.participants[1].athlete&&g.participants[1].athlete.displayName)||''})).filter(o=>o.n);
+   const rows=subs.map(s=>{const sh=SH12.filter(o=>o.n==s.on&&o.m>s.m);
+    const xg=sh.reduce((a,o)=>a+o.v,0),gg=sh.filter(o=>o.g).length,aa=AS12.filter(o=>o.n==s.on&&o.m>=s.m).length;
+    return {...s,ns:sh.length,xg,gg,aa,score:gg*3+xg+aa*1.5}});
+   const shown=rows.filter(r=>r.ns>0||r.aa>0||r.gg>0).sort((a,b)=>b.score-a.score||a.m-b.m).slice(0,5);
+   const best=rows.slice().sort((a,b)=>b.score-a.score)[0];
+   if(shown.length&&(best.score>0.2||rows.some(r=>r.gg))){
+    const line=r=>`<div style="display:flex;justify-content:space-between;gap:6px;font-size:12px;padding:4px 0;border-top:1px solid #1e293b"><span><bdi>${r.m}'</bdi> <b>${r.on}</b></span><span class="mut" style="font-size:11px">${r.tm}</span><span>${r.ns} تسديدة</span><span>xG ${r.xg.toFixed(2)}</span><span>${r.gg?'⚽ '+r.gg:'—'}</span><span>${r.aa?'🅰️ '+r.aa:'—'}</span></div>`;
+    card('🔁 البدلاء: مين عمل فرق بنفسه',shown.map(line).join('')+
+     (best&&best.score>0.2?`<div style="font-size:13px;color:#7dd3fc;margin-top:6px">أحسن بديل: ${best.on} (${best.tm}) دخل ${best.m}' — ${best.ns} تسديدة، xG ${best.xg.toFixed(2)}${best.gg?'، '+best.gg+' هدف':''}${best.aa?'، صناعة '+best.aa:''}.</div>`:'')+
+     `<div class="mut" style="font-size:11px">كل الأرقام للاعب نفسه بعد ما دخل بس (تسديدات، xG تقديري، أهداف، صناعة) من أحداث ESPN الحقيقية. مش بيتقاس أثر التبديل على الفريق كله — ده في كارت «أثر التبديلات» فوق.</div>`);
+   }
+  }}catch(e){console.error('subimpact',e)}
+ // v73 goals against the run of play: compare the xG of the 10 minutes before each goal (real shots, estimated xG)
+ try{const X13=xgCalc(plays,hn,an);
+  const isS13=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const fs13=plays.filter(isS13);
+  const gf13=goals.map(g=>({m:mn(g.clock),tm:g.team&&g.team.displayName,sc:(g.participants&&g.participants[0]&&g.participants[0].athlete&&g.participants[0].athlete.displayName)||'',mv:g.clock&&g.clock.displayValue})).filter(g=>g.tm==hn||g.tm==an).sort((a,b)=>a.m-b.m);
+  if(X13.sh.length===fs13.length&&gf13.length>=2){
+   const SH13=fs13.map((p,i)=>({m:mn(p.clock),v:X13.sh[i].v,tm:X13.sh[i].tm}));
+   const pre=(tm,m)=>{const a=Math.max(0,m-10);const own=SH13.filter(o=>o.tm==tm&&o.m>=a&&o.m<m).reduce((s,o)=>s+o.v,0);
+    const opp=SH13.filter(o=>o.tm!=tm&&o.m>=a&&o.m<m).reduce((s,o)=>s+o.v,0);return {own,opp,mins:m-a}};
+   const rows=gf13.map(g=>{const p=pre(g.tm,g.m);const flag=p.opp-p.own>=0.18&&p.mins>=4;return {...g,p,flag}});
+   const flagged=rows.filter(r=>r.flag);
+   if(rows.length){const chn=flagged.filter(r=>r.tm==hn).length,can=flagged.filter(r=>r.tm==an).length;const sumTxt=flagged.length?((chn?hn+': '+chn+' '+(chn==1?'هدف':'أهداف')+' ضد مجرى اللعب. ':'')+(can?an+': '+can+' '+(can==1?'هدف':'أهداف')+' ضد مجرى اللعب.':'')):'مفيش هدف جاله ضد مجرى اللعب بشكل واضح — كل هدف كان صاحبه هو اللي ضاغط في الدقايق اللي قبله.';
+    const cnt=t=>flagged.filter(r=>r.tm==t).length;
+    card('🎯 أهداف ضد مجرى اللعب',rows.map(r=>`<div class="lesson" style="opacity:${r.flag?1:.62}"><b><bdi>${r.mv||r.m+"'"}</bdi> ${r.sc} (${r.tm})</b>${r.flag?' <span class="pill">ضد المجرى</span>':''}<div class="mut" style="font-size:12px">الـ10 دقايق اللي قبله: ${r.tm} ${r.p.own.toFixed(2)} xG مقابل الخصم ${r.p.opp.toFixed(2)}</div></div>`).join('')+
+     `<div style="font-size:13px;color:#7dd3fc;margin-top:6px">${sumTxt}</div>`+
+     '<div class="mut" style="font-size:11px">«ضد المجرى» يعني الفريق اللي سجل كان بيسدد أقل خطورة من الخصم في الـ10 دقايق اللي قبل الهدف (فرق 0.18 xG على الأقل). الأرقام من تسديدات ESPN الحقيقية وxG تقديري بنموذجي — ارتباط في التوقيت، مش حكم إن الهدف كان حظ.</div>');
+   }
+  }}catch(e){console.error('runplay',e)}
+ // v74 score progression line: every goal with the running score and the goal that decided it
+ try{const gl74=goals.map(g=>({m:mn(g.clock),mv:(g.clock&&g.clock.displayValue)||'',tm:g.team&&g.team.displayName,sc:(g.participants&&g.participants[0]&&g.participants[0].athlete&&g.participants[0].athlete.displayName)||'؟'})).filter(g=>g.tm==hn||g.tm==an);
+  if(gl74.length>=2){
+   let a74=0,b74=0;const rows=gl74.map(g=>{g.tm==hn?a74++:b74++;return {m:g.m,mv:g.mv,tm:g.tm,sc:g.sc,a:a74,b:b74,lead:a74-b74}});
+   const fa=rows[rows.length-1].a,fb=rows[rows.length-1].b;const win=fa>fb?hn:fb>fa?an:null;
+   let decI=-1;
+   if(win){const sg=win==hn?1:-1;let lastNonPos=-1;rows.forEach((r,i)=>{if(r.lead*sg<=0)lastNonPos=i});if(lastNonPos+1<rows.length)decI=lastNonPos+1}
+   const dec=decI>=0?rows[decI]:null;
+   card('📈 خط زمني للنتيجة',`<div class="mut" style="font-size:11px;margin-bottom:2px">الرقم الأول ${hn} والتاني ${an}</div>`+rows.map((r,i)=>`<div class="ev" style="display:flex;justify-content:space-between;gap:8px"><span><bdi>${r.mv||r.m+"'"}</bdi> <b>${r.sc}</b> <span class="mut" style="font-size:12px">${r.tm}</span>${i===decI?' <span class="pill">هدف الحسم</span>':''}</span><b style="font-variant-numeric:tabular-nums">${r.a}-${r.b}</b></div>`).join('')+
+    `<div style="font-size:13px;margin-top:6px"><b>${hn} ${fa} - ${fb} ${an}</b>${win?` — ${win} كسب${dec?`، وهدف الحسم في الدقيقة ${dec.mv||dec.m+"'"} (${dec.sc})`:''}`:' — تعادل'}</div>`+
+    '<div class="mut" style="font-size:11px">النتيجة بترتيب الأهداف الحقيقية من ESPN. «هدف الحسم» = الهدف اللي بعديه الفريق الكسبان فضل متقدم لحد آخر الماتش.</div>');
+  }}catch(e){console.error('prog',e)}
+ // v75 danger from crosses: shots whose ESPN text says the assist came with a cross (real text, estimated xG)
+ try{const X15=xgCalc(plays,hn,an);
+  const isS15=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const fs15=plays.filter(isS15);
+  if(X15.sh.length===fs15.length&&fs15.length>=6){
+   const A15=fs15.map((p,i)=>({v:X15.sh[i].v,g:X15.sh[i].isg,tm:X15.sh[i].tm,txt:p.text||'',
+    cr:/with a cross/i.test(p.text||''),cor:/following a corner/i.test(p.text||''),
+    pas:(p.participants&&p.participants[1]&&p.participants[1].athlete&&p.participants[1].athlete.displayName)||''}));
+   const crs=A15.filter(o=>o.cr);
+   if(crs.length>=2){
+    const blk=t=>{const mine=A15.filter(o=>o.tm==t),c=crs.filter(o=>o.tm==t);
+     const tot=mine.reduce((s,o)=>s+o.v,0)||0.0001;const cx=c.reduce((s,o)=>s+o.v,0);
+     const g=c.filter(o=>o.g).length;
+     const by={};c.forEach(o=>{if(o.pas)by[o.pas]=(by[o.pas]||0)+1});
+     const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+     const names=c.filter(o=>o.pas).map(o=>o.pas).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
+     return {t,n:c.length,xg:cx,pct:Math.round(cx/tot*100),g,top,names,shots:mine.length}};
+    const H15=blk(hn),A15b=blk(an);
+    const row15=o=>`<div class="lesson"><b>${o.t}</b><div style="font-size:13px;line-height:1.7">${o.n} فرصة جت من عرضية (xG ${o.xg.toFixed(2)}، ${o.pct}% من إجمالي خطورته)${o.g?' • منها '+o.g+' هدف':''}</div>${o.top?`<div class="mut" style="font-size:12px">أكتر واحد مرّر عرضيات خطرة: ${o.top[0]} (${o.top[1]})${o.names.length>1?' • كمان: '+o.names.filter(n=>n!=o.top[0]).join('، '):''}</div>`:'<div class="mut" style="font-size:12px">مفيش اسم ممرّر مسجل في النص.</div>'}</div>`;
+    const both=H15.n+A15b.n;
+    card('📮 الخطورة من العرضيات',row15(H15)+row15(A15b)+(both>=4?`<div style="font-size:13px;color:#7dd3fc">${both} فرصة من إجمالي ${A15.length} جت من كرة عرضية — ${Math.round(crs.reduce((s,o)=>s+o.v,0)/A15.reduce((s,o)=>s+o.v,0)*100)}% من خطورة الماتش.</div>`:'')+'<div class="mut" style="font-size:11px">التصنيف من نص ESPN الحقيقي لكل تسديدة (Assisted by … with a cross)؛ التسديدات اللي النص بتاعها مذكورش عرضية مش بتتحسب، فالأرقام أقل من الواقع شوية. الـxG تقديري بنموذجي.</div>');
+   }
+  }}catch(e){console.error('crosses',e)}
+ // v77 margins: woodwork, offsides and handballs per team (real ESPN play-by-play types)
+ try{const ty=p=>(p.type&&p.type.type)||'';const mine=p=>p.team&&(p.team.displayName==hn||p.team.displayName==an);
+  const ww=plays.filter(p=>ty(p)=='shot-hit-woodwork'&&mine(p));
+  const off=plays.filter(p=>ty(p)=='offside'&&mine(p));
+  const hb=plays.filter(p=>ty(p)=='handball'&&mine(p));
+  if(ww.length+off.length+hb.length>=2){
+   const blk=t=>{const w=ww.filter(o=>o.team.displayName==t),o2=off.filter(o=>o.team.displayName==t),h=hb.filter(o=>o.team.displayName==t);
+    const wl=w.map(x=>`<bdi>${x.clock&&x.clock.displayValue}</bdi> ${(x.participants&&x.participants[0]&&x.participants[0].athlete&&x.participants[0].athlete.displayName)||'لاعب'}`).join(' • ');
+    return `<div class="lesson"><b>${t}</b><div style="font-size:13px;line-height:1.8">${w.length?'🪵 عارضة/قايمة: '+w.length+(wl?' — '+wl:''):'🪵 مفيش تسديدة في العارضة'}<br>🚩 تسلل: ${o2.length}${h.length?'<br>✋ لمسة يد: '+h.length:''}</div></div>`};
+   const wn=t=>ww.filter(o=>o.team.displayName==t).length;
+   const cf=(wn(hn)+wn(an))>0?`<div style="font-size:13px;color:#7dd3fc;margin-top:4px">لو التسديدات اللي جابت العارضة دخلت، النتيجة كانت هتبقى ${(+H.score)+wn(hn)}-${(+A.score)+wn(an)} — سيناريو افتراضي مش النتيجة الحقيقية.</div>`:'';
+   card('🪵 الحظ: العارضة والتسلل',blk(hn)+blk(an)+cf+'<div class="mut" style="font-size:11px">العارضة والتسلل ولمسة اليد من أحداث ESPN الحقيقية لكل ماتش. التسلل بيتحسب على الفريق اللي اتسلل لاعب منه، والعارضة على الفريق اللي سدد.</div>');
+  }}catch(e){console.error('margins',e)}
+ // v78 data provenance: what is real, what is estimated, what is missing (keeps the app honest)
+ try{const ty18=p=>(p.type&&p.type.type)||'';
+  const n18=(re)=>plays.filter(p=>re.test(ty18(p))).length;
+  const sh18=plays.filter(p=>/^(shot-|goal|penalty)/.test(ty18(p))&&!/own/.test(ty18(p)));
+  const xy18=sh18.filter(p=>p.fieldPositionX!=null&&p.fieldPositionY!=null).length;
+  if(plays.length>=20){
+   const R=[['تسديدات مسجلة',sh18.length],['منها بإحداثيات على الملعب',xy18],['أهداف',n18(/^goal/)],['تبديلات',n18(/^substitution/)],['كروت',n18(/card/)],['ركنيات',n18(/^corner/)]];
+   card('🔍 من فين جت الأرقام؟',
+    `<div style="font-size:13px;line-height:1.9">${R.map(([k,v])=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid #1e293b;padding:2px 0"><span class="mut">${k}</span><b>${v}</b></div>`).join('')}</div>`+
+    `<div style="font-size:13px;margin-top:8px"><b>حقيقي من ESPN:</b> التسديدات وأوقاتها، الأهداف ومين سجل ومين مرّر، التبديلات، الكروت، الركنيات، التسلل، والعارضة.</div>`+
+    `<div style="font-size:13px;margin-top:6px"><b>تقديري (مش رسمي):</b> xG بيتحسب بنموذج بسيط من مسافة وزاوية كل تسديدة، والنتيجة المستحقة والأحكام (زي «ضد مجرى اللعب» و«أثر التبديل») محسوبة من الأرقام دي مش من فيديو.</div>`+
+    `<div style="font-size:13px;margin-top:6px"><b>مش موجود خالص:</b> تمريرات اللاعبين، تحركهم على الملعب، xG رسمي من مزوّد بيانات، وتقييمات من مشاهدة الفيديو.</div>`+
+    (xy18<sh18.length?`<div class="mut" style="font-size:11px;margin-top:6px">${sh18.length-xy18} تسديدة من غير إحداثيات، فالكروت اللي بتعتمد على مكان التسديدة مش بتحسبها.</div>`:'')+
+    '<div class="mut" style="font-size:11px;margin-top:6px">الكارت ده بيوضح مصادر كل رقم في الصفحة عشان تعرف تعتمد على إيه.</div>');
+  }}catch(e){console.error('prov',e)}
+ // v79 league context: where the two teams stand in the table when the match was played
+ try{const G=(s.standings&&s.standings.groups&&s.standings.groups[0]&&s.standings.groups[0].standings&&s.standings.groups[0].standings.entries)||[];
+  const fnd=t=>G.find(e=>(typeof e.team=='string'?e.team:(e.team&&e.team.displayName))==t);
+  const stt=e=>{const g=n=>{const x=(e.stats||[]).find(y=>y.name==n);return x?x.displayValue:''};return {rank:g('rank'),pts:g('points'),gp:g('gamesPlayed'),w:g('wins'),d:g('ties'),l:g('losses'),gd:g('pointDifferential')}};
+  const eh=fnd(hn),ea=fnd(an);
+  if(eh&&ea&&G.length>=4){
+   const A=stt(eh),B=stt(ea);
+   const row=(k,a,b)=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-top:1px solid #1e293b"><span style="min-width:70px"><b>${a}</b></span><span class="mut">${k}</span><span><b>${b}</b></span></div>`;
+   const gap=Math.abs((+A.pts||0)-(+B.pts||0));
+   card('📊 مكانة الفريقين في الجدول',
+    row('المركز',A.rank,B.rank)+row('نقاط',A.pts,B.pts)+row('ماتشات',A.gp,B.gp)+row('ف-ت-خ',`${A.w}-${A.d}-${A.l}`,`${B.w}-${B.d}-${B.l}`)+row('فارق الأهداف',A.gd,B.gd)+
+    `<div style="font-size:13px;margin-top:6px">${(+A.rank<+B.rank?hn:an)} أعلى في الجدول${gap?` بفارق ${gap} نقطة`:''} — ده سياق الماتش قبل ما يبدأ، مش تفسير للنتيجة.</div>`+
+    '<div class="mut" style="font-size:11px">الجدول من ESPN وقت الماتش (الموسم الحالي للدوري اللي فيه الماتش). الأرقام دي مش محسوبة مني.</div>');
+  }}catch(e){console.error('table',e)}
+ // v80 most likely scorelines: Poisson on the estimated xG (a model, clearly labelled)
+ try{const xr80=xgCalc(plays,hn,an);
+  if(xr80.h+xr80.a>=1.5){
+   const L80=[];for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const p=pois(xr80.h,i)*pois(xr80.a,j);L80.push({i,j,p})}
+   L80.sort((a,b)=>b.p-a.p);const top3=L80.slice(0,3);
+   const act=L80.find(o=>o.i==(+H.score)&&o.j==(+A.score));
+   const pc=v=>Math.round(v*1000)/10;
+   card('🎲 لو الماتش اتلعب تاني',top3.map((o,k)=>`<div class="lesson"><b>${k+1}. ${hn} ${o.i} - ${o.j} ${an}</b> <span class="pill">${pc(o.p)}%</span><div class="mut" style="font-size:12px">احتمال النتيجة دي لو الفريقين كرروا نفس مستوى الفرص.</div></div>`).join('')+
+    (act?`<div style="font-size:13px;margin-top:6px">النتيجة اللي حصلت فعلاً (${H.score}-${A.score}) كان احتمالها ${pc(act.p)}% من نفس النموذج.</div>`:'')+
+    '<div class="mut" style="font-size:11px">النموذج بسيط: توزيع بواسون على الـxG التقديري لكل فريق (مسافة وزاوية التسديدات)، مش توقع ولا نصيحة مراهنات. الأرقام بتفترض إن مستوى الفرص هو نفسه في كل مرة.</div>');
+  }}catch(e){console.error('likely',e)}
+ // v81 form: the two teams' real last-5 results from ESPN lastFiveGames, and how that lined up with this result
+ try{const LF=(s.lastFiveGames||[]).filter(t=>t&&t.team&&(t.events||[]).length);
+  const pick=nm=>(LF.find(t=>t.team.displayName==nm)||null);
+  const A81=pick(hn),B81=pick(an);
+  if((A81&&A81.events.length>=3)||(B81&&B81.events.length>=3)){
+   const f81=(t)=>{const evs=(t.events||[]).slice(0,5);let gf=0,ga=0,pts=0;
+    const rows=evs.map(e=>{const th=String(e.homeTeamId)===String(t.team.id);
+     const f=+(th?e.homeTeamScore:e.awayTeamScore)||0,ag=+(th?e.awayTeamScore:e.homeTeamScore)||0;
+     gf+=f;ga+=ag;pts+=e.gameResult=='W'?3:e.gameResult=='D'?1:0;
+     const cp=(e.competitionName||'').replace(/^\d{4}-\d{2}\s/,'');
+     const dt=(e.gameDate||'').slice(5,10).replace('-','/');
+     const col=e.gameResult=='W'?'#34d399':e.gameResult=='D'?'#fbbf24':'#f87171';
+     return `<div style="display:flex;justify-content:space-between;gap:6px;font-size:12px;padding:3px 0;border-top:1px solid #1e293b"><span><b style="color:${col}">${e.gameResult||'-'}</b> <bdi>${f}-${ag}</bdi> <span class="mut">${e.atVs=='@'?'بره':'على أرضه'} ${e.opponent?.abbreviation||e.opponent?.displayName||''}</span></span><span class="mut" style="font-size:11px;text-align:end">${cp} • ${dt}</span></div>`}).join('');
+    return {h:`<div class="lesson"><b>${t.team.displayName}</b> <span class="pill">${pts} من ${evs.length*3} نقطة</span><div style="font-size:12px;margin:4px 0 5px">سجل ${gf} واستقبل ${ga} في آخر ${evs.length} — معدل ${(gf/evs.length).toFixed(1)} هدف للماتش</div>${rows}</div>`,pts,gf,ga,n:evs.length};
+   };
+   const X=A81?f81(A81):null,Y=B81?f81(B81):null;
+   const w81=+H.score>+A.score?hn:+A.score>+H.score?an:'';
+   let v81='';
+   if(X&&Y){const lead=X.pts>Y.pts?hn:Y.pts>X.pts?an:'';const hi=Math.max(X.pts,Y.pts),lo=Math.min(X.pts,Y.pts);
+    if(!lead)v81=`⚖️ الفريقين دخلوا الماتش بنفس رصيد الفورمة (${X.pts} نقطة لكل واحد من آخر ${X.n} و${Y.n} ماتش).`;
+    else if(!w81)v81=`↔️ ${lead} كان جاي بفورمة أحسن (${hi} مقابل ${lo} نقطة) والماتش انتهى بتعادل.`;
+    else if(lead===w81)v81=`✅ ${lead} كان جاي بفورمة أحسن (${hi} مقابل ${lo} نقطة) وكسب فعلاً.`;
+    else v81=`⚠️ ${lead} كان جاي بفورمة أحسن (${hi} مقابل ${lo} نقطة) لكن ${w81} هو اللي كسب — الفورمة مكانتش مقياس للماتش ده.`;
+   }
+   card('📉 الفورمة: آخر 5 ماتشات قبل الماتش ده',(X?X.h:'')+(Y?Y.h:'')+(v81?`<div style="font-size:13px;margin-top:6px">${v81}</div>`:'')+
+    '<div class="mut" style="font-size:11px">آخر 5 نتايج لكل فريق من ESPN (حقيقية، مش تقدير): النقاط بتحسب 3 للفوز و1 للتعادل، والماتشات ممكن تشمل الكأس أو الودّي زي ما هي في القايمة. الفورمة سياق قبل الماتش، مش سبب النتيجة.</div>');
+  }}catch(e){console.error('form',e)}
+ // 6 momentum
+ const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
+ const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
+ card('الزخم (هجمات كل ربع ساعة)',`<div class="mb">${bk.map(b=>`<div><i style="height:${b.h/mx*80}px" title="${hn}"></i><b style="height:${b.a/mx*80}px" title="${an}"></b></div>`).join('')}</div><div class="sr mut"><span>0'</span><span>45'</span><span>90'+</span></div><div class="pill" style="background:var(--a);color:#000">${hn}</div><div class="pill" style="background:var(--b);color:#000">${an}</div>`);
+ // 7 efficiency
+ const sh=[g(stH,'totalShots'),g(stA,'totalShots')],so=[g(stH,'shotsOnTarget'),g(stA,'shotsOnTarget')],gs=[num(H.score),num(A.score)],pos=[g(stH,'possessionPct'),g(stA,'possessionPct')];
+ const eff=i=>sh[i]?Math.round(gs[i]/sh[i]*100):0,acc=i=>sh[i]?Math.round(so[i]/sh[i]*100):0;
+ card('الكفاءة',`<table><tr><th></th><th>${hn}</th><th>${an}</th></tr><tr><td>تسديدات</td><td>${sh[0]}</td><td>${sh[1]}</td></tr><tr><td>دقة التسديد</td><td>${acc(0)}%</td><td>${acc(1)}%</td></tr><tr><td>تحويل التسديد لهدف</td><td>${eff(0)}%</td><td>${eff(1)}%</td></tr><tr><td>تسديدة لكل 1% استحواذ</td><td>${pos[0]?(sh[0]/pos[0]).toFixed(2):'-'}</td><td>${pos[1]?(sh[1]/pos[1]).toFixed(2):'-'}</td></tr></table>`);
+ // 8 shot map & heat from positions
+ const pts=plays.filter(p=>p.fieldPositionX!=null&&p.fieldPositionY!=null);
+ const dots=(types,col)=>pts.filter(p=>types.test(p.type?.type||'')).map(p=>`<circle cx="${p.fieldPositionY*1.05}" cy="${p.fieldPositionX*0.68}" r="1.6" fill="${col}" opacity=".8"/>`).join('');
+ if(pts.length)card('خريطة الأحداث على الملعب (تقريبية)',`<svg class="pitch" viewBox="0 0 105 68"><rect x=".5" y=".5" width="104" height="67" fill="none" stroke="#fff6"/><line x1="52.5" y1="0" x2="52.5" y2="68" stroke="#fff6"/><circle cx="52.5" cy="34" r="9" fill="none" stroke="#fff6"/>${dots(/foul/,'#ffd45a')}${dots(/shot|save/,'#4aa8ff')}${dots(/^goal/,'#fff')}</svg><div class="pill">🟡 أخطاء</div><div class="pill">🔵 تسديدات</div><div class="pill">⚪ أهداف</div>`);
+ // 9 mistakes
+ const cnt=(re,id)=>plays.filter(p=>re.test(p.type?.type||'')&&(p.team?.displayName==id)).length;
+ const mist=[];plays.forEach(p=>{const t=p.type?.type||'',x=p.text||'';const m=p.clock?.displayValue||'';const who=p.team?.displayName||'';
+  if(/yellow|red-card/.test(t))mist.push(`${m} 🟥🟨 ${who}: ${x} — <i>الدرس: الانضباط. كارت بدري بيقيد اللاعب ويخلي المدرب يبدله.</i>`);
+  else if(/own-goal/.test(t))mist.push(`${m} 🥅 ${x} — <i>الدرس: التغطية والتواصل بين الدفاع والحارس.</i>`);
+  else if(/penalty/.test(t)&&!/scored/.test(t))mist.push(`${m} ${x}`);
+  else if(/offside/.test(t))mist.push(`${m} 🚩 ${who}: ${x} — <i>الدرس: توقيت الانطلاق مع خط الدفاع.</i>`)});
+ const mc=mist.slice(0,25);card(`أخطاء وانضباط (${mist.length})`,mc.map(x=>`<div class="ev">${x}</div>`).join('')||'مفيش أخطاء كبيرة مسجلة.');
+ // 10 sequences
+ const seq=[];let cur=[];plays.forEach(p=>{const t=p.type?.type||'';if(/corner|shot|save|goal|penalty/.test(t)){if(cur.length&&(p.team?.displayName!=cur[0].team?.displayName||mn(p.clock)-mn(cur[cur.length-1].clock)>1)){if(cur.length>1)seq.push(cur);cur=[]}cur.push(p)}});if(cur.length>1)seq.push(cur);
+ card(`تسلسلات هجومية (${seq.length})`,seq.slice(0,15).map(q=>`<div class="ev">${q[0].clock.displayValue} <b>${q[0].team?.displayName}</b>: ${q.map(p=>T(p.type.type)).join(' ← ')}</div>`).join('')||'مفيش تسلسلات واضحة.');
+ // 11 players
+ const pl=[];(s.rosters||[]).forEach(r=>(r.roster||[]).forEach(p=>{const st0=Object.fromEntries((p.stats||[]).map(x=>[x.name,num(x.value)]));const st=new Proxy(st0,{get:(o,k)=>o[k]||0});
+  let sc=6+st.totalGoals*1.2+st.goalAssists*0.8+st.shotsOnTarget*0.25+st.saves*0.3-st.foulsCommitted*0.1-st.yellowCards*0.4-st.redCards*2-st.ownGoals*1.5+(st.shotsFaced&&!st.goalsConceded?0.6:0);
+  pl.push({n:p.athlete.displayName,t:r.team.displayName,pos:p.position?.abbreviation,sc:Math.max(3,Math.min(10,sc)),st,start:p.starter,out:p.subbedOut,inn:p.subbedIn})}));
+ if(pl.length){const top=[...pl].sort((a,b)=>b.sc-a.sc).slice(0,8);
+  card('أفضل اللاعبين (تقييم محسوب من الأرقام)',`<table>${top.map(p=>`<tr><td>${p.n}</td><td class="mut">${p.t}</td><td>${p.st.totalGoals?'⚽'.repeat(p.st.totalGoals):''}${p.st.goalAssists?'🅰️'.repeat(p.st.goalAssists):''}</td><td><b>${p.sc.toFixed(1)}</b></td></tr>`).join('')}</table><div class="mut" style="font-size:12px">التقييم دا حساب من أرقام ESPN (أهداف، صناعة، تسديد، تصديات، أخطاء، كروت) مش تقييم رسمي.</div>`);
+  card('كل اللاعبين',(s.rosters||[]).map(r=>`<details><summary>${r.team.displayName} ${r.formation?'• '+r.formation:''}</summary><table>${r.roster.map(p=>{const q=pl.find(x=>x.n==p.athlete.displayName&&x.t==r.team.displayName);return `<tr><td>${p.jersey||''}</td><td>${p.athlete.displayName}</td><td class="mut">${p.position?.abbreviation||''}</td><td>${p.starter?'أساسي':p.subbedIn?'بديل 🔼':'احتياطي'}${p.subbedOut?' 🔽':''}</td><td>${q?q.sc.toFixed(1):''}</td></tr>`}).join('')}</table></details>`).join(''));
+  const gk=pl.filter(p=>p.pos=='G'&&p.start);card('الحراس',gk.map(p=>`<div class="ev">${p.n} (${p.t}): ${p.st.saves||0} تصدي، استقبل ${p.st.goalsConceded||0}</div>`).join(''))}
+ // 12 subs
+ const subs=key.filter(k=>k.type.type=='substitution');card(`التبديلات (${subs.length})`,subs.map(k=>`<div class="ev">${k.clock.displayValue} ${k.team.displayName}: دخل ${k.participants?.[0]?.athlete.displayName} مكان ${k.participants?.[1]?.athlete.displayName}</div>`).join('')||'-');
+ // batch2: halves, discipline, strengths, h2h, odds
+ const half=(fn)=>[plays.filter(p=>p.period?.number==1&&fn(p)).length,plays.filter(p=>p.period?.number==2&&fn(p)).length];
+ const hf=half(p=>/shot|goal|save/.test(p.type?.type||'')),ff=half(p=>/foul/.test(p.type?.type||''));
+ card('إيقاع الشوطين',`<table><tr><th></th><th>الشوط 1</th><th>الشوط 2</th></tr><tr><td>محاولات هجومية</td><td>${hf[0]}</td><td>${hf[1]}</td></tr><tr><td>أخطاء</td><td>${ff[0]}</td><td>${ff[1]}</td></tr></table><div class="mut" style="font-size:12px">${hf[1]>hf[0]*1.3?'الماتش سخن في التاني: التغييرات رفعت الإيقاع.':hf[0]>hf[1]*1.3?'الشوط الأول كان أسرع والتاني هدي.':'إيقاع متوازن.'}</div>`);
+ const sw=[0,1].map(i=>{const a=i?stA:stH,b=i?stH:stA,r=[];if(g(a,'possessionPct')>g(b,'possessionPct')+10)r.push('سيطرة على الكورة');if(g(a,'totalShots')>g(b,'totalShots')*1.5)r.push('ضغط هجومي');if(g(a,'wonCorners')>g(b,'wonCorners')+3)r.push('ركنيات كتير');if(g(a,'saves')>=6)r.push('حارس في يومه');if(g(a,'foulsCommitted')>g(b,'foulsCommitted')+5)r.push('خشونة زيادة (نقطة ضعف)');if(g(a,'offsides')>=4)r.push('تسللات كتير (توقيت الانطلاق)');return `<div class="ev"><b>${N2[i]}</b>: ${r.map(x=>`<span class="pill">${x}</span>`).join('')||'<span class="mut">مفيش حاجة بارزة</span>'}</div>`});
+ card('مميزات وعيوب كل فريق',sw.join(''));
+ if(s.seasonseries?.length){card('المواجهات المباشرة',s.seasonseries.map(x=>`<div class="ev">${x.title||''}: ${(x.events||[]).map(e=>e.score||e.name||'').join(' | ')}</div>`).join(''))}
+ const od=s.pickcenter?.[0];if(od)card('توقعات السوق قبل الماتش',`<div class="big mut">${od.provider?.name||''}: ${od.details||''}</div>`);
+ const ld=(s.leaders||[]).flatMap(t=>(t.leaders||[]).map(l=>`${l.displayName||l.name}: ${l.leaders?.[0]?.athlete?.displayName||''} (${l.leaders?.[0]?.displayValue||''})`));if(ld.length)card('قادة الماتش',ld.map(x=>`<div class="ev">${x}</div>`).join(''));
+ card('شارك الدرس',`<button onclick="navigator.share?navigator.share({title:document.title,text:window._facts,url:location.href}):navigator.clipboard.writeText(window._facts+' '+location.href)">📤 شارك ملخص الماتش</button>`);
+ // lessons
+ // 13 lessons
+ const L=[];const w=gs[0]>gs[1]?0:gs[1]>gs[0]?1:-1,N=[hn,an];
+ if(pos[0]&&pos[1]){const pw=pos[0]>pos[1]?0:1;if(Math.abs(pos[0]-pos[1])>=15)L.push(w==-1?`${N[pw]} استحوذ أكتر (${Math.max(...pos)}%) بس النتيجة تعادل: الاستحواذ من غير اختراق مش بيكسب.`:w==pw?`${N[pw]} كسب بالاستحواذ (${Math.max(...pos)}%): السيطرة على الكورة قللت فرص الخصم.`:`${N[1-pw]} كسب رغم استحواذ أقل (${Math.min(...pos)}%): هجمات سريعة وكفاءة عالية بتغلب الاستحواذ.`)}
+ [0,1].forEach(i=>{if(sh[i]>=12&&eff(i)<=10)L.push(`${N[i]} سدد ${sh[i]} مرة وسجل ${gs[i]}: مشكلة في اللمسة الأخيرة أو اختيار التسديدة.`);if(sh[i]&&gs[i]>=2&&eff(i)>=30)L.push(`${N[i]} واقعي جدا: ${eff(i)}% من تسديداته بقت أهداف.`)});
+ [0,1].forEach(i=>{const y=g(i?stA:stH,'yellowCards'),r=g(i?stA:stH,'redCards'),f=g(i?stA:stH,'foulsCommitted');if(r)L.push(`${N[i]} لعب بنقص: الكارت الأحمر غيّر الخطة والإيقاع.`);if(f>=15)L.push(`${N[i]} ارتكب ${f} خطأ: ضغط عالي بيجيب أخطاء، والأخطاء القريبة من الصندوق خطر.`)});
+ if(goals.some(k=>mn(k.clock)>=80))L.push('في أهداف متأخرة (بعد الدقيقة 80): اللياقة والتركيز في آخر الماتش بيفرقوا.');
+ if(goals.some(k=>mn(k.clock)<=10))L.push('هدف بدري في أول 10 دقايق: أول ربع ساعة بيحدد شكل الماتش، الاستعداد الذهني مهم.');
+ const hd=goals.filter(k=>/header/.test(k.type.type)).length;if(hd)L.push(`${hd} هدف بالراس: الكرات العرضية والثابتة سلاح، والتمركز الدفاعي في الكرات الهوائية مهم.`);
+ card('دروس مستفادة',L.map(x=>`<div class="lesson">${x}</div>`).join('')||'<div class="lesson">ماتش متوازن من غير فروق كبيرة في الأرقام.</div>');
+ 
+// ESPN English commentary -> Egyptian Arabic (template-based; unmatched lines stay English)
+function arShot(d){return d
+ .replace(/right footed shot/g,'شوت بالرجل اليمنى').replace(/left footed shot/g,'شوت بالرجل الشمال')
+ .replace(/header/g,'رأسية')
+ .replace(/from the centre of the box/g,'من نص المنطقة').replace(/from outside the box/g,'من بره المنطقة')
+ .replace(/from the left side of the box/g,'من شمال المنطقة').replace(/from the right side of the box/g,'من يمين المنطقة')
+ .replace(/from the centre of the field/g,'من نص الملعب').replace(/from close range/g,'من قريب')
+ .replace(/from a free kick/g,'من ضربة حرة').replace(/from the penalty spot/g,'من نقطة الجزاء')
+ .replace(/to the centre of the goal/g,'في نص المرمى')
+ .replace(/to the top right corner/g,'في الزاوية اليمين العليا').replace(/to the top left corner/g,'في الزاوية الشمال العليا')
+ .replace(/to the bottom right corner/g,'في الزاوية اليمين السفلى').replace(/to the bottom left corner/g,'في الزاوية الشمال السفلى')
+ .replace(/to the right/g,'على اليمين').replace(/to the left/g,'على الشمال')
+ .replace(/in the bottom right corner/g,'في الزاوية اليمين السفلى').replace(/in the bottom left corner/g,'في الزاوية الشمال السفلى')
+ .replace(/in the top right corner/g,'في الزاوية اليمين العليا').replace(/in the top left corner/g,'في الزاوية الشمال العليا')
+ .replace(/in the centre of the goal/g,'في نص المرمى')
+ .replace(/is saved in/g,'اتصدت في').replace(/is saved/g,'اتصدت').replace(/is blocked/g,'اتحظرت')
+ .replace(/misses to the right/g,'تعدي على اليمين').replace(/misses to the left/g,'تعدي على الشمال')
+ .replace(/is too high/g,'تطلع فوق العارضة')
+ .replace(/hits the right post/g,'في القائم اليمين').replace(/hits the left post/g,'في القائم الشمال').replace(/hits the bar/g,'في العارضة')
+ .replace(/Assisted by ([^.,]+)(?: with a cross)?/g,'بصناعة $1')
+ .replace(/for a bad foul/g,'بسبب تدخل عنيف').replace(/for dissent/g,'بسبب الاعتراض').replace(/for hand ball/g,'بسبب لمسة يد')
+ .replace(/following a corner/g,'بعد كورنر').replace(/following a fast break/g,'من هجمة مرتدة')
+ .replace(/with a through ball/g,'بكرة بينية')}
+function arComm(t){if(!t)return t;let m;
+ if(m=t.match(/^Goal!\s*(.+?)\s*(\d+),\s*(.+?)\s*(\d+)\.\s*(.+?)\s*\((.+?)\)\s*(.*)$/))return '⚽ جووون! '+m[5]+' ('+m[6]+') يسجل'+(m[7]?' '+arShot(m[7]):'')+' النتيجة: '+m[1]+' '+m[2]+' - '+m[3]+' '+m[4]+'.';
+ if(m=t.match(/^Own Goal (?:by )?(.+?),\s*(.+?)\s*(\d+),\s*(.+?)\s*(\d+)\.?(.*)$/))return '⚽ هدف في مرماه من '+m[1]+'! النتيجة: '+m[2]+' '+m[3]+' - '+m[4]+' '+m[5]+'.';
+ if(m=t.match(/^Penalty (?:scored|converted)!?\s*(.+?)\s*(\d+),\s*(.+?)\s*(\d+)\.\s*(.+?)\s*\((.+?)\)(.*)$/))return '⚽ ضربة جزاء في المرمى! '+m[5]+' ('+m[6]+'). النتيجة: '+m[1]+' '+m[2]+' - '+m[3]+' '+m[4]+'.';
+ if(m=t.match(/^Attempt saved\.\s*(.+?)\s*\((.+?)\)\s*(.*)$/))return '🧤 الحارس يتصدى! '+m[1]+' ('+m[2]+'): '+arShot(m[3]);
+ if(m=t.match(/^Attempt missed\.\s*(.+?)\s*\((.+?)\)\s*(.*)$/))return 'تسديدة '+m[1]+' ('+m[2]+') تضيع: '+arShot(m[3])+'.';
+ if(m=t.match(/^Attempt blocked\.\s*(.+?)\s*\((.+?)\)\s*(.*)$/))return 'تسديدة '+m[1]+' ('+m[2]+') اتحظرت: '+arShot(m[3])+'.';
+ if(m=t.match(/^Penalty saved!\s*(.+?)\s*\((.+?)\)\s*(.*)$/))return '🧤 ضربة جزاء متصدودة! '+m[1]+' ('+m[2]+').';
+ if(m=t.match(/^Penalty missed!\s*(.+?)\s*\((.+?)\)(.*)$/))return 'ضربة جزاء ضايعة من '+m[1]+' ('+m[2]+')!';
+ if(m=t.match(/^Foul by\s*(.+?)\s*\((.+?)\)\.?\s*$/))return 'فاول من '+m[1]+' ('+m[2]+').';
+ if(m=t.match(/^(.+?)\s*\((.+?)\)\s*wins a free kick in the attacking half/))return 'ضربة حرة هجومية لـ '+m[1]+' ('+m[2]+').';
+ if(m=t.match(/^(.+?)\s*\((.+?)\)\s*wins a free kick/))return 'ضربة حرة لـ '+m[1]+' ('+m[2]+').';
+ if(m=t.match(/^Corner,\s*(.+?)\.\s*Conceded by\s*(.+?)\.?\s*$/))return 'كورنر لـ '+m[1]+' بعد تدخل '+m[2]+'.';
+ if(m=t.match(/^Corner,\s*(.+?)\.?\s*$/))return 'كورنر لـ '+m[1]+'.';
+ if(m=t.match(/^Offside,\s*(.+?)\..*?but\s*(.+?)\s*is caught offside/))return '🚩 تسلل على '+m[2]+' ('+m[1]+').';
+ if(m=t.match(/^Offside,\s*(.+?)\.?\s*$/))return '🚩 تسلل ضد '+m[1]+'.';
+ if(m=t.match(/^Substitution,\s*(.+?)\.\s*(.+?)\s*replaces\s*(.+?)\.?\s*$/))return '🔁 تبديل في '+m[1]+': '+m[2]+' ينزل مكان '+m[3]+'.';
+ if(m=t.match(/^(.+?)\s*\((.+?)\)\s*is shown the yellow card\s*(.*)$/))return '🟨 كارت أصفر لـ '+m[1]+' ('+m[2]+')'+(m[3]?' - '+arShot(m[3].replace(/\.*$/,'')):'')+'.';
+ if(m=t.match(/^(.+?)\s*\((.+?)\)\s*is shown the red card\s*(.*)$/))return '🟥 كارت أحمر لـ '+m[1]+' ('+m[2]+')!';
+ if(m=t.match(/^Second yellow card to\s*(.+?)\s*\((.+?)\)/))return '🟨🟥 إنذار تاني وطرد لـ '+m[1]+' ('+m[2]+')!';
+ if(m=t.match(/^First Half ends,\s*(.+?)\s*(\d+),\s*(.+?)\s*(\d+)/))return 'نهاية الشوط الأول: '+m[1]+' '+m[2]+' - '+m[3]+' '+m[4]+'.';
+ if(m=t.match(/^Second Half ends,\s*(.+?)\s*(\d+),\s*(.+?)\s*(\d+)/))return 'صافرة النهاية! '+m[1]+' '+m[2]+' - '+m[3]+' '+m[4]+'.';
+ if(m=t.match(/^Match ends,\s*(.+?)\s*(\d+),\s*(.+?)\s*(\d+)/))return 'انتهى الماتش: '+m[1]+' '+m[2]+' - '+m[3]+' '+m[4]+'.';
+ if(/^First Half begins/.test(t))return 'بداية الشوط الأول.';
+ if(/^Second Half begins/.test(t))return 'بداية الشوط التاني.';
+ if(/^Match begins/.test(t))return 'بداية الماتش.';
+ if(/^Delay over/.test(t))return 'الماتش رجع يشتغل.';
+ if(/^Lineups are announced/.test(t))return 'التشكيل معلن.';
+ if(/^VAR Decision/.test(t))return 'قرار الفار: '+t.replace(/^VAR Decision:?\s*/,'')+'.';
+ if(/^Hand ball by\s*(.+?)\s*\((.+?)\)/.exec(t)&&(m=t.match(/^Hand ball by\s*(.+?)\s*\((.+?)\)/)))return 'لمسة يد على '+m[1]+' ('+m[2]+').';
+ const s2=arShot(t);return s2===t?t:s2}
+window.arComm=arComm;
+
+// 14 article & commentary
+ if(s.article?.headline)card('الخبر',`<b>${s.article.headline}</b><div class="big mut">${s.article.description||''}</div>`);
+ card(`التعليق الكامل (${(s.commentary||[]).length})`,`<details><summary>اعرض</summary>${(s.commentary||[]).map(c=>`<div class="ev"><bdi>${c.time?.displayValue||''}</bdi> ${arComm(c.text)}</div>`).join('')}</details>`);
+ // 15 standings
+ // 9-tools feature batch
+ const TN={codex:'Kareem • مؤشرات متقدمة',opencode:'Nour • سياق وفورمة',gemini:'Salma • رسومات',qwen:'Hassan • سرد وحكي',kilo:'Mariam • جودة البيانات',cline:'Omar • تقارير',goose:'Laila • سكريبتات صوتية',hermes:'Tarek • توحيد وتطبيع',aider:'Youssef • عرض وتجميع'};
+ let ft=0;
+ const BAD=/جماهير|الجماهير|حماس|أجواء|الأجواء|مدرجات|هتاف|صخب|ضجيج|الطقس|طقس|مزاج|ملحمة|ملحمي|لهب|نار|سحر|دراما|ساحرة|تاريخي|لا ينسى|لن ينسى|بكاء|دموع/;
+ const clean=html=>html.replace(/>([^<>]+)</g,(m,t)=>'>'+t.split(/(?<=[.!؟?])\s+/).filter(x=>!BAD.test(x)).join(' ')+'<');
+ const txt=h=>h.replace(/<[^>]*>/g,'').trim();
+ const mk=(src)=>Object.entries(src||{}).map(([t,fns])=>{let h='',c=0;fns.forEach(f=>{try{const r=f(s);if(r&&r.html){let hh=r.html;if(t=='qwen'){hh=clean(hh);if(txt(hh).length<15)return}c++;h+=`<div class="card" style="margin:6px 0"><h3>${r.title||r.key}</h3>${hh}</div>`}}catch(e){}});return {t,c,h}});
+ const FA=mk(window.FEATS),FB=mk(window.FEATS2);
+ const fb=Object.keys(TN).map(t=>{const a=FA.find(x=>x.t==t)||{c:0,h:''},b=FB.find(x=>x.t==t)||{c:0,h:''};const c=a.c+b.c;ft+=c;return c?`<details><summary>${TN[t]||t} (${c})</summary>${a.h}${b.h}</details>`:''}).join('');
+ if(ft){S.feat+=ft;out.push(`<div class="card"><h3>🧰 ميزات إضافية من الأدوات التسعة (${ft})</h3>${fb}</div>`)}
+ // AI narrative
+ const facts=`${hn} ${H.score}-${A.score} ${an}. استحواذ ${pos}. تسديدات ${sh}. على المرمى ${so}. أهداف: ${goals.map(k=>k.clock.displayValue+' '+(k.participants?.[0]?.athlete.displayName||'')).join('، ')}.`;
+ window._facts=facts;
+ out.push(`<div class="card"><h3>🤖 شرح بالذكاء الاصطناعي (نموذج مفتوح المصدر شغال في متصفحك، مجاني)</h3><button onclick="ai()">اشرحلي الماتش كأني بتعلم</button><div id="ai" class="big"></div></div>`);
+ $('#fc').textContent=`• ${S.feat+1} قسم تحليل`;
+ return out.join('')}
+async function ai(){const el=$('#ai');el.textContent='بحمل النموذج (أول مرة ~400MB) ...';
+ try{const w=await import('https://esm.run/@mlc-ai/web-llm');const e=await w.CreateMLCEngine('Qwen2.5-0.5B-Instruct-q4f16_1-MLC',{initProgressCallback:p=>el.textContent=p.text});
+ const r=await e.chat.completions.create({messages:[{role:'system',content:'انت محلل كورة بتشرح بالعربي المصري ببساطة لمتعلم. اعتمد فقط على الحقائق المعطاة ولا تخترع.'},{role:'user',content:'حلل الماتش واشرح الدروس: '+window._facts}]});el.textContent=r.choices[0].message.content}catch(err){el.textContent='متصفحك مش بيدعم تشغيل النموذج (محتاج WebGPU). التحليل اللي فوق شغال عادي.'}}
+chips();location.hash.startsWith('#m')?openM(location.hash.slice(2),1):list();
+</script><script src="leagues.js?v=5"></script>
+</body></html>
