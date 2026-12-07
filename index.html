@@ -654,6 +654,24 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
      `<div class="mut" style="font-size:11px">كل الأرقام للاعب نفسه بعد ما دخل بس (تسديدات، xG تقديري، أهداف، صناعة) من أحداث ESPN الحقيقية. مش بيتقاس أثر التبديل على الفريق كله — ده في كارت «أثر التبديلات» فوق.</div>`);
    }
   }}catch(e){console.error('subimpact',e)}
+ // v73 goals against the run of play: compare the xG of the 10 minutes before each goal (real shots, estimated xG)
+ try{const X13=xgCalc(plays,hn,an);
+  const isS13=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const fs13=plays.filter(isS13);
+  const gf13=goals.map(g=>({m:mn(g.clock),tm:g.team&&g.team.displayName,sc:(g.participants&&g.participants[0]&&g.participants[0].athlete&&g.participants[0].athlete.displayName)||'',mv:g.clock&&g.clock.displayValue})).filter(g=>g.tm==hn||g.tm==an).sort((a,b)=>a.m-b.m);
+  if(X13.sh.length===fs13.length&&gf13.length>=2){
+   const SH13=fs13.map((p,i)=>({m:mn(p.clock),v:X13.sh[i].v,tm:X13.sh[i].tm}));
+   const pre=(tm,m)=>{const a=Math.max(0,m-10);const own=SH13.filter(o=>o.tm==tm&&o.m>=a&&o.m<m).reduce((s,o)=>s+o.v,0);
+    const opp=SH13.filter(o=>o.tm!=tm&&o.m>=a&&o.m<m).reduce((s,o)=>s+o.v,0);return {own,opp,mins:m-a}};
+   const rows=gf13.map(g=>{const p=pre(g.tm,g.m);const flag=p.opp-p.own>=0.18&&p.mins>=4;return {...g,p,flag}});
+   const flagged=rows.filter(r=>r.flag);
+   if(rows.length){const chn=flagged.filter(r=>r.tm==hn).length,can=flagged.filter(r=>r.tm==an).length;const sumTxt=flagged.length?((chn?hn+': '+chn+' '+(chn==1?'هدف':'أهداف')+' ضد مجرى اللعب. ':'')+(can?an+': '+can+' '+(can==1?'هدف':'أهداف')+' ضد مجرى اللعب.':'')):'مفيش هدف جاله ضد مجرى اللعب بشكل واضح — كل هدف كان صاحبه هو اللي ضاغط في الدقايق اللي قبله.';
+    const cnt=t=>flagged.filter(r=>r.tm==t).length;
+    card('🎯 أهداف ضد مجرى اللعب',rows.map(r=>`<div class="lesson" style="opacity:${r.flag?1:.62}"><b><bdi>${r.mv||r.m+"'"}</bdi> ${r.sc} (${r.tm})</b>${r.flag?' <span class="pill">ضد المجرى</span>':''}<div class="mut" style="font-size:12px">الـ10 دقايق اللي قبله: ${r.tm} ${r.p.own.toFixed(2)} xG مقابل الخصم ${r.p.opp.toFixed(2)}</div></div>`).join('')+
+     `<div style="font-size:13px;color:#7dd3fc;margin-top:6px">${sumTxt}</div>`+
+     '<div class="mut" style="font-size:11px">«ضد المجرى» يعني الفريق اللي سجل كان بيسدد أقل خطورة من الخصم في الـ10 دقايق اللي قبل الهدف (فرق 0.18 xG على الأقل). الأرقام من تسديدات ESPN الحقيقية وxG تقديري بنموذجي — ارتباط في التوقيت، مش حكم إن الهدف كان حظ.</div>');
+   }
+  }}catch(e){console.error('runplay',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
