@@ -739,6 +739,20 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     (xy18<sh18.length?`<div class="mut" style="font-size:11px;margin-top:6px">${sh18.length-xy18} تسديدة من غير إحداثيات، فالكروت اللي بتعتمد على مكان التسديدة مش بتحسبها.</div>`:'')+
     '<div class="mut" style="font-size:11px;margin-top:6px">الكارت ده بيوضح مصادر كل رقم في الصفحة عشان تعرف تعتمد على إيه.</div>');
   }}catch(e){console.error('prov',e)}
+ // v79 league context: where the two teams stand in the table when the match was played
+ try{const G=(s.standings&&s.standings.groups&&s.standings.groups[0]&&s.standings.groups[0].standings&&s.standings.groups[0].standings.entries)||[];
+  const fnd=t=>G.find(e=>(typeof e.team=='string'?e.team:(e.team&&e.team.displayName))==t);
+  const stt=e=>{const g=n=>{const x=(e.stats||[]).find(y=>y.name==n);return x?x.displayValue:''};return {rank:g('rank'),pts:g('points'),gp:g('gamesPlayed'),w:g('wins'),d:g('ties'),l:g('losses'),gd:g('pointDifferential')}};
+  const eh=fnd(hn),ea=fnd(an);
+  if(eh&&ea&&G.length>=4){
+   const A=stt(eh),B=stt(ea);
+   const row=(k,a,b)=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:3px 0;border-top:1px solid #1e293b"><span style="min-width:70px"><b>${a}</b></span><span class="mut">${k}</span><span><b>${b}</b></span></div>`;
+   const gap=Math.abs((+A.pts||0)-(+B.pts||0));
+   card('📊 مكانة الفريقين في الجدول',
+    row('المركز',A.rank,B.rank)+row('نقاط',A.pts,B.pts)+row('ماتشات',A.gp,B.gp)+row('ف-ت-خ',`${A.w}-${A.d}-${A.l}`,`${B.w}-${B.d}-${B.l}`)+row('فارق الأهداف',A.gd,B.gd)+
+    `<div style="font-size:13px;margin-top:6px">${(+A.rank<+B.rank?hn:an)} أعلى في الجدول${gap?` بفارق ${gap} نقطة`:''} — ده سياق الماتش قبل ما يبدأ، مش تفسير للنتيجة.</div>`+
+    '<div class="mut" style="font-size:11px">الجدول من ESPN وقت الماتش (الموسم الحالي للدوري اللي فيه الماتش). الأرقام دي مش محسوبة مني.</div>');
+  }}catch(e){console.error('table',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
