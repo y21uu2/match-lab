@@ -907,6 +907,28 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    card('🚨 إزاي دخلت الأهداف',blk87(hn)+blk87(an)+
     '<div class="mut" style="font-size:11px">كل هدف متصنّف من نوع التسديدة الحقيقي في ESPN (رأسية / كرة ثابتة / بينالتي / تسديدة مباشرة)، ولو النوع مش مذكور فالمسافة من إحداثيات التسديدة بتحدد إذا كانت من جوه المنطقة (أقل من 18 متر) أو من براها. «مش محدد» يعني التسديدة من غير إحداثيات.</div>');
   }}catch(e){console.error('goals87',e)}
+ // v88 turning point: which 15-minute block actually decided the direction of the match (xG per block, my model)
+ try{const pm88=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const ty88=p=>((p.type&&p.type.type)||'');
+  const B88=Array.from({length:6},()=>({h:0,a:0,hg:0,ag:0}));
+  plays.forEach(p=>{const t=ty88(p);if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return;
+   const tm=p.team&&p.team.displayName;if(tm!==hn&&tm!==an)return;
+   const b=Math.min(5,Math.max(0,Math.floor(pm88(p.clock&&p.clock.displayValue)/15)));
+   const q=xgCalc([p],tm,tm===hn?an:hn),v=q.h+q.a,s=tm===hn?'h':'a';
+   B88[b][s]+=v;if(/^goal/.test(t))B88[b][s+'g']++;});
+  const tot88=B88.reduce((s,b)=>s+b.h+b.a,0);
+  if(tot88>=1.2){
+   const rows88=B88.map((b,i)=>({i,h:b.h,a:b.a,hg:b.hg,ag:b.ag,d:b.h-b.a,lab:(i*15)+'-'+(i*15+15)}));
+   const top88=[...rows88].sort((x,y)=>Math.abs(y.d)-Math.abs(x.d)).slice(0,3);
+   const win88=rows88.filter(b=>b.d>0.05).length,winA=rows88.filter(b=>b.d<-0.05).length;
+   const big=top88[0];
+   const who=big.d>0?hn:an;
+   const fmt88=(b,i)=>`<div class="lesson"><b><bdi>${b.lab}'</bdi></b> <span class="pill">${Math.abs(b.d)>=0.15?(b.d>0?'لصالح ':'لصالح ')+(b.d>0?hn:an):'متكافئ'}</span>
+     <div style="font-size:13px;margin-top:3px">${hn} ${b.h.toFixed(2)} xG${b.hg?' • '+b.hg+' هدف':''} &nbsp;|&nbsp; ${an} ${b.a.toFixed(2)} xG${b.ag?' • '+b.ag+' هدف':''}</div></div>`;
+   card('⏱️ نقطة التحول',top88.map(fmt88).join('')+
+    `<div style="font-size:13px;margin-top:6px">أكبر تحول في الماتش كان في الدقيقة ${big.lab} لصالح <b>${who}</b> (${Math.abs(big.d).toFixed(2)} xG فرق). ${win88>winA?hn:winA>win88?an:'الفريقين'} كان الأحسن في ${Math.max(win88,winA)} من 6 أرباع.</div>`+
+    '<div class="mut" style="font-size:11px">الأرباع 15 دقيقة (0-15 … 75-90 + الوقت بدل الضائع في الربع الأخير). الـxG تقديري بنموذجي من مسافة وزاوية كل تسديدة، مش رقم رسمي، والفرق أقل من 0.15 xG بيتقرأ «متكافئ».</div>');
+  }}catch(e){console.error('turning',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
