@@ -72,15 +72,14 @@ function paintCards(html){
  const sent=document.createElement('div');sent.id='more-sent';
  sent.style.cssText='text-align:center;padding:14px 0;color:#7dd3fc;font-size:13px';
  sent.textContent='⏳ باقي الأقسام بتحمّل وأنت بتنزل';
- let i=0,last=0;const FIRST=10,STEP=40;
- if(window._io){try{window._io.disconnect()}catch(e){}window._io=null}
+ let i=0,last=0;const FIRST=8,STEP=30;
+ const stop=()=>{try{window.removeEventListener('scroll',onS);window.removeEventListener('resize',onS)}catch(e){}};
  const pump=()=>{const n=Math.min(kids.length,i+(i===0?FIRST:STEP));for(;i<n;i++)app.insertBefore(kids[i],sent);
-  if(i>=kids.length){sent.remove();if(window._io){try{window._io.disconnect()}catch(e){}window._io=null}}};
+  if(i>=kids.length){sent.remove();stop()}};
+ const near=()=>{if(!sent.isConnected)return false;const r=sent.getBoundingClientRect();return r.top<window.innerHeight+1500};
+ const onS=()=>{const now=Date.now();if(now-last<180)return;if(near()){last=now;pump()}};
  app.appendChild(sent);pump();
- if(i<kids.length){
-  window._io=new IntersectionObserver(es=>{const t=Date.now();if(t-last<250)return;if(es.some(e=>e.isIntersecting)){last=t;pump()}},{rootMargin:'1400px 0px'});
-  window._io.observe(sent);
- }
+ window.addEventListener('scroll',onS,{passive:true});window.addEventListener('resize',onS);
 }
 async function openM(id,nh){ if(!nh)location.hash='m'+id;$('#app').innerHTML='<div class="card">جاري تحليل الماتش...</div>';await loadFeats();
  try{const s=await J(`${API}${S.lg}/summary?event=${id}`);paintCards('<button onclick="history.back()">← رجوع</button>'+analyze(s))}catch(e){console.error("ERR",e.stack);$("#app").innerHTML=`<button onclick="history.back()">← رجوع</button><div class="card">مقدرتش أحمل بيانات الماتش.</div>`}}
