@@ -711,6 +711,19 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     card('📮 الخطورة من العرضيات',row15(H15)+row15(A15b)+(both>=4?`<div style="font-size:13px;color:#7dd3fc">${both} فرصة من إجمالي ${A15.length} جت من كرة عرضية — ${Math.round(crs.reduce((s,o)=>s+o.v,0)/A15.reduce((s,o)=>s+o.v,0)*100)}% من خطورة الماتش.</div>`:'')+'<div class="mut" style="font-size:11px">التصنيف من نص ESPN الحقيقي لكل تسديدة (Assisted by … with a cross)؛ التسديدات اللي النص بتاعها مذكورش عرضية مش بتتحسب، فالأرقام أقل من الواقع شوية. الـxG تقديري بنموذجي.</div>');
    }
   }}catch(e){console.error('crosses',e)}
+ // v77 margins: woodwork, offsides and handballs per team (real ESPN play-by-play types)
+ try{const ty=p=>(p.type&&p.type.type)||'';const mine=p=>p.team&&(p.team.displayName==hn||p.team.displayName==an);
+  const ww=plays.filter(p=>ty(p)=='shot-hit-woodwork'&&mine(p));
+  const off=plays.filter(p=>ty(p)=='offside'&&mine(p));
+  const hb=plays.filter(p=>ty(p)=='handball'&&mine(p));
+  if(ww.length+off.length+hb.length>=2){
+   const blk=t=>{const w=ww.filter(o=>o.team.displayName==t),o2=off.filter(o=>o.team.displayName==t),h=hb.filter(o=>o.team.displayName==t);
+    const wl=w.map(x=>`<bdi>${x.clock&&x.clock.displayValue}</bdi> ${(x.participants&&x.participants[0]&&x.participants[0].athlete&&x.participants[0].athlete.displayName)||'لاعب'}`).join(' • ');
+    return `<div class="lesson"><b>${t}</b><div style="font-size:13px;line-height:1.8">${w.length?'🪵 عارضة/قايمة: '+w.length+(wl?' — '+wl:''):'🪵 مفيش تسديدة في العارضة'}<br>🚩 تسلل: ${o2.length}${h.length?'<br>✋ لمسة يد: '+h.length:''}</div></div>`};
+   const wn=t=>ww.filter(o=>o.team.displayName==t).length;
+   const cf=(wn(hn)+wn(an))>0?`<div style="font-size:13px;color:#7dd3fc;margin-top:4px">لو التسديدات اللي جابت العارضة دخلت، النتيجة كانت هتبقى ${(+H.score)+wn(hn)}-${(+A.score)+wn(an)} — سيناريو افتراضي مش النتيجة الحقيقية.</div>`:'';
+   card('🪵 الحظ: العارضة والتسلل',blk(hn)+blk(an)+cf+'<div class="mut" style="font-size:11px">العارضة والتسلل ولمسة اليد من أحداث ESPN الحقيقية لكل ماتش. التسلل بيتحسب على الفريق اللي اتسلل لاعب منه، والعارضة على الفريق اللي سدد.</div>');
+  }}catch(e){console.error('margins',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
