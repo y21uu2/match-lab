@@ -65,7 +65,7 @@ window.onhashchange=()=>{if(!location.hash.startsWith('#m'))render();else openM(
 // v35: the 3 feature bundles (~270KB) load only when a match is opened, so the match list shows up sooner
 let _featP=null;function loadFeats(){if(window.FEATS&&window.FEATS2&&window.FEATS2.aider)return Promise.resolve();return _featP||(_featP=Promise.all(['features.js','features2a.js','features2b.js'].map(f=>new Promise(r=>{const e=document.createElement('script');e.src=f+'?v=35';e.onload=e.onerror=()=>r();document.head.appendChild(e)}))))}
 setTimeout(()=>{try{loadFeats()}catch(e){}},4000);
-// v83 lazy paint: build the cards, but only put the first screenful in the DOM; the rest are appended as you scroll
+// v83 lazy paint + v85 quick index: only the first screenful is in the DOM, the rest load as you scroll, and an index jumps anywhere
 function paintCards(html){
  const app=$('#app');const t=document.createElement('div');t.innerHTML=html;
  const kids=[...t.childNodes];app.innerHTML='';
@@ -74,10 +74,18 @@ function paintCards(html){
  sent.textContent='⏳ باقي الأقسام بتحمّل وأنت بتنزل';
  let i=0,last=0;const FIRST=8,STEP=30;
  const stop=()=>{try{window.removeEventListener('scroll',onS);window.removeEventListener('resize',onS)}catch(e){}};
- const pump=()=>{const n=Math.min(kids.length,i+(i===0?FIRST:STEP));for(;i<n;i++)app.insertBefore(kids[i],sent);
+ const pump=()=>{const n=Math.min(kids.length,i+(i===0?FIRST:STEP));for(;i<n;i++){const k=kids[i];if(k.nodeType===1&&!k.id)k.id='card-'+i;app.insertBefore(k,sent)}
   if(i>=kids.length){sent.remove();stop()}};
  const near=()=>{if(!sent.isConnected)return false;const r=sent.getBoundingClientRect();return r.top<window.innerHeight+1500};
  const onS=()=>{const now=Date.now();if(now-last<180)return;if(near()){last=now;pump()}};
+ const items=kids.map((n,k)=>{const h=(n.nodeType===1&&n.querySelector)?n.querySelector('h3'):null;return h?{k:k,t:(h.textContent||'').trim()}:null}).filter(o=>o&&o.t&&o.t.length<=70);
+ if(items.length>6){
+  const idx=document.createElement('div');idx.className='card';idx.id='toc';
+  idx.innerHTML='<details><summary style="cursor:pointer;font-size:14px">🧭 فهرس: روح لأي قسم ('+items.length+')</summary><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+items.map(o=>'<button onclick="_jumpTo('+o.k+')" style="font-size:12px;padding:5px 9px;border-radius:999px;background:#0b1220;color:#cbd5e1;border:1px solid #334155">'+o.t.replace(/</g,'&lt;').replace(/"/g,'&quot;')+'</button>').join('')+'</div></details>';
+  app.appendChild(idx);
+ }
+ window._jumpTo=k=>{while(i<=k&&i<kids.length)pump();const el=document.getElementById('card-'+k);if(!el)return;
+  const hd=document.querySelector('header');const hh=hd?hd.getBoundingClientRect().height:0;const y=el.getBoundingClientRect().top+window.scrollY;window.scrollTo(0,Math.max(0,y-hh-6))};
  app.appendChild(sent);pump();
  window.addEventListener('scroll',onS,{passive:true});window.addEventListener('resize',onS);
 }
