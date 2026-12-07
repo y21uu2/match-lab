@@ -724,6 +724,21 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    const cf=(wn(hn)+wn(an))>0?`<div style="font-size:13px;color:#7dd3fc;margin-top:4px">لو التسديدات اللي جابت العارضة دخلت، النتيجة كانت هتبقى ${(+H.score)+wn(hn)}-${(+A.score)+wn(an)} — سيناريو افتراضي مش النتيجة الحقيقية.</div>`:'';
    card('🪵 الحظ: العارضة والتسلل',blk(hn)+blk(an)+cf+'<div class="mut" style="font-size:11px">العارضة والتسلل ولمسة اليد من أحداث ESPN الحقيقية لكل ماتش. التسلل بيتحسب على الفريق اللي اتسلل لاعب منه، والعارضة على الفريق اللي سدد.</div>');
   }}catch(e){console.error('margins',e)}
+ // v78 data provenance: what is real, what is estimated, what is missing (keeps the app honest)
+ try{const ty18=p=>(p.type&&p.type.type)||'';
+  const n18=(re)=>plays.filter(p=>re.test(ty18(p))).length;
+  const sh18=plays.filter(p=>/^(shot-|goal|penalty)/.test(ty18(p))&&!/own/.test(ty18(p)));
+  const xy18=sh18.filter(p=>p.fieldPositionX!=null&&p.fieldPositionY!=null).length;
+  if(plays.length>=20){
+   const R=[['تسديدات مسجلة',sh18.length],['منها بإحداثيات على الملعب',xy18],['أهداف',n18(/^goal/)],['تبديلات',n18(/^substitution/)],['كروت',n18(/card/)],['ركنيات',n18(/^corner/)]];
+   card('🔍 من فين جت الأرقام؟',
+    `<div style="font-size:13px;line-height:1.9">${R.map(([k,v])=>`<div style="display:flex;justify-content:space-between;border-bottom:1px solid #1e293b;padding:2px 0"><span class="mut">${k}</span><b>${v}</b></div>`).join('')}</div>`+
+    `<div style="font-size:13px;margin-top:8px"><b>حقيقي من ESPN:</b> التسديدات وأوقاتها، الأهداف ومين سجل ومين مرّر، التبديلات، الكروت، الركنيات، التسلل، والعارضة.</div>`+
+    `<div style="font-size:13px;margin-top:6px"><b>تقديري (مش رسمي):</b> xG بيتحسب بنموذج بسيط من مسافة وزاوية كل تسديدة، والنتيجة المستحقة والأحكام (زي «ضد مجرى اللعب» و«أثر التبديل») محسوبة من الأرقام دي مش من فيديو.</div>`+
+    `<div style="font-size:13px;margin-top:6px"><b>مش موجود خالص:</b> تمريرات اللاعبين، تحركهم على الملعب، xG رسمي من مزوّد بيانات، وتقييمات من مشاهدة الفيديو.</div>`+
+    (xy18<sh18.length?`<div class="mut" style="font-size:11px;margin-top:6px">${sh18.length-xy18} تسديدة من غير إحداثيات، فالكروت اللي بتعتمد على مكان التسديدة مش بتحسبها.</div>`:'')+
+    '<div class="mut" style="font-size:11px;margin-top:6px">الكارت ده بيوضح مصادر كل رقم في الصفحة عشان تعرف تعتمد على إيه.</div>');
+  }}catch(e){console.error('prov',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
