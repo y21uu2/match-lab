@@ -999,6 +999,31 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     (under?`<div style="font-size:13px;margin-top:4px">أكتر واحد ضيّع من فرصه: <b>${under.n}</b> (<bdi>${under.tm}</bdi>) — ${under.xg.toFixed(2)} xG مقابل ${under.g} ${under.g==1?"هدف":"أهداف"}.</div>`:'')+
     '<div class="mut" style="font-size:11px">xG كل لاعب هو مجموع تقديرات نموذجي لتسديداته (مسافة وزاوية كل تسديدة)، والأهداف حقيقية من ESPN. الفرق = أهداف − xG، يعني موجب إنه سجل أكتر من اللي فرصه كانت تستاهل.</div>');
   }}catch(e){console.error('pxg92',e)}
+ // v93 droughts and bursts: longest spell without a shot for each team, and the hottest five-minute window
+ try{const pm93=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const ty93=p=>((p.type&&p.type.type)||'');
+  const sh93={};sh93[hn]=[];sh93[an]=[];
+  plays.forEach(p=>{const t=ty93(p);if(!/^(shot-|goal)/.test(t)||/own/.test(t))return;
+   const tm=p.team&&p.team.displayName;if(tm!==hn&&tm!==an)return;
+   sh93[tm].push(pm93(p.clock&&p.clock.displayValue))});
+  const end93=Math.max(90,...sh93[hn],...sh93[an]);
+  const calc93=a0=>{const a=a0.slice().sort((x,y)=>x-y);if(!a.length)return null;
+   let gap=0,at=0,prev=0;
+   a.forEach(m=>{const g=m-prev;if(g>gap){gap=g;at=prev}prev=m});
+   const tail=end93-prev;if(tail>gap){gap=tail;at=prev}
+   let best=0,bestAt=0;
+   a.forEach(m=>{const c=a.filter(x=>x>=m&&x<m+5).length;if(c>best){best=c;bestAt=m}});
+   return {n:a.length,gap:Math.round(gap),at:Math.round(at),best,bestAt:Math.round(bestAt)}};
+  const H93=calc93(sh93[hn]),A93=calc93(sh93[an]);
+  if(H93&&A93&&(H93.n+A93.n)>=6){
+   const row93=(n,o)=>`<tr><td><bdi>${n}</bdi></td><td>${o.n}</td><td>${o.gap} دقيقة (من الدقيقة ${o.at})</td><td>${o.best} تسديدة</td></tr>`;
+   const quiet=H93.gap>=A93.gap?hn:an,hot=H93.best>=A93.best?hn:an;
+   const hotN=Math.max(H93.best,A93.best),hotW=(hotN>=3&&hotN<=10)?'تسديدات':'تسديدة';
+   const line93=quiet===hot?`<bdi>${quiet}</bdi> قعد أطول فترة من غير تسديدة، وفي نفس الوقت كان صاحب أعلى ضغط في 5 دقايق (${hotN} ${hotW}).`:`<bdi>${quiet}</bdi> قعد أطول فترة من غير ما يسدد، و<bdi>${hot}</bdi> كان صاحب أعلى ضغط في 5 دقايق (${hotN} ${hotW}).`;
+   card('🌵 الجفاف والانفجار','<table style="margin-bottom:12px"><tr><th></th><th>تسديدات</th><th>أطول فترة من غير تسديدة</th><th>أعلى ضغط في 5 دقايق</th></tr>'+row93(hn,H93)+row93(an,A93)+'</table>'+
+    `<div style="font-size:13px">${line93}</div>`+
+    '<div class="mut" style="font-size:11px">محسوب من دقايق التسديدات الحقيقية في ESPN. الفترة الطويلة بتتحسب من صافرة البداية لأول تسديدة، وبين كل تسديدة واللي بعدها، ومن آخر تسديدة لنهاية الماتش.</div>');
+  }}catch(e){console.error('drought93',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
