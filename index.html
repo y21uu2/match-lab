@@ -109,7 +109,10 @@ function defReasons(goals,plays,hn,an){
 }
 
 
+const __xgM=new WeakMap();
 function xgCalc(plays,hn,an){
+ const __k=hn+'|'+an,__e=__xgM.get(plays);
+ if(__e&&__e[__k])return __e[__k];
  const out={h:0,a:0,hs:0,as:0,sh:[],pl:{}};
  plays.forEach(p=>{const t=(p.type&&p.type.type)||'';
   if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t)||/missed|saved/.test(t)&&/^penalty/.test(t)&&false)return;
@@ -125,6 +128,7 @@ function xgCalc(plays,hn,an){
   const nm=(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||(p.shortText||'').replace(/ (Goal|Shot).*$/,'')||'؟';
   const o=out.pl[nm]=out.pl[nm]||{n:nm,tm,xg:0,s:0,g:0};o.xg+=v;o.s++;if(isg)o.g++;
   out.sh.push({min:p.clock&&p.clock.displayValue,v,isg,tm})});
+ if(__e)__e[__k]=out;else __xgM.set(plays,{[__k]:out});
  return out}
 function pois(l,k){let r=Math.exp(-l);for(let i=1;i<=k;i++)r*=l/i;return r}
 function deserved(h,a){let H=0,D=0,A=0;for(let i=0;i<=9;i++)for(let j=0;j<=9;j++){const p=pois(h,i)*pois(a,j);if(i>j)H+=p;else if(i==j)D+=p;else A+=p}const s=H+D+A;return{H:H/s,D:D/s,A:A/s}}
