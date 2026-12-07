@@ -65,8 +65,25 @@ window.onhashchange=()=>{if(!location.hash.startsWith('#m'))render();else openM(
 // v35: the 3 feature bundles (~270KB) load only when a match is opened, so the match list shows up sooner
 let _featP=null;function loadFeats(){if(window.FEATS&&window.FEATS2&&window.FEATS2.aider)return Promise.resolve();return _featP||(_featP=Promise.all(['features.js','features2a.js','features2b.js'].map(f=>new Promise(r=>{const e=document.createElement('script');e.src=f+'?v=35';e.onload=e.onerror=()=>r();document.head.appendChild(e)}))))}
 setTimeout(()=>{try{loadFeats()}catch(e){}},4000);
+// v83 lazy paint: build the cards, but only put the first screenful in the DOM; the rest are appended as you scroll
+function paintCards(html){
+ const app=$('#app');const t=document.createElement('div');t.innerHTML=html;
+ const kids=[...t.childNodes];app.innerHTML='';
+ const sent=document.createElement('div');sent.id='more-sent';
+ sent.style.cssText='text-align:center;padding:14px 0;color:#7dd3fc;font-size:13px';
+ sent.textContent='⏳ باقي الأقسام بتحمّل وأنت بتنزل';
+ let i=0,last=0;const FIRST=10,STEP=40;
+ if(window._io){try{window._io.disconnect()}catch(e){}window._io=null}
+ const pump=()=>{const n=Math.min(kids.length,i+(i===0?FIRST:STEP));for(;i<n;i++)app.insertBefore(kids[i],sent);
+  if(i>=kids.length){sent.remove();if(window._io){try{window._io.disconnect()}catch(e){}window._io=null}}};
+ app.appendChild(sent);pump();
+ if(i<kids.length){
+  window._io=new IntersectionObserver(es=>{const t=Date.now();if(t-last<250)return;if(es.some(e=>e.isIntersecting)){last=t;pump()}},{rootMargin:'1400px 0px'});
+  window._io.observe(sent);
+ }
+}
 async function openM(id,nh){ if(!nh)location.hash='m'+id;$('#app').innerHTML='<div class="card">جاري تحليل الماتش...</div>';await loadFeats();
- try{const s=await J(`${API}${S.lg}/summary?event=${id}`);$('#app').innerHTML='<button onclick="history.back()">← رجوع</button>'+analyze(s)}catch(e){console.error("ERR",e.stack);$("#app").innerHTML=`<button onclick="history.back()">← رجوع</button><div class="card">مقدرتش أحمل بيانات الماتش.</div>`}}
+ try{const s=await J(`${API}${S.lg}/summary?event=${id}`);paintCards('<button onclick="history.back()">← رجوع</button>'+analyze(s))}catch(e){console.error("ERR",e.stack);$("#app").innerHTML=`<button onclick="history.back()">← رجوع</button><div class="card">مقدرتش أحمل بيانات الماتش.</div>`}}
 const T=(k)=>{k=k||'';return /^goal|own-goal/.test(k)?(/own/.test(k)?'هدف عكسي':'هدف'):/corner/.test(k)?'ركنية':/on-target/.test(k)?'تسديدة على المرمى':/off-target/.test(k)?'تسديدة برا':/blocked/.test(k)?'تسديدة متصدية':/save/.test(k)?'تصدي':/penalty/.test(k)?'ركلة جزاء':/shot/.test(k)?'تسديدة':k};
 const mn=c=>Math.floor((c?.value||0)/60);
 // v37 defensive-errors explainer. Inputs are REAL events only (goals from keyEvents, neighbours from commentary plays).
