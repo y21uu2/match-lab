@@ -791,6 +791,33 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    card('📉 الفورمة: آخر 5 ماتشات قبل الماتش ده',(X?X.h:'')+(Y?Y.h:'')+(v81?`<div style="font-size:13px;margin-top:6px">${v81}</div>`:'')+
     '<div class="mut" style="font-size:11px">آخر 5 نتايج لكل فريق من ESPN (حقيقية، مش تقدير): النقاط بتحسب 3 للفوز و1 للتعادل، والماتشات ممكن تشمل الكأس أو الودّي زي ما هي في القايمة. الفورمة سياق قبل الماتش، مش سبب النتيجة.</div>');
   }}catch(e){console.error('form',e)}
+ // v82 keeper: xG faced vs goals conceded on real on-target shots, plus the biggest save (model clearly labelled)
+ try{const ty82=p=>((p.type&&p.type.type)||'');
+  const onT82=p=>/^goal/.test(ty82(p))||ty82(p)=='shot-on-target'||(/^penalty/.test(ty82(p))&&/scored/.test(ty82(p)));
+  const isG82=p=>/^goal/.test(ty82(p))||ty82(p)=='penalty---scored';
+  const shooter82=p=>{const a=p.participants&&p.participants[0]&&p.participants[0].athlete;if(a&&a.displayName)return a.displayName;const m=(p.text||'').match(/^[^.]*\.\s*([^()]+?)\s*\(/);return m?m[1]:''};
+  const gkName82=t=>{const r=(s.rosters||[]).find(x=>x.team&&x.team.displayName==t);if(!r)return '';const k=(r.roster||[]).find(p=>p.starter&&p.position&&p.position.abbreviation=='G');return k?k.athlete.displayName:''};
+  const gk82=t=>{const opp=t==hn?an:hn;
+   const shots=plays.filter(p=>p.team&&p.team.displayName==opp&&/^(shot-|goal|penalty)/.test(ty82(p)));
+   let faced=0,on=0,gc=0,noXY=0,best=null;
+   shots.forEach(p=>{if(!onT82(p))return;on++;
+    if(p.fieldPositionX==null||p.fieldPositionY==null){noXY++;return}
+    const q=xgCalc([p],opp,t),v=q.h+q.a;faced+=v;
+    if(isG82(p))gc++;else if(!best||v>best.v)best={v,m:p.clock&&p.clock.displayValue||'',sh:shooter82(p)};});
+   return {t,opp,on,noXY,faced,gc,kept:faced-gc,best,name:gkName82(t),real:t==hn?+A.score:+H.score};
+  };
+  const K1=gk82(hn),K2=gk82(an);
+  if(K1.on+K2.on>=3){
+   const row82=(k,n)=>`<div class="lesson"><b>🧤 ${n||('حارس '+k.t)}</b>
+    <div style="font-size:13px;line-height:1.7">واجه ${k.on} تسديدة على مرماه بقيمة ${k.faced.toFixed(2)} xG، ودخل ${k.gc} — ${k.kept>=0?'منع':'دخل أكتر من المتوقع بـ'} ${Math.abs(k.kept).toFixed(2)} xG</div>
+    ${k.noXY?`<div class="mut" style="font-size:11px">${k.noXY} تسديدة على مرماه من غير إحداثيات على الملعب، مش داخلة في الحساب${k.real!==k.gc?` (منهم ${k.real-k.gc} هدف)` :''}</div>`:''}
+    ${k.best?`<div style="font-size:12px" class="mut">أكبر تصدي: الدقيقة ${k.best.m} ضد ${k.best.sh||'الخصم'} (${k.best.v.toFixed(2)} xG)</div>`:''}</div>`;
+   const b82=K1.kept>K2.kept?K1:K2.kept>K1.kept?K2:null;
+   const other=b82?(b82===K1?K2:K1):null;
+   const v82=b82?`<div style="font-size:13px;margin-top:6px">${b82.kept>0?'✅':'➖'} ${b82.name||b82.t} الأفضل في منع الأهداف المتوقعة: ${b82.kept>=0?'+':''}${b82.kept.toFixed(2)} xG مقابل ${other.kept.toFixed(2)} للخصم.</div>`:'<div style="font-size:13px;margin-top:6px">➖ الحارسين قريبين جداً في منع الأهداف المتوقعة.</div>';
+   card('🧤 الحارس: قد إيه أنقذ فعلاً',row82(K1,K1.name)+row82(K2,K2.name)+v82+
+    '<div class="mut" style="font-size:11px">«منع xG» = مجموع xG التسديدات اللي كانت على مرماه ناقص الأهداف اللي دخلت. الـxG تقديري بنموذجي من مسافة وزاوية التسديدة (ESPN مفيهاش xG رسمي)، وده مش حكم على الحارس لوحده: التسديدات اللي اتصدت من المدافعين مش داخلة في الحساب، والتسديدة اللي جت في مكان صعب بترفع الرقم.</div>');
+  }}catch(e){console.error('keeper',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
