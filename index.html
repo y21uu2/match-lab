@@ -684,6 +684,29 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     `<div style="font-size:13px;margin-top:6px"><b>${hn} ${fa} - ${fb} ${an}</b>${win?` — ${win} كسب${dec?`، وهدف الحسم في الدقيقة ${dec.mv||dec.m+"'"} (${dec.sc})`:''}`:' — تعادل'}</div>`+
     '<div class="mut" style="font-size:11px">النتيجة بترتيب الأهداف الحقيقية من ESPN. «هدف الحسم» = الهدف اللي بعديه الفريق الكسبان فضل متقدم لحد آخر الماتش.</div>');
   }}catch(e){console.error('prog',e)}
+ // v75 danger from crosses: shots whose ESPN text says the assist came with a cross (real text, estimated xG)
+ try{const X15=xgCalc(plays,hn,an);
+  const isS15=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const fs15=plays.filter(isS15);
+  if(X15.sh.length===fs15.length&&fs15.length>=6){
+   const A15=fs15.map((p,i)=>({v:X15.sh[i].v,g:X15.sh[i].isg,tm:X15.sh[i].tm,txt:p.text||'',
+    cr:/with a cross/i.test(p.text||''),cor:/following a corner/i.test(p.text||''),
+    pas:(p.participants&&p.participants[1]&&p.participants[1].athlete&&p.participants[1].athlete.displayName)||''}));
+   const crs=A15.filter(o=>o.cr);
+   if(crs.length>=2){
+    const blk=t=>{const mine=A15.filter(o=>o.tm==t),c=crs.filter(o=>o.tm==t);
+     const tot=mine.reduce((s,o)=>s+o.v,0)||0.0001;const cx=c.reduce((s,o)=>s+o.v,0);
+     const g=c.filter(o=>o.g).length;
+     const by={};c.forEach(o=>{if(o.pas)by[o.pas]=(by[o.pas]||0)+1});
+     const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+     const names=c.filter(o=>o.pas).map(o=>o.pas).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3);
+     return {t,n:c.length,xg:cx,pct:Math.round(cx/tot*100),g,top,names,shots:mine.length}};
+    const H15=blk(hn),A15b=blk(an);
+    const row15=o=>`<div class="lesson"><b>${o.t}</b><div style="font-size:13px;line-height:1.7">${o.n} فرصة جت من عرضية (xG ${o.xg.toFixed(2)}، ${o.pct}% من إجمالي خطورته)${o.g?' • منها '+o.g+' هدف':''}</div>${o.top?`<div class="mut" style="font-size:12px">أكتر واحد مرّر عرضيات خطرة: ${o.top[0]} (${o.top[1]})${o.names.length>1?' • كمان: '+o.names.filter(n=>n!=o.top[0]).join('، '):''}</div>`:'<div class="mut" style="font-size:12px">مفيش اسم ممرّر مسجل في النص.</div>'}</div>`;
+    const both=H15.n+A15b.n;
+    card('📮 الخطورة من العرضيات',row15(H15)+row15(A15b)+(both>=4?`<div style="font-size:13px;color:#7dd3fc">${both} فرصة من إجمالي ${A15.length} جت من كرة عرضية — ${Math.round(crs.reduce((s,o)=>s+o.v,0)/A15.reduce((s,o)=>s+o.v,0)*100)}% من خطورة الماتش.</div>`:'')+'<div class="mut" style="font-size:11px">التصنيف من نص ESPN الحقيقي لكل تسديدة (Assisted by … with a cross)؛ التسديدات اللي النص بتاعها مذكورش عرضية مش بتتحسب، فالأرقام أقل من الواقع شوية. الـxG تقديري بنموذجي.</div>');
+   }
+  }}catch(e){console.error('crosses',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
