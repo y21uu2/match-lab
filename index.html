@@ -680,8 +680,8 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    let decI=-1;
    if(win){const sg=win==hn?1:-1;let lastNonPos=-1;rows.forEach((r,i)=>{if(r.lead*sg<=0)lastNonPos=i});if(lastNonPos+1<rows.length)decI=lastNonPos+1}
    const dec=decI>=0?rows[decI]:null;
-   card('📈 خط زمني للنتيجة',rows.map((r,i)=>`<div class="ev" style="display:flex;justify-content:space-between;gap:8px"><span><bdi>${r.mv||r.m+"'"}</bdi> <b>${r.sc}</b> <span class="mut" style="font-size:12px">${r.tm}</span>${i===decI?' <span class="pill">هدف الحسم</span>':''}</span><b style="font-variant-numeric:tabular-nums">${r.a}-${r.b}</b></div>`).join('')+
-    `<div style="font-size:13px;margin-top:6px">${win?`${win} كسب ${fa}-${fb}${dec?` — هدف الحسم كان في الدقيقة ${dec.mv||dec.m+"'"} (${dec.sc})`:''}`:`تعادل ${fa}-${fb}`}</div>`+
+   card('📈 خط زمني للنتيجة',`<div class="mut" style="font-size:11px;margin-bottom:2px">الرقم الأول ${hn} والتاني ${an}</div>`+rows.map((r,i)=>`<div class="ev" style="display:flex;justify-content:space-between;gap:8px"><span><bdi>${r.mv||r.m+"'"}</bdi> <b>${r.sc}</b> <span class="mut" style="font-size:12px">${r.tm}</span>${i===decI?' <span class="pill">هدف الحسم</span>':''}</span><b style="font-variant-numeric:tabular-nums">${r.a}-${r.b}</b></div>`).join('')+
+    `<div style="font-size:13px;margin-top:6px"><b>${hn} ${fa} - ${fb} ${an}</b>${win?` — ${win} كسب${dec?`، وهدف الحسم في الدقيقة ${dec.mv||dec.m+"'"} (${dec.sc})`:''}`:' — تعادل'}</div>`+
     '<div class="mut" style="font-size:11px">النتيجة بترتيب الأهداف الحقيقية من ESPN. «هدف الحسم» = الهدف اللي بعديه الفريق الكسبان فضل متقدم لحد آخر الماتش.</div>');
   }}catch(e){console.error('prog',e)}
  // 6 momentum
