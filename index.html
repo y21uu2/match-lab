@@ -986,6 +986,19 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     `<div style="font-size:13px;margin-top:4px"><bdi>${deep}</bdi> أكتر فريق بيوصل للمنطقة، و<bdi>${far}</bdi> بيعتمد على التسديد من بره أكتر (${farPct}% من خطورته من 18 متر وطالع).</div>`+
     '<div class="mut" style="font-size:11px">المسافات محسوبة من إحداثيات كل تسديدة في ESPN، والـxG تقديري بنموذجي من المسافة والزاوية، مش رقم رسمي. التسديدات اللي من غير إحداثيات مش داخلة في الجدول.</div>');
   }}catch(e){console.error('dist91',e)}
+ // v92 per-player xG: who creates danger for himself (my model)
+ try{const xr92=xgCalc(plays,hn,an);
+  const list92=Object.values(xr92.pl||{}).filter(o=>o.s>=1).sort((a,b)=>b.xg-a.xg);
+  if(list92.length>=4&&(xr92.h+xr92.a)>=0.8){
+   const top92=list92.slice(0,10);
+   const row92=o=>{const d=o.g-o.xg;return `<tr><td>${o.n}</td><td class="mut">${o.tm}</td><td>${o.s}</td><td>${o.xg.toFixed(2)}</td><td>${o.g}</td><td>${Math.abs(d)>=0.5?(d>0?'+':'')+d.toFixed(1):'—'}</td></tr>`};
+   const over=list92.filter(o=>o.g-o.xg>=0.5).sort((a,b)=>(b.g-b.xg)-(a.g-a.xg))[0];
+   const under=list92.filter(o=>o.xg-o.g>=0.5&&o.xg>=0.6).sort((a,b)=>(b.xg-b.g)-(a.xg-a.g))[0];
+   card('🎯 مين بيعمل فرص لنفسه: xG لكل لاعب','<table style="margin-bottom:12px"><tr><th>لاعب</th><th>فريق</th><th>تسديد</th><th>xG</th><th>أهداف</th><th>الفرق</th></tr>'+top92.map(row92).join('')+'</table>'+
+    (over?`<div style="font-size:13px;margin-top:10px">أكتر واحد سجل فوق المتوقع: <b>${over.n}</b> (<bdi>${over.tm}</bdi>) — ${over.g} ${over.g==1?"هدف":"أهداف"} مقابل ${over.xg.toFixed(2)} xG (+${(over.g-over.xg).toFixed(1)}).</div>`:'')+
+    (under?`<div style="font-size:13px;margin-top:4px">أكتر واحد ضيّع من فرصه: <b>${under.n}</b> (<bdi>${under.tm}</bdi>) — ${under.xg.toFixed(2)} xG مقابل ${under.g} ${under.g==1?"هدف":"أهداف"}.</div>`:'')+
+    '<div class="mut" style="font-size:11px">xG كل لاعب هو مجموع تقديرات نموذجي لتسديداته (مسافة وزاوية كل تسديدة)، والأهداف حقيقية من ESPN. الفرق = أهداف − xG، يعني موجب إنه سجل أكتر من اللي فرصه كانت تستاهل.</div>');
+  }}catch(e){console.error('pxg92',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
