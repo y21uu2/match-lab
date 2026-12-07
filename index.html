@@ -1024,6 +1024,36 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     `<div style="font-size:13px">${line93}</div>`+
     '<div class="mut" style="font-size:11px">محسوب من دقايق التسديدات الحقيقية في ESPN. الفترة الطويلة بتتحسب من صافرة البداية لأول تسديدة، وبين كل تسديدة واللي بعدها، ومن آخر تسديدة لنهاية الماتش.</div>');
   }}catch(e){console.error('drought93',e)}
+ // v94 where the defence that lost got hurt: conceded shots by channel and by inside/outside the box
+ try{const ty94=p=>((p.type&&p.type.type)||'');
+  const g94={};g94[hn]=0;g94[an]=0;
+  plays.forEach(p=>{const t=ty94(p);const isg=/^goal/.test(t)||t==='penalty---scored';
+   if(!isg||/own/.test(t))return;const tm=p.team&&p.team.displayName;if(tm===hn||tm===an)g94[tm]++});
+  const xr94=xgCalc(plays,hn,an);
+  const loser94=g94[hn]<g94[an]?hn:g94[an]<g94[hn]?an:(xr94.a>xr94.h?hn:an);
+  const att94=loser94===hn?an:hn;
+  const rows94=[{ch:'يسار',in:{s:0,x:0},out:{s:0,x:0}},{ch:'وسط',in:{s:0,x:0},out:{s:0,x:0}},{ch:'يمين',in:{s:0,x:0},out:{s:0,x:0}}];
+  const ch92=[];
+  plays.forEach(p=>{const t=ty94(p);if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return;
+   const tm=p.team&&p.team.displayName;if(tm!==att94)return;
+   const x=p.fieldPositionX,y=p.fieldPositionY;if(x==null||y==null)return;
+   const dx=Math.max(0.5,(100-x)*1.05),dy=(y-50)*0.68,d=Math.hypot(dx,dy);
+   const r=rows94[y<35?0:y>65?2:1];const b=d<18?r.in:r.out;
+   const q=xgCalc([p],tm,tm===hn?an:hn),v=q.h+q.a;b.s++;b.x+=v;
+   ch92.push({m:(p.clock&&p.clock.displayValue)||'',v,isg:/^goal/.test(t),
+    who:(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||''})});
+  const tot94=rows94.reduce((s2,r)=>s2+r.in.x+r.out.x,0);
+  if(tot94>=0.8&&(rows94.reduce((s2,r)=>s2+r.in.s+r.out.s,0))>=4){
+   const cell=(o)=>o.s?o.s+' ('+o.x.toFixed(2)+')':'—';
+   const worst=rows94.map(r=>({ch:r.ch,zone:r.in.x>=r.out.x?'جوه المنطقة':'بره المنطقة',x:Math.max(r.in.x,r.out.x),s:(r.in.x>=r.out.x?r.in:r.out).s})).sort((a,b)=>b.x-a.x)[0];
+   const share=Math.round(worst.x/tot94*100);
+   const top=ch92.slice().sort((a,b)=>b.v-a.v).slice(0,2);
+   card('🛡️ من وين اتضرب دفاع الخاسر','<table style="margin-bottom:12px"><tr><th>الجهة</th><th>جوه المنطقة</th><th>بره المنطقة</th></tr>'+
+    rows94.map(r=>`<tr><td>${r.ch}</td><td>${cell(r.in)}</td><td>${cell(r.out)}</td></tr>`).join('')+'</table>'+
+    `<div style="font-size:13px"><bdi>${loser94}</bdi> استقبل ${Math.round(tot94*100)/100} xG من <bdi>${att94}</bdi>، وأكبر مصدر كان من ناحية <b>${worst.ch}</b>، <b>${worst.zone}</b>: ${worst.s} تسديدة بـ${worst.x.toFixed(2)} xG (${share}% من الإجمالي).</div>`+
+    (top.length?`<div style="font-size:13px;margin-top:6px">أخطر تسديدتين عليه: ${top.map(o=>`<bdi>${o.who||'؟'}</bdi> د ${o.m} — ${o.v.toFixed(2)} xG${o.isg?' ⚽':''}`).join(' • ')}</div>`:'')+
+    '<div class="mut" style="font-size:11px">الخاسر هنا هو الفريق اللي خسر النتيجة (ولو تعادل، اللي استقبل xG أكتر). الجهات من إحداثيات كل تسديدة في ESPN، والـxG تقديري بنموذجي من المسافة والزاوية، مش رقم رسمي.</div>');
+  }}catch(e){console.error('def94',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
