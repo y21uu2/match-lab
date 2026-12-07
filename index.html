@@ -834,6 +834,26 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    card('🧤 الحارس: قد إيه أنقذ فعلاً',row82(K1,K1.name)+row82(K2,K2.name)+v82+
     '<div class="mut" style="font-size:11px">«منع xG» = مجموع xG التسديدات اللي كانت على مرماه ناقص الأهداف اللي دخلت. الـxG تقديري بنموذجي من مسافة وزاوية التسديدة (ESPN مفيهاش xG رسمي)، وده مش حكم على الحارس لوحده: التسديدات اللي اتصدت من المدافعين مش داخلة في الحساب، والتسديدة اللي جت في مكان صعب بترفع الرقم.</div>');
   }}catch(e){console.error('keeper',e)}
+ // v84 build-up: the real recorded sequence before each goal (ESPN has no pass data)
+ try{const pm84=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const lab84=t=>/^goal/.test(t)?'هدف':t=='corner-awarded'?'ركنية':t=='shot-on-target'?'تسديدة على المرمى':t=='shot-off-target'?'تسديدة برا':t=='shot-blocked'?'تسديدة اتصدت':t=='shot-hit-woodwork'?'قائم/عارضة':/^penalty/.test(t)?'بينالتي':t=='offside'?'تسلل':t=='foul'?'خطأ':t=='handball'?'لمسة يد':'';
+  const P84=[...plays].filter(p=>p.clock).sort((a,b)=>pm84(a.clock.displayValue)-pm84(b.clock.displayValue));
+  const gs84=P84.filter(p=>/^goal/.test((p.type&&p.type.type)||''));
+  if(gs84.length){
+   const G84=gs84.map(g=>{const tm=(g.team&&g.team.displayName)||'',t0=pm84(g.clock.displayValue),gi=P84.indexOf(g),chain=[];
+    for(let k=gi-1;k>=0&&chain.length<3;k--){const p=P84[k];const t=pm84(p.clock.displayValue);if(t>t0||t0-t>120)break;
+     const ty=(p.type&&p.type.type)||'';const L=lab84(ty);if(!L)continue;
+     if(p.team&&p.team.displayName&&p.team.displayName!==tm)break;
+     chain.unshift({m:p.clock.displayValue,l:L});}
+    const start=chain.length?chain[chain.length-1].l:'';
+    const from=start=='ركنية'?'من ركنية':start=='بينالتي'?'من بينالتي':start=='لمسة يد'?'من لمسة يد':start=='خطأ'?'من كرة ثابتة':'من لعب مفتوح';
+    return {g,tm,chain,start,from};});
+   const set84=G84.filter(o=>o.start=='ركنية'||o.start=='خطأ'||o.start=='بينالتي').length;
+   card('🔗 إزاي اتجاب الهدف',G84.slice(0,8).map(o=>`<div class="lesson"><b><bdi>${o.g.clock.displayValue||''}</bdi> ${o.tm}</b> <span class="pill">${o.from}</span>
+     <div style="font-size:12px;margin-top:3px">${o.chain.length?o.chain.map(c=>`<span class="mut">${c.l} ${c.m}</span>`).join(' ← ')+' ← ':''}<b>هدف</b></div></div>`).join('')+
+    `<div style="font-size:13px;margin-top:6px">${set84?`${set84} من ${G84.length} أهداف جت بعد كرة ثابتة مباشرة (ركنية أو خطأ أو بينالتي)`:G84.length+' أهداف كلها جت بعد لعب مفتوح حسب الأحداث المسجلة'}</div>`+
+    '<div class="mut" style="font-size:11px">التسلسل من أحداث ESPN الحقيقية (ركنيات وتسديدات وتصديات وأخطاء) في آخر دقيقتين قبل الهدف، وبيتوقف عند أول لمسة للخصم. ESPN مش بتسجّل كل تمريرة، فده «آخر الأحداث المسجلة قبل الهدف» مش الهجمة كاملة.</div>');
+  }}catch(e){console.error('buildup',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
