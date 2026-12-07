@@ -42,6 +42,13 @@ const LG={'eng.1':'الدوري الإنجليزي','esp.1':'الدوري الإ
 const S={lg:'esp.1',date:new Date(),f:'all',ev:[],feat:0};window.__lg=()=>S.lg;
 const $=s=>document.querySelector(s),ymd=d=>d.toISOString().slice(0,10).replaceAll('-','');
 const J=async u=>{for(const x of [u,u.replace('site.api','site.web.api')]){try{const r=await fetch(x);if(r.ok)return await r.json()}catch(e){}}throw 0};
+// v90 cache layer: a finished match's summary is reused from localStorage for 6 hours (5 minutes while live), so a repeat visit paints without the network round-trip on mobile
+const JC=async u=>{window._mlCache=window._mlCache||{hit:0,miss:0};
+ try{if(/\/summary\?event=/.test(u)){const raw=localStorage.getItem('ml:'+u);if(raw){const o=JSON.parse(raw);const cp=o.d&&o.d.header&&o.d.header.competitions&&o.d.header.competitions[0];const done=!!(cp&&cp.status&&cp.status.type&&cp.status.type.completed);const ttl=done?21600000:300000;if(Date.now()-(o.t||0)<ttl){window._mlCache.hit++;return o.d}}}}catch(e){}
+ window._mlCache.miss++;
+ const d=await J(u);
+ try{if(/\/summary\?event=/.test(u)){const ks=Object.keys(localStorage).filter(x=>x.indexOf('ml:')===0);if(ks.length>=3){ks.sort((a,b)=>{try{return (JSON.parse(localStorage.getItem(a)).t||0)-(JSON.parse(localStorage.getItem(b)).t||0)}catch(e){return 0}});for(let i=0;i<ks.length-2;i++)localStorage.removeItem(ks[i])}localStorage.setItem('ml:'+u,JSON.stringify({t:Date.now(),d}))}}catch(e){}
+ return d};
 const num=v=>parseFloat(v)||0;
 function chips(){ $('#lg').innerHTML=Object.entries(LG).map(([k,v])=>`<button data-l="${k}" class="${k==S.lg?'on':''}">${v}</button>`).join('')}
 $('#lg').onclick=e=>{if(e.target.dataset.l){S.lg=localStorage.lg=e.target.dataset.l;chips();list()}};
@@ -90,7 +97,7 @@ function paintCards(html){
  window.addEventListener('scroll',onS,{passive:true});window.addEventListener('resize',onS);
 }
 async function openM(id,nh){ if(!nh)location.hash='m'+id;$('#app').innerHTML='<div class="card">جاري تحليل الماتش...</div>';await loadFeats();
- try{const s=await J(`${API}${S.lg}/summary?event=${id}`);paintCards('<button onclick="history.back()">← رجوع</button>'+analyze(s))}catch(e){console.error("ERR",e.stack);$("#app").innerHTML=`<button onclick="history.back()">← رجوع</button><div class="card">مقدرتش أحمل بيانات الماتش.</div>`}}
+ try{const s=await JC(`${API}${S.lg}/summary?event=${id}`);paintCards('<button onclick="history.back()">← رجوع</button>'+analyze(s))}catch(e){console.error("ERR",e.stack);$("#app").innerHTML=`<button onclick="history.back()">← رجوع</button><div class="card">مقدرتش أحمل بيانات الماتش.</div>`}}
 const T=(k)=>{k=k||'';return /^goal|own-goal/.test(k)?(/own/.test(k)?'هدف عكسي':'هدف'):/corner/.test(k)?'ركنية':/on-target/.test(k)?'تسديدة على المرمى':/off-target/.test(k)?'تسديدة برا':/blocked/.test(k)?'تسديدة متصدية':/save/.test(k)?'تصدي':/penalty/.test(k)?'ركلة جزاء':/shot/.test(k)?'تسديدة':k};
 const mn=c=>Math.floor((c?.value||0)/60);
 // v37 defensive-errors explainer. Inputs are REAL events only (goals from keyEvents, neighbours from commentary plays).
