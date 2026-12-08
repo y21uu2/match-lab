@@ -1621,7 +1621,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     row('إجمالي xG تقديري',xH118.toFixed(2),xA118.toFixed(2))+
     row('فرص كبيرة (xG 0.15+)',bH,bA)+
     row('أهداف',gH118,gA118)+
-    row('الحصيلة: أهداف ناقص xG',sg(gH118-xH118),sg(gA118-xA118))+
+    `<tr><td class="mut">الحصيلة: أهداف ناقص xG</td><td dir="ltr"><b>${sg(gH118-xH118)}</b></td><td dir="ltr"><b>${sg(gA118-xA118)}</b></td></tr>`+
     '</table>'+
     `<div style="font-size:13px;line-height:1.9;margin-top:8px">${verdict}</div>`+
     `<div style="font-size:12.5px;line-height:1.8;margin-top:6px">الحصيلة الموجبة معناها الفريق سجل أكتر من اللي فرصه تستحقه، والسلبية العكس. ده مش حكم على مستواه — ممكن خلاصة تسديد وحظ في ماتش واحد.</div>`+
