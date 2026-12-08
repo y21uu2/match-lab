@@ -180,6 +180,17 @@ function xgCalc(plays,hn,an){
   out.sh.push({min:p.clock&&p.clock.displayValue,v,isg,tm})});
  if(__e)__e[__k]=out;else __xgM.set(plays,{[__k]:out});
  return out}
+const _lgc={};
+function lgTable(slug){if(!slug)return Promise.reject(new Error('no league'));
+ if(_lgc[slug])return _lgc[slug];
+ _lgc[slug]=J(`https://site.api.espn.com/apis/v2/sports/soccer/${slug}/standings`).then(d=>{
+  const G=(d.children&&d.children[0]&&d.children[0].standings&&d.children[0].standings.entries)||[];
+  const nm=e=>typeof e.team=='string'?e.team:(e.team&&e.team.displayName);
+  const gv=(e,n)=>{const x=(e.stats||[]).find(y=>y.name===n);if(!x)return NaN;return parseFloat(String(x.value!=null?x.value:x.displayValue).replace(/[^0-9.-]/g,''))};
+  return G.map(e=>({n:nm(e),gp:gv(e,'gamesPlayed'),pts:gv(e,'points'),gf:gv(e,'pointsFor'),ga:gv(e,'pointsAgainst')}))
+   .filter(o=>o.n&&isFinite(o.gp)&&o.gp>0&&isFinite(o.gf)&&isFinite(o.ga));
+ }).catch(e=>{delete _lgc[slug];throw e});
+ return _lgc[slug]}
 function pois(l,k){let r=Math.exp(-l);for(let i=1;i<=k;i++)r*=l/i;return r}
 function deserved(h,a){let H=0,D=0,A=0;for(let i=0;i<=9;i++)for(let j=0;j<=9;j++){const p=pois(h,i)*pois(a,j);if(i>j)H+=p;else if(i==j)D+=p;else A+=p}const s=H+D+A;return{H:H/s,D:D/s,A:A/s}}
 function arN(n,s1,s2,sp){n=Math.abs(n);return n==1?s1:n==2?s2:(n>=3&&n<=10?sp:s1)}
@@ -1407,6 +1418,41 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    `<div style="font-size:13px;margin-top:4px">${ros113<2?'مفيش تشكيلات كاملة من ESPN للماتش ده، فكروت اللاعبين والحراس بتظهر ناقصة أو مش بتظهر.':'كروت اللاعبين (أخطاء، حراس، أفضل لاعبين) مبنية على تشكيلات ESPN وإحصائيات كل لاعب.'}</div>`+
    `<div class="mut" style="font-size:11px;margin-top:6px">ده مش تقييم للدقة، ده بيان بالمصادر: كل رقم في الصفحة إما حدث حقيقي من ESPN أو حساب مني على الأحداث دي. الأرقام اللي من عندي مكتوب عليها «تقدير» في كارت كل واحد. مفيش هنا أي بيانات من مصدر مدفوع.</div>`)
  }catch(e){console.error('dq113',e)}
+
+ // v114 this match vs each team's season rate (on demand, shares the league table cache with v112)
+ try{const LG114=(s.header&&s.header.league&&s.header.league.slug)||S.lg;
+  const gH114=num(sH103),gA114=num(sA103);
+  if(state!=='pre'&&isFinite(gH114)&&isFinite(gA114)){
+   card('📊 الماتش ده مقابل معدل كل فريق في الموسم',
+    `<div style="font-size:13px;line-height:1.9">بيقارن أهداف الماتش بمعدل كل فريق في الدوري (أهداف له وعليه لكل ماتش) — يعني الفريق سجل أكتر ولا أقل من اللي بيعمله عادةً، واستقبل أكتر ولا أقل.</div>`+
+    `<div style="margin-top:8px"><button onclick="rate114()" style="padding:10px 14px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">احسب معدلات الموسم</button></div>`+
+    `<div id="rate114" style="margin-top:8px"></div>`+
+    `<div class="mut" style="font-size:11px;margin-top:6px">المعدلات من جدول الدوري على ESPN وقت الضغط (أهداف لكل ماتش). المقارنة حساب مني على أرقام الموسم، مش تقييم أداء، ومش بتاخد في اعتبارها قوة المنافس في الماتش ده.</div>`)
+   window.rate114=async function(){const el=document.getElementById('rate114');if(!el)return;
+    if(el.getAttribute('data-done'))return; el.innerHTML='<div class="mut" style="font-size:12px">بحسب...</div>';
+    try{const T=await lgTable(LG114);
+     const pick=n=>T.find(o=>o.n===n)||T.find(o=>n&&o.n&&(o.n.indexOf(n)>=0||n.indexOf(o.n)>=0));
+     const H=pick(hn),A=pick(an);
+     if(!H||!A||!T.length){el.innerHTML='<div class="mut" style="font-size:12px">جدول الدوري مش متاح للدوري ده من ESPN، فمفيش معدلات للمقارنة.</div>';return}
+     const gfpg=o=>o.gf/o.gp, gapg=o=>o.ga/o.gp;
+     const dH=gH114-gfpg(H), dA=gA114-gfpg(A);
+     const cH=num(sH103)-num(sA103);
+     const sg=v=>(v>=0?'+':'')+v.toFixed(1);
+     const one=(o,scored,conceded,ds,dc)=>`<tr><td class="mut">${o.n}</td><td><b>${scored}</b> <span class="mut">(معدله ${gfpg(o).toFixed(2)})</span></td><td><b>${conceded}</b> <span class="mut">(معدله ${gapg(o).toFixed(2)})</span></td><td><b>${sg(ds)}</b> / ${sg(dc)}</td></tr>`;
+     const verdict=(t,scored,conceded,ds,dc)=>{
+      const a=(Math.abs(ds)>=1)?(ds>0?`سجل أكتر من معدله بـ<b>${ds.toFixed(1)}</b> هدف`:`سجل أقل من معدله بـ<b>${Math.abs(ds).toFixed(1)}</b> هدف`):`سجل قريب من معدله (${sg(ds)})`;
+      const b=(Math.abs(dc)>=1)?(dc>0?`واستقبل أكتر من معدله بـ<b>${dc.toFixed(1)}</b> هدف`:`واستقبل أقل من معدله بـ<b>${Math.abs(dc).toFixed(1)}</b> هدف`):`واستقبل قريب من معدله (${sg(dc)})`;
+      return `<bdi>${t}</bdi> ${a} ${b}`};
+     el.innerHTML=`<table style="margin-bottom:10px"><tr><th>الفريق</th><th>سجل / معدله</th><th>استقبل / معدله</th><th>الفرق</th></tr>`+
+      one(H,gH114,num(sA103),dH,gA114-gapg(H))+one(A,gA114,num(sH103),dA,gH114-gapg(A))+
+      `</table>`+
+      `<div style="font-size:13px;line-height:1.9">${verdict(hn,gH114,num(sA103),dH,gA114-gapg(H))}. ${verdict(an,gA114,num(sH103),dA,gH114-gapg(A))}.</div>`+
+      `<div style="font-size:13px;margin-top:4px">${Math.abs(Math.abs(dH)-Math.abs(dA))>=1?`<bdi>${Math.abs(dH)>Math.abs(dA)?hn:an}</bdi> أبعد عن معدله المعتاد في التسجيل، والنتيجة شكلها أقرب لليلة استثنائية منهم.`:`الاتنين تقريباً على نفس المسافة من معدلهم المعتاد في التسجيل.`}</div>`;
+     el.setAttribute('data-done','1');
+    }catch(e){el.innerHTML='<div class="mut" style="font-size:12px">مش قادر أجيب جدول الدوري دلوقتي — جرّب تاني.</div>'}
+   };
+  }
+ }catch(e){console.error('rate114',e)}
 
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
