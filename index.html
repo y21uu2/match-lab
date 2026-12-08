@@ -77,6 +77,9 @@ window.onhashchange=()=>{if(!location.hash.startsWith('#m'))render();else openM(
 let _featP=null;function loadFeats(){if(window.FEATS&&window.FEATS2&&window.FEATS2.aider)return Promise.resolve();return _featP||(_featP=Promise.all(['features.js','features2a.js','features2b.js'].map(f=>new Promise(r=>{const e=document.createElement('script');e.src=f+'?v=35';e.onload=e.onerror=()=>r();document.head.appendChild(e)}))))}
 setTimeout(()=>{try{loadFeats()}catch(e){}},4000);
 // v83 lazy paint + v85 quick index: only the first screenful is in the DOM, the rest load as you scroll, and an index jumps anywhere
+window.mlTocFilter=q=>{const b=[...document.querySelectorAll('#tocb button')];const t=(q||'').trim().toLowerCase();let n=0;
+ b.forEach(x=>{const ok=!t||(x.textContent||'').toLowerCase().includes(t);x.style.display=ok?'':'none';if(ok)n++});
+ const lab=document.getElementById('tocn');if(lab)lab.textContent=t?(n?n+' قسم فيه «'+q+'»':'مفيش قسم بالاسم ده — جرّب كلمة تانية'):''};
 function paintCards(html){
  const app=$('#app');const t=document.createElement('div');t.innerHTML=html;
  const kids=[...t.childNodes];app.innerHTML='';
@@ -92,7 +95,7 @@ function paintCards(html){
  const items=kids.map((n,k)=>{const h=(n.nodeType===1&&n.querySelector)?n.querySelector('h3'):null;return h?{k:k,t:(h.textContent||'').trim()}:null}).filter(o=>o&&o.t&&o.t.length<=70);
  if(items.length>6){
   const idx=document.createElement('div');idx.className='card';idx.id='toc';
-  idx.innerHTML='<details><summary style="cursor:pointer;font-size:14px">🧭 فهرس: روح لأي قسم ('+items.length+')</summary><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">'+items.map(o=>'<button onclick="_jumpTo('+o.k+')" style="font-size:12px;padding:5px 9px;border-radius:999px;background:#0b1220;color:#cbd5e1;border:1px solid #334155">'+o.t.replace(/</g,'&lt;').replace(/"/g,'&quot;')+'</button>').join('')+'</div></details>';
+  idx.innerHTML='<details><summary style="cursor:pointer;font-size:14px">🧭 فهرس: روح لأي قسم ('+items.length+')</summary><input id="tocq" placeholder="فلتر الأقسام (مثال: xG، حارس، تبديلات)" oninput="mlTocFilter(this.value)" style="width:100%;margin-top:8px;padding:9px 11px;border-radius:10px;border:1px solid #334155;background:#0b1220;color:#e5e7eb;font-size:13px"><div id="tocn" style="font-size:11px;color:#7dd3fc;margin-top:6px"></div><div id="tocb" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'+items.map(o=>'<button onclick="_jumpTo('+o.k+')" style="font-size:12px;padding:5px 9px;border-radius:999px;background:#0b1220;color:#cbd5e1;border:1px solid #334155">'+o.t.replace(/</g,'&lt;').replace(/"/g,'&quot;')+'</button>').join('')+'</div></details>';
   app.appendChild(idx);
  }
  window._jumpTo=k=>{while(i<=k&&i<kids.length)pump();const el=document.getElementById('card-'+k);if(!el)return;
