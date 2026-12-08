@@ -1578,10 +1578,12 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
       const reg=known.filter(x=>x.o.ap>=maxAp*0.6).length;
       const abs=Object.entries(S2).filter(e=>!ids.has(e[0])&&e[1].ap>=Math.max(4,Math.round(maxAp*0.6))).sort((a,b)=>b[1].ap-a[1].ap).slice(0,4);
       const subs=sq.filter(p=>!p.starter).map(p=>({p:p,o:get(p)})).filter(x=>x.o&&x.o.ap>=maxAp*0.5).sort((a,b)=>b.o.ap-a.o.ap).slice(0,3);
+      const tops=sq.map(p=>({p:p,o:get(p)})).filter(x=>x.o&&x.o.gl>0).sort((a,b)=>b.o.gl-a.o.gl).slice(0,2);
       const row=(x,tag)=>{const o=x.o,nmx=o?o.n:((x.p.athlete&&x.p.athlete.displayName)||'');
        return `<tr><td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${nmx}</td><td>${o&&o.ap?o.ap:'-'}</td><td>${o&&o.gl?o.gl:0}</td><td class="mut">${tag}</td></tr>`};
       return `<div style="margin-top:10px"><div style="font-weight:700;font-size:13px">${nm}</div>`+
-       `<div style="font-size:12.5px;line-height:1.8">${known.length?`<b>${reg}</b> من <b>${known.length}</b> من الأساسيين عندهم 60%+ من مباريات الفريق (أعلى لاعب ${maxAp} مباراة).`:'مفيش أرقام موسم كافية للأساسيين.'}`+
+       `<div style="font-size:12.5px;line-height:1.8">${known.length?`<b>${reg}</b> من <b>${known.length}</b> أساسي عندهم 60%+ من مباريات الفريق (أعلى لاعب ${maxAp} مباراة).`:'مفيش أرقام موسم كافية للأساسيين.'}`+
+       (tops.length?`<br>أخطر مسجلين في القايمة النهاردة: ${tops.map(x=>x.o.n+' ('+x.o.gl+')').join('، ')}.`:'')+
        (subs.length?`<br>دخلوا بدلاء وهم أساسيين في العادة: ${subs.map(x=>x.o.n+' ('+x.o.ap+')').join('، ')}.`:'')+
        (abs.length?`<br><span style="color:#f59e0b">غايبين عن القايمة:</span> ${abs.map(e=>e[1].n+' ('+e[1].ap+')').join('، ')}.`:'<br>مفيش غياب كبير عن القايمة.')+
        `</div><details style="margin-top:4px"><summary class="mut" style="font-size:12px">كل القايمة</summary><table><tr><th>اللاعب</th><th>م</th><th>أ</th><th></th></tr>${withAp.map(x=>row(x,'أساسي')).join('')}${sq.filter(p=>!p.starter).map(p=>({p:p,o:get(p)})).map(x=>row(x,'بديل')).join('')}</table></details></div>`;
