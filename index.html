@@ -1454,6 +1454,48 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   }
  }catch(e){console.error('rate114',e)}
 
+ // v115 season-rate prediction (works for upcoming matches too; for finished ones it scores the model against what happened)
+ try{const LG115=(s.header&&s.header.league&&s.header.league.slug)||S.lg;
+  const done115=(state!=='pre'&&isFinite(num(sH103))&&isFinite(num(sA103)));
+  card('🔮 توقع النتيجة من أرقام الموسم (تقدير)',
+   `<div style="font-size:13px;line-height:1.9">موديل بسيط من أهداف كل فريق في الدوري: بيطلع نسبة الفوز والتعادل و% احتمالات، وأكتر 3 نتايج متوقعة.${done115?' وبعدين بيقارن توقعه باللي حصل فعلاً في الماتش ده.':''}</div>`+
+   `<div style="margin-top:8px"><button onclick="pred115()" style="padding:10px 14px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">احسب التوقع</button></div>`+
+   `<div id="pred115" style="margin-top:8px"></div>`+
+   `<div class="mut" style="font-size:11px;margin-top:6px">الحساب مني على أرقام جدول الدوري (ESPN): قوة هجوم ودفاع كل فريق نسبة لمتوسط الدوري، مع أفضلية أرض بسيطة للمستضيف. مابيعرفش التشكيل ولا الإصابات ولا الحالة، وفي أول الموسم الأرقام بتتقلب بسرعة. ده تقدير رياضي مش نصيحة.</div>`)
+  window.pred115=async function(){const el=document.getElementById('pred115');if(!el)return;
+   if(el.getAttribute('data-done'))return; el.innerHTML='<div class="mut" style="font-size:12px">بحسب...</div>';
+   try{const T=await lgTable(LG115);
+    const pick=n=>T.find(o=>o.n===n)||T.find(o=>n&&o.n&&(o.n.indexOf(n)>=0||n.indexOf(o.n)>=0));
+    const H=pick(hn),A=pick(an);
+    if(!H||!A||T.length<6){el.innerHTML='<div class="mut" style="font-size:12px">جدول الدوري مش متاح للدوري ده من ESPN، فمفيش توقع.</div>';return}
+    const totGP=T.reduce((a,o)=>a+o.gp,0), totGF=T.reduce((a,o)=>a+o.gf,0);
+    const avg=totGF/totGP; if(!(avg>0)){el.innerHTML='<div class="mut" style="font-size:12px">أرقام الدوري مش كاملة.</div>';return}
+    const atk=o=>(o.gf/o.gp)/avg, def=o=>(o.ga/o.gp)/avg;
+    const HFA=1.08;
+    const clamp=v=>Math.max(0.2,Math.min(4.2,v));
+    const lH=clamp(atk(H)*def(A)*avg*HFA), lA=clamp(atk(A)*def(H)*avg/HFA);
+    const poisP=(l,k)=>{let r=Math.exp(-l);for(let i=1;i<=k;i++)r*=l/i;return r};
+    const N=8; let pw=0,pd=0,pl=0; const scores=[];
+    for(let i=0;i<=N;i++)for(let j=0;j<=N;j++){const pr=poisP(lH,i)*poisP(lA,j);if(i>j)pw+=pr;else if(i===j)pd+=pr;else pl+=pr;scores.push({i,j,p:pr})}
+    const tot=pw+pd+pl; pw/=tot;pd/=tot;pl/=tot;
+    scores.sort((a,b)=>b.p-a.p);
+    const top=scores.slice(0,3);
+    const pc=v=>(v*100).toFixed(0)+'%';
+    const bar=(lab,v,col)=>`<div style="display:flex;align-items:center;gap:6px;font-size:12.5px;margin:4px 0"><span style="width:96px;white-space:nowrap">${lab}</span><div style="flex:1;background:#1e293b;height:8px;border-radius:4px"><div style="width:${v*100}%;background:${col};height:8px;border-radius:4px"></div></div><b style="width:44px;text-align:left">${pc(v)}</b></div>`;
+    let cmp='';
+    if(done115){const gH=num(sH103),gA=num(sA103);
+     const act=(gH>gA?'h':(gH===gA?'d':'a'));
+     const pAct=act==='h'?pw:(act==='d'?pd:pl);
+     const inTop=top.some(x=>x.i===gH&&x.j===gA);
+     cmp=`<div style="font-size:13px;line-height:1.9;margin-top:8px">اللي حصل: <b>${gH} - ${gA}</b>. الموديل كان مدّي النتيجة دي احتمال <b>${pc((scores.find(x=>x.i===gH&&x.j===gA)||{p:0}).p)}</b>، والاحتمال اللي حصل (${act==='h'?'فوز '+hn:act==='d'?'تعادل':'فوز '+an}) كان <b>${pc(pAct)}</b> — ${inTop?'وهي من أكتر 3 نتايج كان متوقعها.':(pAct>=0.5?'ونتيجة الماتش كانت الاحتمال الأكبر عنده.':'ونتيجة الماتش مكانتش من أكتر 3 نتايج كان متوقعها.')}</div>`}
+    el.innerHTML=`<div style="font-size:12.5px;margin-bottom:6px">أهداف متوقعة: <bdi>${hn}</bdi> <b>${lH.toFixed(2)}</b> — <bdi>${an}</bdi> <b>${lA.toFixed(2)}</b></div>`+
+     bar('فوز '+hn,pw,'#35d07f')+bar('تعادل',pd,'#94a3b8')+bar('فوز '+an,pl,'#f97316')+
+     `<div style="font-size:13px;margin-top:8px">أكتر 3 نتايج متوقعة: ${top.map(t=>`<b>${t.i}-${t.j}</b> (${pc(t.p)})`).join(' • ')}</div>`+cmp;
+    el.setAttribute('data-done','1');
+   }catch(e){el.innerHTML='<div class="mut" style="font-size:12px">مش قادر أجيب جدول الدوري دلوقتي — جرّب تاني.</div>'}
+  };
+ }catch(e){console.error('pred115',e)}
+
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
