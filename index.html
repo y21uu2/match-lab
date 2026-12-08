@@ -1377,6 +1377,37 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   }
  }catch(e){console.error('luck112',e)}
 
+ // v113 data quality: what the numbers are built on, and what is missing
+ try{const ty113=p=>((p.type&&p.type.type)||'');
+  const pl113=plays||[];
+  const sh113=pl113.filter(p=>/^(shot-|goal|penalty)/.test(ty113(p))&&!/own/.test(ty113(p)));
+  const shx113=sh113.filter(p=>p.fieldPositionX!=null&&p.fieldPositionY!=null);
+  const gl113=pl113.filter(p=>/^goal/.test(ty113(p))||ty113(p)=='penalty---scored');
+  const glx113=gl113.filter(p=>p.fieldPositionX!=null);
+  const com113=(s.commentary||[]).length;
+  const ros113=(s.rosters||[]).filter(t=>t.roster&&t.roster.length).length;
+  const box113=(s.boxscore&&s.boxscore.teams||[]).filter(t=>t.statistics&&t.statistics.length).length;
+  const st113=!!(s.standings&&s.standings.groups&&s.standings.groups[0]);
+  const pct113=(a,b)=>b?Math.round(a/b*100)+'%':'—';
+  const ok=v=>v?'<b style="color:#35d07f">متاح</b>':'<b style="color:#f59e0b">ناقص</b>';
+  const r113=(k,a,b)=>`<tr><td class="mut">${k}</td><td><b>${a}</b></td><td>${b}</td></tr>`;
+  card('🔍 جودة البيانات: الأرقام دي مبنية على إيه',
+   `<table style="margin-bottom:10px"><tr><th>البند</th><th>القيمة</th><th>الحالة</th></tr>`+
+   r113('أحداث الماتش',pl113.length,pl113.length?'<b style="color:#35d07f">متاح</b>':'<b style="color:#f59e0b">ناقص</b>')+
+   r113('أحداث بمكان على الملعب',`${pl113.filter(p=>p.fieldPositionX!=null).length} (${pct113(pl113.filter(p=>p.fieldPositionX!=null).length,pl113.length)})`,ok(pl113.filter(p=>p.fieldPositionX!=null).length>=10))+
+   r113('تسديدات',sh113.length,ok(sh113.length>=3))+
+   r113('تسديدات بإحداثيات',`${shx113.length} (${pct113(shx113.length,sh113.length)})`,ok(shx113.length>=3))+
+   r113('أهداف',gl113.length,ok(gl113.length>0))+
+   r113('أهداف بإحداثيات',glx113.length,ok(glx113.length===gl113.length))+
+   r113('إحصائيات الفريقين',box113?'الاتنين':'—',ok(box113===2))+
+   r113('تشكيلات اللاعبين',ros113?'الاتنين':'—',ok(ros113===2))+
+   r113('جدول الدوري',st113?'متاح':'—',ok(st113))+
+   '</table>'+
+   `<div style="font-size:13px;line-height:1.9">${shx113.length<sh113.length?`${sh113.length-shx113.length} تسديدة من غير إحداثيات، فالكروت اللي بتحسب مكان أو مسافة التسديدة بتحسب <b>${shx113.length}</b> بس من <b>${sh113.length}</b> — والنسب جواها بتتحسب على اللي عندها إحداثيات.`:'كل التسديدات عندها إحداثيات، فكروت المسافة والزاوية والخرايط شغالة على الماتش كله.'}</div>`+
+   `<div style="font-size:13px;margin-top:4px">${ros113<2?'مفيش تشكيلات كاملة من ESPN للماتش ده، فكروت اللاعبين والحراس بتظهر ناقصة أو مش بتظهر.':'كروت اللاعبين (أخطاء، حراس، أفضل لاعبين) مبنية على تشكيلات ESPN وإحصائيات كل لاعب.'}</div>`+
+   `<div class="mut" style="font-size:11px;margin-top:6px">ده مش تقييم للدقة، ده بيان بالمصادر: كل رقم في الصفحة إما حدث حقيقي من ESPN أو حساب مني على الأحداث دي. الأرقام اللي من عندي مكتوب عليها «تقدير» في كارت كل واحد. مفيش هنا أي بيانات من مصدر مدفوع.</div>`)
+ }catch(e){console.error('dq113',e)}
+
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
