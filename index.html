@@ -44,7 +44,7 @@ const $=s=>document.querySelector(s),ymd=d=>d.toISOString().slice(0,10).replaceA
 const J=async u=>{for(const x of [u,u.replace('site.api','site.web.api')]){try{const r=await fetch(x);if(r.ok)return await r.json()}catch(e){}}throw 0};
 // v90 cache layer: a finished match's summary is reused from localStorage for 6 hours (5 minutes while live), so a repeat visit paints without the network round-trip on mobile
 const JC=async u=>{window._mlCache=window._mlCache||{hit:0,miss:0};
- try{if(/\/summary\?event=/.test(u)){const raw=localStorage.getItem('ml:'+u);if(raw){const o=JSON.parse(raw);const cp=o.d&&o.d.header&&o.d.header.competitions&&o.d.header.competitions[0];const done=!!(cp&&cp.status&&cp.status.type&&cp.status.type.completed);const ttl=done?21600000:300000;if(Date.now()-(o.t||0)<ttl){window._mlCache.hit++;return o.d}}}}catch(e){}
+ try{if(/\/summary\?event=/.test(u)){const raw=localStorage.getItem('ml:'+u);if(raw){const o=JSON.parse(raw);const cp=o.d&&o.d.header&&o.d.header.competitions&&o.d.header.competitions[0];const done=!!(cp&&cp.status&&cp.status.type&&cp.status.type.completed);const ttl=done?21600000:300000;if(Date.now()-(o.t||0)<ttl){window._mlCache.hit++;window._mlCache.t=o.t;window._mlCache.done=done;return o.d}}}}catch(e){}
  window._mlCache.miss++;
  const d=await J(u);
  try{if(/\/summary\?event=/.test(u)){const ks=Object.keys(localStorage).filter(x=>x.indexOf('ml:')===0);if(ks.length>=3){ks.sort((a,b)=>{try{return (JSON.parse(localStorage.getItem(a)).t||0)-(JSON.parse(localStorage.getItem(b)).t||0)}catch(e){return 0}});for(let i=0;i<ks.length-2;i++)localStorage.removeItem(ks[i])}localStorage.setItem('ml:'+u,JSON.stringify({t:Date.now(),d}))}}catch(e){}
@@ -768,7 +768,8 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     `<div style="font-size:13px;margin-top:6px"><b>تقديري (مش رسمي):</b> xG بيتحسب بنموذج بسيط من مسافة وزاوية كل تسديدة، والنتيجة المستحقة والأحكام (زي «ضد مجرى اللعب» و«أثر التبديل») محسوبة من الأرقام دي مش من فيديو.</div>`+
     `<div style="font-size:13px;margin-top:6px"><b>مش موجود خالص:</b> تمريرات اللاعبين، تحركهم على الملعب، xG رسمي من مزوّد بيانات، وتقييمات من مشاهدة الفيديو.</div>`+
     (xy18<sh18.length?`<div class="mut" style="font-size:11px;margin-top:6px">${sh18.length-xy18} تسديدة من غير إحداثيات، فالكروت اللي بتعتمد على مكان التسديدة مش بتحسبها.</div>`:'')+
-    '<div class="mut" style="font-size:11px;margin-top:6px">الكارت ده بيوضح مصادر كل رقم في الصفحة عشان تعرف تعتمد على إيه.</div>');
+    '<div class="mut" style="font-size:11px;margin-top:6px">الكارت ده بيوضح مصادر كل رقم في الصفحة عشان تعرف تعتمد على إيه.</div>'+
+    `<div style="font-size:12px;margin-top:8px;padding:6px 8px;background:#0b1220;border-radius:8px;border:1px solid #1e293b">${(()=>{const C=window._mlCache||{};if(!C.t)return '<b>حالة الأرقام:</b> محمّلة الآن من ESPN في الزيارة دي.';const dt=new Date(C.t);const m0=Math.round((Date.now()-C.t)/60000);const mins=m0<1?'أقل من دقيقة':(m0<60?m0+' دقيقة':Math.round(m0/60)+' ساعة');const hh=String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0');return `<b>حالة الأرقام:</b> محفوظة في المتصفح من آخر زيارة (اتحمّلت من ESPN الساعة ${hh}، من ${mins}). لو الماتش لسه شغال اعمل تحديث للصفحة عشان تجيب أرقام أحدث.`})()}</div>`);
   }}catch(e){console.error('prov',e)}
  // v79 league context: where the two teams stand in the table when the match was played
  try{const G=(s.standings&&s.standings.groups&&s.standings.groups[0]&&s.standings.groups[0].standings&&s.standings.groups[0].standings.entries)||[];
