@@ -1243,6 +1243,43 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     `<div style="font-size:13px;margin-top:4px">${Math.max(TH103.sh,TA103.sh)>=0.35?'ده تكرار واضح: دفاع الخصم عارف الكرة جاية من فين.':'التسديدات متوزعة على أكتر من بقعة، مفيش نمط واحد واضح.'}</div>`+
     '<div class="mut" style="font-size:11px">البقع مقسومة تقريبًا: جوه المنطقة / على حدودها / من بره، ويمين / نص / شمال، من إحداثيات التسديدة في ESPN. التقسيم خشن، والتسديدات اللي من غير إحداثيات مش داخلة. اللاعبين اللي سددوا أقل من 3 مرات مش في الجدول.</div>');
   }}catch(e){console.error('zone103',e)}
+ // v110 foul map: where each team breaks play, and what those fouls cost
+ try{const ty110=p=>((p.type&&p.type.type)||'');const tmf110=p=>(p.team&&p.team.displayName)||'';
+  const seq110=plays.filter(p=>p.clock&&p.clock.value!=null).slice().sort((a,b)=>a.clock.value-b.clock.value);
+  const f110=t=>{const rows=[];seq110.forEach((p,i)=>{if(ty110(p)==='foul'&&tmf110(p)===t)rows.push({p:p,i:i})});
+   const xs=rows.map(o=>o.p.fieldPositionX).filter(v=>v!=null);
+   const z=lo=>rows.filter(o=>o.p.fieldPositionX!=null&&lo(o.p.fieldPositionX)).length;
+   let cost=0;const other=t===hn?an:hn;
+   rows.forEach(o=>{const t0=o.p.clock.value;for(let j=o.i+1;j<seq110.length;j++){const q=seq110[j];if(q.clock.value-t0>90)break;if(tmf110(q)===other&&/^(shot-|goal|penalty)/.test(ty110(q))){cost++;break}}});
+   return {n:rows.length,known:xs.length,mean:xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null,
+     own:z(v=>v<33),mid:z(v=>v>=33&&v<=66),fin:z(v=>v>66),box:z(v=>v<28),cost:cost};
+  };
+  const Hf=f110(hn),Af=f110(an);
+  if(Hf.n+Af.n>=6&&Hf.known+Af.known>=4){
+   const pct110=(v,t)=>t?Math.round(v/t*100)+'%':'—';
+   const zone110=(lab,c,tot,col)=>`<div style="display:flex;align-items:center;gap:6px;font-size:12px;margin:3px 0"><span style="width:118px;white-space:nowrap">${lab}</span><div style="flex:1;background:#1e293b;height:8px;border-radius:4px"><div style="width:${tot?c/tot*100:0}%;background:${col};height:8px;border-radius:4px"></div></div><b style="width:52px;text-align:left;white-space:nowrap">${c} <span class="mut">${tot?'('+Math.round(c/tot*100)+'%)':''}</span></b></div>`;
+   const blk110=(n,s)=>`<div style="margin:10px 0 2px"><div style="font-size:13px;font-weight:700;margin-bottom:2px">${n} <span class="mut" style="font-weight:400">(${s.n} خطأ)</span></div>`+
+     zone110('في تلتهم الدفاعي',s.own,s.known,'#38bdf8')+zone110('في النص',s.mid,s.known,'#94a3b8')+zone110('في تلت الخصم',s.fin,s.known,'#f97316')+`</div>`;
+   const r110=(k,a,b)=>`<tr><td class="mut">${k}</td><td><b>${a}</b></td><td><b>${b}</b></td></tr>`;
+   const dmean=(Hf.mean!=null&&Af.mean!=null)?Math.abs(Hf.mean-Af.mean):0;
+   const deeper=(dmean>=5)?(Hf.mean<Af.mean?{n:hn,x:Hf.mean,o:an,ox:Af.mean}:{n:an,x:Af.mean,o:hn,ox:Hf.mean}):null;
+   const costT=Hf.cost===Af.cost?null:(Hf.cost>Af.cost?{n:hn,c:Hf.cost,s:Hf,t:Af.cost,os:Af}:{n:an,c:Af.cost,s:Af,t:Hf.cost,os:Hf});
+   card('🧯 خريطة الأخطاء: فين بيكسر اللعب وقد إيه كلّفته',
+    `<table style="margin-bottom:10px"><tr><th>البند</th><th>${hn}</th><th>${an}</th></tr>`+
+    r110('عدد الأخطاء',Hf.n,Af.n)+
+    r110('قرب مرماهم (أقل من ~30 متر)',Hf.box,Af.box)+
+    r110('متوسط مكان الخطأ',Hf.mean!=null?Hf.mean.toFixed(0)+'% من ملعبهم':'—',Af.mean!=null?Af.mean.toFixed(0)+'% من ملعبهم':'—')+
+    r110('كلّفت فرصة للخصم',`${Hf.cost} من ${Hf.n} (${pct110(Hf.cost,Hf.n)})`,`${Af.cost} من ${Af.n} (${pct110(Af.cost,Af.n)})`)+
+    '</table>'+
+    blk110(hn,Hf)+blk110(an,Af)+
+    (deeper?`<div style="font-size:13px;line-height:1.9;margin-top:8px">أخطاء <bdi>${deeper.n}</bdi> بتيجي أقرب لمرماها (متوسط <b>${deeper.x.toFixed(0)}%</b> من ملعبهم مقابل <b>${deeper.ox.toFixed(0)}%</b> لـ<bdi>${deeper.o}</bdi>) — يعني بيدافعوا بضغط أقل وصبر أقل في المنطقة الخطرة.</div>`:'')+
+    (costT?`<div style="font-size:13px;margin-top:4px">أخطاء <bdi>${costT.n}</bdi> اتحولت لتسديدة للخصم <b>${costT.c}</b> مرة (${pct110(costT.c,costT.s.n)}) مقابل <b>${costT.t}</b> مرة (${pct110(costT.t,costT.os.n)}) لـ<bdi>${costT.os===Hf?hn:an}</bdi>.</div>`:'')+
+    ((Hf.box>=5||Af.box>=5)?`<div style="font-size:13px;margin-top:4px">عدد الأخطاء القريبة من مرمى <bdi>${Hf.box>=Af.box?hn:an}</bdi> (<b>${Math.max(Hf.box,Af.box)}</b>) معناه كرات ثابتة خطيرة متكررة في منطقة الخطر.</div>`:'')+
+    (dmean>0&&dmean<5?`<div style="font-size:13px;margin-top:4px">مكان الأخطاء متقارب بين الفريقين (الفرق <b>${dmean.toFixed(0)}</b> نقطة بس)، فمفيش فرق حقيقي في مكان التدخل.</div>`:'')+
+    `<div class="mut" style="font-size:11px;margin-top:6px">مكان الخطأ من إحداثيات ESPN محسوبة على مرمى الفريق اللي غلط (0% = مرماهم، 100% = مرمى الخصم). عدد الأخطاء ده اللي ESPN سجلته (حوالي 6 لـ12 لكل فريق) وممكن يكون أقل من إحصائيات مصادر تانية. «كلّفت فرصة» = تسديدة للخصم في الـ90 ثانية اللي بعد الخطأ — ده ارتباط زمني مش إثبات إن الهدف جاي منه، ومش كل خطأ بيوصله تسديدة في الفترة دي.</div>`)
+  }
+ }catch(e){console.error('foul110',e)}
+
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
