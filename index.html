@@ -1054,6 +1054,22 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     (top.length?`<div style="font-size:13px;margin-top:6px">أخطر تسديدتين عليه: ${top.map(o=>`<bdi>${o.who||'؟'}</bdi> د ${o.m} — ${o.v.toFixed(2)} xG${o.isg?' ⚽':''}`).join(' • ')}</div>`:'')+
     '<div class="mut" style="font-size:11px">الخاسر هنا هو الفريق اللي خسر النتيجة (ولو تعادل، اللي استقبل xG أكتر). الجهات من إحداثيات كل تسديدة في ESPN ومحسوبة من ناحية الفريق اللي بيسدد، والـxG تقديري بنموذجي من المسافة والزاوية، مش رقم رسمي.</div>');
   }}catch(e){console.error('def94',e)}
+ // v97 dominance index: one number for who actually controlled the match (xG, shots, possession)
+ try{const xr97=xgCalc(plays,hn,an);
+  const po97=[g(stH,'possessionPct'),g(stA,'possessionPct')];
+  const sh97=[g(stH,'totalShots'),g(stA,'totalShots')];
+  const xd97=xr97.h-xr97.a,sd97=sh97[0]-sh97[1],pd97=(po97[0]||50)-(po97[1]||50);
+  if(xr97.h+xr97.a>=1&&sh97[0]+sh97[1]>=8){
+   const idx97=0.55*Math.tanh(xd97/1.5)+0.25*Math.tanh(sd97/6)+0.2*Math.tanh(pd97/12);
+   const hp=Math.round((idx97+1)/2*100),ap=100-hp;
+   const lead=idx97>0?hn:an,abs=Math.abs(idx97);
+   const verdict=abs<0.15?'الماتش كان متكافئ فعلاً':abs<0.45?('أفضلية واضحة لـ'+lead):('سيطرة كاملة لـ'+lead);
+   card('⚖️ مؤشر السيطرة','<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;margin-bottom:8px"><i style="width:'+hp+'%;background:#38bdf8"></i><i style="width:'+ap+'%;background:#34d399"></i></div>'+
+    `<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px"><span><bdi>${hn}</bdi> <b>${hp}%</b></span><span><bdi>${an}</bdi> <b>${ap}%</b></span></div>`+
+    `<div style="font-size:13px">${verdict}.</div>`+
+    `<div style="font-size:12px;margin-top:6px" class="mut">xG: ${xr97.h.toFixed(2)} ضد ${xr97.a.toFixed(2)} • تسديدات: ${sh97[0]} ضد ${sh97[1]} • استحواذ: ${po97[0]||'?'}% ضد ${po97[1]||'?'}%</div>`+
+    '<div class="mut" style="font-size:11px">المؤشر حساب مني: 55% فرق الـxG + 25% فرق التسديدات + 20% فرق الاستحواذ، يعني مش مقياس رسمي ولا نسبة ملكية. الـxG نفسه تقديري بنموذجي من مسافة وزاوية كل تسديدة.</div>');
+  }}catch(e){console.error('dom97',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
