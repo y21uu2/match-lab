@@ -1280,6 +1280,50 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   }
  }catch(e){console.error('foul110',e)}
 
+ // v111 player-level fouls: who breaks play, who gets kicked
+ try{const rs111=(s.rosters||[]).map(t=>{const nm=t.team&&t.team.displayName;if(nm!==hn&&nm!==an)return null;
+   const ps=[];(t.roster||[]).forEach(p=>{const st={};((p.stats)||[]).forEach(x=>{st[x.name]=x.displayValue});
+    const gi=k=>{const v=parseFloat(st[k]);return isNaN(v)?0:v};
+    const name=(p.athlete&&p.athlete.displayName)||'';
+    const fc=gi('foulsCommitted'),fs=gi('foulsSuffered'),yc=gi('yellowCards'),rc=gi('redCards');
+    if(name&&(fc||fs))ps.push({n:name,fc:fc,fs:fs,yc:yc,rc:rc});});
+   return {t:nm,ps:ps}}).filter(Boolean);
+  if(rs111.length===2&&(rs111[0].ps.length+rs111[1].ps.length)>=5){
+   const XG111=xgCalc(plays,hn,an).pl;
+   const nrm111=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+   const xgOf111=n=>{const k=nrm111(n),kl=k.split(' ').slice(-1)[0];let hit=null,rank=0;
+    Object.keys(XG111).forEach(kk=>{const a=nrm111(kk),al=a.split(' ').slice(-1)[0];
+     if(a===k&&rank<9){hit=XG111[kk];rank=9}else if(kl&&al===kl&&rank<5){hit=XG111[kk];rank=5}});
+    return hit};
+   const tg111=(t,k)=>rs111.find(r=>r.t===t).ps.slice().sort((a,b)=>b[k]-a[k])[0]||null;
+   const sum111=(t,k)=>rs111.find(r=>r.t===t).ps.reduce((a,b)=>a+b[k],0);
+   const line111=p=>`<div style="font-size:12.5px;margin:3px 0"><bdi>${p.n}</bdi> <span class="mut">— أخطاء <b>${p.fc}</b> • اتعمل عليه <b>${p.fs}</b></span>${p.yc?' 🟨'.repeat(Math.min(2,p.yc)):''}${p.rc?' 🟥':''}</div>`;
+   const side111=t=>{const ps=rs111.find(r=>r.t===t).ps.filter(p=>(p.fc+p.fs)>=2).sort((a,b)=>(b.fc+b.fs)-(a.fc+a.fs)).slice(0,5);return ps.length?ps.map(line111).join(''):'<div class="mut" style="font-size:12px">مفيش لاعب اتكرر اسمه في الأخطاء أكتر من مرة.</div>'};
+   const r111=(k,a,b)=>`<tr><td class="mut">${k}</td><td><b>${a}</b></td><td><b>${b}</b></td></tr>`;
+   const Hf1=tg111(hn,'fc'),Af1=tg111(an,'fc'),Hf2=tg111(hn,'fs'),Af2=tg111(an,'fs');
+   const totH=sum111(hn,'fc'),totA=sum111(an,'fc');
+   const risky=[];
+   rs111.forEach(r=>r.ps.forEach(p=>{if(p.fc>=2&&p.yc>=1)risky.push({n:p.n,t:r.t,fc:p.fc,yc:p.yc})}));
+   const cross=(t,p)=>{if(!p||!p.n)return '';const xg=xgOf111(p.n);const top=Object.values(XG111).filter(o=>o.tm===t).sort((a,b)=>b.xg-a.xg);
+    const idx=xg?top.findIndex(o=>o.n===xg.n):-1;
+    if(xg&&idx>=0&&idx<3&&xg.s>=2)return `<div style="font-size:13px;margin-top:4px">الخصم بيراقب <bdi>${p.n}</bdi> بقوة: اتعمل عليه <b>${arPh(p.fs,'مرة','مرتين','مرات')}</b>، وهو من أخطر 3 لاعبين في <bdi>${t}</bdi> (xG تقديري <b>${xg.xg.toFixed(2)}</b> من ${xg.s} تسديدة).</div>`;
+    if(xg&&idx>=3)return `<div style="font-size:13px;margin-top:4px">أكتر واحد بيتكسر عليه في <bdi>${t}</bdi> هو <bdi>${p.n}</bdi> (${arPh(p.fs,'مرة','مرتين','مرات')})، ومش من أخطر اللاعبين في فريقه (xG تقديري ${xg.xg.toFixed(2)}) — الأخطاء عليه غالباً صراع عادي مش رقابة على مهاجم.</div>`;
+    return `<div style="font-size:13px;margin-top:4px">أكتر واحد بيتكسر عليه في <bdi>${t}</bdi> هو <bdi>${p.n}</bdi> (${arPh(p.fs,'مرة','مرتين','مرات')}).</div>`};
+   card('🎯 الأخطاء على مستوى اللاعب: مين بيكسر ومين بيتكسر عليه',
+    `<table style="margin-bottom:10px"><tr><th>البند</th><th>${hn}</th><th>${an}</th></tr>`+
+    r111('إجمالي أخطاء الفريق',totH,totA)+
+    r111('أكتر لاعب بيعمل أخطاء',Hf1?`${Hf1.n} (${Hf1.fc})`:'—',Af1?`${Af1.n} (${Af1.fc})`:'—')+
+    r111('أكتر لاعب بيتكسر عليه',Hf2?`${Hf2.n} (${Hf2.fs})`:'—',Af2?`${Af2.n} (${Af2.fs})`:'—')+
+    r111('لاعبين دخلوا في الأخطاء',rs111.find(r=>r.t===hn).ps.filter(p=>p.fc||p.fs).length,rs111.find(r=>r.t===an).ps.filter(p=>p.fc||p.fs).length)+
+    '</table>'+
+    `<div style="font-size:13px;font-weight:700;margin:2px 0">${hn} <span class="mut" style="font-weight:400;font-size:11px">(اللاعبين اللي اتكرروا في الأخطاء)</span></div>`+side111(hn)+
+    `<div style="font-size:13px;font-weight:700;margin:8px 0 2px">${an} <span class="mut" style="font-weight:400;font-size:11px">(اللاعبين اللي اتكرروا في الأخطاء)</span></div>`+side111(an)+
+    cross(hn,Hf2)+cross(an,Af2)+
+    (risky.length?`<div style="font-size:13px;margin-top:6px">⚠️ على وش إنذار تاني: ${risky.map(p=>`<bdi>${p.n}</bdi> (${p.fc} أخطاء + ${p.yc} إنذار)`).join(' • ')}</div>`:'')+
+    `<div class="mut" style="font-size:11px;margin-top:6px">الأرقام دي من إحصائيات ESPN لكل لاعب (أخطاء اتعملت وأخطاء اتعملت عليه)، ومجموعها بيساوي إجمالي الفريق في boxscore. الأخطاء على اللاعب بتتحسب من سجل الماتش نفسه، فممكن تكون أقل من إحصائية تانية. ربط الأخطاء بخطورة اللاعب تقدير من أرقام الماتش مش تقرير رسمي.</div>`)
+  }
+ }catch(e){console.error('plf111',e)}
+
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
