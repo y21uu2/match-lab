@@ -1324,6 +1324,59 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   }
  }catch(e){console.error('plf111',e)}
 
+ // v112 table luck: actual points vs what the goals-for/against ratio deserves (on demand, one extra fetch)
+ try{
+  const inL112=!!(s.standings&&s.standings.groups&&s.standings.groups[0]);
+  if(inL112){
+   card('🍀 حظ الفريقين في الجدول: نقاطهم مقابل اللي أهدافهم تستحقها',
+    `<div style="font-size:13px;line-height:1.9">بحسب نقاط «مستحقة» من أهداف كل فريق في الدوري (له وعليه) وأقارنها بنقاطه الفعلية — يعني مين بياخد أكتر من حقه ومين النتايج ظلمته.</div>`+
+    `<div style="margin-top:8px"><button onclick="luck112()" style="padding:10px 14px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">احسب حظ الفريقين في الدوري</button></div>`+
+    `<div id="luck112" style="margin-top:8px"></div>`+
+    `<div class="mut" style="font-size:11px;margin-top:6px">الحساب بيجيب جدول الدوري من ESPN لما تدوس (طلب واحد صغير). التقدير مني: نسبة الأهداف لبعضها بأس 1.7 متظبطة على متوسط نقاط الدوري، ومابيعرفش قوة المنافسين ولا الإصابات.</div>`)
+   const LG112=(s.header&&s.header.league&&s.header.league.slug)||S.lg;
+   window.luck112=async function(){const el=document.getElementById('luck112');if(!el)return;
+    if(el.getAttribute('data-done'))return; el.innerHTML='<div class="mut" style="font-size:12px">بحسب...</div>';
+    try{const d=await J(`https://site.api.espn.com/apis/v2/sports/soccer/${LG112}/standings`);
+     const G=(d.children&&d.children[0]&&d.children[0].standings&&d.children[0].standings.entries)||[];
+     const nm=e=>typeof e.team=='string'?e.team:(e.team&&e.team.displayName);
+     const gv=(e,n)=>{const x=(e.stats||[]).find(y=>y.name===n);if(!x)return NaN;return parseFloat(String(x.value!=null?x.value:x.displayValue).replace(/[^0-9.-]/g,''))};
+     const k=1.7;
+     const raw=G.map(e=>{const gp=gv(e,'gamesPlayed'),pts=gv(e,'points'),gf=gv(e,'pointsFor'),ga=gv(e,'pointsAgainst');
+      if(!isFinite(gp)||!isFinite(pts)||!isFinite(gf)||!isFinite(ga)||gp<5||(gf+ga)<3)return null;
+      const r=Math.pow(gf,k)/(Math.pow(gf,k)+Math.pow(ga,k));return {n:nm(e),gp:gp,pts:pts,gf:gf,ga:ga,r:r}}).filter(Boolean);
+     if(raw.length<6){el.innerHTML='<div class="mut" style="font-size:12px">جدول الدوري مش كامل من ESPN، فالحساب مش موثوق.</div>';return}
+     const avgR=raw.reduce((a,o)=>a+o.r,0)/raw.length, avgP=raw.reduce((a,o)=>a+o.pts,0)/raw.reduce((a,o)=>a+o.gp,0);
+     const T=raw.map(o=>{const xp=o.gp*avgP*(o.r/avgR);return {n:o.n,gp:o.gp,pts:o.pts,gf:o.gf,ga:o.ga,xp:xp,d:o.pts-xp}});
+     const pick=n=>T.find(o=>o.n===n)||T.find(o=>n&&o.n&&(o.n.indexOf(n)>=0||n.indexOf(o.n)>=0));
+     const H=pick(hn),A=pick(an);
+     if(!H||!A){el.innerHTML='<div class="mut" style="font-size:12px">مش لاقي الفريقين في جدول الدوري ده.</div>';return}
+     const sorted=T.slice().sort((a,b)=>b.d-a.d), rk=o=>sorted.findIndex(x=>x.n===o.n)+1;
+     const sg=v=>(v>=0?'+':'')+v.toFixed(0);
+     const who=(H.d>A.d?{s:H,o:A}:{s:A,o:H}), gap=Math.abs(H.d-A.d);
+     const over=(H.d>=A.d?{s:H,o:A}:{s:A,o:H});
+     const verdict=(Math.abs(H.d)<1.5&&Math.abs(A.d)<1.5)
+       ? `الاتنين قريبين من اللي أهدافهم تستحقها (الفرق ${Math.abs(H.d-A.d).toFixed(0)} نقطة بس)، فمفيش حظ واضح في الجدول.`
+       : (H.d>0&&A.d>0)
+        ? (Math.abs(H.d-A.d)<0.5
+            ? `الاتنين بياخدوا أكتر من اللي أهدافهم تستحقها بنفس الفارق تقريباً (<b>+${Math.abs(H.d).toFixed(0)}</b> نقطة لكل واحد).`
+            : `الاتنين بياخدوا أكتر من اللي أهدافهم تستحقها، و<bdi>${over.s.n}</bdi> أكترهم (<b>+${Math.abs(over.s.d).toFixed(0)}</b> نقطة) مقابل <b>+${Math.abs(over.o.d).toFixed(0)}</b> لـ<bdi>${over.o.n}</bdi>.`)
+        : (H.d<0&&A.d<0)
+         ? `الاتنين بياخدوا أقل من اللي أهدافهم تستحقها: <bdi>${hn}</bdi> <b>${sg(H.d)}</b> و<bdi>${an}</bdi> <b>${sg(A.d)}</b> — يعني نتايجهم أقل من أهدافهم، وأقربهم للاستحقاق <bdi>${over.s.n}</bdi>.`
+         : `<bdi>${over.s.n}</bdi> بياخد نقاط أكتر من اللي أهدافه تستحقها بفارق <b>${Math.abs(over.s.d).toFixed(0)}</b> نقطة، و<bdi>${over.o.n}</bdi> <b>${sg(over.o.d)}</b> — يعني نتايجه أقل من أهدافه.`;
+     el.innerHTML=`<table style="margin-bottom:10px"><tr><th>البند</th><th>${hn}</th><th>${an}</th></tr>`+
+      `<tr><td class="mut">ماتشات</td><td><b>${H.gp}</b></td><td><b>${A.gp}</b></td></tr>`+
+      `<tr><td class="mut">أهداف له / عليه</td><td><b>${H.gf} / ${H.ga}</b></td><td><b>${A.gf} / ${A.ga}</b></td></tr>`+
+      `<tr><td class="mut">النقاط الفعلية</td><td><b>${H.pts}</b></td><td><b>${A.pts}</b></td></tr>`+
+      `<tr><td class="mut">نقاط متوقعة من الأهداف</td><td><b>${H.xp.toFixed(0)}</b></td><td><b>${A.xp.toFixed(0)}</b></td></tr>`+
+      `<tr><td class="mut">الفرق (حظ / فعالية)</td><td><b>${sg(H.d)}</b></td><td><b>${sg(A.d)}</b></td></tr></table>`+
+      `<div style="font-size:13px;line-height:1.9">${verdict}</div>`+
+      `<div style="font-size:13px;margin-top:4px">في الدوري كله: <bdi>${sorted[0].n}</bdi> أكتر فريق بياخد أكتر من حقه (<b>${sg(sorted[0].d)}</b>)، و<bdi>${sorted[sorted.length-1].n}</bdi> أكتر واحد ظلمته النتايج (<b>${sg(sorted[sorted.length-1].d)}</b>). ترتيبهم هنا: <bdi>${hn}</bdi> رقم <b>${rk(H)}</b> من ${T.length}، و<bdi>${an}</bdi> رقم <b>${rk(A)}</b>.</div>`;
+     el.setAttribute('data-done','1');
+    }catch(e){el.innerHTML='<div class="mut" style="font-size:12px">جدول الدوري مش متاح للدوري ده من ESPN.</div>'}
+   };
+  }
+ }catch(e){console.error('luck112',e)}
+
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
