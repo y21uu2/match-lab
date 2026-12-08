@@ -38,7 +38,7 @@ details summary{cursor:pointer;color:var(--b)}
 <script src="match3d.js?v=37"></script>
 <script>
 const API='https://site.api.espn.com/apis/site/v2/sports/soccer/';
-const LG={'eng.1':'الدوري الإنجليزي','esp.1':'الدوري الإسباني','ita.1':'الدوري الإيطالي','ger.1':'الدوري الألماني','fra.1':'الدوري الفرنسي','uefa.champions':'دوري الأبطال','uefa.europa':'الدوري الأوروبي','egy.1':'الدوري المصري','ksa.1':'الدوري السعودي','eng.2':'التشامبيونشيب','ned.1':'الهولندي','por.1':'البرتغالي'};
+const LG={'eng.1':'الدوري الإنجليزي','esp.1':'الدوري الإسباني','ita.1':'الدوري الإيطالي','ger.1':'الدوري الألماني','fra.1':'الدوري الفرنسي','uefa.champions':'دوري الأبطال','uefa.europa':'الدوري الأوروبي','caf.champions':'دوري أبطال أفريقيا','egy.1':'الدوري المصري','ksa.1':'الدوري السعودي','eng.2':'التشامبيونشيب','ned.1':'الهولندي','por.1':'البرتغالي'};
 const S={lg:'esp.1',date:new Date(),f:'all',ev:[],feat:0};window.__lg=()=>S.lg;
 const $=s=>document.querySelector(s),ymd=d=>d.toISOString().slice(0,10).replaceAll('-','');
 const J=async u=>{for(const x of [u,u.replace('site.api','site.web.api')]){try{const r=await fetch(x);if(r.ok)return await r.json()}catch(e){}}throw 0};
@@ -57,7 +57,7 @@ $('#pd').onclick=()=>{S.date=new Date(S.date-864e5);list()};$('#nd').onclick=()=
 $('#dt').onchange=e=>{S.date=new Date(e.target.value);list()};$('#q').oninput=render;
 async function list(){ $('#dt').value=S.date.toISOString().slice(0,10);location.hash='';
  $('#app').innerHTML='<div class="card">جاري التحميل...</div>';
- try{const d=await J(`${API}${S.lg}/scoreboard?dates=${ymd(S.date)}`);S.ev=d.events||[]}catch(e){S.ev=[];}
+ try{const d=await J(`${API}${S.lg}/scoreboard?dates=${ymd(S.date)}`);S.ev=d.events||[];S.lerr=false}catch(e){S.ev=[];S.lerr=true;}
  render()}
 async function table(){const el=$('#app');el.innerHTML='<div class="card">جاري تحميل الترتيب...</div>';try{const d=await J(`https://site.api.espn.com/apis/v2/sports/soccer/${S.lg}/standings`);const en=d.children?.[0]?.standings?.entries||[];const g=(e,k)=>e.stats.find(x=>x.name==k)?.displayValue??'';
  el.innerHTML=`<div class="card"><h3>جدول ${LG[S.lg]||''}</h3><table><tr><th>#</th><th>الفريق</th><th>لعب</th><th>ف</th><th>ت</th><th>خ</th><th>فارق</th><th>نقاط</th></tr>${en.sort((a,b)=>num(g(a,'rank'))-num(g(b,'rank'))).map(e=>`<tr><td>${g(e,'rank')}</td><td><img src="${e.team.logos?.[0]?.href||''}" style="width:18px;vertical-align:middle"> ${e.team.displayName}</td><td>${g(e,'gamesPlayed')}</td><td>${g(e,'wins')}</td><td>${g(e,'ties')}</td><td>${g(e,'losses')}</td><td>${g(e,'pointDifferential')}</td><td><b>${g(e,'points')}</b></td></tr>`).join('')}</table></div>`}catch(e){el.innerHTML='<div class="card">الترتيب مش متاح للدوري ده.</div>'}}
@@ -67,7 +67,7 @@ function render(){ if(location.hash.startsWith('#m'))return;if(S.f=='table')retu
  return `<div class="card m" onclick="openM('${e.id}')"><div class="tm">${teamLogo(h.team)?`<img src="${teamLogo(h.team)}">`:''}${h.team.displayName}</div>
  <div><div class="sc">${st.state=='pre'?new Date(e.date).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):h.score+' - '+a.score}</div>
  <div class="st ${st.state=='in'?'live':''}">${st.state=='in'?'🔴 '+e.status.displayClock:st.state=='post'?'انتهت':'لم تبدأ'}</div></div>
- <div class="tm e">${a.team.displayName}${teamLogo(a.team)?`<img src="${teamLogo(a.team)}">`:''}</div></div>`}).join(''):'<div class="card">مفيش ماتشات في اليوم ده للدوري ده. جرب يوم تاني.</div>'}
+ <div class="tm e">${a.team.displayName}${teamLogo(a.team)?`<img src="${teamLogo(a.team)}">`:''}</div></div>`}).join(''):(S.lerr?`<div class="card">بيانات ${LG[S.lg]||'الدوري ده'} مش متاحة من ESPN — المصدر نفسه مش بيغطي الدوري ده، فمفيش ماتشات أقدر أعرضها. جرّب دوري تاني من اللي فوق (دوري أبطال أفريقيا فيه الأهلي والزمالك).</div>`:'<div class="card">مفيش ماتشات في اليوم ده للدوري ده. جرب يوم تاني.</div>')}
 window.onhashchange=()=>{if(!location.hash.startsWith('#m'))render();else openM(location.hash.slice(2),1)};
 // v35: the 3 feature bundles (~270KB) load only when a match is opened, so the match list shows up sooner
 let _featP=null;function loadFeats(){if(window.FEATS&&window.FEATS2&&window.FEATS2.aider)return Promise.resolve();return _featP||(_featP=Promise.all(['features.js','features2a.js','features2b.js'].map(f=>new Promise(r=>{const e=document.createElement('script');e.src=f+'?v=35';e.onload=e.onerror=()=>r();document.head.appendChild(e)}))))}
