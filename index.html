@@ -191,6 +191,19 @@ function lgTable(slug){if(!slug)return Promise.reject(new Error('no league'));
    .filter(o=>o.n&&isFinite(o.gp)&&o.gp>0&&isFinite(o.gf)&&isFinite(o.ga));
  }).catch(e=>{delete _lgc[slug];throw e});
  return _lgc[slug]}
+function seasonPred(hn,an,T){
+ const totGP=T.reduce((a,o)=>a+o.gp,0), totGF=T.reduce((a,o)=>a+o.gf,0);
+ const avg=totGP>0?totGF/totGP:0; if(!(avg>0))return null;
+ const atk=o=>(o.gf/o.gp)/avg, def=o=>(o.ga/o.gp)/avg;
+ const HFA=1.08, cl=v=>Math.max(0.2,Math.min(4.2,v));
+ const lH=cl(atk(hn)*def(an)*avg*HFA), lA=cl(atk(an)*def(hn)*avg/HFA);
+ const P=(l,k)=>{let r=Math.exp(-l);for(let i=1;i<=k;i++)r*=l/i;return r};
+ const N=8; let pw=0,pd=0,pl=0; const scores=[];
+ for(let i=0;i<=N;i++)for(let j=0;j<=N;j++){const pr=P(lH,i)*P(lA,j);if(i>j)pw+=pr;else if(i===j)pd+=pr;else pl+=pr;scores.push({i:i,j:j,p:pr})}
+ const t=pw+pd+pl; pw/=t;pd/=t;pl/=t;
+ scores.sort((a,b)=>b.p-a.p);
+ return {lH:lH,lA:lA,pw:pw,pd:pd,pl:pl,scores:scores,top:scores.slice(0,3)};
+}
 function pois(l,k){let r=Math.exp(-l);for(let i=1;i<=k;i++)r*=l/i;return r}
 function deserved(h,a){let H=0,D=0,A=0;for(let i=0;i<=9;i++)for(let j=0;j<=9;j++){const p=pois(h,i)*pois(a,j);if(i>j)H+=p;else if(i==j)D+=p;else A+=p}const s=H+D+A;return{H:H/s,D:D/s,A:A/s}}
 function arN(n,s1,s2,sp){n=Math.abs(n);return n==1?s1:n==2?s2:(n>=3&&n<=10?sp:s1)}
@@ -1468,18 +1481,8 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     const pick=n=>T.find(o=>o.n===n)||T.find(o=>n&&o.n&&(o.n.indexOf(n)>=0||n.indexOf(o.n)>=0));
     const H=pick(hn),A=pick(an);
     if(!H||!A||T.length<6){el.innerHTML='<div class="mut" style="font-size:12px">جدول الدوري مش متاح للدوري ده من ESPN، فمفيش توقع.</div>';return}
-    const totGP=T.reduce((a,o)=>a+o.gp,0), totGF=T.reduce((a,o)=>a+o.gf,0);
-    const avg=totGF/totGP; if(!(avg>0)){el.innerHTML='<div class="mut" style="font-size:12px">أرقام الدوري مش كاملة.</div>';return}
-    const atk=o=>(o.gf/o.gp)/avg, def=o=>(o.ga/o.gp)/avg;
-    const HFA=1.08;
-    const clamp=v=>Math.max(0.2,Math.min(4.2,v));
-    const lH=clamp(atk(H)*def(A)*avg*HFA), lA=clamp(atk(A)*def(H)*avg/HFA);
-    const poisP=(l,k)=>{let r=Math.exp(-l);for(let i=1;i<=k;i++)r*=l/i;return r};
-    const N=8; let pw=0,pd=0,pl=0; const scores=[];
-    for(let i=0;i<=N;i++)for(let j=0;j<=N;j++){const pr=poisP(lH,i)*poisP(lA,j);if(i>j)pw+=pr;else if(i===j)pd+=pr;else pl+=pr;scores.push({i,j,p:pr})}
-    const tot=pw+pd+pl; pw/=tot;pd/=tot;pl/=tot;
-    scores.sort((a,b)=>b.p-a.p);
-    const top=scores.slice(0,3);
+    const M=seasonPred(H,A,T); if(!M){el.innerHTML='<div class="mut" style="font-size:12px">أرقام الدوري مش كاملة.</div>';return}
+    const lH=M.lH,lA=M.lA,pw=M.pw,pd=M.pd,pl=M.pl,top=M.top,scores=M.scores;
     const pc=v=>(v*100).toFixed(0)+'%';
     const bar=(lab,v,col)=>`<div style="display:flex;align-items:center;gap:6px;font-size:12.5px;margin:4px 0"><span style="flex:0 0 128px;max-width:128px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${lab}</span><div style="flex:1;background:#1e293b;height:8px;border-radius:4px"><div style="width:${v*100}%;background:${col};height:8px;border-radius:4px"></div></div><b style="width:44px;text-align:left">${pc(v)}</b></div>`;
     let cmp='';
@@ -1495,6 +1498,44 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    }catch(e){el.innerHTML='<div class="mut" style="font-size:12px">مش قادر أجيب جدول الدوري دلوقتي — جرّب تاني.</div>'}
   };
  }catch(e){console.error('pred115',e)}
+
+ // v116 my season model vs the bookmaker line
+ try{const LG116=(s.header&&s.header.league&&s.header.league.slug)||S.lg;
+  const pc116=(s.pickcenter&&s.pickcenter[0])||null;
+  const ml116=pc116&&pc116.moneyline&&pc116.moneyline.home&&pc116.moneyline.home.close&&pc116.moneyline.home.close.odds;
+  const done116=(state!=='pre'&&isFinite(num(sH103))&&isFinite(num(sA103)));
+  if(pc116&&ml116){
+   card('⚖️ موديلي مقابل السوق',
+    `<div style="font-size:13px;line-height:1.9">نفس موديل أرقام الموسم جانب توقعات السوق (${(pc116.provider&&pc116.provider.name)||'السوق'}) — الفرق بين الاتنين بيقولك فين السوق شايف حاجة الموديل مش شايفها.</div>`+
+    `<div style="margin-top:8px"><button onclick="mkt116()" style="padding:10px 14px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">قارن موديلي بالسوق</button></div>`+
+    `<div id="mkt116" style="margin-top:8px"></div>`+
+    `<div class="mut" style="font-size:11px;margin-top:6px">توقعات السوق من ESPN (سعر إغلاق الموني لاين من ${(pc116.provider&&pc116.provider.name)||'مصدر السوق'})، والهامش بيتشال بتوزيع نسبي. الموديل بتاعي من أهداف الموسم بس. الأرقام دي للمقارنة مش نصيحة ولا توصية، ومفيش أي حاجة هنا بتراهن.</div>`)
+   window.mkt116=async function(){const el=document.getElementById('mkt116');if(!el)return;
+    if(el.getAttribute('data-done'))return; el.innerHTML='<div class="mut" style="font-size:12px">بحسب...</div>';
+    try{const T=await lgTable(LG116);
+     const pick=n=>T.find(o=>o.n===n)||T.find(o=>n&&o.n&&(o.n.indexOf(n)>=0||n.indexOf(o.n)>=0));
+     const H=pick(hn),A=pick(an); const M=(H&&A)?seasonPred(H,A,T):null;
+     const am=v=>{const x=parseFloat(String(v).replace('+',''));if(!isFinite(x))return NaN;return x<0?(-x)/(-x+100):100/(x+100)};
+     const ml=pc116.moneyline, oH=am(ml.home&&ml.home.close&&ml.home.close.odds), oD=am(ml.draw&&ml.draw.close&&ml.draw.close.odds), oA=am(ml.away&&ml.away.close&&ml.away.close.odds);
+     if(!M||!isFinite(oH)||!isFinite(oA)||!isFinite(oD)){el.innerHTML='<div class="mut" style="font-size:12px">مفيش أرقام كافية للمقارنة (جدول الدوري أو أسعار السوق ناقصة).</div>';return}
+     const s0=oH+oD+oA, mH=oH/s0, mD=oD/s0, mA=oA/s0;
+     const pcv=v=>(v*100).toFixed(0)+'%';
+     const row=(lab,mo,mk)=>{const d=(mo-mk)*100;return `<tr><td class="mut">${lab}</td><td><b>${pcv(mo)}</b></td><td><b>${pcv(mk)}</b></td><td style="color:${Math.abs(d)>=8?'#f59e0b':'#94a3b8'}"><b>${Math.abs(d)<0.5?'0':((d>0?'+':'')+d.toFixed(0))}</b></td></tr>`};
+     const diffs=[{lab:'فوز '+hn,mo:M.pw,mk:mH},{lab:'تعادل',mo:M.pd,mk:mD},{lab:'فوز '+an,mo:M.pl,mk:mA}].sort((a,b)=>Math.abs(b.mo-b.mk)-Math.abs(a.mo-a.mk));
+     const big=diffs[0];
+     let cmp='';
+     if(done116){const gH=num(sH103),gA=num(sA103);const act=gH>gA?'h':(gH===gA?'d':'a');
+      const mo=act==='h'?M.pw:(act==='d'?M.pd:M.pl), mk=act==='h'?mH:(act==='d'?mD:mA);
+      cmp=`<div style="font-size:13px;line-height:1.9;margin-top:8px">اللي حصل: <b>${gH} - ${gA}</b>. للنتيجة دي الموديل كان مدّي <b>${pcv(mo)}</b> والسوق <b>${pcv(mk)}</b> — ${Math.abs(mo-mk)<0.03?'الاتنين شايفينها بنفس الشكل تقريباً':(mo>mk?'موديلي كان أقرب لها من السوق':'السوق كان أقرب لها من موديلي')}.</div>`}
+     el.innerHTML=`<table style="margin-bottom:8px"><tr><th>البند</th><th>موديلي</th><th>السوق</th><th>الفرق</th></tr>`+
+      row('فوز '+hn,M.pw,mH)+row('تعادل',M.pd,mD)+row('فوز '+an,M.pl,mA)+'</table>'+
+      `<div style="font-size:13px;line-height:1.9">أكبر فرق: <b>${big.lab}</b> — موديلي <b>${pcv(big.mo)}</b> والسوق <b>${pcv(big.mk)}</b> (${Math.abs((big.mo-big.mk)*100).toFixed(0)} نقطة مئوية).</div>`+
+      `<div style="font-size:13px;margin-top:4px">هامش السوق (الـoverround) = <b>${((s0-1)*100).toFixed(1)}%</b> — ده اللي الكتبة بتاخده فوق الاحتمالات الحقيقية. سعر الإغلاق: ${hn} ${(ml.home.close.odds)}, تعادل ${(ml.draw.close.odds)}, ${an} ${(ml.away.close.odds)}.</div>`+cmp;
+     el.setAttribute('data-done','1');
+    }catch(e){el.innerHTML='<div class="mut" style="font-size:12px">مش قادر أجيب جدول الدوري دلوقتي — جرّب تاني.</div>'}
+   };
+  }
+ }catch(e){console.error('mkt116',e)}
 
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
