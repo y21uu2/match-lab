@@ -1596,6 +1596,40 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
  }catch(e){console.error('rot117x',e)}
 
 
+ // v118 xG gap decomposition: volume vs quality
+ try{
+  const xr118=xgCalc(plays,hn,an), nH118=xr118.hs, nA118=xr118.as, xH118=xr118.h, xA118=xr118.a;
+  if(nH118>=2&&nA118>=2){
+   const qH=xH118/nH118, qA=xA118/nA118, dX=xH118-xA118;
+   const vol=(nH118-nA118)*((qH+qA)/2), qual=((nH118+nA118)/2)*(qH-qA);
+   const bH=xr118.sh.filter(o=>o.v>=0.15&&o.tm==hn).length, bA=xr118.sh.filter(o=>o.v>=0.15&&o.tm==an).length;
+   const gH118=num(H.score), gA118=num(A.score);
+   const sg=v=>(v>0?'+':'')+v.toFixed(2);
+   const row=(lab,a,b)=>`<tr><td class="mut">${lab}</td><td><b>${a}</b></td><td><b>${b}</b></td></tr>`;
+   const tot=Math.abs(vol)+Math.abs(qual);
+   const volP=tot>0?Math.abs(vol)/tot*100:50, qualP=100-volP;
+   let verdict;
+   if(Math.abs(dX)<0.05)verdict=`الفرق في الـxG صغير (${Math.abs(dX).toFixed(2)} بس) — الفريقين خلقوا نفس القدر من الخطر تقريباً.`;
+   else{const lead=dX>0?hn:an;
+    verdict=`فرق الـxG <b>${Math.abs(dX).toFixed(2)}</b> لصالح <b>${lead}</b>: <b>${volP.toFixed(0)}%</b> منه جاي من <b>عدد التسديدات</b> و<b>${qualP.toFixed(0)}%</b> من <b>جودة الفرص</b>. `+
+    (volP>=60?'يعني الفرق جه بالكم مش بالنوعية — سدد أكتر وخلاص.':(qualP>=60?'يعني الفرق في النوعية: فرصه كانت أخطر من فرص التاني حتى لو العدد قريب.':'الاتنين اتحركوا مع بعض — سدد أكتر ومن أماكن أحسن.'))}
+   card('🧮 فرق الـxG: عدد تسديدات ولا جودة فرص؟',
+    `<div style="font-size:13px;line-height:1.9">نفس رقم الـxG ممكن يطلع من طريقتين مختلفين خالص: تسديد كتير من بعيد، ولا تسديد أقل من أماكن خطرة. الكارت ده بيفصل الاتنين.</div>`+
+    `<table style="margin-top:8px"><tr><th></th><th>${hn}</th><th>${an}</th></tr>`+
+    row('عدد التسديدات',nH118,nA118)+
+    row('متوسط جودة التسديدة (xG)',qH.toFixed(3),qA.toFixed(3))+
+    row('إجمالي xG تقديري',xH118.toFixed(2),xA118.toFixed(2))+
+    row('فرص كبيرة (xG 0.15+)',bH,bA)+
+    row('أهداف',gH118,gA118)+
+    row('الحصيلة: أهداف ناقص xG',sg(gH118-xH118),sg(gA118-xA118))+
+    '</table>'+
+    `<div style="font-size:13px;line-height:1.9;margin-top:8px">${verdict}</div>`+
+    `<div style="font-size:12.5px;line-height:1.8;margin-top:6px">الحصيلة الموجبة معناها الفريق سجل أكتر من اللي فرصه تستحقه، والسلبية العكس. ده مش حكم على مستواه — ممكن خلاصة تسديد وحظ في ماتش واحد.</div>`+
+    `<div class="mut" style="font-size:11px;margin-top:6px">الـxG تقديري من مكان وزاوية كل تسديدة (نموذج بسيط، مش رقم رسمي زي Opta). التفكيك رياضي: فرق الـxG = (فرق عدد التسديدات × متوسط الجودة) + (متوسط العدد × فرق الجودة).</div>`);
+  }
+ }catch(e){console.error('xgdecomp',e)}
+
+
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
