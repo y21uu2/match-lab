@@ -1481,7 +1481,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     scores.sort((a,b)=>b.p-a.p);
     const top=scores.slice(0,3);
     const pc=v=>(v*100).toFixed(0)+'%';
-    const bar=(lab,v,col)=>`<div style="display:flex;align-items:center;gap:6px;font-size:12.5px;margin:4px 0"><span style="width:96px;white-space:nowrap">${lab}</span><div style="flex:1;background:#1e293b;height:8px;border-radius:4px"><div style="width:${v*100}%;background:${col};height:8px;border-radius:4px"></div></div><b style="width:44px;text-align:left">${pc(v)}</b></div>`;
+    const bar=(lab,v,col)=>`<div style="display:flex;align-items:center;gap:6px;font-size:12.5px;margin:4px 0"><span style="width:124px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${lab}</span><div style="flex:1;background:#1e293b;height:8px;border-radius:4px"><div style="width:${v*100}%;background:${col};height:8px;border-radius:4px"></div></div><b style="width:44px;text-align:left">${pc(v)}</b></div>`;
     let cmp='';
     if(done115){const gH=num(sH103),gA=num(sA103);
      const act=(gH>gA?'h':(gH===gA?'d':'a'));
