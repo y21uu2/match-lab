@@ -1087,6 +1087,43 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     (v98?`<div style="font-size:13px">${v98}</div>`:'')+
     '<div class="mut" style="font-size:11px">الأرقام حقيقية من إحصائيات ESPN (تدخلات ناجحة من إجمالي التدخلات، اعتراضات، تشتيت، كرات متصدية). "إجراء لكل 1 xG" حساب مني = مجموع الإجراءات الدفاعية ÷ الـxG اللي استقبله الفريق، والـxG نفسه تقديري بنموذجي. الرقم الأعلى معناه دفاع بيشتغل أكتر لكل وحدة خطورة، مش بالضرورة دفاع أحسن.</div>');
   }}catch(e){console.error('def98',e)}
+
+ // v100 dependence: how much of a team's danger comes from one player
+ try{const xr100=xgCalc(plays,hn,an);
+  const pls100=Object.values(xr100.pl||{}).filter(o=>o.s>=1&&o.xg>0);
+  if(pls100.length>=4&&(xr100.h+xr100.a)>=0.8){
+   const st100=t=>{const L=pls100.filter(o=>o.tm===t).sort((a,b)=>b.xg-a.xg);
+    const tot=L.reduce((s,o)=>s+o.xg,0);if(!tot||L.length<2)return null;
+    const sh=L.map(o=>o.xg/tot);const hhi=sh.reduce((s,v)=>s+v*v,0);
+    return {tot,top:L[0],topSh:sh[0],top2:(L[0].xg+L[1].xg)/tot,eff:hhi?1/hhi:0,goals:L.reduce((s,o)=>s+o.g,0),n:L.length}};
+   const H100=st100(hn),A100=st100(an);
+   if(H100&&A100){
+    const pct100=v=>(v*100).toFixed(0)+'%';
+    const r100=(k,a,b)=>`<tr><td class="mut">${k}</td><td><b>${a}</b></td><td><b>${b}</b></td></tr>`;
+    const dep100=H100.topSh>=A100.topSh?{t:hn,s:H100,o:an,os:A100}:{t:an,s:A100,o:hn,os:H100};
+    const half100=lim=>{const f=plays.filter(p=>{const q=String((p.clock&&p.clock.displayValue)||'0').match(/(\d+)/);return q&&lim(+q[1])});
+     const x=xgCalc(f,hn,an);const out={};
+     [hn,an].forEach(t=>{const L=Object.values(x.pl||{}).filter(o=>o.tm===t&&o.xg>0).sort((a,b)=>b.xg-a.xg);
+      const tot=L.reduce((s,o)=>s+o.xg,0);out[t]=(tot>=0.15&&L.length)?{n:L[0].n,sh:L[0].xg/tot}:null});
+     return out};
+    const h1_100=half100(m=>m<=45),h2_100=half100(m=>m>45);
+    const a1=h1_100[dep100.t],a2=h2_100[dep100.t];
+    card('🎯 اعتماد الفريق على لاعب واحد',
+     `<table style="margin-bottom:12px"><tr><th>البند</th><th>${hn}</th><th>${an}</th></tr>`+
+     r100('إجمالي xG (تقديري)',H100.tot.toFixed(2),A100.tot.toFixed(2))+
+     r100('أكبر مساهم',`${H100.top.n} (${H100.top.xg.toFixed(2)})`,`${A100.top.n} (${A100.top.xg.toFixed(2)})`)+
+     r100('نسبة أكبر مساهم',pct100(H100.topSh),pct100(A100.topSh))+
+     r100('أفضل لاعبين مع بعض',pct100(H100.top2),pct100(A100.top2))+
+     r100('عدد اللاعبين الفعليين',H100.eff.toFixed(1),A100.eff.toFixed(1))+
+     r100('أهداف أكبر مساهم',`${H100.top.g} من ${H100.goals}`,`${A100.top.g} من ${A100.goals}`)+
+     '</table>'+
+     `<div style="font-size:13px;line-height:1.9">أكتر فريق معتمد على فرد: <bdi>${dep100.t}</bdi> — <b>${pct100(dep100.s.topSh)}</b> من خطورته من <b>${dep100.s.top.n}</b>، مقابل <b>${pct100(dep100.os.topSh)}</b> عند <bdi>${dep100.o}</bdi>.</div>`+
+     `<div style="font-size:13px;margin-top:4px">${dep100.s.topSh>=0.45?'ده اعتماد واضح على رجل واحد، مش خطورة موزّعة.':(dep100.s.topSh>=0.3?'اعتماد ملحوظ: نص خطورة الفريق بيدور حواليه.':'مفيش فريق معتمد على رجل واحد في الماتش ده — الخطورة موزعة بين اللاعبين.')}</div>`+
+     (dep100.s.topSh>=0.35?`<div style="font-size:13px;margin-top:4px">لو الخصم قفل <b>${dep100.s.top.n}</b> تمامًا، <bdi>${dep100.t}</bdi> كان هيخسر حوالي <b>${pct100(dep100.s.topSh)}</b> من خطورته (تقدير من الأرقام، مش حقيقة).</div>`:'')+
+     (a1&&a2?`<div style="font-size:13px;margin-top:4px">والتوزيع اتغير بين الشوطين: في الأول <b>${a1.n}</b> كان ورا ${pct100(a1.sh)} من خطورة <bdi>${dep100.t}</bdi>، وفي التاني <b>${a2.n}</b> ورا ${pct100(a2.sh)}.</div>`:'')+
+     '<div class="mut" style="font-size:11px">xG تقديري بنموذجي من مسافة وزاوية كل تسديدة، فالنسب دي تقديرية مش رسمية. الحساب على الماتش ده وعلى اللاعبين اللي سددوا بس، و«عدد اللاعبين الفعليين» معناه لو الخطورة موزّعة بالتساوي بين كام لاعب — رقم أصغر = اعتماد أكبر.</div>');
+   }
+  }}catch(e){console.error('conc100',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
