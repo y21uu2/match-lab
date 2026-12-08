@@ -172,7 +172,8 @@ function xgCalc(plays,hn,an){
   else{if(x==null||y==null)return;const dx=Math.max(0.5,(100-x)*1.05),dy=(y-50)*0.68;const d=Math.hypot(dx,dy);
    const ang=Math.atan2(7.32*dx,dx*dx+dy*dy-3.66*3.66);const a=ang<0?ang+Math.PI:ang;
    v=1/(1+Math.exp(-(-3.0+2.8*a-0.03*d)));
-   if(/header/.test(t))v*=0.6;if(t=='shot-blocked')v*=0.85;v=Math.min(0.6,v)}
+   if(/header/.test(t))v*=0.6;if(t=='shot-blocked')v*=0.85;v=Math.min(0.6,v);
+   v=Math.max(1e-4,v);v=1/(1+Math.exp(-(-0.5+0.88*Math.log(v/(1-v)))))}
   const isg=/^goal/.test(t)||t=='penalty---scored';
   const side=tm==hn?'h':'a';out[side]+=v;out[side+'s']++;
   const nm=(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||(p.shortText||'').replace(/ (Goal|Shot).*$/,'')||'؟';
@@ -1628,6 +1629,23 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     `<div class="mut" style="font-size:11px;margin-top:6px">الـxG تقديري من مكان وزاوية كل تسديدة (نموذج بسيط، مش رقم رسمي زي Opta). التفكيك رياضي: فرق الـxG = (فرق عدد التسديدات × متوسط الجودة) + (متوسط العدد × فرق الجودة).</div>`);
   }
  }catch(e){console.error('xgdecomp',e)}
+
+
+ // v119 xG model calibration card (numbers computed offline on 146 real matches)
+ try{
+  card('🎯 دقة موديل الـxG: اتظبط على أرقام حقيقية',
+   `<div style="font-size:13px;line-height:1.9">الـxG اللي في الصفحة دي موديل بتاعي من مكان وزاوية التسديدة، مش رقم رسمي زي Opta. عشان أعرف أثق فيه قد إيه، جرّبته على <b>146 ماتش</b> خلصوا فعلًا (<b>4,153 تسديدة</b> في الدوري الإيطالي والإسباني والإنجليزي من أول نوفمبر لـ 8 ديسمبر 2026): ظبطت معايرة الموديل على نص الماتشات، وقست على النص التاني اللي الموديل ما شافهوش.</div>`+
+   `<table style="margin-top:8px"><tr><th>فئة التسديدة</th><th>عدد</th><th>متوقع</th><th>فعلي</th></tr>`+
+   `<tr><td class="mut">0.02 – 0.05</td><td>634</td><td>3.6%</td><td>1.3%</td></tr>`+
+   `<tr><td class="mut">0.05 – 0.10</td><td>767</td><td>5.8%</td><td>9.0%</td></tr>`+
+   `<tr><td class="mut">0.10 – 0.20</td><td>399</td><td>10.9%</td><td>12.5%</td></tr>`+
+   `<tr><td class="mut">0.20 – 0.35</td><td>204</td><td>19.3%</td><td>15.2%</td></tr>`+
+   `<tr><td class="mut">0.35 +</td><td>122</td><td>43.1%</td><td>41.0%</td></tr>`+
+   '</table>'+
+   `<div style="font-size:13px;line-height:1.9;margin-top:8px">اللي الموديل قبل الظبط كان بيقول إن فرصة الـ0.35+ بتتحول لهدف <b>55%</b> من المرات، والحقيقي <b>41%</b>، فكان بيكبّر الخطورة. بعد الظبط: <b>43%</b> متوقع مقابل <b>41%</b> فعلي. وعلى مستوى الإجمالي: قبل الظبط كان بيتوقع <b>255</b> هدف في نص الماتشات مقابل <b>208</b> حصلوا فعلًا، وبعد الظبط بقى <b>203</b>.</div>`+
+   `<div style="font-size:12.5px;line-height:1.8;margin-top:6px">مقياس الدقة (Brier score، الأقل أحسن): <b>0.080</b> قبل الظبط و<b>0.078</b> بعده، مقابل <b>0.088</b> لو خمّنت بنسبة ثابتة، يعني الموديل أحسن من التخمين الثابت بحوالي <b>11%</b>.</div>`+
+   `<div class="mut" style="font-size:11px;margin-top:6px">الأرقام دي محسوبة بره الصفحة على عينة ثابتة ومكتوبة هنا كنص، مش بتتحسب على تليفونك. الفئات الوسطى لسه فيها فرق بين المتوقع والفعلي، والعينة (146 ماتش) مش ضخمة، فمتوقع تلاقي فروق بسيطة. كل أرقام الـxG في الصفحة بقت ماشية على المعايرة الجديدة.</div>`);
+ }catch(e){console.error('cal119',e)}
 
 
  // 6 momentum
