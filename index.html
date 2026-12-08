@@ -100,8 +100,10 @@ function paintCards(html){
  app.appendChild(sent);pump();
  window.addEventListener('scroll',onS,{passive:true});window.addEventListener('resize',onS);
 }
+window.mlRefresh=async id=>{try{Object.keys(localStorage).filter(k=>k.indexOf('ml:')===0&&k.indexOf('event='+id)>=0).forEach(k=>localStorage.removeItem(k))}catch(e){}
+ const y=window.scrollY;await openM(id,1);try{window.scrollTo(0,y)}catch(e){}};
 async function openM(id,nh){ if(!nh)location.hash='m'+id;$('#app').innerHTML='<div class="card">جاري تحليل الماتش...</div>';await loadFeats();
- try{const s=await JC(`${API}${S.lg}/summary?event=${id}`);paintCards('<button onclick="history.back()">← رجوع</button>'+analyze(s))}catch(e){console.error("ERR",e.stack);$("#app").innerHTML=`<button onclick="history.back()">← رجوع</button><div class="card">مقدرتش أحمل بيانات الماتش.</div>`}}
+ try{const s=await JC(`${API}${S.lg}/summary?event=${id}`);paintCards('<button onclick="history.back()">← رجوع</button><button onclick="mlRefresh(\''+id+'\')" style="margin-inline-start:8px;padding:6px 12px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">🔄 تحديث الأرقام</button>'+(s.header.competitions[0].status.type.state=='in'?'<span style="margin-inline-start:8px;color:#ff8a8a;font-size:12px">🔴 الماتش شغال — اضغط تحديث عشان تجيب آخر الأرقام</span>':'')+analyze(s))}catch(e){console.error("ERR",e.stack);$("#app").innerHTML=`<button onclick="history.back()">← رجوع</button><div class="card">مقدرتش أحمل بيانات الماتش.</div>`}}
 const T=(k)=>{k=k||'';return /^goal|own-goal/.test(k)?(/own/.test(k)?'هدف عكسي':'هدف'):/corner/.test(k)?'ركنية':/on-target/.test(k)?'تسديدة على المرمى':/off-target/.test(k)?'تسديدة برا':/blocked/.test(k)?'تسديدة متصدية':/save/.test(k)?'تصدي':/penalty/.test(k)?'ركلة جزاء':/shot/.test(k)?'تسديدة':k};
 const mn=c=>Math.floor((c?.value||0)/60);
 // v37 defensive-errors explainer. Inputs are REAL events only (goals from keyEvents, neighbours from commentary plays).
