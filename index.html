@@ -1070,6 +1070,22 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     `<div style="font-size:12px;margin-top:6px" class="mut">xG: ${xr97.h.toFixed(2)} ضد ${xr97.a.toFixed(2)} • تسديدات: ${sh97[0]} ضد ${sh97[1]} • استحواذ: ${po97[0]||'?'}% ضد ${po97[1]||'?'}%</div>`+
     '<div class="mut" style="font-size:11px">المؤشر حساب مني: 55% فرق الـxG + 25% فرق التسديدات + 20% فرق الاستحواذ، يعني مش مقياس رسمي ولا نسبة ملكية. الـxG نفسه تقديري بنموذجي من مسافة وزاوية كل تسديدة.</div>');
   }}catch(e){console.error('dom97',e)}
+ // v98 defensive workload against outcome: how much defending each team did for each unit of danger conceded
+ try{const D98=arr=>({tk:g(arr,'effectiveTackles')||0,tt:g(arr,'totalTackles')||0,it:g(arr,'interceptions')||0,cl:g(arr,'totalClearance')||0,bs:g(arr,'blockedShots')||0,sv:g(arr,'saves')||0});
+  const h98=D98(stH),a98=D98(stA);
+  const xr98=xgCalc(plays,hn,an);
+  const acts98=o=>o.tk+o.it+o.cl+o.bs;
+  const conc98=n=>n===hn?xr98.a:xr98.h;
+  if(acts98(h98)+acts98(a98)>=10&&(xr98.h+xr98.a)>=0.8){
+   const per98=(o,n)=>{const c=conc98(n);return c>0.05?acts98(o)/c:null};
+   const row98=(n,o)=>{const pv=per98(o,n);
+    return `<tr><td><bdi>${n}</bdi></td><td>${o.tk}/${o.tt}</td><td>${o.it}</td><td>${o.cl}</td><td>${o.bs}</td><td>${conc98(n).toFixed(2)}</td><td>${pv?pv.toFixed(0):'—'}</td></tr>`};
+   const ah=acts98(h98),aa=acts98(a98),moreAct=ah>=aa?hn:an,lessXg=conc98(hn)<=conc98(an)?hn:an;
+   const v98=`<bdi>${moreAct}</bdi> عمل أكتر إجراءات دفاعية (${Math.max(ah,aa)} ضد ${Math.min(ah,aa)})، و<bdi>${lessXg}</bdi> هو اللي استقبل أقل xG (${Math.min(conc98(hn),conc98(an)).toFixed(2)} ضد ${Math.max(conc98(hn),conc98(an)).toFixed(2)}).`;
+   card('🛡️ الدفاع: شغل أكتر ولا نتيجة أحسن؟','<table style="margin-bottom:12px"><tr><th></th><th>تدخلات ناجحة</th><th>اعتراضات</th><th>تشتيت</th><th>كرات متصدية</th><th>xG استقبله</th><th>إجراء لكل 1 xG</th></tr>'+row98(hn,h98)+row98(an,a98)+'</table>'+
+    (v98?`<div style="font-size:13px">${v98}</div>`:'')+
+    '<div class="mut" style="font-size:11px">الأرقام حقيقية من إحصائيات ESPN (تدخلات ناجحة من إجمالي التدخلات، اعتراضات، تشتيت، كرات متصدية). "إجراء لكل 1 xG" حساب مني = مجموع الإجراءات الدفاعية ÷ الـxG اللي استقبله الفريق، والـxG نفسه تقديري بنموذجي. الرقم الأعلى معناه دفاع بيشتغل أكتر لكل وحدة خطورة، مش بالضرورة دفاع أحسن.</div>');
+  }}catch(e){console.error('def98',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
