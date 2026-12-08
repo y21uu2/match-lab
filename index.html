@@ -1124,6 +1124,44 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
      '<div class="mut" style="font-size:11px">xG تقديري بنموذجي من مسافة وزاوية كل تسديدة، فالنسب دي تقديرية مش رسمية. الحساب على الماتش ده وعلى اللاعبين اللي سددوا بس، و«عدد اللاعبين الفعليين» معناه لو الخطورة موزّعة بالتساوي بين كام لاعب — رقم أصغر = اعتماد أكبر.</div>');
    }
   }}catch(e){console.error('conc100',e)}
+
+ // v101 pressure sequences: consecutive shots by one team with no opponent shot in between
+ try{const pm101=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const ty101=p=>((p.type&&p.type.type)||'');
+  const sh101=plays.filter(p=>/^(shot-|goal)/.test(ty101(p))&&!/own/.test(ty101(p))).map(p=>{
+    const tm=p.team&&p.team.displayName;const q=xgCalc([p],hn,an);
+    const ath=p.participants&&p.participants[0]&&p.participants[0].athlete;
+    return {t:tm,m:pm101(p.clock&&p.clock.displayValue),xg:q.h+q.a,g:/^goal/.test(ty101(p))?1:0,n:(ath&&ath.displayName)||''}})
+   .filter(o=>(o.t===hn||o.t===an)).sort((a,b)=>a.m-b.m);
+  if(sh101.length>=10){
+   const runs101=[];let cur=null;
+   sh101.forEach(o=>{if(cur&&cur.t===o.t&&(o.m-cur.end)<=3){cur.k++;cur.xg+=o.xg;cur.g+=o.g;cur.end=o.m}else{cur={t:o.t,k:1,xg:o.xg,g:o.g,start:o.m,end:o.m};runs101.push(cur)}});
+   const agg101=t=>{const R=runs101.filter(r=>r.t===t);const tot=R.reduce((s,r)=>s+r.xg,0);
+    const long3=R.filter(r=>r.k>=3);const xg3=long3.reduce((s,r)=>s+r.xg,0);
+    const best=R.slice().sort((a,b)=>b.xg-a.xg)[0];
+    const longest=R.slice().sort((a,b)=>(b.k-a.k)||(b.xg-a.xg))[0];
+    return {tot,runs:R.length,long3:long3.length,xg3,share:tot>0?xg3/tot:0,best,longest,
+      avg:R.length?sh101.filter(o=>o.t===t).length/R.length:0}};
+   const A101=agg101(hn),B101=agg101(an);
+   const pct101=v=>(v*100).toFixed(0)+'%';
+   const r101=(k,a,b)=>`<tr><td class="mut">${k}</td><td><b>${a}</b></td><td><b>${b}</b></td></tr>`;
+   const span=r=>r.start===r.end?`د ${r.start}`:`د ${r.start}–${r.end}`;
+   const bA=A101.best,bB=B101.best;
+   const killer=(bA&&bB&&Math.max(bA.k,bB.k)>=3)?(bA.xg>=bB.xg?{t:hn,r:bA,o:an}:{t:an,r:bB,o:hn}):null;
+   card('🔗 سلاسل الضغط: مين كان بيسدد ورا بعض',
+    `<table style="margin-bottom:12px"><tr><th>البند</th><th>${hn}</th><th>${an}</th></tr>`+
+    r101('عدد السلاسل',A101.runs,B101.runs)+
+    r101('متوسط تسديدات في السلسلة',A101.avg.toFixed(1),B101.avg.toFixed(1))+
+    r101('أطول سلسلة',`${A101.longest?A101.longest.k+' تسديدة':'-'}`,B101?`${B101.longest?B101.longest.k+' تسديدة':'-'}`:'-')+
+    r101('سلاسل 3 تسديدات أو أكتر',A101.long3,B101.long3)+
+    r101('xG جوه السلاسل الطويلة',A101.xg3.toFixed(2),B101.xg3.toFixed(2))+
+    r101('نسبة الخطورة من السلاسل الطويلة',pct101(A101.share),pct101(B101.share))+
+    '</table>'+
+    (killer?`<div style="font-size:13px;line-height:1.9">أخطر سلسلة في الماتش: <bdi>${killer.t}</bdi> — <b>${killer.r.k}</b> ${killer.r.k===1?'تسديدة':'تسديدات'} ورا بعض (${span(killer.r)}) بـ<b>${killer.r.xg.toFixed(2)}</b> xG${killer.r.g?`، منها ${killer.r.g} ${killer.r.g===1?'هدف':'أهداف'}`:''}.</div>`:'')+
+    (A101.longest&&B101.longest?`<div style="font-size:13px;margin-top:4px">أطول سلسلة: <bdi>${A101.longest.k>=B101.longest.k?hn:an}</bdi> بـ${Math.max(A101.longest.k,B101.longest.k)} تسديدة من غير ما الخصم يسدد في النص.</div>`:'')+
+    `<div style="font-size:13px;margin-top:4px">${A101.share>=0.5||B101.share>=0.5?`الخطورة كانت بتيجي في موجات: <bdi>${A101.share>=B101.share?hn:an}</bdi> ${pct101(Math.max(A101.share,B101.share))} من خطورته جوه سلاسل 3 تسديدات أو أكتر، يعني كان بيسدد في دفعات مش مرة واحدة.`:'الخطورة كانت متفرقة: الفريقين مش بيعملوا سلاسل تسديد طويلة، كل فرصة جاية لوحدها.'}</div>`+
+    '<div class="mut" style="font-size:11px">السلسلة = تسديدات متتالية لنفس الفريق من غير تسديدة للخصم بينهم وأكتر من 3 دقايق ما بينهم، من ترتيب أحداث ESPN. دي مش استحواذ حقيقي (مفيش بيانات استحواذ لحظية)، وبس بتقيس تكرار التسديد في وقت قصير. الـxG تقديري بنموذجي.</div>');
+  }}catch(e){console.error('seq101',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
