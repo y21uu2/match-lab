@@ -191,6 +191,20 @@ function lgTable(slug){if(!slug)return Promise.reject(new Error('no league'));
    .filter(o=>o.n&&isFinite(o.gp)&&o.gp>0&&isFinite(o.gf)&&isFinite(o.ga));
  }).catch(e=>{delete _lgc[slug];throw e});
  return _lgc[slug]}
+const _rsc={};
+function teamRos(tid,slug){if(!tid||!slug)return Promise.reject(new Error('no team'));
+ const k=slug+':'+tid; if(_rsc[k])return _rsc[k];
+ _rsc[k]=J(`https://site.api.espn.com/apis/site/v2/sports/soccer/${slug}/teams/${tid}/roster`).then(d=>{
+  const out={};
+  (d.athletes||[]).forEach(a=>{
+   const cats=(a.statistics&&a.statistics.splits&&a.statistics.splits.categories)||[]; if(!cats.length)return;
+   const cv=(cn,sn)=>{const c=cats.find(x=>x.name===cn);if(!c)return 0;const s=(c.stats||[]).find(y=>y.name===sn);return s?num(s.value):0};
+   out[String(a.id)]={n:a.displayName,ap:cv('general','appearances'),gl:cv('offensive','totalGoals'),as:cv('offensive','goalAssists'),yc:cv('general','yellowCards'),si:cv('general','subIns')};
+  });
+  return out;
+ }).catch(e=>{delete _rsc[k];throw e});
+ return _rsc[k]}
+
 function seasonPred(hn,an,T){
  const totGP=T.reduce((a,o)=>a+o.gp,0), totGF=T.reduce((a,o)=>a+o.gf,0);
  const avg=totGP>0?totGF/totGP:0; if(!(avg>0))return null;
@@ -1536,6 +1550,49 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    };
   }
  }catch(e){console.error('mkt116',e)}
+
+ // v117 squad vs season regulars
+ try{
+  const LG117=(s.header&&s.header.league&&s.header.league.slug)||S.lg;
+  const sq117=nm=>{const r=(s.rosters||[]).find(x=>x.team&&x.team.displayName==nm);return (r&&r.roster)||[]};
+  if(sq117(hn).length&&sq117(an).length&&LG117){
+   card('🧭 مين لعب ومين غاب: التشكيلة مقابل الموسم',
+    `<div style="font-size:13px;line-height:1.9">التشكيلة اللي نزلت النهاردة مقابل عدد مباريات كل لاعب في الموسم — بيبان منها مين ركيزة أساسية، مين المدرب بيريحه، ومين الفريق لعب من غيره.</div>`+
+    `<div style="margin-top:8px"><button onclick="rot117()" style="padding:10px 14px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">شوف التشكيلة مقابل الموسم</button></div>`+
+    `<div id="rot117" style="margin-top:8px"></div>`+
+    `<div class="mut" style="font-size:11px;margin-top:6px">مباريات وأهداف الموسم من إجماليات ESPN للدوري. "غايب" معناها اللاعب مش في قايمة الماتش، مش بالضرورة إصابة.</div>`);
+   window.rot117=async function(){
+    const el=document.getElementById('rot117'); if(!el)return;
+    if(el.getAttribute('data-done'))return;
+    el.innerHTML='<div class="mut" style="font-size:12px">بحسب...</div>';
+    try{
+     const RH=await teamRos(hid,LG117), RA=await teamRos(aid,LG117);
+     if(!Object.keys(RH).length&&!Object.keys(RA).length){el.innerHTML='<div class="mut" style="font-size:12px">مفيش إحصائيات موسم للفريقين على ESPN.</div>';return}
+     const block=(nm,SEA)=>{
+      const sq=sq117(nm); if(!sq.length)return '';
+      const S2=SEA||{}; const get=p=>S2[String(p.athlete&&p.athlete.id)]||null;
+      const maxAp=Math.max(1,...Object.values(S2).map(o=>o.ap||0));
+      const st=sq.filter(p=>p.starter), ids=new Set(sq.map(p=>String(p.athlete&&p.athlete.id)));
+      const withAp=st.map(p=>({p:p,o:get(p)})).sort((a,b)=>((b.o&&b.o.ap)||0)-((a.o&&a.o.ap)||0));
+      const known=withAp.filter(x=>x.o&&x.o.ap>0);
+      const reg=known.filter(x=>x.o.ap>=maxAp*0.6).length;
+      const abs=Object.entries(S2).filter(e=>!ids.has(e[0])&&e[1].ap>=Math.max(4,Math.round(maxAp*0.6))).sort((a,b)=>b[1].ap-a[1].ap).slice(0,4);
+      const subs=sq.filter(p=>!p.starter).map(p=>({p:p,o:get(p)})).filter(x=>x.o&&x.o.ap>=maxAp*0.5).sort((a,b)=>b.o.ap-a.o.ap).slice(0,3);
+      const row=(x,tag)=>{const o=x.o,nmx=o?o.n:((x.p.athlete&&x.p.athlete.displayName)||'');
+       return `<tr><td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${nmx}</td><td>${o&&o.ap?o.ap:'-'}</td><td>${o&&o.gl?o.gl:0}</td><td class="mut">${tag}</td></tr>`};
+      return `<div style="margin-top:10px"><div style="font-weight:700;font-size:13px">${nm}</div>`+
+       `<div style="font-size:12.5px;line-height:1.8">${known.length?`<b>${reg}</b> من <b>${known.length}</b> من الأساسيين عندهم 60%+ من مباريات الفريق (أعلى لاعب ${maxAp} مباراة).`:'مفيش أرقام موسم كافية للأساسيين.'}`+
+       (subs.length?`<br>دخلوا بدلاء وهم أساسيين في العادة: ${subs.map(x=>x.o.n+' ('+x.o.ap+')').join('، ')}.`:'')+
+       (abs.length?`<br><span style="color:#f59e0b">غايبين عن القايمة:</span> ${abs.map(e=>e[1].n+' ('+e[1].ap+')').join('، ')}.`:'<br>مفيش غياب كبير عن القايمة.')+
+       `</div><details style="margin-top:4px"><summary class="mut" style="font-size:12px">كل القايمة</summary><table><tr><th>اللاعب</th><th>م</th><th>أ</th><th></th></tr>${withAp.map(x=>row(x,'أساسي')).join('')}${sq.filter(p=>!p.starter).map(p=>({p:p,o:get(p)})).map(x=>row(x,'بديل')).join('')}</table></details></div>`;
+     };
+     el.innerHTML=block(hn,RH)+block(an,RA);
+     el.setAttribute('data-done','1');
+    }catch(e){console.error('rot117',e);el.innerHTML='<div class="mut" style="font-size:12px">مش قادر أجيب أرقام الموسم دلوقتي — جرّب تاني.</div>'}
+   };
+  }
+ }catch(e){console.error('rot117x',e)}
+
 
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
