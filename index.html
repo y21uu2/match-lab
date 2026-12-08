@@ -1145,7 +1145,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    const A101=agg101(hn),B101=agg101(an);
    const pct101=v=>(v*100).toFixed(0)+'%';
    const r101=(k,a,b)=>`<tr><td class="mut">${k}</td><td><b>${a}</b></td><td><b>${b}</b></td></tr>`;
-   const span=r=>r.start===r.end?`د ${r.start}`:`د ${r.start}–${r.end}`;
+   const span=r=>r.start===r.end?`الدقيقة ${r.start}`:`من الدقيقة ${r.start} لـ ${r.end}`;
    const bA=A101.best,bB=B101.best;
    const killer=(bA&&bB&&Math.max(bA.k,bB.k)>=3)?(bA.xg>=bB.xg?{t:hn,r:bA,o:an}:{t:an,r:bB,o:hn}):null;
    card('🔗 سلاسل الضغط: مين كان بيسدد ورا بعض',
