@@ -170,14 +170,19 @@ function arPh(n,s1,s2,sp){n=Math.abs(n);return n==2?s2:(n+' '+(n>=3&&n<=10?sp:s1
 function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.push(`<div class="card"><h3>${t}</h3>${b}</div>`)};
  const comp=s.header.competitions[0],cs=comp.competitors,H=cs.find(x=>x.homeAway=='home'),A=cs.find(x=>x.homeAway=='away');
  const hn=H.team.displayName,an=A.team.displayName,N2=[H.team.displayName,A.team.displayName],hid=H.team.id,aid=A.team.id,state=comp.status.type.state;
+ const scv103=x=>{const v=x&&x.score;if(v==null)return null;return typeof v=='object'?(v.displayValue!=null?v.displayValue:(v.value!=null?v.value:null)):v};
  const side=id=>id==hid?'h':id==aid?'a':null; const nm=id=>id==hid?hn:an;
  const bt=s.boxscore?.teams||[],stH=bt.find(t=>t.team.id==hid)?.statistics||[],stA=bt.find(t=>t.team.id==aid)?.statistics||[];
  const g=(arr,k)=>num(arr.find(x=>x.name==k)?.displayValue);
  const key=s.keyEvents||[],com=(s.commentary||[]).filter(c=>c.play).map(c=>c.play);
  const dup=new Map();com.forEach(p=>dup.set(p.id,p));const plays=[...dup.values()];
  // 1 header
- card('ملخص الماتش',`<div class="m"><div class="tm"><img src="${H.team.logo}">${hn}</div><div class="sc">${H.score} - ${A.score}</div><div class="tm e">${an}<img src="${A.team.logo}"></div></div>
- <div class="st">${comp.status.type.description} • ${s.gameInfo?.venue?.fullName||''} ${s.gameInfo?.attendance?'• حضور '+s.gameInfo.attendance.toLocaleString('ar-EG'):''}</div>`);
+ const sH103=scv103(H),sA103=scv103(A);
+ const scH103=(sH103!=null&&sA103!=null)?`${sH103} - ${sA103}`:`<span style="font-size:16px">${state=='pre'?'لسه ما بدأتش':(state=='in'?'شغالة دلوقتي':'—')}</span>`;
+ const det103=comp.status.type.detail||'';
+ const when103=(()=>{if(state!=='pre')return '';const d=comp.date?new Date(comp.date):null;if(!d||isNaN(d.getTime()))return det103;try{return d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}catch(e){return det103}})();
+ card('ملخص الماتش',`<div class="m"><div class="tm"><img src="${H.team.logo}">${hn}</div><div class="sc">${scH103}</div><div class="tm e">${an}<img src="${A.team.logo}"></div></div>
+ <div class="st">${comp.status.type.description}${state=='pre'&&when103?' • '+when103:''} • ${s.gameInfo?.venue?.fullName||''} ${s.gameInfo?.attendance?'• حضور '+s.gameInfo.attendance.toLocaleString('ar-EG'):''}</div>`);
  try{const pv=window.pitchView&&window.pitchView(s);if(pv){S.feat++;out.push(pv)}}catch(e){console.error('pitch',e)}
  if(state=='pre'){ const pc=s.pickcenter?.[0]; card('قبل الماتش',`<div class="big">${(s.lastFiveGames||[]).map(t=>`<div>${t.team.displayName}: ${(t.events||[]).map(e=>e.gameResult).join(' ')}</div>`).join('')||'مفيش بيانات تحليل قبل الماتش لسه.'}${pc?`<div class="mut">${pc.provider?.name||''}: ${pc.details||''}</div>`:''}</div>`);
   return out.join('')}
@@ -1192,6 +1197,33 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
      '<div class="mut" style="font-size:11px">ده حساب خطّي بسيط من جدول الدوري الحالي (نقاط ÷ ماتشات × عدد ماتشات الموسم)، مش توقع حقيقي: مش بيعرف قوة الماتشات الجاية ولا الإصابات ولا إن الفرق لعبت عدد ماتشات مختلف. الجدول نفسه من ESPN لحظة الماتش.</div>');
    }
   }}catch(e){console.error('pace102',e)}
+
+ // v103 repeated spots: which players keep shooting from the same patch of the pitch
+ try{const zn103=(x,y)=>{const d=x>=84?'جوه المنطقة':(x>=72?'على حدود المنطقة':'من بره');const sd=y<34?'على اليمين':(y>66?'على الشمال':'في النص');return d+' '+sd};
+  const ty103=p=>((p.type&&p.type.type)||'');
+  const sh103=plays.filter(p=>/^(shot-|goal)/.test(ty103(p))&&!/own/.test(ty103(p))&&p.fieldPositionX!=null&&p.fieldPositionY!=null).map(p=>{
+   const ath=p.participants&&p.participants[0]&&p.participants[0].athlete;const q=xgCalc([p],hn,an);
+   return {n:(ath&&ath.displayName)||'',t:(p.team&&p.team.displayName)||'',z:zn103(+p.fieldPositionX,+p.fieldPositionY),xg:q.h+q.a}})
+   .filter(o=>o.n&&(o.t===hn||o.t===an));
+  if(sh103.length>=12){
+   const by103={};
+   sh103.forEach(o=>{const k=o.t+'|'+o.n;const e=by103[k]||(by103[k]={n:o.n,t:o.t,tot:0,xg:0,z:{}});e.tot++;e.xg+=o.xg;e.z[o.z]=(e.z[o.z]||0)+1});
+   const rows103=Object.values(by103).map(e=>{let bz='',bn=0;Object.keys(e.z).forEach(z=>{if(e.z[z]>bn){bn=e.z[z];bz=z}});return {...e,bz,bn}})
+    .filter(e=>e.tot>=3&&e.bn>=2).sort((a,b)=>(b.bn/b.tot-a.bn/a.tot)||(b.bn-a.bn)||(b.xg-a.xg));
+   const team103=t=>{const L=sh103.filter(o=>o.t===t);const z={};L.forEach(o=>{z[o.z]=(z[o.z]||0)+1});
+    let bz='',bn=0;Object.keys(z).forEach(k=>{if(z[k]>bn){bn=z[k];bz=k}});return {tot:L.length,bz,bn,sh:L.length?bn/L.length:0}};
+   const TH103=team103(hn),TA103=team103(an);
+   const r103=e=>`<tr><td>${e.n}</td><td class="mut">${e.t}</td><td>${e.tot}</td><td class="mut">${e.bz}</td><td>${e.bn} (${Math.round(e.bn/e.tot*100)}%)</td></tr>`;
+   const top103=rows103.slice(0,6);
+   const best103=top103[0];
+   const pct103=v=>(v*100).toFixed(0)+'%';
+   card('🎯 نفس البقعة: مين بيسدد من نفس المكان',
+    (top103.length?`<table style="margin-bottom:12px"><tr><th>لاعب</th><th>فريق</th><th>تسديدات</th><th>أكتر بقعة</th><th>منها</th></tr>`+top103.map(r103).join('')+'</table>':'')+
+    (best103?`<div style="font-size:13px;line-height:1.9">أكتر واحد بيكرر نفس البقعة: <b>${best103.n}</b> (<bdi>${best103.t}</bdi>) — <b>${best103.bn}</b> من ${best103.tot} تسديدة ${best103.bz}، يعني الفريق بيوصله نفس النوع من الكرات.</div>`:'')+
+    `<div style="font-size:13px;margin-top:4px">على مستوى الفريق: <bdi>${hn}</bdi> ${pct103(TH103.sh)} من تسديداته من بقعة واحدة (${TH103.bz})، و<bdi>${an}</bdi> ${pct103(TA103.sh)} (${TA103.bz}).</div>`+
+    `<div style="font-size:13px;margin-top:4px">${Math.max(TH103.sh,TA103.sh)>=0.35?'ده تكرار واضح: دفاع الخصم عارف الكرة جاية من فين.':'التسديدات متوزعة على أكتر من بقعة، مفيش نمط واحد واضح.'}</div>`+
+    '<div class="mut" style="font-size:11px">البقع مقسومة تقريبًا: جوه المنطقة / على حدودها / من بره، ويمين / نص / شمال، من إحداثيات التسديدة في ESPN. التقسيم خشن، والتسديدات اللي من غير إحداثيات مش داخلة. اللاعبين اللي سددوا أقل من 3 مرات مش في الجدول.</div>');
+  }}catch(e){console.error('zone103',e)}
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
