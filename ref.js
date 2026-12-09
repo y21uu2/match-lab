@@ -314,4 +314,19 @@ window.mkShots=function(card,plays,hn,an,gh,ga){
   `<div class="mut" style="font-size:11px;margin-top:6px">التسديدات محسوبة من وصف ESPN لكل تسديدة (الركلات مش داخلة)، فممكن يكون فيه تسديدة ناقصة هنا وهناك. العينة 146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026.</div>`);
 };
 
+window.mkGap=function(card,plays,hn,an,gh,ga){
+ const P=plays||[];
+ let g=0,sh=0;
+ P.forEach(p=>{const t=(p.type&&p.type.type)||'';if(/own/.test(t))return;
+  if(/^goal/.test(t))g++;else if(/^shot-/.test(t))sh++;});
+ const tot=(isFinite(gh)?gh:0)+(isFinite(ga)?ga:0);
+ if(!isFinite(gh)||!isFinite(ga))return;
+ if(g>=tot)return;
+ const miss=tot-g;
+ card('⚠️ دقة البيانات: ESPN وصف '+g+' أهداف من '+tot,
+  `<div style="font-size:13px;line-height:1.9">النتيجة الرسمية ${gh}-${ga}، لكن وصف ESPN للماتش فيه <b>${g}</b> أهداف بس، يعني <b>${miss}</b> ${miss===1?'هدف':'أهداف'} مش موصوف${miss===1?'':'ة'}. عشان كده أي كارت في الصفحة بيعد الأهداف أو بيحسب وقتها (تحليل الأهداف، تدفق الخطورة، أهداف آخر الدقايق، الرد بعد الهدف) بيطلع أقل من الحقيقة.</div>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">التسديدات كذلك ممكن تكون أقل من الواقع: الصفحة شايفة <b>${sh}</b> تسديدة من الفريقين. الأرقام اللي جاية من جدول ESPN الرسمي (الاستحواذ، التسديدات الكلية، التمريرات، الركنيات) سليمة ومش متأثرة.</div>`+
+  `<div class="mut" style="font-size:11px;margin-top:6px">دي مشكلة في مصدر البيانات المجاني مش في الحساب. الكارت ده بيظهر بس لما يكون فيه فرق بين الوصف والنتيجة.</div>`);
+};
+
 window.NT42='انت محلل كورة بتشرح بالعربي المصري ببساطة لمتعلم. اعتمد فقط على الحقائق المعطاة ولا تخترع.';
