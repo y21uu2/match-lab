@@ -58,3 +58,44 @@ window.NT35='<div class="mut" style="font-size:11px">المؤشر حساب من�
 window.NT36='<div class="mut" style="font-size:11px">النموذج بسيط: توزيع بواسون على الـxG التقديري لكل فريق (مسافة وزاوية التسديدات)، مش توقع ولا نصيحة مراهنات. الأرقام بتفترض إن مستوى الفرص هو نفسه في كل مرة.</div>';
 window.NT37='<div class="mut" style="font-size:11px">الأسماء والأرقام والخطة والتبديلات من بيانات ESPN الحقيقية. ESPN مش بيوفر مراكز اللاعبين في ماتش معيّن، فالتشكيلة الأساسية بتظهر كقائمة من غير تقسيم لخطوط.</div>';
 window.NT38='<div class="mut" style="font-size:11px">المسافات محسوبة من إحداثيات كل تسديدة في ESPN، والـxG تقديري بنموذجي من المسافة والزاوية، مش رقم رسمي. التسديدات اللي من غير إحداثيات مش داخلة في الجدول.</div>';
+
+window.mkBlk=function(card,xgCalc,plays,hn,an){
+  const xr132=xgCalc(plays,hn,an);
+  const T=[[hn,'h'],[an,'a']].map(([n,k])=>{const s=xr132.sh.filter(o=>o.tm==n),b=s.filter(o=>o.blk);
+   return {n,s:s.length,b:b.length,xb:b.reduce((q,o)=>q+o.v,0),pc:s.length?100*b.length/s.length:0,big:b.slice().sort((p,q)=>q.v-p.v)[0]}});
+  const H=T[0],A=T[1];
+  if(H.s+A.s>0&&H.b+A.b>0){
+   const w=T.slice().sort((x,y)=>y.pc-x.pc)[0],l=T.slice().sort((x,y)=>x.pc-y.pc)[0];
+   const big=T.map(t=>t.big).filter(Boolean).sort((x,y)=>y.v-x.v)[0];
+   const row=t=>`<tr><td class="mut">${t.n}</td><td>${t.s}</td><td><b>${t.b}</b></td><td>${t.pc.toFixed(0)}%</td><td dir="ltr">${t.xb.toFixed(2)}</td></tr>`;
+   card('🧱 التسديدات المحجوبة: مين بيسدد في الزحمة',
+    `<div style="font-size:13px;line-height:1.9">التسديدة المحجوبة = الكرة مش وصلت للمرمى لأن حد وقف قدامها، يعني الفريق بيسدد من غير مساحة.</div>`+
+    `<table style="margin-top:8px"><tr><th>الفريق</th><th>تسديدات</th><th>محجوبة</th><th>نسبة</th><th>xG منها</th></tr>`+row(H)+row(A)+'</table>'+
+    `<div style="font-size:13px;line-height:1.9;margin-top:8px">${w.pc-l.pc>=8?`<b>${w.n}</b> بيسدد في زحمة أكتر: <b>${w.pc.toFixed(0)}%</b> من تسديداته اتحجبت مقابل <b>${l.pc.toFixed(0)}%</b> لـ ${l.n}.`:`الفريقين بيتحجبوا بنفس النسبة تقريبًا (${H.pc.toFixed(0)}% و${A.pc.toFixed(0)}%).`}`+
+    (big?` أكبر فرصة اتحجبت كانت في الدقيقة ${big.min} وقيمتها ${big.v.toFixed(2)} xG.`:'')+`</div>`+
+    `<div class="mut" style="font-size:11px;margin-top:6px">الحجب مسجل على الفريق اللي سدد مش على المدافع. الموديل بيخصم 15% من قيمة التسديدة المحجوبة.</div>`);
+  }
+ };
+
+window.mkGM133=function(card,plays,hn,an){
+ const B=[[0,15],[15,30],[30,45],[45,60],[60,75],[75,90],[90,999]];
+ const L=['0-15','15-30','30-45','45-60','60-75','75-90','90+'];
+ const S=[13.4,14.9,14.1,18.8,15.6,16.3,6.8];
+ const g=[];
+ (plays||[]).forEach(p=>{const t=(p.type&&p.type.type)||'';
+  if(!/^goal/.test(t)&&t!='penalty---scored')return;
+  const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return;
+  const m=((p.clock&&p.clock.value)||0)/60;
+  g.push({m,tm,min:(p.clock&&p.clock.displayValue)||'؟'})});
+ const cnt=B.map(b=>g.filter(o=>o.m>=b[0]&&o.m<b[1]).length);
+ const mx=S.indexOf(Math.max.apply(null,S));
+ const rows=B.map((b,i)=>`<tr><td class="mut" dir="ltr">${L[i]}</td><td dir="ltr">${S[i].toFixed(1)}%</td><td><b>${cnt[i]}</b></td></tr>`).join('');
+ const mins=g.slice().sort((x,y)=>x.m-y.m).map(o=>o.min).join('، ');
+ const heavy=cnt.indexOf(Math.max.apply(null,cnt));
+ card('⏰ إمتى بتيجي الأهداف: الماتش ده مقابل 146 ماتش',
+  `<div style="font-size:13px;line-height:1.9">الأهداف مش بتتوزع بالتساوي على الماتش. دي نسبة الأهداف في كل فترة من <b>146 ماتش</b> (<b>410 هدف</b>) في نفس الدوريات، وجنبها أهداف الماتش ده.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفترة (دقيقة)</th><th>العينة</th><th>الماتش ده</th></tr>`+rows+'</table>'+
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">أكتر فترة بتولد أهداف في العينة هي <b>${L[mx]}</b> بـ<b>${S[mx].toFixed(1)}%</b>، وأقلها <b>${L[S.indexOf(Math.min.apply(null,S))]}</b>.`+
+  (g.length?` الماتش ده أهدافه جت في: <span dir="ltr">${mins}</span>${cnt[heavy]>1?`، وأكتر فترة شافت أهداف كانت <b>${L[heavy]}</b> (${cnt[heavy]}).`:'.'}`:` الماتش ده لسه من غير أهداف.`)+`</div>`+
+  `<div class="mut" style="font-size:11px;margin-top:6px">العينة 146 ماتش خلصوا من أول نوفمبر لـ 8 ديسمبر 2026، والأهداف بتشمل العكسية. النسب تقريبية، والفروق الصغيرة مش معناها حاجة.</div>`);
+};
