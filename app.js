@@ -138,7 +138,7 @@ function xgCalc(plays,hn,an){
   else{if(x==null||y==null)return;const dx=Math.max(0.5,(100-x)*1.05),dy=(y-50)*0.68;const d=Math.hypot(dx,dy);
    const ang=Math.atan2(7.32*dx,dx*dx+dy*dy-3.66*3.66);const a=ang<0?ang+Math.PI:ang;
    v=1/(1+Math.exp(-(-3.0+2.8*a-0.03*d)));
-   if(/header/.test(t))v*=0.6;if(t=='shot-blocked')v*=0.85;v=Math.min(0.6,v);
+   if(t.indexOf('header')>=0||(p.text||'').toLowerCase().indexOf('header')>=0)v*=0.6;if(t=='shot-blocked')v*=0.85;v=Math.min(0.6,v);
    v=Math.max(1e-4,v);v=1/(1+Math.exp(-(-0.5+0.88*Math.log(v/(1-v)))))}
   const isg=/^goal/.test(t)||t=='penalty---scored';
   const side=tm==hn?'h':'a';out[side]+=v;out[side+'s']++;
@@ -1719,7 +1719,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
 
 
 try{ // v125 xG by 15-min window vs the 146-match sample
- const WM=[0.18,0.20,0.213,0.274,0.223,0.226,0.081],WL=[[0,15],[15,30],[30,45],[45,60],[60,75],[75,90],[90,999]];
+ const WM=[0.163,0.178,0.195,0.247,0.203,0.201,0.073],WL=[[0,15],[15,30],[30,45],[45,60],[60,75],[75,90],[90,999]];
  const sh125=plays.filter(p=>{const t=p.type?.type||'';return /^(shot-|goal|penalty)/.test(t)&&!/own/.test(t)&&p.team&&(p.team.displayName==hn||p.team.displayName==an)});
  if(sh125.length>=6){
   const per=WL.map(()=>({h:0,a:0}));let lm=0;
@@ -1733,7 +1733,7 @@ try{ // v125 xG by 15-min window vs the 146-match sample
    rows+=`<tr><td class="mut">${lbl(i)}</td>`+(done?`<td dir="ltr"${o.h>=2*WM[i]?' '+hi2:''}>${f(o.h)}</td><td dir="ltr"${o.a>=2*WM[i]?' '+hi2:''}>${f(o.a)}</td>`:'<td class="mut">لسه</td><td class="mut">لسه</td>')+`<td class="mut" dir="ltr">${f(WM[i])}</td></tr>`});
   const th=per.reduce((s,o)=>s+o.h,0),ta=per.reduce((s,o)=>s+o.a,0),bn=best.s=='h'?hn:an;
   card('⏱️ الخطورة في كل ربع ساعة: الماتش ده مقابل 146 ماتش',
-   `<div style="font-size:13px;line-height:1.9">كل خانة هي <b>xG</b> الفريق في الربع ده. عمود المتوسط هو متوسط نفس الربع في 146 ماتش من نفس الدوريات، يعني 0.22 معناها إن فريق عادي بيعمل فرص بقيمة 0.22 هدف في الربع ده.</div>`+
+   `<div style="font-size:13px;line-height:1.9">كل خانة هي <b>xG</b> الفريق في الربع ده. عمود المتوسط هو متوسط نفس الربع في 146 ماتش من نفس الدوريات، يعني 0.20 معناها إن فريق عادي بيعمل فرص بقيمة 0.20 هدف في الربع ده.</div>`+
    `<table style="margin-top:8px"><tr><th>الربع</th><th>${hn}</th><th>${an}</th><th>متوسط</th></tr>${rows}</table>`+
    `<div style="font-size:13px;line-height:1.9;margin-top:8px">أعنف ربع ساعة كان <b>${lbl(best.i)}</b> لصالح <b>${bn}</b> بـ <b dir="ltr">${f(Math.max(best.v,0))}</b> xG${WM[best.i]>0?`، يعني ${(Math.max(best.v,0)/WM[best.i]).toFixed(1)} ضعف المتوسط`:''}. إجمالي الماتش <b dir="ltr">${f(th)}</b> مقابل <b dir="ltr">${f(ta)}</b>، ومتوسط ماتش كامل في العينة <b dir="ltr">1.40</b> للفريق الواحد.</div>`+
    `<div class="mut" style="font-size:11px;margin-top:6px">العينة: 146 ماتش خلصت في الدوريات الإنجليزي والإسباني والإيطالي من 1 نوفمبر لـ 8 ديسمبر 2026، بنفس نموذج الـxG في الحالتين. تقسيم الأرباع بعدد الدقايق المسجل عند ESPN، فممكن يزحف دقيقة أو دقيقتين مع الوقت الضايع. الـxG تقدير مني مش إحصائية رسمية.</div>`);
@@ -1751,7 +1751,7 @@ try{ // v126 big chances (xG >= 0.30): who wasted them and who took them
    return `<div style="margin-top:10px"><b>${tm}</b>: <b dir="ltr">${a.length}</b> ${a.length==1?'فرصة كبيرة':'فرص كبيرة'}، منها <b dir="ltr">${g.length}</b> جول (${Math.round(100*g.length/a.length)}%). قيمتها <b dir="ltr">${f(xg)}</b> xG، واللي ضاع <b dir="ltr">${f(xg-gx)}</b> xG.</div>`+
     (miss.length?miss.map(o=>`<div class="ev" style="font-size:12.5px">د <span dir="ltr">${o.min}</span>، ${o.nm}: <span dir="ltr">${f(o.v)}</span> xG ضاعت</div>`).join(''):'<div class="mut" style="font-size:12.5px">مفيش فرصة كبيرة ضاعت.</div>')};
   card('😤 الفرص الكبيرة: مين ضيّع ومين استغل',
-   `<div style="font-size:13px;line-height:1.9">الفرصة الكبيرة هنا = تسديدة قيمتها <b>0.30</b> xG أو أكتر، تقدير مني من مكان التسديدة والزاوية. في العينة (146 ماتش) الفريق الواحد بيعمل <b>0.7</b> فرصة كبيرة في الماتش وبيحوّل <b>44%</b> منها لجول.</div>`+
+   `<div style="font-size:13px;line-height:1.9">الفرصة الكبيرة هنا = تسديدة قيمتها <b>0.30</b> xG أو أكتر، تقدير مني من مكان التسديدة والزاوية. في العينة (146 ماتش) الفريق الواحد بيعمل <b>0.54</b> فرصة كبيرة في الماتش وبيحوّل <b>34%</b> منها لجول.</div>`+
    blk(hn)+blk(an)+
    `<div class="mut" style="font-size:11px;margin-top:8px">ده بيقيس الفرص مش الأداء: فريق ممكن يعمل فرصة كبيرة واحدة ويجيبها. والقيمة من نموذجي أنا، مش إحصائية رسمية من ESPN.</div>`);
  }
@@ -1794,7 +1794,7 @@ try{ // v128 is the danger concentrated in one chance? fragility of the xG verdi
     `<div style="font-size:12.5px;margin-top:2px">من غير أكبر فرصة للفريقين: ${f(o.tot-o.top)} مقابل ${f(oth.tot-oth.top)}.</div></div>`};
   const aw=A.tot-A.top,bw=B.tot-B.top,flip=(A.tot>B.tot)!==(aw>bw);
   card('🧪 الخطورة دي معتمدة على فرصة واحدة؟',
-   `<div style="font-size:13px;line-height:1.9">بنشيل أكبر فرصة من كل فريق ونشوف التحليل بيتغير ولا لأ. في العينة (146 ماتش) أكبر فرصة بتمثل <b>23%</b> من xG الفريق في نص الحالات، وأول 3 فرص حوالي <b>49%</b>، وإن فرصة واحدة تبقى 40% أو أكتر بيحصل في <b>13%</b> من الحالات بس.</div>`+
+   `<div style="font-size:13px;line-height:1.9">بنشيل أكبر فرصة من كل فريق ونشوف التحليل بيتغير ولا لأ. في العينة (146 ماتش) أكبر فرصة بتمثل <b>23%</b> من xG الفريق في نص الحالات، وأول 3 فرص حوالي <b>48%</b>، وإن فرصة واحدة تبقى 40% أو أكتر بيحصل في <b>12%</b> من الحالات بس.</div>`+
    line(hn,A,B)+line(an,B,A)+
    `<div style="font-size:13px;margin-top:8px">${flip?'لو شيلنا أكبر فرصة من كل فريق، <b>الأحقية بتنقلب</b> للفريق التاني.':(Math.abs(aw-bw)<0.25?'بعد شيل أكبر فرصة، الفريقين قريبين جداً من بعض.':'الأحقية ما اتغيرتش لما شيلنا أكبر فرصة من كل فريق.')}</div>`+
    `<div class="mut" style="font-size:11px;margin-top:6px">العينة 146 ماتش في 3 دوريات، والـxG تقدير مني. شيل أكبر فرصة اختبار بسيط مش موديل إحصائي كامل.</div>`);
@@ -1815,10 +1815,10 @@ try{ // v129 shot technique split: right foot / left foot / header, vs the sampl
   const best=t=>{const ks=['right','left','header'].filter(k=>t[k].n>0).sort((a,b)=>t[b].x-t[a].x);return ks[0]};
   const gsum=t=>t.right.g+t.left.g+t.header.g;
   card('🦶 الراس ولا الرجل: إزاي كل فريق بيسدد',
-   `<div style="font-size:13px;line-height:1.9">الخانة = xG (وبين القوسين عدد التسديدات). الركلات مش داخلة. في العينة (146 ماتش): 50% بالرجل اليمين، 32% بالشمال، 17% بالراس، والراس بياخد xG أعلى لكل تسديدة (0.17 مقابل 0.08) لأنه غالباً من جوّه المنطقة.</div>`+
+   `<div style="font-size:13px;line-height:1.9">الخانة = xG (وبين القوسين عدد التسديدات). الركلات مش داخلة. في العينة (146 ماتش): 50% من التسديدات بالرجل اليمين، 32% بالشمال، 17% بالراس، والراس بياخد xG أعلى لكل تسديدة (0.11 مقابل 0.08) لأنه غالباً من جوّه المنطقة.</div>`+
    `<table style="margin-top:8px"><tr><th>التقنية</th><th>${hn}</th><th>${an}</th></tr>${rows}</table>`+
    `<div style="font-size:13px;line-height:1.9;margin-top:8px">أخطر تقنية عند <b>${hn}</b>: <b>${LB[best(T1)]}</b> بـ <b dir="ltr">${f(T1[best(T1)].x)}</b> xG، وأهدافهم ${gsum(T1)}. وعند <b>${an}</b>: <b>${LB[best(T2)]}</b> بـ <b dir="ltr">${f(T2[best(T2)].x)}</b> xG، وأهدافهم ${gsum(T2)}.</div>`+
-   `<div class="mut" style="font-size:11px;margin-top:6px">التصنيف من وصف ESPN لكل تسديدة، والـxG تقدير مني. النموذج بيخصم من قيمة الرؤوس بس لما ESPN يصنّف الهدف رأس صريح، فممكن قيمة الراس تطلع أعلى شوية من الواقع.</div>`);
+   `<div class="mut" style="font-size:11px;margin-top:6px">التصنيف من وصف ESPN لكل تسديدة، والـxG تقدير مني. الموديل بيخصم من قيمة كل رأس (0.6 من قيمة نفس المكان بالرجل)، لأن الرؤوس بتتحول لأهداف أقل.</div>`);
  }
 }catch(e){console.error('tk129',e)}
 
