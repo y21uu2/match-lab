@@ -263,4 +263,28 @@ window.mkBuild=function(card,hn,an,s){
   (Math.abs(lh-la)<2?' الفرق بينهم صغير، يعني الفريقين بيبنوا بنفس الطريقة تقريبًا.':(dir.v>=20?' وده رقم عالي جدًا مقارنة بالعينة (11.3%).':''))+`</div>`+
   `<div class="mut" style="font-size:11px;margin-top:6px">الأرقام من إحصائيات ESPN الرسمية للماتش. الكورة الطويلة محسوبة كنسبة من إجمالي التمريرات، وممكن تطلع أعلى من الواقع في الماتشات اللي فيها ضغط عالي. العينة 146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026.</div>`);
 };
+window.mkSpace=function(card,plays,hn,an){
+ const P=plays||[];
+ const T={};[hn,an].forEach(n=>{T[n]={n,sh:0,sp:0,g:0,gs:0,ex:[]}});
+ P.forEach(p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal)/.test(t)||/own/.test(t))return;
+  const tm=p.team&&p.team.displayName;const o=T[tm];if(!o)return;
+  const isg=/^goal/.test(t);o.sh++;if(isg)o.g++;
+  const txt=((p.text||'')+' '+(p.shortText||'')).toLowerCase();
+  if(/fast break|through ball/.test(txt)){o.sp++;if(isg){o.gs++;o.ex.push(((p.clock&&p.clock.displayValue)||'')+' '+((p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||''))}}
+ });
+ const A=T[hn],B=T[an];
+ if(A.sp+B.sp<1)return;
+ const pc=(a,b)=>b?Math.round(1000*a/b)/10:0;
+ const row=o=>`<tr><td class="mut">${o.n}</td><td dir="ltr">${o.sh}</td><td dir="ltr"><b>${o.sp}</b></td><td dir="ltr">${pc(o.sp,o.sh)}%</td><td dir="ltr">${o.gs}</td><td dir="ltr">${o.sp?pc(o.gs,o.sp)+'%':'-'}</td><td dir="ltr">${o.g} (${pc(o.g,o.sh)}%)</td></tr>`;
+ const hi=A.sp>=B.sp?A:B, lo=A.sp>=B.sp?B:A;
+ const tot=A.sp+B.sp;
+ card('⚡ الضرب في المساحة: مرتدة ولا كورة بين الخطوط؟',
+  `<div style="font-size:13px;line-height:1.9">الفرصة اللي بتيجي من هجمة مرتدة أو كورة بين الخطوط مش زي أي فرصة: في العينة <b>27%</b> من التسديدات دي بتتحول لهدف، مقابل <b>7.6%</b> لأي تسديدة تانية. وبتمثل <b>6.1%</b> بس من كل التسديدات، لكنها بتعمل <b>21.9%</b> من الأهداف.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>تسديدات</th><th>من مساحة</th><th>نسبتهم</th><th>أهداف منهم</th><th>تحويلهم</th><th>كل الأهداف</th></tr>`+row(A)+row(B)+'</table>'+
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">الماتش ده فيه <b>${tot}</b> تسديدة من مساحة (${A.sp} لـ${A.n} و${B.sp} لـ${B.n})، ومتوسط العينة <b>0.85</b> لكل فريق في الماتش. `+
+  (A.sp===B.sp?'الفريقين بنفس الاعتماد على المساحات تقريبًا.':`<b>${hi.n}</b> بيلعب على المساحة أكتر، و<b>${lo.n}</b> بيعتمد أكتر على بناء اللعب.`)+
+  (hi.gs?` أهداف من المساحة: ${A.ex.concat(B.ex).filter(Boolean).join('، ')}.`:' مفيش هدف منهم في الماتش ده.')+`</div>`+
+  `<div class="mut" style="font-size:11px;margin-top:6px">المرتدة/الكورة بين الخطوط بتتعرف من وصف ESPN للتسديدة (fast break أو through ball)، فممكن يكون فيه حالات مش موصوفة كده، يعني الرقم ده حد أدنى. العينة 146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026.</div>`);
+};
+
 window.NT42='انت محلل كورة بتشرح بالعربي المصري ببساطة لمتعلم. اعتمد فقط على الحقائق المعطاة ولا تخترع.';
