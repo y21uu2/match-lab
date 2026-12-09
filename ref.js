@@ -243,7 +243,12 @@ window.mkVar=function(card,plays,hn,an){
   `<div class="mut" style="font-size:11px;margin-top:6px">العينة 146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026. ESPN ساعات بتسجل نفس القرار مرتين (مرة للفريق ومرة للنتيجة)، فشيلت السطور المكررة.</div>`);
 };
 
-window.mkBuild=function(card,hn,an,H,A){
+window.mkBuild=function(card,hn,an,s){
+ const bt=((s&&s.boxscore)||{}).teams||[];
+ const get=tm=>{const t=bt.find(x=>x.team&&x.team.displayName==tm)||{};const m={};
+  (t.statistics||[]).forEach(x=>{m[x.name]=parseFloat(String(x.displayValue).replace('%',''))});
+  return {tp:m.totalPasses,ap:m.accuratePasses,lb:m.totalLongBalls,cr:m.totalCrosses,ac:m.accurateCrosses}};
+ const H=get(hn),A=get(an);
  const ok=x=>x&&isFinite(x.tp)&&x.tp>0;
  if(!ok(H)||!ok(A))return;
  const pc=(a,b)=>b?Math.round(1000*a/b)/10:null;
@@ -258,3 +263,4 @@ window.mkBuild=function(card,hn,an,H,A){
   (Math.abs(lh-la)<2?' الفرق بينهم صغير، يعني الفريقين بيبنوا بنفس الطريقة تقريبًا.':(dir.v>=20?' وده رقم عالي جدًا مقارنة بالعينة (11.3%).':''))+`</div>`+
   `<div class="mut" style="font-size:11px;margin-top:6px">الأرقام من إحصائيات ESPN الرسمية للماتش. الكورة الطويلة محسوبة كنسبة من إجمالي التمريرات، وممكن تطلع أعلى من الواقع في الماتشات اللي فيها ضغط عالي. العينة 146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026.</div>`);
 };
+window.NT42='انت محلل كورة بتشرح بالعربي المصري ببساطة لمتعلم. اعتمد فقط على الحقائق المعطاة ولا تخترع.';
