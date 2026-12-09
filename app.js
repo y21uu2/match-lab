@@ -200,6 +200,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
  const g=(arr,k)=>num(arr.find(x=>x.name==k)?.displayValue);
  const key=s.keyEvents||[],com=(s.commentary||[]).filter(c=>c.play).map(c=>c.play);
  const dup=new Map();com.forEach(p=>dup.set(p.id,p));const plays=[...dup.values()];
+ const isShotP=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
  // 1 header
  const sH103=scv103(H),sA103=scv103(A);
  const scH103=(sH103!=null&&sA103!=null)?`${sH103} - ${sA103}`:`<span style="font-size:16px">${state=='pre'?'لسه ما بدأتش':(state=='in'?'شغالة دلوقتي':'—')}</span>`;
@@ -591,7 +592,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   }}catch(e){console.error('subs',e)}
  // v67 control by block: which team owned each 15-minute window by shot quality (real shots + estimated xG)
  try{const X7=xgCalc(plays,hn,an);
-  const isS=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const isS=isShotP;
   const fs=plays.filter(isS);
   if(X7.sh.length===fs.length&&fs.length>=8){
    const pm7=s=>{const q=String(s||'').match(/(\d+)/);return q?+q[1]:0};
@@ -615,7 +616,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   }}catch(e){console.error('blocks',e)}
  // v68 chance profile: central vs wide, inside vs outside the box, from real shot coordinates + estimated xG
  try{const X8=xgCalc(plays,hn,an);
-  const isS8=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const isS8=isShotP;
   const fs8=plays.filter(isS8);
   if(X8.sh.length===fs8.length&&fs8.length>=8){
    const S8=fs8.map((p,i)=>({x:p.fieldPositionX,y:p.fieldPositionY,v:X8.sh[i].v,tm:X8.sh[i].tm,g:X8.sh[i].isg,
@@ -645,7 +646,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   }}catch(e){console.error('profile',e)}
  // v69 performance by scoreline state: shots and xG while level, leading and trailing (real goals + shots)
  try{const X9=xgCalc(plays,hn,an);
-  const isS9=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const isS9=isShotP;
   const fs9=plays.filter(isS9);
   if(X9.sh.length===fs9.length&&fs9.length>=8){
    const pm9=s=>{const q=String(s||'').match(/(\d+)/);return q?+q[1]:0};
@@ -673,7 +674,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   }}catch(e){console.error('state',e)}
  // v70 five numbers that explain the match: computed extremes from real shots and goals
  try{const X10=xgCalc(plays,hn,an);
-  const isS10=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const isS10=isShotP;
   const fs10=plays.filter(isS10);
   if(X10.sh.length===fs10.length&&fs10.length>=6){
    const pm10=s=>{const q=String(s||'').match(/(\d+)/);return q?+q[1]:0};
@@ -699,7 +700,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   }}catch(e){console.error('nums',e)}
  // v72 substitute impact at the player level: what each sub did himself after coming on (real events)
  try{const X12=xgCalc(plays,hn,an);
-  const isS12=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const isS12=isShotP;
   const fs12=plays.filter(isS12);
   const subs=plays.filter(p=>p.type&&p.type.type=='substitution'&&p.participants&&p.participants.length>=2&&p.team&&(p.team.displayName==hn||p.team.displayName==an))
    .map(p=>({m:mn(p.clock),tm:p.team.displayName,on:(p.participants[0].athlete&&p.participants[0].athlete.displayName)||'',off:(p.participants[1].athlete&&p.participants[1].athlete.displayName)||''}));
@@ -720,7 +721,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   }}catch(e){console.error('subimpact',e)}
  // v73 goals against the run of play: compare the xG of the 10 minutes before each goal (real shots, estimated xG)
  try{const X13=xgCalc(plays,hn,an);
-  const isS13=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const isS13=isShotP;
   const fs13=plays.filter(isS13);
   const gf13=goals.map(g=>({m:mn(g.clock),tm:g.team&&g.team.displayName,sc:(g.participants&&g.participants[0]&&g.participants[0].athlete&&g.participants[0].athlete.displayName)||'',mv:g.clock&&g.clock.displayValue})).filter(g=>g.tm==hn||g.tm==an).sort((a,b)=>a.m-b.m);
   if(X13.sh.length===fs13.length&&gf13.length>=2){
@@ -750,7 +751,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   }}catch(e){console.error('prog',e)}
  // v75 danger from crosses: shots whose ESPN text says the assist came with a cross (real text, estimated xG)
  try{const X15=xgCalc(plays,hn,an);
-  const isS15=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+  const isS15=isShotP;
   const fs15=plays.filter(isS15);
   if(X15.sh.length===fs15.length&&fs15.length>=6){
    const A15=fs15.map((p,i)=>({v:X15.sh[i].v,g:X15.sh[i].isg,tm:X15.sh[i].tm,txt:p.text||'',
@@ -1738,6 +1739,23 @@ try{ // v125 xG by 15-min window vs the 146-match sample
    `<div class="mut" style="font-size:11px;margin-top:6px">العينة: 146 ماتش خلصت في الدوريات الإنجليزي والإسباني والإيطالي من 1 نوفمبر لـ 8 ديسمبر 2026، بنفس نموذج الـxG في الحالتين. تقسيم الأرباع بعدد الدقايق المسجل عند ESPN، فممكن يزحف دقيقة أو دقيقتين مع الوقت الضايع. الـxG تقدير مني مش إحصائية رسمية.</div>`);
  }
 }catch(e){console.error('win125',e)}
+
+try{ // v126 big chances (xG >= 0.30): who wasted them and who took them
+ const BC=[];
+ plays.filter(isShotP).forEach(p=>{const r=xgCalc([p],hn,an),v=p.team.displayName==hn?r.h:r.a;if(v<0.30)return;const t=p.type.type;BC.push({v,isg:t.indexOf('goal')==0||t=='penalty---scored',tm:p.team.displayName,min:mn(p.clock),nm:(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||'لاعب'})});
+ if(BC.length){
+  const f=v=>v.toFixed(2);
+  const blk=tm=>{const a=BC.filter(o=>o.tm==tm),g=a.filter(o=>o.isg),xg=a.reduce((s,o)=>s+o.v,0),gx=g.reduce((s,o)=>s+o.v,0);
+   const miss=a.filter(o=>!o.isg).sort((p,q)=>q.v-p.v).slice(0,3);
+   if(!a.length)return `<div style="margin-top:10px"><b>${tm}</b>: مفيش ولا فرصة كبيرة في الماتش.</div>`;
+   return `<div style="margin-top:10px"><b>${tm}</b>: <b dir="ltr">${a.length}</b> ${a.length==1?'فرصة كبيرة':'فرص كبيرة'}، منها <b dir="ltr">${g.length}</b> جول (${Math.round(100*g.length/a.length)}%). قيمتها <b dir="ltr">${f(xg)}</b> xG، واللي ضاع <b dir="ltr">${f(xg-gx)}</b> xG.</div>`+
+    (miss.length?miss.map(o=>`<div class="ev" style="font-size:12.5px">د <span dir="ltr">${o.min}</span>، ${o.nm}: <span dir="ltr">${f(o.v)}</span> xG ضاعت</div>`).join(''):'<div class="mut" style="font-size:12.5px">مفيش فرصة كبيرة ضاعت.</div>')};
+  card('😤 الفرص الكبيرة: مين ضيّع ومين استغل',
+   `<div style="font-size:13px;line-height:1.9">الفرصة الكبيرة هنا = تسديدة قيمتها <b>0.30</b> xG أو أكتر، تقدير مني من مكان التسديدة والزاوية. في العينة (146 ماتش) الفريق الواحد بيعمل <b>0.7</b> فرصة كبيرة في الماتش وبيحوّل <b>44%</b> منها لجول.</div>`+
+   blk(hn)+blk(an)+
+   `<div class="mut" style="font-size:11px;margin-top:8px">ده بيقيس الفرص مش الأداء: فريق ممكن يعمل فرصة كبيرة واحدة ويجيبها. والقيمة من نموذجي أنا، مش إحصائية رسمية من ESPN.</div>`);
+ }
+}catch(e){console.error('bc126',e)}
 
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
