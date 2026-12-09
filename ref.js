@@ -287,4 +287,31 @@ window.mkSpace=function(card,plays,hn,an){
   `<div class="mut" style="font-size:11px;margin-top:6px">المرتدة/الكورة بين الخطوط بتتعرف من وصف ESPN للتسديدة (fast break أو through ball)، فممكن يكون فيه حالات مش موصوفة كده، يعني الرقم ده حد أدنى. العينة 146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026.</div>`);
 };
 
+window.mkShots=function(card,plays,hn,an,gh,ga){
+ const T={};[hn,an].forEach(n=>{T[n]={n,sh:0,on:0}});
+ (plays||[]).forEach(p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal)/.test(t)||/own/.test(t))return;
+  const tm=p.team&&p.team.displayName;const o=T[tm];if(!o)return;
+  o.sh++;if(t=='shot-on-target'||/^goal/.test(t))o.on++;});
+ const A=T[hn],B=T[an];
+ if(A.sh+B.sh<6)return;
+ const dH=A.sh-B.sh, dOn=A.on-B.on;
+ const lead=dH>0?A:(dH<0?B:null);
+ const abs=Math.abs(dH);
+ const BK=[[1,3,45,35.6,40.0,24.4],[4,7,30,50.0,23.3,26.7],[8,99,67,53.7,16.4,29.9]];
+ const bk=abs===0?null:BK.find(x=>abs>=x[0]&&abs<=x[1]);
+ const row=o=>`<tr><td class="mut">${o.n}</td><td dir="ltr">${o.sh}</td><td dir="ltr">${o.on}</td><td dir="ltr">${o.sh?Math.round(100*o.on/o.sh):0}%</td></tr>`;
+ const bkr=BK.map(x=>`<tr><td class="mut" dir="ltr">${x[0]===1?'+1 لـ 3':x[0]===4?'+4 لـ 7':'+8 أو أكتر'}</td><td dir="ltr">${x[2]}</td><td dir="ltr">${x[3]}%</td><td dir="ltr">${x[4]}%</td><td dir="ltr">${x[5]}%</td></tr>`).join('');
+ card('📉 التسديد مش نتيجة: مين بيسدد أكتر بيكسب بكام؟',
+  `<div style="font-size:13px;line-height:1.9">التسديد الكتير لوحده مش فوز. في العينة (146 ماتش) الفريق اللي سدد أكتر من خصمه كسب <b>47.2%</b> بس، وتعادل 25.4%، وخسر 27.5%. اللي سدد <b>على المرمى</b> أكتر كسب <b>54.5%</b>. يعني الفارق الحقيقي في الجودة مش في العدد.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>تسديدات</th><th>على المرمى</th><th>الدقة</th></tr>`+row(A)+row(B)+'</table>'+
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">`+
+  (dH===0?`الفريقين سددوا نفس العدد (${A.sh})، وده يحصل قليل.`
+   :`<b>${lead.n}</b> سدد أكتر بفارق <b>${abs}</b> (${lead.sh} مقابل ${(lead===A?B:A).sh})`+(bk?`، وفي التاريخ الفريق اللي بيسدد أكتر بـ${abs} تسديدة بيكسب ${bk[3]}% من المرات.`:`، وده فارق نادر.`))+
+  (dOn!==0?` الفريق اللي كان أدق على المرمى: <b>${dOn>0?hn:an}</b>.`:'')+
+  ` النتيجة النهائية ${gh}-${ga}، يعني ${(dH>0&&gh>ga)||(dH<0&&ga>gh)?'اللي سدد أكتر كسب':(gh===ga?'اللي سدد أكتر ما كسبش':'اللي سدد أكتر خسر')}.`+
+  `</div>`+
+  `<table style="margin-top:8px"><tr><th>فارق التسديد</th><th>ماتشات</th><th>كسب</th><th>تعادل</th><th>خسر</th></tr>`+bkr+`</table>`+
+  `<div class="mut" style="font-size:11px;margin-top:6px">التسديدات محسوبة من وصف ESPN لكل تسديدة (الركلات مش داخلة)، فممكن يكون فيه تسديدة ناقصة هنا وهناك. العينة 146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026.</div>`);
+};
+
 window.NT42='انت محلل كورة بتشرح بالعربي المصري ببساطة لمتعلم. اعتمد فقط على الحقائق المعطاة ولا تخترع.';
