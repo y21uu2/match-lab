@@ -569,7 +569,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     const list=st.map(p=>`${p.jersey?'#'+p.jersey+' ':''}${p.athlete.shortName||p.athlete.displayName}`).join(' • ');
     const su=subs.filter(p=>ros.some(x=>x.athlete.displayName==nmOf(p.participants[0])));
     return `<div class="lesson"><b>${t}</b>${r.formation?`<span class="mut" style="font-size:12px"> خطة ${r.formation}</span>`:''}<div style="font-size:12px;line-height:1.9">${list||'مفيش تشكيلة متاحة'}</div>${su.length?`<div style="font-size:12px;margin-top:4px">🔄 ${su.map(p=>`${p.clock.displayValue} ${shN(nmOf(p.participants[0]))} دخل بدل ${shN(nmOf(p.participants[1]))}`).join(' • ')}</div>`:''}</div>`};
-   card('📋 التشكيلة والخطة',R.map(blk).join('')+'<div class="mut" style="font-size:11px">الأسماء والأرقام والخطة والتبديلات من بيانات ESPN الحقيقية. ESPN مش بيوفر مراكز اللاعبين في ماتش معيّن، فالتشكيلة الأساسية بتظهر كقائمة من غير تقسيم لخطوط.</div>')}}catch(e){console.error('lineup',e)}
+   card('📋 التشكيلة والخطة',R.map(blk).join('')+window.NT37)}}catch(e){console.error('lineup',e)}
  // v66 substitution impact: what changed in the 15 minutes after each change (real sub events + real shot data)
  try{const SBS=plays.filter(p=>p.type&&p.type.type=='substitution'&&p.participants&&p.participants.length>=2).map(p=>({m:mn(p.clock),tm:p.team?.displayName||'',on:p.participants[0].athlete?.displayName||'',off:p.participants[1].athlete?.displayName||''})).filter(x=>x.tm==hn||x.tm==an).sort((a,b)=>a.m-b.m);
   if(SBS.length>=2){
@@ -588,7 +588,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     const xf=rr.reduce((s,r)=>s+r.w.xf,0),xa=rr.reduce((s,r)=>s+r.w.xa,0);
     return `<div class="lesson"><b>${t}</b><span class="mut" style="font-size:12px"> ${rr.length} ${arN(rr.length,'تبديل','تبديلين','تبديلات')} • في الربع ساعة بعدهم: xG ${xf.toFixed(2)} ليه و${xa.toFixed(2)} عليه</span>${rr.map(r=>`<div style="font-size:12px;margin:5px 0;line-height:1.7">${r.ic} <bdi>${r.m}'</bdi> <b>${r.on}</b> ← ${r.outs.join('، ')} — ${r.vd}<div class="mut">من ${r.w.a}' لـ ${r.w.b}': ${r.w.sf} تسديدة (xG ${r.w.xf.toFixed(2)}) • ${r.w.gf} هدف ليه و${r.w.ga} عليه${r.w.sc?' • '+r.on+' سجّل في الفترة دي':''}</div></div>`).join('')}</div>`};
    const best=rows.slice().sort((a,b)=>(b.d+b.w.gf*1.5)-(a.d+a.w.gf*1.5))[0];
-   card('🔁 أثر التبديلات',blk6(hn)+blk6(an)+(best&&best.d>0.2?`<div style="font-size:13px;color:#7dd3fc">أكتر تبديل غيّر الإيقاع: ${best.on} (${best.tm}) في الدقيقة ${best.m} — فريقه ضغط أكتر بـ ${best.d.toFixed(2)} xG في الربع ساعة اللي بعده.</div>`:'')+'<div class="mut" style="font-size:11px">التبديلات وأوقاتها حقيقية من ESPN. الأرقام بتقيس الربع ساعة اللي بعد كل تبديل (تسديدات + xG تقديري بنموذجي)، فهي ارتباط في التوقيت مش إثبات إن التبديل هو السبب.</div>');
+   card('🔁 أثر التبديلات',blk6(hn)+blk6(an)+(best&&best.d>0.2?`<div style="font-size:13px;color:#7dd3fc">أكتر تبديل غيّر الإيقاع: ${best.on} (${best.tm}) في الدقيقة ${best.m} — فريقه ضغط أكتر بـ ${best.d.toFixed(2)} xG في الربع ساعة اللي بعده.</div>`:'')+window.NT34);
   }}catch(e){console.error('subs',e)}
  // v67 control by block: which team owned each 15-minute window by shot quality (real shots + estimated xG)
  try{const X7=xgCalc(plays,hn,an);
@@ -769,7 +769,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     const H15=blk(hn),A15b=blk(an);
     const row15=o=>`<div class="lesson"><b>${o.t}</b><div style="font-size:13px;line-height:1.7">${o.n} فرصة جت من عرضية (xG ${o.xg.toFixed(2)}، ${o.pct}% من إجمالي خطورته)${o.g?' • منها '+o.g+' هدف':''}</div>${o.top?`<div class="mut" style="font-size:12px">أكتر واحد مرّر عرضيات خطرة: ${o.top[0]} (${o.top[1]})${o.names.length>1?' • كمان: '+o.names.filter(n=>n!=o.top[0]).join('، '):''}</div>`:'<div class="mut" style="font-size:12px">مفيش اسم ممرّر مسجل في النص.</div>'}</div>`;
     const both=H15.n+A15b.n;
-    card('📮 الخطورة من العرضيات',row15(H15)+row15(A15b)+(both>=4?`<div style="font-size:13px;color:#7dd3fc">${both} فرصة من إجمالي ${A15.length} جت من كرة عرضية — ${Math.round(crs.reduce((s,o)=>s+o.v,0)/A15.reduce((s,o)=>s+o.v,0)*100)}% من خطورة الماتش.</div>`:'')+'<div class="mut" style="font-size:11px">التصنيف من نص ESPN الحقيقي لكل تسديدة (Assisted by … with a cross)؛ التسديدات اللي النص بتاعها مذكورش عرضية مش بتتحسب، فالأرقام أقل من الواقع شوية. الـxG تقديري بنموذجي.</div>');
+    card('📮 الخطورة من العرضيات',row15(H15)+row15(A15b)+(both>=4?`<div style="font-size:13px;color:#7dd3fc">${both} فرصة من إجمالي ${A15.length} جت من كرة عرضية — ${Math.round(crs.reduce((s,o)=>s+o.v,0)/A15.reduce((s,o)=>s+o.v,0)*100)}% من خطورة الماتش.</div>`:'')+window.NT30);
    }
   }}catch(e){console.error('crosses',e)}
  // v77 margins: woodwork, offsides and handballs per team (real ESPN play-by-play types)
@@ -824,7 +824,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    const pc=v=>Math.round(v*1000)/10;
    card('🎲 لو الماتش اتلعب تاني',top3.map((o,k)=>`<div class="lesson"><b>${k+1}. ${hn} ${o.i} - ${o.j} ${an}</b> <span class="pill">${pc(o.p)}%</span><div class="mut" style="font-size:12px">احتمال النتيجة دي لو الفريقين كرروا نفس مستوى الفرص.</div></div>`).join('')+
     (act?`<div style="font-size:13px;margin-top:6px">النتيجة اللي حصلت فعلاً (${H.score}-${A.score}) كان احتمالها ${pc(act.p)}% من نفس النموذج.</div>`:'')+
-    '<div class="mut" style="font-size:11px">النموذج بسيط: توزيع بواسون على الـxG التقديري لكل فريق (مسافة وزاوية التسديدات)، مش توقع ولا نصيحة مراهنات. الأرقام بتفترض إن مستوى الفرص هو نفسه في كل مرة.</div>');
+    window.NT36);
   }}catch(e){console.error('likely',e)}
  // v81 form: the two teams' real last-5 results from ESPN lastFiveGames, and how that lined up with this result
  try{const LF=(s.lastFiveGames||[]).filter(t=>t&&t.team&&(t.events||[]).length);
@@ -965,7 +965,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
      <div style="font-size:13px;margin-top:3px">${hn} ${b.h.toFixed(2)} xG${b.hg?' • '+b.hg+' هدف':''} &nbsp;|&nbsp; ${an} ${b.a.toFixed(2)} xG${b.ag?' • '+b.ag+' هدف':''}</div></div>`;
    card('⏱️ نقطة التحول',top88.map(fmt88).join('')+
     `<div style="font-size:13px;margin-top:6px">أكبر تحول في الماتش كان في الدقيقة ${big.lab} لصالح <b>${who}</b> (${Math.abs(big.d).toFixed(2)} xG فرق). ${win88>winA?hn:winA>win88?an:'الفريقين'} كان الأحسن في ${Math.max(win88,winA)} من 6 أرباع.</div>`+
-    '<div class="mut" style="font-size:11px">الأرباع 15 دقيقة (0-15 … 75-90 + الوقت بدل الضائع في الربع الأخير). الـxG تقديري بنموذجي من مسافة وزاوية كل تسديدة، مش رقم رسمي، والفرق أقل من 0.15 xG بيتقرأ «متكافئ».</div>');
+    window.NT31);
   }}catch(e){console.error('turning',e)}
  // v89 combined XI: the best eleven across both teams from ESPN player numbers (my own score, not an official rating)
  try{const num89=v=>{const x=parseFloat(String(v==null?'':v).replace(/[^\d.\-]/g,''));return isNaN(x)?0:x};
@@ -1015,7 +1015,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    card('📏 من أي مسافة بتجيلك الخطورة','<table style="margin-bottom:14px"><tr><th>المسافة من المرمى</th><th>'+hn+'</th><th>'+an+'</th></tr>'+B91.map(row91).join('')+'</table>'+
     `<div style="font-size:13px;margin-top:12px">جوه المنطقة (أقل من 18 متر): <bdi>${hn}</bdi> ${(shareH*100).toFixed(0)}% من خطورته، و<bdi>${an}</bdi> ${(shareA*100).toFixed(0)}%.</div>`+
     `<div style="font-size:13px;margin-top:4px"><bdi>${deep}</bdi> أكتر فريق بيوصل للمنطقة، و<bdi>${far}</bdi> بيعتمد على التسديد من بره أكتر (${farPct}% من خطورته من 18 متر وطالع).</div>`+
-    '<div class="mut" style="font-size:11px">المسافات محسوبة من إحداثيات كل تسديدة في ESPN، والـxG تقديري بنموذجي من المسافة والزاوية، مش رقم رسمي. التسديدات اللي من غير إحداثيات مش داخلة في الجدول.</div>');
+    window.NT38);
   }}catch(e){console.error('dist91',e)}
  // v92 per-player xG: who creates danger for himself (my model)
  try{const xr92=xgCalc(plays,hn,an);
@@ -1028,7 +1028,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    card('🎯 مين بيعمل فرص لنفسه: xG لكل لاعب','<table style="margin-bottom:12px"><tr><th>لاعب</th><th>فريق</th><th>تسديد</th><th>xG</th><th>أهداف</th><th>الفرق</th></tr>'+top92.map(row92).join('')+'</table>'+
     (over?`<div style="font-size:13px;margin-top:10px">أكتر واحد سجل فوق المتوقع: <b>${over.n}</b> (<bdi>${over.tm}</bdi>) — ${over.g} ${over.g==1?"هدف":"أهداف"} مقابل ${over.xg.toFixed(2)} xG (+${(over.g-over.xg).toFixed(1)}).</div>`:'')+
     (under?`<div style="font-size:13px;margin-top:4px">أكتر واحد ضيّع من فرصه: <b>${under.n}</b> (<bdi>${under.tm}</bdi>) — ${under.xg.toFixed(2)} xG مقابل ${under.g} ${under.g==1?"هدف":"أهداف"}.</div>`:'')+
-    '<div class="mut" style="font-size:11px">xG كل لاعب هو مجموع تقديرات نموذجي لتسديداته (مسافة وزاوية كل تسديدة)، والأهداف حقيقية من ESPN. الفرق = أهداف − xG، يعني موجب إنه سجل أكتر من اللي فرصه كانت تستاهل.</div>');
+    window.NT33);
   }}catch(e){console.error('pxg92',e)}
  // v93 droughts and bursts: longest spell without a shot for each team, and the hottest five-minute window
  try{const pm93=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
@@ -1099,7 +1099,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     `<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px"><span><bdi>${hn}</bdi> <b>${hp}%</b></span><span><bdi>${an}</bdi> <b>${ap}%</b></span></div>`+
     `<div style="font-size:13px">${verdict}.</div>`+
     `<div style="font-size:12px;margin-top:6px" class="mut">xG: ${xr97.h.toFixed(2)} ضد ${xr97.a.toFixed(2)} • تسديدات: ${sh97[0]} ضد ${sh97[1]} • استحواذ: ${po97[0]||'?'}% ضد ${po97[1]||'?'}%</div>`+
-    '<div class="mut" style="font-size:11px">المؤشر حساب مني: 55% فرق الـxG + 25% فرق التسديدات + 20% فرق الاستحواذ، يعني مش مقياس رسمي ولا نسبة ملكية. الـxG نفسه تقديري بنموذجي من مسافة وزاوية كل تسديدة.</div>');
+    window.NT35);
   }}catch(e){console.error('dom97',e)}
  // v98 defensive workload against outcome: how much defending each team did for each unit of danger conceded
  try{const D98=arr=>({tk:g(arr,'effectiveTackles')||0,tt:g(arr,'totalTackles')||0,it:g(arr,'interceptions')||0,cl:g(arr,'totalClearance')||0,bs:g(arr,'blockedShots')||0,sv:g(arr,'saves')||0});
@@ -1821,6 +1821,27 @@ try{ // v129 shot technique split: right foot / left foot / header, vs the sampl
    `<div class="mut" style="font-size:11px;margin-top:6px">التصنيف من وصف ESPN لكل تسديدة، والـxG تقدير مني. النموذج بيخصم من قيمة الرؤوس بس لما ESPN يصنّف الهدف رأس صريح، فممكن قيمة الراس تطلع أعلى شوية من الواقع.</div>`);
  }
 }catch(e){console.error('tk129',e)}
+
+try{ // v130 where does my xG model miss? distance bands and technique, this match vs the 146-match sample
+ const B130=[['0 - 8 م',8,408,103.2,115],['8 - 16 م',16,1510,135.8,159],['16 - 25 م',25,1364,68.3,84],['25+ م',999,829,28.0,17]];
+ const mt=B130.map(()=>[0,0]),hd=[0,0],ft=[0,0];
+ plays.filter(isShotP).forEach(p=>{const t=p.type.type;if(t.indexOf('penalty')==0)return;const x=p.fieldPositionX,y=p.fieldPositionY;
+  if(x==null||y==null)return;const dx=Math.max(0.5,(100-x)*1.05),dy=(y-50)*0.68,dd=Math.hypot(dx,dy);
+  const r=xgCalc([p],hn,an),v=p.team.displayName==hn?r.h:r.a,isg=t.indexOf('goal')==0;
+  const i=B130.findIndex(b=>dd<b[1]);if(i<0)return;mt[i][0]+=v;if(isg)mt[i][1]++;
+  const isH=t.indexOf('header')>=0||(p.text||'').toLowerCase().indexOf('header')>=0;const o=isH?hd:ft;o[0]+=v;if(isg)o[1]++;});
+ if(mt.some(o=>o[0]>0)){
+  const f=v=>v.toFixed(2),row=(l,m,s)=>`<tr><td class="mut">${l}</td><td dir="ltr">${f(m[0])} / ${m[1]}</td><td class="mut" dir="ltr">${s?s[0].toFixed(1)+' / '+s[1]:'-'}</td></tr>`;
+  card('🔬 الموديل بيغلط فين؟ الدقة حسب مسافة التسديدة',
+   `<div style="font-size:13px;line-height:1.9">الخانة = <b>xG المتوقع / الأهداف اللي دخلت فعلاً</b>. لو الرقمين قريبين يبقى الموديل مظبوط في الفئة دي. العينة 146 ماتش (نفس الدوريات) وبنفس النموذج.</div>`+
+   `<table style="margin-top:8px"><tr><th>الفئة</th><th>الماتش ده</th><th>العينة (146)</th></tr>`+
+   B130.map((b,i)=>row(b[0],mt[i],[b[2]?b[3]:0,b[4]])).join('')+
+   row('رأس',hd,[76.5,50])+row('رجل',ft,[258.7,325])+
+   '</table>'+
+   `<div style="font-size:13px;line-height:1.9;margin-top:8px">الخلاصة من العينة: الموديل <b>متحفظ</b> مع التسديد من جوّه المنطقة (115 هدف مقابل 103 xG) و<b>متحفظ أكتر</b> مع الرؤوس (50 مقابل 76.5)، لكنه <b>مبالغ</b> في التسديد من 25 متر وبرّا (17 هدف مقابل 28 xG).</div>`+
+   `<div class="mut" style="font-size:11px;margin-top:6px">الركلات مش داخلة في الجدول. المسافة محسوبة على محاور الملعب (105×68). في الماتش الواحد الأعداد صغيرة، فقراءة صف واحد مش كفاية للحكم على الموديل.</div>`);
+ }
+}catch(e){console.error('bd130',e)}
 
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
