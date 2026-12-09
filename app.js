@@ -375,7 +375,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    on.forEach((p,ix)=>{const atk=p.team.displayName,def=atk==hn?an:hn;const v=Math.min(.95,.30*vv[ix]/mv);const o=K[def];o.faced++;o.xg+=v;if(/^goal/.test(p.type.type))o.g++;else{o.sv++;const m=(p.text||'').match(/saved[^.]*? by ([^()]+?) \(/);if(m){const nm=m[1].trim();o.names[nm]=(o.names[nm]||0)+1}}});
    const row=n=>{const o=K[n];const nm=Object.entries(o.names).sort((a,b)=>b[1]-a[1])[0];const d=o.xg-o.g;const v=o.faced<3?['عدد قليل من التسديدات للحكم','#94a3b8']:d>=0.6?['🧤 أنقذ أكتر من المتوقع (+'+d.toFixed(1)+' هدف)','#34d399']:d<=-0.6?['⚠️ دخل عليه أكتر من المتوقع ('+d.toFixed(1)+' هدف)','#f87171']:['➖ في حدود المتوقع','#94a3b8'];
     return `<div class="lesson" style="border-inline-start:3px solid ${v[1]}"><b>حارس ${n}</b>${nm?' <span class="mut" style="font-size:12px">'+nm[0]+'</span>':''}<div style="font-size:13px">واجه ${o.faced} تسديدة على المرمى • ${o.sv} تصدي • ${o.g} هدف • xG المتوقع ${o.xg.toFixed(2)}</div><div style="font-size:13px;color:${v[1]}">${v[0]}</div></div>`};
-   card('🧤 أداء الحراس (xG المواجه)',row(hn)+row(an)+'<div class="mut" style="font-size:11px">بنقارن الأهداف اللي دخلت بالمتوقع من التسديدات على المرمى: متوسط التحويل المرجعي حوالي 30% موزّع حسب خطورة مكان كل تسديدة (تقدير مني، مش زاوية التصويب جوه المرمى). فارق أقل من 0.6 هدف مش بيتحسب.</div>')}}catch(e){console.error('gk',e)}
+   card('🧤 أداء الحراس (xG المواجه)',row(hn)+row(an)+window.NT21)}}catch(e){console.error('gk',e)}
  // v50 player spotlight: pick a player, see his real event involvement + estimated xG
  try{const ev=plays.filter(p=>p.participants&&p.participants.length&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
   const P={};const nmOf=x=>x&&x.athlete&&x.athlete.displayName;
@@ -433,7 +433,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     if(b.spn>=2&&s1>=35)V.push(`⚙️ ${n}: ${s1}% من خطورته من كرات ثابتة (${b.spn} تسديدة)`);
     if(b.outn>=3&&s2>=35)V.push(`🚀 ${n}: ${s2}% من برا المنطقة (${b.outn} تسديدة بعيدة)`);
     if(b.hdn>=3&&s3>=30)V.push(`🎯 ${n}: ${s3}% من رأسيات (${b.hdn} تسديدة بالرأس)`)});
-   card('🎯 من فين جت الخطورة؟',row(hn)+row(an)+(V.length?`<ul style="margin:6px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.7">${V.map(x=>`<li>${x}</li>`).join('')}</ul>`:'')+'<div class="mut" style="font-size:11px">التصنيف من وصف ESPN الحقيقي لكل تسديدة (ركنية/كرة ثابتة، رأس، من برا المنطقة). النسب محسوبة على xG التقديري مش عدد التسديدات، عشان تسديدة واحدة خطيرة توزن أكتر من كذا تسديدة ضعيفة.</div>')}}catch(e){console.error('src',e)}
+   card('🎯 من فين جت الخطورة؟',row(hn)+row(an)+(V.length?`<ul style="margin:6px 0 0;padding-inline-start:18px;font-size:13px;line-height:1.7">${V.map(x=>`<li>${x}</li>`).join('')}</ul>`:'')+window.NT24)}}catch(e){console.error('src',e)}
  // v55 response after each goal: shots and xG in the next 10 minutes (real events + my xG)
  try{const pm3=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
   const sh=plays.filter(p=>p.type&&/^(shot-|goal)/.test(p.type.type)&&!/own/.test(p.type.type)&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
@@ -481,7 +481,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    sh.filter(isSP).forEach(p=>{const atk=p.team.displayName,def=atk==hn?an:hn;const q=xgCalc([p],atk,def);D[def].x+=q.h+q.a;D[def].n++;if(/^goal/.test(p.type.type))D[def].g++});
    const row=n=>{const o=D[n];const bad=(o.g>=1&&o.x>=0.35)||o.x>=0.6;const v=bad?['#f87171','⚠️ الكرات الثابتة كانت مصدر قلق على مرماه']:o.n>=3&&o.x<=0.25&&o.g===0?['#34d399','🧱 دفاع قوي في الكرات الثابتة']:['#94a3b8','➖ في الحدود الطبيعية'];
     return `<div class="lesson" style="border-inline-start:3px solid ${v[0]}"><b>${n}</b><div style="font-size:13px;line-height:1.7">كسب ${o.won} ${arN(o.won,'ركنية','ركنيتين','ركنيات')} • استقبل ${o.con} ${arN(o.con,'ركنية','ركنيتين','ركنيات')}<br>خطورة من كرات ثابتة على مرماه: ${o.x.toFixed(2)} xG من ${o.n} ${arN(o.n,'تسديدة','تسديدتين','تسديدات')}${o.g?' • دخل عليه '+o.g+' '+arN(o.g,'هدف','هدفين','أهداف'):''}</div><div style="font-size:12px;color:${v[0]}">${v[1]}</div></div>`};
-   card('🧱 الدفاع في الكرات الثابتة',row(hn)+row(an)+'<div class="mut" style="font-size:11px">الركنيات والأهداف من أحداث ESPN الحقيقية، والتصنيف ككرة ثابتة جاي من وصف التسديدة نفسه (بعد ركنية/كرة حرة). الـxG تقديري. عدد الركنيات في الماتش صغير، فالأرقام بتتقرأ كإشارة مش حكم نهائي.</div>')}}catch(e){console.error('spdef',e)}
+   card('🧱 الدفاع في الكرات الثابتة',row(hn)+row(an)+window.NT22)}}catch(e){console.error('spdef',e)}
  // v59 department scorecard 0-10: attack, defence, set pieces, discipline, finishing (my transparent formula)
  try{const xr=xgCalc(plays,hn,an);
   const cnt=(n,re)=>plays.filter(p=>p.type&&re.test(p.type.type)&&p.team&&p.team.displayName==n).length;
@@ -851,7 +851,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     else v81=`⚠️ ${lead} كان جاي بفورمة أحسن (${hi} مقابل ${lo} نقطة) لكن ${w81} هو اللي كسب — الفورمة مكانتش مقياس للماتش ده.`;
    }
    card('📉 الفورمة: آخر 5 ماتشات قبل الماتش ده',(X?X.h:'')+(Y?Y.h:'')+(v81?`<div style="font-size:13px;margin-top:6px">${v81}</div>`:'')+
-    '<div class="mut" style="font-size:11px">آخر 5 نتايج لكل فريق من ESPN (حقيقية، مش تقدير): النقاط بتحسب 3 للفوز و1 للتعادل، والماتشات ممكن تشمل الكأس أو الودّي زي ما هي في القايمة. الفورمة سياق قبل الماتش، مش سبب النتيجة.</div>');
+    window.NT26);
   }}catch(e){console.error('form',e)}
  // v82 keeper: xG faced vs goals conceded on real on-target shots, plus the biggest save (model clearly labelled)
  try{const ty82=p=>((p.type&&p.type.type)||'');
@@ -919,7 +919,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    const v86=(dAcc>=0?`${hn} أدق في التمرير بـ ${Math.abs(dAcc)} نقطة`:`${an} أدق في التمرير بـ ${Math.abs(dAcc)} نقطة`)+'، '+
     (Math.abs(dLong)>=3?(dLong>=0?`و${hn} بيلعب كرات طويلة أكتر (${Math.round(ra.long*100)}% مقابل ${Math.round(rb.long*100)}%)`:`و${an} بيلعب كرات طويلة أكتر (${Math.round(rb.long*100)}% مقابل ${Math.round(ra.long*100)}%)`):'والفريقين قريبين في نسبة الكرات الطويلة');
    card('🧠 أسلوب اللعب',blk86(hn,A86,ra)+blk86(an,B86,rb)+`<div style="font-size:13px;margin-top:6px">${v86}.</div>`+
-    '<div class="mut" style="font-size:11px">الأرقام من إحصائيات ESPN الحقيقية للماتش (تمريرات، طويلة، عرضيات، تدخلات، تشتيت). التصنيف اللي فوق (كرة قصيرة/طويلة/عرضيات) من عتبات ثابتة عندي، مش تصنيف رسمي، وبيوصف أسلوب الماتش ده بس.</div>');
+    window.NT23);
   }}catch(e){console.error('style',e)}
  // v87 how the goals went in: each goal classified by the shot itself (header / free kick / penalty / from outside the box), per team
  try{const pm87=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
@@ -1800,6 +1800,27 @@ try{ // v128 is the danger concentrated in one chance? fragility of the xG verdi
    `<div class="mut" style="font-size:11px;margin-top:6px">العينة 146 ماتش في 3 دوريات، والـxG تقدير مني. شيل أكبر فرصة اختبار بسيط مش موديل إحصائي كامل.</div>`);
  }
 }catch(e){console.error('fr128',e)}
+
+try{ // v129 shot technique split: right foot / left foot / header, vs the sample
+ const TK={};
+ [hn,an].forEach(tm=>{TK[tm]={right:{n:0,x:0,g:0},left:{n:0,x:0,g:0},header:{n:0,x:0,g:0}}});
+ plays.filter(isShotP).forEach(p=>{const t=p.type.type;if(t.indexOf('penalty')==0)return;
+  const tx=(p.text||'').toLowerCase(),k=(tx.indexOf('header')>=0||t.indexOf('header')>=0)?'header':(tx.indexOf('right footed')>=0?'right':(tx.indexOf('left footed')>=0?'left':null));
+  if(!k)return;const r=xgCalc([p],hn,an),v=p.team.displayName==hn?r.h:r.a,o=TK[p.team.displayName][k];
+  o.n++;o.x+=v;if(t.indexOf('goal')==0)o.g++});
+ const T1=TK[hn],T2=TK[an],n1=T1.right.n+T1.left.n+T1.header.n,n2=T2.right.n+T2.left.n+T2.header.n;
+ if(n1>=3&&n2>=3){
+  const f=v=>v.toFixed(2),LB={right:'رجل يمين',left:'رجل شمال',header:'رأس'};
+  const rows=['right','left','header'].map(k=>`<tr><td class="mut">${LB[k]}</td><td dir="ltr">${f(T1[k].x)} (${T1[k].n})</td><td dir="ltr">${f(T2[k].x)} (${T2[k].n})</td></tr>`).join('');
+  const best=t=>{const ks=['right','left','header'].filter(k=>t[k].n>0).sort((a,b)=>t[b].x-t[a].x);return ks[0]};
+  const gsum=t=>t.right.g+t.left.g+t.header.g;
+  card('🦶 الراس ولا الرجل: إزاي كل فريق بيسدد',
+   `<div style="font-size:13px;line-height:1.9">الخانة = xG (وبين القوسين عدد التسديدات). الركلات مش داخلة. في العينة (146 ماتش): 50% بالرجل اليمين، 32% بالشمال، 17% بالراس، والراس بياخد xG أعلى لكل تسديدة (0.17 مقابل 0.08) لأنه غالباً من جوّه المنطقة.</div>`+
+   `<table style="margin-top:8px"><tr><th>التقنية</th><th>${hn}</th><th>${an}</th></tr>${rows}</table>`+
+   `<div style="font-size:13px;line-height:1.9;margin-top:8px">أخطر تقنية عند <b>${hn}</b>: <b>${LB[best(T1)]}</b> بـ <b dir="ltr">${f(T1[best(T1)].x)}</b> xG، وأهدافهم ${gsum(T1)}. وعند <b>${an}</b>: <b>${LB[best(T2)]}</b> بـ <b dir="ltr">${f(T2[best(T2)].x)}</b> xG، وأهدافهم ${gsum(T2)}.</div>`+
+   `<div class="mut" style="font-size:11px;margin-top:6px">التصنيف من وصف ESPN لكل تسديدة، والـxG تقدير مني. النموذج بيخصم من قيمة الرؤوس بس لما ESPN يصنّف الهدف رأس صريح، فممكن قيمة الراس تطلع أعلى شوية من الواقع.</div>`);
+ }
+}catch(e){console.error('tk129',e)}
 
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
