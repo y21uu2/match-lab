@@ -1681,6 +1681,38 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
  }catch(e){console.error('mkt122',e)}
 
 
+ // v123 red card impact: what changed after the sending off
+ try{
+  const pm123=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
+  const reds123=key.filter(k=>k.type&&/^red/.test(k.type.type)&&k.team);
+  if(reds123.length){
+   const xr123=xgCalc(plays,hn,an);
+   const S123=xr123.sh.map(o=>({t:pm123(o.min),v:o.v,tm:o.tm}));
+   const gT=goals.map(k=>({t:pm123(k.clock&&k.clock.displayValue),tm:k.team&&k.team.displayName}));
+   const r=reds123[0], t0=pm123(r.clock&&r.clock.displayValue), rt=r.team.displayName, opp=rt==hn?an:hn;
+   const blk=(tm,a,b)=>{const sel=S123.filter(o=>o.tm==tm&&o.t>=a&&o.t<b);const dur=Math.max(1,b-a);
+    return {x:sel.reduce((q,o)=>q+o.v,0),n:sel.length,g:gT.filter(g=>g.tm==tm&&g.t>=a&&g.t<b).length,r:sel.reduce((q,o)=>q+o.v,0)/dur*15}};
+   const T123=Math.max(90,...S123.map(o=>o.t),...gT.map(g=>g.t));
+   const bT=blk(rt,0,t0), bO=blk(opp,0,t0), aT=blk(rt,t0,T123), aO=blk(opp,t0,T123);
+   const scoreAt=(()=>{const h=gT.filter(g=>g.tm==hn&&g.t<t0).length,a=gT.filter(g=>g.tm==an&&g.t<t0).length;return h+'-'+a})();
+   const f2=v=>v.toFixed(2);
+   const who=(r.participants&&r.participants[0]&&r.participants[0].athlete&&r.participants[0].athlete.displayName)||'لاعب';
+   const more=aO.r>bO.r;
+   card('🟥 الكارت الأحمر: إيه اللي اتغير بعده',
+    `<div style="font-size:13px;line-height:1.9">${who} من <b>${rt}</b> أخد كارت أحمر في الدقيقة <b dir="ltr">${r.clock.displayValue}</b> والنتيجة كانت <b dir="ltr">${scoreAt}</b>. الأرقام تحت بتقارن قبل الكارت وبعده.</div>`+
+    `<table style="margin-top:8px"><tr><th></th><th>${rt} قبل</th><th>${rt} بعد</th><th>${opp} قبل</th><th>${opp} بعد</th></tr>`+
+    `<tr><td class="mut">xG</td><td dir="ltr">${f2(bT.x)}</td><td dir="ltr">${f2(aT.x)}</td><td dir="ltr">${f2(bO.x)}</td><td dir="ltr">${f2(aO.x)}</td></tr>`+
+    `<tr><td class="mut">تسديدات</td><td dir="ltr">${bT.n}</td><td dir="ltr">${aT.n}</td><td dir="ltr">${bO.n}</td><td dir="ltr">${aO.n}</td></tr>`+
+    `<tr><td class="mut">أهداف</td><td dir="ltr">${bT.g}</td><td dir="ltr">${aT.g}</td><td dir="ltr">${bO.g}</td><td dir="ltr">${aO.g}</td></tr>`+
+    `<tr><td class="mut">xG لكل 15 دقيقة</td><td dir="ltr">${f2(bT.r)}</td><td dir="ltr">${f2(aT.r)}</td><td dir="ltr">${f2(bO.r)}</td><td dir="ltr">${f2(aO.r)}</td></tr>`+
+    '</table>'+
+    `<div style="font-size:13px;line-height:1.9;margin-top:8px">معدل خطورة <b>${opp}</b> لكل 15 دقيقة ${more?'زاد':'قل'} من <b>${f2(bO.r)}</b> لـ <b>${f2(aO.r)}</b> بعد الطرد، ومعدل <b>${rt}</b> ${aT.r<bT.r?'نزل':'طلع'} من <b>${f2(bT.r)}</b> لـ <b>${f2(aT.r)}</b>.</div>`+
+    (reds123.length>1?`<div style="font-size:12.5px;margin-top:4px">في الماتش ${reds123.length} كروت حمرا، والتحليل هنا على الأول.</div>`:'')+
+    `<div class="mut" style="font-size:11px;margin-top:6px">المقارنة قبل/بعد مش تجربة علمية: بعد الطرد المدرب بيغيّر الخطة ويعمل تبديلات، والفريق اللي ناقص بيدافع أكتر. والعينة ماتش واحد. الأرقام من أحداث ESPN ونموذج الـxG بتاعي.</div>`);
+  }
+ }catch(e){console.error('red123',e)}
+
+
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
