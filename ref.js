@@ -123,3 +123,30 @@ window.mkOff=function(card,plays,hn,an){
    `<div class="mut" style="font-size:11px;margin-top:6px">العينة 146 ماتش فيها 561 تسلل، و46% منهم في التلت الأخير ومتوسط المكان 60 من 100 (الـ100 عند مرمى الخصم).</div>`);
  }
 };
+
+window.mkBook=function(card,plays,hn,an){
+ const P=plays||[];const mn=p=>((p.clock&&p.clock.value)||0)/60;
+ const nm=p=>((p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||'');
+ const ys=[],reds=[],fouls=[];
+ P.forEach(p=>{const t=(p.type&&p.type.type)||'';const tm=p.team&&p.team.displayName;
+  if(tm!=hn&&tm!=an)return;
+  if(t=='yellow-card')ys.push({n:nm(p),tm,m:mn(p),min:(p.clock&&p.clock.displayValue)||'؟'});
+  if(/^red/.test(t)||t=='yellow-card---second')reds.push({n:nm(p),tm,m:mn(p),min:(p.clock&&p.clock.displayValue)||'؟'});
+  if(t=='foul')fouls.push({n:nm(p),m:mn(p)});});
+ const risk=ys.filter(y=>y.n).map(y=>{const af=fouls.filter(f=>f.n==y.n&&f.m>y.m);return {...y,af:af.length,last:af.length?af[af.length-1].m:null}})
+   .sort((a,b)=>b.af-a.af);
+ if(risk.length){
+  const top=risk.filter(x=>x.af>0).slice(0,5);
+  const rows=(top.length?top:risk.slice(0,5)).map(x=>`<tr><td>${x.n}</td><td class="mut">${x.tm}</td><td dir="ltr">${x.min}</td><td><b>${x.af}</b></td><td dir="ltr">${x.last==null?'-':Math.round(x.last)+"'"}${''}</td></tr>`).join('');
+  const w=top[0];
+  if(w)card('🟨 المهددين: مين كان قريب من الطرد',
+   `<div style="font-size:13px;line-height:1.9">الإنذار مش نهاية الحكاية: اللاعب اللي بيفضل يخشّن بعد الكارت بيلعب على حافة الطرد. الجدول بيعدّ أخطاء كل لاعب <b>بعد</b> ما اتإنذر.</div>`+
+   `<table style="margin-top:8px"><tr><th>اللاعب</th><th>الفريق</th><th>الإنذار</th><th>أخطاء بعده</th><th>آخر خطأ</th></tr>`+rows+'</table>'+
+   `<div style="font-size:13px;line-height:1.9;margin-top:8px">أكبر مهدد: <b>${w.n}</b> (${w.tm})، اتإنذر في الدقيقة ${w.min} وعمل <b>${w.af}</b> ${w.af==1?'خطأ':'أخطاء'} بعدها.`+
+   (()=>{const c={};fouls.forEach(f=>{if(f.n)c[f.n]=(c[f.n]||0)+1});
+     const t=Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,3).filter(k=>c[k]>1);
+     return t.length?` أكتر ناس عملوا أخطاء في الماتش: ${t.map(k=>k+' ('+c[k]+')').join('، ')}.`:''})()+
+   (reds.length?` وفي الماتش ${reds.length} كارت أحمر (${reds.map(x=>x.n+' '+x.min).join('، ')}).`:'')+`</div>`+
+   `<div class="mut" style="font-size:11px;margin-top:6px">الأخطاء والكروت من أحداث ESPN، والعدّ للّاعب نفسه بالاسم زي ما ESPN مسجلة. مش كل خطأ بيتحسب إنذار، فالرقم ده مؤشر مش حكم.</div>`);
+ }
+};
