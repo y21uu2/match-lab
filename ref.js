@@ -194,3 +194,23 @@ window.mkWin=function(card,hn,an,ph,pa,xh,xa,gh,ga){
   `<div style="font-size:13px;line-height:1.9;margin-top:6px">في الماتش ده: صاحب الاستحواذ <b>${pos.n}</b> (${Math.round(pos.p)}%)، وصاحب الخطورة <b>${xgl.n}</b> (${xgl.x.toFixed(2)} xG). ${same?'الاتنين نفس الفريق.':`يعني الكورة مع فريق والخطورة مع التاني.`} النتيجة ${gh}-${ga}.</div>`+
   `<div class="mut" style="font-size:11px;margin-top:6px">العينة 144 ماتش من 146 (اتشالت الماتشات اللي فيها استحواذ متساوي)، من أول نوفمبر لـ 8 ديسمبر 2026، والـxG بموديلي مش رقم رسمي. الأرقام دي معدلات عامة، مش قاعدة لكل ماتش.</div>`);
 };
+
+window.mkFoul=function(card,plays,hn,an,gh,ga){
+ const P=plays||[];
+ const cnt=(tm,t)=>(P.filter(p=>((p.type&&p.type.type)||'')==t&&(p.team||{}).displayName==tm).length);
+ const F={},Y={};[hn,an].forEach(n=>{F[n]=cnt(n,'foul');Y[n]=cnt(n,'yellow-card')});
+ const tf=F[hn]+F[an],ty=Y[hn]+Y[an];
+ const rat=(f,y)=>y?Math.round(10*f/y)/10:null;
+ const row=(n)=>`<tr><td class="mut">${n}</td><td dir="ltr">${F[n]}</td><td dir="ltr">${Y[n]}</td><td dir="ltr"><b>${rat(F[n],Y[n])==null?'-':rat(F[n],Y[n])}</b></td></tr>`;
+ card('⚖️ الحكم: ساب لعب ولا طلّع كروت بسرعة؟',
+  `<div style="font-size:13px;line-height:1.9">مش كل خطأ بيتحول إنذار. في العينة (146 ماتش) كان فيه <b>3,293 خطأ</b> و<b>589 إنذار</b>، يعني إنذار كل <b>5.6</b> خطأ في المتوسط. الرقم ده بيفرق من ماتش لماتش حسب الحكم وأسلوب الفريقين.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>أخطاء</th><th>إنذارات</th><th>خطأ لكل إنذار</th></tr>`+row(hn)+row(an)+
+  `<tr><td class="mut"><b>الماتش</b></td><td dir="ltr"><b>${tf}</b></td><td dir="ltr"><b>${ty}</b></td><td dir="ltr"><b>${rat(tf,ty)==null?'-':rat(tf,ty)}</b></td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">`+
+  (ty===0?`الماتش ده لسه من غير إنذارات، والـ${tf} خطأ اللي حصلوا كلهم عدّوا من غير كارت.`
+   :(rat(tf,ty)>=8?`الحكم ساب لعب: إنذار كل <b>${rat(tf,ty)}</b> خطأ، أعلى من متوسط العينة (5.6).`
+   :(rat(tf,ty)<=4?`الحكم كان سريع في الكروت: إنذار كل <b>${rat(tf,ty)}</b> خطأ، أقل من متوسط العينة (5.6).`
+   :`الحكم قريب من متوسط العينة: إنذار كل <b>${rat(tf,ty)}</b> خطأ مقابل 5.6 في المتوسط.`)))+
+  `</div>`+
+  `<div class="mut" style="font-size:11px;margin-top:6px">الأخطاء والإنذارات من أحداث ESPN. العينة 146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026. عدد الأخطاء المسجلة في الكومنتري ممكن يقل شوية عن الواقع، فالرقم ده مؤشر مش حكم على الحكم.</div>`);
+};
