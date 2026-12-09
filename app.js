@@ -144,7 +144,7 @@ function xgCalc(plays,hn,an){
   const side=tm==hn?'h':'a';out[side]+=v;out[side+'s']++;
   const nm=(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||(p.shortText||'').replace(/ (Goal|Shot).*$/,'')||'؟';
   const o=out.pl[nm]=out.pl[nm]||{n:nm,tm,xg:0,s:0,g:0};o.xg+=v;o.s++;if(isg)o.g++;
-  out.sh.push({min:p.clock&&p.clock.displayValue,v,isg,tm})});
+  out.sh.push({min:p.clock&&p.clock.displayValue,v,isg,tm,blk:t=='shot-blocked'})});
  if(__e)__e[__k]=out;else __xgM.set(plays,{[__k]:out});
  return out}
 const _lgc={};
@@ -1842,6 +1842,26 @@ try{ // v130 where does my xG model miss? distance bands and technique, this mat
    `<div class="mut" style="font-size:11px;margin-top:6px">الركلات مش داخلة في الجدول. المسافة محسوبة على محاور الملعب (105×68). في الماتش الواحد الأعداد صغيرة، فقراءة صف واحد مش كفاية للحكم على الموديل.</div>`);
  }
 }catch(e){console.error('bd130',e)}
+
+ // v132 blocked shots: who shoots into traffic
+ try{
+  const xr132=xgCalc(plays,hn,an);
+  const T=[[hn,'h'],[an,'a']].map(([n,k])=>{const s=xr132.sh.filter(o=>o.tm==n),b=s.filter(o=>o.blk);
+   return {n,s:s.length,b:b.length,xb:b.reduce((q,o)=>q+o.v,0),pc:s.length?100*b.length/s.length:0,big:b.slice().sort((p,q)=>q.v-p.v)[0]}});
+  const H=T[0],A=T[1];
+  if(H.s+A.s>0&&H.b+A.b>0){
+   const w=T.slice().sort((x,y)=>y.pc-x.pc)[0],l=T.slice().sort((x,y)=>x.pc-y.pc)[0];
+   const big=T.map(t=>t.big).filter(Boolean).sort((x,y)=>y.v-x.v)[0];
+   const row=t=>`<tr><td class="mut">${t.n}</td><td>${t.s}</td><td><b>${t.b}</b></td><td>${t.pc.toFixed(0)}%</td><td dir="ltr">${t.xb.toFixed(2)}</td></tr>`;
+   card('🧱 التسديدات المحجوبة: مين بيسدد في الزحمة',
+    `<div style="font-size:13px;line-height:1.9">التسديدة المحجوبة = الكرة مش وصلت للمرمى لأن حد وقف قدامها، يعني الفريق بيسدد من غير مساحة.</div>`+
+    `<table style="margin-top:8px"><tr><th>الفريق</th><th>تسديدات</th><th>محجوبة</th><th>نسبة</th><th>xG منها</th></tr>`+row(H)+row(A)+'</table>'+
+    `<div style="font-size:13px;line-height:1.9;margin-top:8px">${w.pc-l.pc>=8?`<b>${w.n}</b> بيسدد في زحمة أكتر: <b>${w.pc.toFixed(0)}%</b> من تسديداته اتحجبت مقابل <b>${l.pc.toFixed(0)}%</b> لـ ${l.n}.`:`الفريقين بيتحجبوا بنفس النسبة تقريبًا (${H.pc.toFixed(0)}% و${A.pc.toFixed(0)}%).`}`+
+    (big?` أكبر فرصة اتحجبت كانت في الدقيقة ${big.min} وقيمتها ${big.v.toFixed(2)} xG.`:'')+`</div>`+
+    `<div class="mut" style="font-size:11px;margin-top:6px">الحجب مسجل على الفريق اللي سدد مش على المدافع. الموديل بيخصم 15% من قيمة التسديدة المحجوبة.</div>`);
+  }
+ }catch(e){console.error('blk132',e)}
+
 
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
