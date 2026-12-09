@@ -1717,6 +1717,28 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
  }catch(e){console.error('red123',e)}
 
 
+try{ // v125 xG by 15-min window vs the 146-match sample
+ const WM=[0.18,0.20,0.213,0.274,0.223,0.226,0.081],WL=[[0,15],[15,30],[30,45],[45,60],[60,75],[75,90],[90,999]];
+ const sh125=plays.filter(p=>{const t=p.type?.type||'';return /^(shot-|goal|penalty)/.test(t)&&!/own/.test(t)&&p.team&&(p.team.displayName==hn||p.team.displayName==an)});
+ if(sh125.length>=6){
+  const per=WL.map(()=>({h:0,a:0}));let lm=0;
+  sh125.forEach(p=>{const r=xgCalc([p],hn,an),v=p.team.displayName==hn?r.h:r.a,m=mn(p.clock);if(m>lm)lm=m;const i=WL.findIndex(w=>m>=w[0]&&m<w[1]);if(i<0)return;per[i][p.team.displayName==hn?'h':'a']+=v});
+  const cur=state=='post'?999:(comp.status&&comp.status.clock?mn(comp.status.clock):lm);
+  const f=v=>v.toFixed(2),lbl=i=>WL[i][1]<999?`${WL[i][0]} - ${WL[i][1]}`:'90+';
+  let rows='',best={v:-1,i:0,s:'h'};
+  per.forEach((o,i)=>{const done=WL[i][0]<=cur,hi=Math.max(o.h,o.a);
+   if(done&&hi>best.v)best={v:hi,i,s:o.h>=o.a?'h':'a'};
+   const hi2=`style="color:#8ef0b8;font-weight:700"`;
+   rows+=`<tr><td class="mut">${lbl(i)}</td>`+(done?`<td dir="ltr"${o.h>=2*WM[i]?' '+hi2:''}>${f(o.h)}</td><td dir="ltr"${o.a>=2*WM[i]?' '+hi2:''}>${f(o.a)}</td>`:'<td class="mut">لسه</td><td class="mut">لسه</td>')+`<td class="mut" dir="ltr">${f(WM[i])}</td></tr>`});
+  const th=per.reduce((s,o)=>s+o.h,0),ta=per.reduce((s,o)=>s+o.a,0),bn=best.s=='h'?hn:an;
+  card('⏱️ الخطورة في كل ربع ساعة: الماتش ده مقابل 146 ماتش',
+   `<div style="font-size:13px;line-height:1.9">كل خانة هي <b>xG</b> الفريق في الربع ده. عمود المتوسط هو متوسط نفس الربع في 146 ماتش من نفس الدوريات، يعني 0.22 معناها إن فريق عادي بيعمل فرص بقيمة 0.22 هدف في الربع ده.</div>`+
+   `<table style="margin-top:8px"><tr><th>الربع</th><th>${hn}</th><th>${an}</th><th>متوسط</th></tr>${rows}</table>`+
+   `<div style="font-size:13px;line-height:1.9;margin-top:8px">أعنف ربع ساعة كان <b>${lbl(best.i)}</b> لصالح <b>${bn}</b> بـ <b dir="ltr">${f(Math.max(best.v,0))}</b> xG${WM[best.i]>0?`، يعني ${(Math.max(best.v,0)/WM[best.i]).toFixed(1)} ضعف المتوسط`:''}. إجمالي الماتش <b dir="ltr">${f(th)}</b> مقابل <b dir="ltr">${f(ta)}</b>، ومتوسط ماتش كامل في العينة <b dir="ltr">1.40</b> للفريق الواحد.</div>`+
+   `<div class="mut" style="font-size:11px;margin-top:6px">العينة: 146 ماتش خلصت في الدوريات الإنجليزي والإسباني والإيطالي من 1 نوفمبر لـ 8 ديسمبر 2026، بنفس نموذج الـxG في الحالتين. تقسيم الأرباع بعدد الدقايق المسجل عند ESPN، فممكن يزحف دقيقة أو دقيقتين مع الوقت الضايع. الـxG تقدير مني مش إحصائية رسمية.</div>`);
+ }
+}catch(e){console.error('win125',e)}
+
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
