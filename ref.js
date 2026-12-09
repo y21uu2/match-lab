@@ -150,3 +150,32 @@ window.mkBook=function(card,plays,hn,an){
    `<div class="mut" style="font-size:11px;margin-top:6px">الأخطاء والكروت من أحداث ESPN، والعدّ للّاعب نفسه بالاسم زي ما ESPN مسجلة. مش كل خطأ بيتحسب إنذار، فالرقم ده مؤشر مش حكم.</div>`);
  }
 };
+
+window.mkMin=function(card,plays,hn,an,rosters,xr){
+ const P=plays||[];const mn=p=>{const c=(p.clock||{});const q=String(c.displayValue||'').match(/(\d+)(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):((c.value||0)/60)};
+ const T=Math.max(90,...P.map(p=>mn(p)));
+ const subs=P.filter(p=>p.type&&p.type.type=='substitution'&&p.participants&&p.participants.length>=2)
+  .map(p=>({m:mn(p),on:(p.participants[0].athlete||{}).displayName||'',off:(p.participants[1].athlete||{}).displayName||'',tm:(p.team||{}).displayName||''}));
+ const offAt={},onAt={};
+ subs.forEach(x=>{if(x.off&&offAt[x.off]==null)offAt[x.off]=x.m;if(x.on&&onAt[x.on]==null)onAt[x.on]=x.m});
+ const pl=xr.pl||{};
+ const rows=[];
+ (rosters||[]).forEach(r0=>{const tm=(r0.team||{}).displayName;if(tm!=hn&&tm!=an)return;
+  (r0.roster||[]).forEach(p=>{const n=(p.athlete||{}).displayName;if(!n)return;
+   const on=p.starter?0:onAt[n];if(on==null)return;
+   const off=offAt[n]!=null?offAt[n]:T;const mins=Math.max(0,off-on);
+   const o=pl[n];const xg=o?o.xg:0;
+   rows.push({n,tm,mins,xg,sh:o?o.s:0})})});
+ const ok=rows.filter(x=>x.mins>=30&&x.xg>0);
+ if(ok.length>=6){
+  const top=ok.slice().sort((a,b)=>((b.xg/Math.max(1,b.mins))-(a.xg/Math.max(1,a.mins)))).slice(0,6);
+  const long=rows.slice().sort((a,b)=>b.mins-a.mins)[0];
+  const first=subs.slice().sort((a,b)=>a.m-b.m)[0];
+  const row=x=>`<tr><td>${x.n}</td><td class="mut">${x.tm}</td><td dir="ltr">${Math.round(x.mins)}</td><td dir="ltr">${x.xg.toFixed(2)}</td><td dir="ltr"><b>${(90*x.xg/Math.max(1,x.mins)).toFixed(2)}</b></td></tr>`;
+  card('⏱️ مين بيصنع خطورة في الوقت اللي بيلعبه',
+   `<div style="font-size:13px;line-height:1.9">الـxG الخام بيظلم اللاعب اللي دخل بديل، واللاعب اللي اتشال بدري. الجدول بيقسم الـxG على الدقايق اللي كل لاعب لعبها فعلًا (من التشكيلة والتبديلات) ويطلعه لكل 90 دقيقة.</div>`+
+   `<table style="margin-top:8px"><tr><th>اللاعب</th><th>الفريق</th><th>دقايق</th><th>xG</th><th>xG/90</th></tr>`+top.map(row).join('')+'</table>'+
+   `<div style="font-size:13px;line-height:1.9;margin-top:8px">${long?`أكتر واحد لعب: <b>${long.n}</b> (${Math.round(long.mins)} دقيقة).`:''}${first?` أول تبديل كان في الدقيقة ${Math.round(first.m)} (${first.on} دخل بدل ${first.off}).`:''}</div>`+
+   `<div class="mut" style="font-size:11px;margin-top:6px">دقايق اللعب محسوبة من التشكيلة الرسمية ووقت كل تبديل، والوقت بدل الضائع مش داخل. الحساب مش بيتعامل مع الإصابات، والـxG لكل 90 على عينة ماتش واحد حاجة إشارة مش حكم على اللاعب.</div>`);
+ }
+};
