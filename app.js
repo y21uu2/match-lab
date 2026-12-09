@@ -8,7 +8,11 @@ const J=async u=>{for(const x of [u,u.replace('site.api','site.web.api')]){try{c
 const JC=async u=>{window._mlCache=window._mlCache||{hit:0,miss:0};
  try{if(/\/summary\?event=/.test(u)){const raw=localStorage.getItem('ml:'+u);if(raw){const o=JSON.parse(raw);const cp=o.d&&o.d.header&&o.d.header.competitions&&o.d.header.competitions[0];const done=!!(cp&&cp.status&&cp.status.type&&cp.status.type.completed);const ttl=done?21600000:300000;if(Date.now()-(o.t||0)<ttl){window._mlCache.hit++;window._mlCache.t=o.t;window._mlCache.done=done;return o.d}}}}catch(e){}
  window._mlCache.miss++;
- const d=await J(u);
+ let d;
+ try{d=await J(u);window._mlStale=0}catch(e){
+  try{if(/\/summary\?event=/.test(u)){const raw=localStorage.getItem('ml:'+u);if(raw){const o=JSON.parse(raw);if(o&&o.d){window._mlStale=o.t||1;window._mlCache.stale=1;d=o.d}}}}catch(e2){}
+  if(!d)throw e;
+ }
  try{if(/\/summary\?event=/.test(u)){const ks=Object.keys(localStorage).filter(x=>x.indexOf('ml:')===0);if(ks.length>=3){ks.sort((a,b)=>{try{return (JSON.parse(localStorage.getItem(a)).t||0)-(JSON.parse(localStorage.getItem(b)).t||0)}catch(e){return 0}});for(let i=0;i<ks.length-2;i++)localStorage.removeItem(ks[i])}localStorage.setItem('ml:'+u,JSON.stringify({t:Date.now(),d}))}}catch(e){}
  return d};
 const num=v=>parseFloat(v)||0;
@@ -77,7 +81,7 @@ window.mlRefresh=async id=>{try{Object.keys(localStorage).filter(k=>k.indexOf('m
  try{const bs=[...document.querySelectorAll('#toc button')];const ks=bs.map(b=>parseInt((b.getAttribute('onclick')||'').replace(/[^0-9]/g,''),10)).filter(x=>!isNaN(x));if(ks.length)window._jumpTo(Math.max(...ks))}catch(e){}
  try{if(anc){const el=document.getElementById(anc.id);if(el){window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-ancOff))}else window.scrollTo(0,y)}else window.scrollTo(0,y)}catch(e){}};
 async function openM(id,nh){ mlStopAuto();if(!nh)location.hash='m'+id;$('#app').innerHTML='<div class="card">جاري تحليل الماتش...</div>';await loadFeats();
- try{const s=await JC(`${API}${S.lg}/summary?event=${id}`);paintCards('<button onclick="history.back()">← رجوع</button><button onclick="mlRefresh(\''+id+'\')" style="margin-inline-start:8px;padding:6px 12px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">🔄 تحديث الأرقام</button>'+(s.header.competitions[0].status.type.state=='in'?'<span style="margin-inline-start:8px;color:#ff8a8a;font-size:12px">🔴 الماتش شغال — الأرقام بتتحدث لوحدها كل ٣ دقايق، وفيه زر تحديث فوق</span>':'')+analyze(s));if(s.header.competitions[0].status.type.state=='in')mlStartAuto(id);}catch(e){console.error("ERR",e.stack);$("#app").innerHTML=`<button onclick="history.back()">← رجوع</button><div class="card">مقدرتش أحمل بيانات الماتش.</div>`}}
+ try{const s=await JC(`${API}${S.lg}/summary?event=${id}`);const _st124=window._mlStale?('<span style="margin-inline-start:8px;color:#f59e0b;font-size:12px">📴 مفيش نت دلوقتي، البيانات دي من آخر زيارة ('+new Date(window._mlStale).toLocaleString('ar-EG')+')</span>'):'';paintCards('<button onclick="history.back()">← رجوع</button><button onclick="mlRefresh(\''+id+'\')" style="margin-inline-start:8px;padding:6px 12px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">🔄 تحديث الأرقام</button>'+_st124+(s.header.competitions[0].status.type.state=='in'?'<span style="margin-inline-start:8px;color:#ff8a8a;font-size:12px">🔴 الماتش شغال — الأرقام بتتحدث لوحدها كل ٣ دقايق، وفيه زر تحديث فوق</span>':'')+analyze(s));if(s.header.competitions[0].status.type.state=='in')mlStartAuto(id);}catch(e){console.error("ERR",e.stack);$("#app").innerHTML=`<button onclick="history.back()">← رجوع</button><div class="card">مقدرتش أحمل بيانات الماتش.</div>`}}
 const T=(k)=>{k=k||'';return /^goal|own-goal/.test(k)?(/own/.test(k)?'هدف عكسي':'هدف'):/corner/.test(k)?'ركنية':/on-target/.test(k)?'تسديدة على المرمى':/off-target/.test(k)?'تسديدة برا':/blocked/.test(k)?'تسديدة متصدية':/save/.test(k)?'تصدي':/penalty/.test(k)?'ركلة جزاء':/shot/.test(k)?'تسديدة':k};
 const mn=c=>Math.floor((c?.value||0)/60);
 // v37 defensive-errors explainer. Inputs are REAL events only (goals from keyEvents, neighbours from commentary plays).
