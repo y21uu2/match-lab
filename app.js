@@ -1843,6 +1843,7 @@ try{ // v130 where does my xG model miss? distance bands and technique, this mat
  }
 }catch(e){console.error('bd130',e)}
 
+ try{if(window.mkGap)window.mkGap(card,plays,hn,an,num(H.score),num(A.score))}catch(e){console.error('gap143',e)}
  try{if(window.mkBlk)window.mkBlk(card,xgCalc,plays,hn,an)}catch(e){console.error('blk132',e)}
 
 
