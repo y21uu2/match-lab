@@ -99,3 +99,27 @@ window.mkGM133=function(card,plays,hn,an){
   (g.length?` الماتش ده أهدافه جت في: <span dir="ltr">${mins}</span>${cnt[heavy]>1?`، وأكتر فترة شافت أهداف كانت <b>${L[heavy]}</b> (${cnt[heavy]}).`:'.'}`:` الماتش ده لسه من غير أهداف.`)+`</div>`+
   `<div class="mut" style="font-size:11px;margin-top:6px">العينة 146 ماتش خلصوا من أول نوفمبر لـ 8 ديسمبر 2026، والأهداف بتشمل العكسية. النسب تقريبية، والفروق الصغيرة مش معناها حاجة.</div>`);
 };
+
+window.mkOff=function(card,plays,hn,an){
+ const T={};[hn,an].forEach(n=>{T[n]={n,c:0,hi:0,xs:[],pl:{},h1:0,h2:0}});
+ (plays||[]).forEach(p=>{const t=(p.type&&p.type.type)||'';if(t!='offside')return;
+  const tm=p.team&&p.team.displayName;const o=T[tm];if(!o)return;
+  o.c++;const x=p.fieldPositionX;if(x!=null){o.xs.push(x);if(x>66)o.hi++;}
+  const m=((p.clock&&p.clock.value)||0)/60;if(m<45)o.h1++;else o.h2++;
+  const mt=(p.text||'').match(/\.\s*([^.]+?)\s+is caught offside/);
+  const nm=(mt&&mt[1])||((p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||'');
+  if(nm)o.pl[nm]=(o.pl[nm]||0)+1;});
+ const A=T[hn],B=T[an];
+ if(A.c+B.c>0){
+  const top=o=>{const k=Object.keys(o.pl).sort((x,y)=>o.pl[y]-o.pl[x])[0];return k?`${k} (${o.pl[k]})`:'-'};
+  const ax=o=>o.xs.length?(o.xs.reduce((q,v)=>q+v,0)/o.xs.length):null;
+  const row=o=>`<tr><td class="mut">${o.n}</td><td><b>${o.c}</b></td><td>${o.c?Math.round(100*o.hi/o.xs.length||0)+'%':'-'}</td><td dir="ltr">${ax(o)==null?'-':ax(o).toFixed(0)}</td><td dir="ltr">${o.h1}/${o.h2}</td></tr>`;
+  const hi=[A,B].sort((x,y)=>y.c-x.c)[0];
+  card('🚩 التسلل: مين بيجري بدري',
+   `<div style="font-size:13px;line-height:1.9">التسلل مش حظ بس: هو بيقول إن الفريق بيلعب على آخر مدافع. الرقم المهم هنا هو مكان التسلل، لأن التسلل في التلت الأخير معناه إن الهجمة وصلت وخط الدفاع قفش، والتسلل في نص الملعب معناه تمركز غلط.</div>`+
+   `<table style="margin-top:8px"><tr><th>الفريق</th><th>تسلل</th><th>في التلت الأخير</th><th>متوسط المكان</th><th>شوط 1/2</th></tr>`+row(A)+row(B)+'</table>'+
+   `<div style="font-size:13px;line-height:1.9;margin-top:8px">${A.c+B.c} تسلل في الماتش (${A.c} لـ${A.n} و${B.c} لـ${B.n})، ومتوسط العينة 1.9 لكل فريق في الماتش.`+
+   ` أكتر واحد اتقفش: ${top(hi)}.`+`</div>`+
+   `<div class="mut" style="font-size:11px;margin-top:6px">العينة 146 ماتش فيها 561 تسلل، و46% منهم في التلت الأخير ومتوسط المكان 60 من 100 (الـ100 عند مرمى الخصم).</div>`);
+ }
+};
