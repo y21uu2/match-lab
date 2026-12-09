@@ -302,7 +302,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    const row=n=>{const o=st[n];return `<div class="lesson"><b>${n}</b>: ${o.c} ركنية → ${o.sh} تسديدة (${o.on} على المرمى) • ${o.g} هدف • ${o.xg.toFixed(2)} xG${o.ex.length?'<div style="font-size:12px;color:#7dd3fc">⚽ '+o.ex.join(' • ')+'</div>':''}</div>`};
    const a=st[hn],b=st[an];const eff=o=>o.c?o.xg/o.c:0;const bt=eff(a)>eff(b)?hn:an;
    const note=(a.c+b.c>=6&&Math.abs(eff(a)-eff(b))>0.03)?`<div style="font-size:13px">أخطر استغلال للركنيات: <b>${bt}</b> (${eff(bt==hn?a:b).toFixed(2)} xG لكل ركنية)</div>`:'';
-   card('🚩 الكرات الثابتة (الركنيات)',row(hn)+row(an)+note+'<div class="mut" style="font-size:11px">بنحسب أي تسديدة لنفس الفريق في 20 ثانية بعد الركنية في نفس الشوط (من أحداث ESPN الحقيقية). ركنيات وتسديدات الوقت بدل الضايع بتتشال لأن ESPN بيثبّت ساعتها. مفيش بيانات ضربات حرة مباشرة، وxG تقديري.</div>')}}catch(e){console.error('sp',e)}
+   card('🚩 الكرات الثابتة (الركنيات)',row(hn)+row(an)+note+window.NT17)}}catch(e){console.error('sp',e)}
  // v44 discipline: fouls, cards, dangerous-zone fouls (real events)
  try{const tm=p=>p.team&&p.team.displayName;const fo=plays.filter(p=>p.type&&p.type.type=='foul'&&(tm(p)==hn||tm(p)==an));
   const cd=plays.filter(p=>p.type&&/^(yellow|red)-card/.test(p.type.type)&&(tm(p)==hn||tm(p)==an));
@@ -734,7 +734,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     const cnt=t=>flagged.filter(r=>r.tm==t).length;
     card('🎯 أهداف ضد مجرى اللعب',rows.map(r=>`<div class="lesson" style="opacity:${r.flag?1:.62}"><b><bdi>${r.mv||r.m+"'"}</bdi> ${r.sc} (${r.tm})</b>${r.flag?' <span class="pill">ضد المجرى</span>':''}<div class="mut" style="font-size:12px">الـ10 دقايق اللي قبله: ${r.tm} ${r.p.own.toFixed(2)} xG مقابل الخصم ${r.p.opp.toFixed(2)}</div></div>`).join('')+
      `<div style="font-size:13px;color:#7dd3fc;margin-top:6px">${sumTxt}</div>`+
-     '<div class="mut" style="font-size:11px">«ضد المجرى» يعني الفريق اللي سجل كان بيسدد أقل خطورة من الخصم في الـ10 دقايق اللي قبل الهدف (فرق 0.18 xG على الأقل). الأرقام من تسديدات ESPN الحقيقية وxG تقديري بنموذجي — ارتباط في التوقيت، مش حكم إن الهدف كان حظ.</div>');
+     window.NT13);
    }
   }}catch(e){console.error('runplay',e)}
  // v74 score progression line: every goal with the running score and the goal that decided it
@@ -898,7 +898,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    card('🔗 إزاي اتجاب الهدف',G84.slice(0,8).map(o=>`<div class="lesson"><b><bdi>${o.g.clock.displayValue||''}</bdi> ${o.tm}</b> <span class="pill">${o.from}</span>
      <div style="font-size:12px;margin-top:3px">${o.chain.length?o.chain.map(c=>`<span class="mut">${c.l} ${c.m}</span>`).join(' ← ')+' ← ':''}<b>هدف</b></div></div>`).join('')+
     `<div style="font-size:13px;margin-top:6px">${set84?`${set84} من ${G84.length} أهداف جت بعد كرة ثابتة مباشرة (ركنية أو خطأ أو بينالتي)`:G84.length+' أهداف كلها جت بعد لعب مفتوح حسب الأحداث المسجلة'}</div>`+
-    '<div class="mut" style="font-size:11px">التسلسل من أحداث ESPN الحقيقية (ركنيات وتسديدات وتصديات وأخطاء) في آخر دقيقتين قبل الهدف، وبيتوقف عند أول لمسة للخصم. ESPN مش بتسجّل كل تمريرة، فده «آخر الأحداث المسجلة قبل الهدف» مش الهجمة كاملة.</div>');
+    window.NT18);
   }}catch(e){console.error('buildup',e)}
  // v86 playing style: pass / long-ball / cross / tackle profile from the real boxscore team stats
  try{const S86=(arr)=>{const o={};['accuratePasses','totalPasses','totalLongBalls','accurateLongBalls','totalCrosses','accurateCrosses','totalTackles','effectiveTackles','interceptions','totalClearance','blockedShots'].forEach(k=>{const x=arr.find(y=>y.name==k);o[k]=x?num(x.displayValue):0});return o};
@@ -1083,7 +1083,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     rows94.map(r=>`<tr><td>${r.ch}</td><td>${cell(r.in)}</td><td>${cell(r.out)}</td></tr>`).join('')+'</table>'+
     `<div style="font-size:13px"><bdi>${loser94}</bdi> استقبل ${Math.round(tot94*100)/100} xG من <bdi>${att94}</bdi>، وأكبر مصدر كان من ناحية <b>${worst.ch}</b>، <b>${worst.zone}</b>: ${worst.s} تسديدة بـ${worst.x.toFixed(2)} xG (${share}% من الإجمالي).</div>`+
     (top.length?`<div style="font-size:13px;margin-top:6px">أخطر تسديدتين عليه: ${top.map(o=>`<bdi>${o.who||'؟'}</bdi> د ${o.m} — ${o.v.toFixed(2)} xG${o.isg?' ⚽':''}`).join(' • ')}</div>`:'')+
-    '<div class="mut" style="font-size:11px">الخاسر هنا هو الفريق اللي خسر النتيجة (ولو تعادل، اللي استقبل xG أكتر). الجهات من إحداثيات كل تسديدة في ESPN ومحسوبة من ناحية الفريق اللي بيسدد، والـxG تقديري بنموذجي من المسافة والزاوية، مش رقم رسمي.</div>');
+    window.NT16);
   }}catch(e){console.error('def94',e)}
  // v97 dominance index: one number for who actually controlled the match (xG, shots, possession)
  try{const xr97=xgCalc(plays,hn,an);
@@ -1219,7 +1219,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
      (gap102<8?`<div style="font-size:13px;margin-top:4px">الفرق بينهم في التوقع ${gap102.toFixed(0)} نقطة بس — يعني الترتيب بينهم لسه مفتوح على آخر الموسم.</div>`:'')+
      (Math.min(X102.gp,Y102.gp)<10?`<div style="font-size:13px;margin-top:4px">خد بالك: ${X102.gp<=Y102.gp?hn:an} لعب ${Math.min(X102.gp,Y102.gp)} ماتش بس، والمعدل في أول الموسم بيتغير بسرعة.</div>`:'')+
      (Math.max(X102.proj,Y102.proj)>95?`<div style="font-size:13px;margin-top:4px">المعدل الحالي أعلى من أي موسم كامل تقريبًا، فالرقم ده سقف نظري مش توقع واقعي.</div>`:'')+
-     '<div class="mut" style="font-size:11px">ده حساب خطّي بسيط من جدول الدوري الحالي (نقاط ÷ ماتشات × عدد ماتشات الموسم)، مش توقع حقيقي: مش بيعرف قوة الماتشات الجاية ولا الإصابات ولا إن الفرق لعبت عدد ماتشات مختلف. الجدول نفسه من ESPN لحظة الماتش.</div>');
+     window.NT15);
    }
   }}catch(e){console.error('pace102',e)}
 
@@ -1247,7 +1247,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     (best103?`<div style="font-size:13px;line-height:1.9">أكتر واحد بيكرر نفس البقعة: <b>${best103.n}</b> (<bdi>${best103.t}</bdi>) — <b>${best103.bn}</b> من ${best103.tot} تسديدة ${best103.bz}، يعني الفريق بيوصله نفس النوع من الكرات.</div>`:'')+
     `<div style="font-size:13px;margin-top:4px">على مستوى الفريق: <bdi>${hn}</bdi> ${pct103(TH103.sh)} من تسديداته من بقعة واحدة (${TH103.bz})، و<bdi>${an}</bdi> ${pct103(TA103.sh)} (${TA103.bz}).</div>`+
     `<div style="font-size:13px;margin-top:4px">${Math.max(TH103.sh,TA103.sh)>=0.35?'ده تكرار واضح: دفاع الخصم عارف الكرة جاية من فين.':'التسديدات متوزعة على أكتر من بقعة، مفيش نمط واحد واضح.'}</div>`+
-    '<div class="mut" style="font-size:11px">البقع مقسومة تقريبًا: جوه المنطقة / على حدودها / من بره، ويمين / نص / شمال، من إحداثيات التسديدة في ESPN. التقسيم خشن، والتسديدات اللي من غير إحداثيات مش داخلة. اللاعبين اللي سددوا أقل من 3 مرات مش في الجدول.</div>');
+    window.NT14);
   }}catch(e){console.error('zone103',e)}
  // v110 foul map: where each team breaks play, and what those fouls cost
  try{const ty110=p=>((p.type&&p.type.type)||'');const tmf110=p=>(p.team&&p.team.displayName)||'';
@@ -1779,6 +1779,27 @@ try{ // v127 how each team played while ahead / level / behind
    `<div class="mut" style="font-size:11px;margin-top:8px">الحالات مرتبطة بحاجات تانية (تبديلات، طرد، إرهاق)، والوقت في الحالة الواحدة ممكن يبقى قصير فأرقامه بتتقلب. الفواصل من دقايق أهداف ESPN، والـxG تقدير مني.</div>`);
  }
 }catch(e){console.error('gs127',e)}
+
+try{ // v128 is the danger concentrated in one chance? fragility of the xG verdict
+ const S128=plays.filter(isShotP).map(p=>{const r=xgCalc([p],hn,an);return{v:p.team.displayName==hn?r.h:r.a,tm:p.team.displayName,min:mn(p.clock),nm:(p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||'لاعب'}});
+ const by128=tm=>S128.filter(o=>o.tm==tm).sort((a,b)=>b.v-a.v);
+ const T128={};[hn,an].forEach(tm=>{const a=by128(tm),tot=a.reduce((s,o)=>s+o.v,0);T128[tm]={a,tot,top:a[0]?a[0].v:0,t3:a.slice(0,3).reduce((s,o)=>s+o.v,0)}});
+ const A=T128[hn],B=T128[an];
+ if(A.tot>=0.3&&B.tot>=0.3){
+  const f=v=>v.toFixed(2),pc=v=>Math.round(100*v);
+  const line=(tm,o,oth)=>{if(!o.a.length)return `<div style="margin-top:10px"><b>${tm}</b>: مفيش تسديدات مسجلة.</div>`;
+   const t=o.a[0],share=o.top/o.tot,warn=share>=0.4;
+   return `<div style="margin-top:10px"><b>${tm}</b>: ${f(o.tot)} xG، أكبر فرصة لوحدها <b dir="ltr">${f(o.top)}</b> (${pc(share)}% من خطورة الفريق) في الدقيقة <span dir="ltr">${t.min}</span> من ${t.nm}. أول 3 فرص = ${pc(o.t3/o.tot)}% من الخطورة.`+
+    (warn?`<div style="font-size:12.5px;color:#f59e0b">⚠️ خطورة مركزة في فرصة واحدة، فالحكم على أداء الفريق مش ثابت.</div>`:'')+
+    `<div style="font-size:12.5px;margin-top:2px">من غير أكبر فرصة للفريقين: ${f(o.tot-o.top)} مقابل ${f(oth.tot-oth.top)}.</div></div>`};
+  const aw=A.tot-A.top,bw=B.tot-B.top,flip=(A.tot>B.tot)!==(aw>bw);
+  card('🧪 الخطورة دي معتمدة على فرصة واحدة؟',
+   `<div style="font-size:13px;line-height:1.9">بنشيل أكبر فرصة من كل فريق ونشوف التحليل بيتغير ولا لأ. في العينة (146 ماتش) أكبر فرصة بتمثل <b>23%</b> من xG الفريق في نص الحالات، وأول 3 فرص حوالي <b>49%</b>، وإن فرصة واحدة تبقى 40% أو أكتر بيحصل في <b>13%</b> من الحالات بس.</div>`+
+   line(hn,A,B)+line(an,B,A)+
+   `<div style="font-size:13px;margin-top:8px">${flip?'لو شيلنا أكبر فرصة من كل فريق، <b>الأحقية بتنقلب</b> للفريق التاني.':(Math.abs(aw-bw)<0.25?'بعد شيل أكبر فرصة، الفريقين قريبين جداً من بعض.':'الأحقية ما اتغيرتش لما شيلنا أكبر فرصة من كل فريق.')}</div>`+
+   `<div class="mut" style="font-size:11px;margin-top:6px">العينة 146 ماتش في 3 دوريات، والـxG تقدير مني. شيل أكبر فرصة اختبار بسيط مش موديل إحصائي كامل.</div>`);
+ }
+}catch(e){console.error('fr128',e)}
 
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
