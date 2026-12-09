@@ -179,3 +179,18 @@ window.mkMin=function(card,plays,hn,an,rosters,xr){
    `<div class="mut" style="font-size:11px;margin-top:6px">دقايق اللعب محسوبة من التشكيلة الرسمية ووقت كل تبديل، والوقت بدل الضائع مش داخل. الحساب مش بيتعامل مع الإصابات، والـxG لكل 90 على عينة ماتش واحد حاجة إشارة مش حكم على اللاعب.</div>`);
  }
 };
+
+window.mkWin=function(card,hn,an,ph,pa,xh,xa,gh,ga){
+ if(ph==null||pa==null||ph===pa)return;
+ const P=[{n:hn,p:ph,x:xh,g:gh},{n:an,p:pa,x:xa,g:ga}];
+ const pos=P.slice().sort((a,b)=>b.p-a.p)[0],xgl=P.slice().sort((a,b)=>b.x-a.x)[0];
+ const same=pos.n===xgl.n;
+ const row=(l,a,b,c)=>`<tr><td class="mut">${l}</td><td dir="ltr"><b>${a}</b></td><td dir="ltr">${b}</td><td dir="ltr">${c}</td></tr>`;
+ card('🧮 مين بيكسب فعلًا: صاحب الكورة ولا صاحب الفرص؟',
+  `<div style="font-size:13px;line-height:1.9">السؤال ده بيتكرر كل ماتش: فريق بيستحوذ وفريق بيهدد. قِست على <b>144 ماتش</b> خلصوا في العينة: مين اللي كسب فعلًا، صاحب الاستحواذ الأعلى ولا صاحب الـxG الأعلى؟</div>`+
+  `<table style="margin-top:8px"><tr><th>الحالة</th><th>كسب</th><th>تعادل</th><th>خسر</th></tr>`+
+  row('صاحب الاستحواذ الأعلى','38%','25%','37%')+row('صاحب الـxG الأعلى','51%','25%','24%')+'</table>'+
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">يعني الكورة لوحدها مش بتكسب: اللي استحوذ أكتر كسب في <b>38%</b> بس وخسر في <b>37%</b>، بينما اللي عمل فرص أكتر كسب في <b>51%</b>. الاستحواذ مفيد لما يتحول لفرص، ومش مفيد لما يبقى تمرير في نص الملعب.</div>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:6px">في الماتش ده: صاحب الاستحواذ <b>${pos.n}</b> (${Math.round(pos.p)}%)، وصاحب الخطورة <b>${xgl.n}</b> (${xgl.x.toFixed(2)} xG). ${same?'الاتنين نفس الفريق.':`يعني الكورة مع فريق والخطورة مع التاني.`} النتيجة ${gh}-${ga}.</div>`+
+  `<div class="mut" style="font-size:11px;margin-top:6px">العينة 144 ماتش من 146 (اتشالت الماتشات اللي فيها استحواذ متساوي)، من أول نوفمبر لـ 8 ديسمبر 2026، والـxG بموديلي مش رقم رسمي. الأرقام دي معدلات عامة، مش قاعدة لكل ماتش.</div>`);
+};
