@@ -1,3 +1,4 @@
+
 const API='https://site.api.espn.com/apis/site/v2/sports/soccer/';
 const LG={'eng.1':'الدوري الإنجليزي','esp.1':'الدوري الإسباني','ita.1':'الدوري الإيطالي','ger.1':'الدوري الألماني','fra.1':'الدوري الفرنسي','uefa.champions':'دوري الأبطال','uefa.europa':'الدوري الأوروبي','caf.champions':'دوري أبطال أفريقيا','egy.1':'الدوري المصري','ksa.1':'الدوري السعودي','eng.2':'التشامبيونشيب','ned.1':'الهولندي','por.1':'البرتغالي'};
 const S={lg:'esp.1',date:new Date(),f:'all',ev:[],feat:0};window.__lg=()=>S.lg;
@@ -1592,20 +1593,9 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
  }catch(e){console.error('xgdecomp',e)}
 
 
- // v119 xG model calibration card (numbers computed offline on 146 real matches)
+ // v119 xG model calibration card (body lives in ref.js)
  try{
-  card('🎯 دقة موديل الـxG: اتظبط على أرقام حقيقية',
-   `<div style="font-size:13px;line-height:1.9">الـxG اللي في الصفحة دي موديل بتاعي من مكان وزاوية التسديدة، مش رقم رسمي زي Opta. عشان أعرف أثق فيه قد إيه، جرّبته على <b>146 ماتش</b> خلصوا فعلًا (<b>4,153 تسديدة</b> في الدوري الإيطالي والإسباني والإنجليزي من أول نوفمبر لـ 8 ديسمبر 2026): ظبطت معايرة الموديل على نص الماتشات، وقست على النص التاني اللي الموديل ما شافهوش.</div>`+
-   `<table style="margin-top:8px"><tr><th>فئة التسديدة</th><th>عدد</th><th>متوقع</th><th>فعلي</th></tr>`+
-   `<tr><td class="mut">0.02 – 0.05</td><td>634</td><td>3.6%</td><td>1.3%</td></tr>`+
-   `<tr><td class="mut">0.05 – 0.10</td><td>767</td><td>5.8%</td><td>9.0%</td></tr>`+
-   `<tr><td class="mut">0.10 – 0.20</td><td>399</td><td>10.9%</td><td>12.5%</td></tr>`+
-   `<tr><td class="mut">0.20 – 0.35</td><td>204</td><td>19.3%</td><td>15.2%</td></tr>`+
-   `<tr><td class="mut">0.35 +</td><td>122</td><td>43.1%</td><td>41.0%</td></tr>`+
-   '</table>'+
-   `<div style="font-size:13px;line-height:1.9;margin-top:8px">اللي الموديل قبل الظبط كان بيقول إن فرصة الـ0.35+ بتتحول لهدف <b>55%</b> من المرات، والحقيقي <b>41%</b>، فكان بيكبّر الخطورة. بعد الظبط: <b>43%</b> متوقع مقابل <b>41%</b> فعلي. وعلى مستوى الإجمالي: قبل الظبط كان بيتوقع <b>255</b> هدف في نص الماتشات مقابل <b>208</b> حصلوا فعلًا، وبعد الظبط بقى <b>203</b>.</div>`+
-   `<div style="font-size:12.5px;line-height:1.8;margin-top:6px">مقياس الدقة (Brier score، الأقل أحسن): <b>0.080</b> قبل الظبط و<b>0.078</b> بعده، مقابل <b>0.088</b> لو خمّنت بنسبة ثابتة، يعني الموديل أحسن من التخمين الثابت بحوالي <b>11%</b>.</div>`+
-   `<div class="mut" style="font-size:11px;margin-top:6px">الأرقام دي محسوبة بره الصفحة على عينة ثابتة ومكتوبة هنا كنص، مش بتتحسب على تليفونك. الفئات الوسطى لسه فيها فرق بين المتوقع والفعلي، والعينة (146 ماتش) مش ضخمة، فمتوقع تلاقي فروق بسيطة. كل أرقام الـxG في الصفحة بقت ماشية على المعايرة الجديدة.</div>`);
+  if(window.mlCal119)card('🎯 دقة موديل الـxG: اتظبط على أرقام حقيقية',window.mlCal119());
  }catch(e){console.error('cal119',e)}
 
 
@@ -1685,27 +1675,9 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
  }catch(e){console.error('lg121',e)}
 
 
- // v122 how good was the market itself (146 matches with closing odds, offline)
+ // v122 how good was the market itself (body lives in ref.js)
  try{
-  card('🧮 السوق نفسه: قد إيه كان صح في 146 ماتش',
-   `<div style="font-size:13px;line-height:1.9">قبل ما تقارن توقعي بالسوق في كارت "موديلي مقابل السوق"، محتاج تعرف السوق نفسه بيغلط قد إيه. خدت أسعار الإغلاق من ESPN لـ <b>146 ماتش</b> خلصوا فعلًا (إيطاليا وإسبانيا وإنجلترا، من أول نوفمبر لـ 8 ديسمبر)، شلت الهامش، وقارنت الاحتمالات باللي حصل.</div>`+
-   `<table style="margin-top:8px"><tr><th>البند</th><th>النتيجة</th></tr>`+
-   `<tr><td class="mut">السوق اختار الفريق الغالب صح</td><td dir="ltr"><b>51.4%</b> (75 من 146)</td></tr>`+
-   `<tr><td class="mut">دقة احتمالاته (Brier، الأقل أحسن)</td><td dir="ltr"><b>0.195</b></td></tr>`+
-   `<tr><td class="mut">لو خمّنت بنسبة ثابتة (Brier)</td><td dir="ltr"><b>0.216</b></td></tr>`+
-   `<tr><td class="mut">احتماله للتعادل مقابل اللي حصل</td><td dir="ltr"><b>24.0%</b> مقابل <b>25.3%</b></td></tr>`+
-   '</table>'+
-   `<div style="font-size:13px;line-height:1.9;margin-top:8px">يعني السوق أحسن من التخمين الثابت بحوالي <b>9.6%</b> بس، وبيكسب توقعه في نص الماتشات تقريبًا. ده طبيعي في كورة: التعادل والنتايج المفاجئة بتضرب أي توقع.</div>`+
-   `<table style="margin-top:8px"><tr><th>احتمال المرشح</th><th>ماتشات</th><th>متوقع</th><th>فعلي</th></tr>`+
-   `<tr><td class="mut">33-40%</td><td>15</td><td>38.0%</td><td>40.0%</td></tr>`+
-   `<tr><td class="mut">40-45%</td><td>20</td><td>42.6%</td><td>40.0%</td></tr>`+
-   `<tr><td class="mut">45-50%</td><td>35</td><td>47.4%</td><td>34.3%</td></tr>`+
-   `<tr><td class="mut">50-55%</td><td>16</td><td>52.7%</td><td>62.5%</td></tr>`+
-   `<tr><td class="mut">55-60%</td><td>16</td><td>57.1%</td><td>50.0%</td></tr>`+
-   `<tr><td class="mut">60-70%</td><td>26</td><td>64.5%</td><td>61.5%</td></tr>`+
-   `<tr><td class="mut">70%+</td><td>18</td><td>76.9%</td><td>83.3%</td></tr>`+
-   '</table>'+
-   `<div class="mut" style="font-size:11px;margin-top:6px">العينة 146 ماتش في 3 دوريات خلال 5 أسابيع، وأسعار الإغلاق من كتابة واحدة عن طريق ESPN. كل خانة فيها 15-35 ماتش بس، فالفروق الصغيرة بين المتوقع والفعلي مش معناها حاجة. الهامش اتشال بتوزيع نسبي.</div>`);
+  if(window.mlMkt122)card('🧮 السوق نفسه: قد إيه كان صح في 146 ماتش',window.mlMkt122());
  }catch(e){console.error('mkt122',e)}
 
 
