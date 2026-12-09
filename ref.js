@@ -242,3 +242,19 @@ window.mkVar=function(card,plays,hn,an){
   `في العينة (146 ماتش) كان فيه 57 تدخل من الـVAR، يعني حوالي تدخل كل ماتشين ونص.</div>`+
   `<div class="mut" style="font-size:11px;margin-top:6px">العينة 146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026. ESPN ساعات بتسجل نفس القرار مرتين (مرة للفريق ومرة للنتيجة)، فشيلت السطور المكررة.</div>`);
 };
+
+window.mkBuild=function(card,hn,an,H,A){
+ const ok=x=>x&&isFinite(x.tp)&&x.tp>0;
+ if(!ok(H)||!ok(A))return;
+ const pc=(a,b)=>b?Math.round(1000*a/b)/10:null;
+ const row=(n,x)=>`<tr><td class="mut">${n}</td><td dir="ltr">${Math.round(x.tp)}</td><td dir="ltr">${pc(x.ap,x.tp)}%</td><td dir="ltr">${pc(x.lb,x.tp)}%</td><td dir="ltr">${isFinite(x.cr)?Math.round(x.cr):'-'}</td><td dir="ltr">${x.cr?pc(x.ac,x.cr)+'%':'-'}</td></tr>`;
+ const lh=pc(H.lb,H.tp),la=pc(A.lb,A.tp);
+ const dir=lh>la?{n:hn,v:lh}:{n:an,v:la};
+ const short=lh>la?{n:an,v:la}:{n:hn,v:lh};
+ card('🔗 البناء: تمرير قصير ولا كورة طويلة؟',
+  `<div style="font-size:13px;line-height:1.9">الأرقام دي بتقول كل فريق بيبني لعبته إزاي: تمرير قصير على الأرض ولا كورة طويلة. في العينة (146 ماتش، 292 فريق) متوسط التمريرات <b>453</b> لكل فريق بدقة <b>83%</b>، والكورة الطويلة <b>11.3%</b> من التمريرات.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>تمريرات</th><th>دقة</th><th>كورة طويلة</th><th>عرضيات</th><th>دقة العرضيات</th></tr>`+row(hn,H)+row(an,A)+'</table>'+
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px"><b>${dir.n}</b> بيلعب مباشر أكتر (${dir.v}% كورة طويلة من تمريراته)، و<b>${short.n}</b> بيمرر قصير أكتر (${short.v}%).`+
+  (Math.abs(lh-la)<2?' الفرق بينهم صغير، يعني الفريقين بيبنوا بنفس الطريقة تقريبًا.':(dir.v>=20?' وده رقم عالي جدًا مقارنة بالعينة (11.3%).':''))+`</div>`+
+  `<div class="mut" style="font-size:11px;margin-top:6px">الأرقام من إحصائيات ESPN الرسمية للماتش. الكورة الطويلة محسوبة كنسبة من إجمالي التمريرات، وممكن تطلع أعلى من الواقع في الماتشات اللي فيها ضغط عالي. العينة 146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026.</div>`);
+};
