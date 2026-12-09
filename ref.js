@@ -214,3 +214,31 @@ window.mkFoul=function(card,plays,hn,an,gh,ga){
   `</div>`+
   `<div class="mut" style="font-size:11px;margin-top:6px">الأخطاء والإنذارات من أحداث ESPN. العينة 146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026. عدد الأخطاء المسجلة في الكومنتري ممكن يقل شوية عن الواقع، فالرقم ده مؤشر مش حكم على الحكم.</div>`);
 };
+
+window.mkVar=function(card,plays,hn,an){
+ const V=(plays||[]).filter(p=>{const t=((p.type&&p.type.type)||'');return t.indexOf('var')===0||t=='deleted-after-review'});
+ if(!V.length)return;
+ const seen={},list=[];
+ V.forEach(p=>{const m=(p.clock&&p.clock.displayValue)||'';
+  const k=m+'|'+(p.team||{}).displayName;
+  if(seen[k])return;seen[k]=1;list.push(p)});
+ const kind=p=>{const x=(((p.type||{}).type||'')+' '+(p.text||'')).toLowerCase();
+  if(x.indexOf('overturned')>=0||x.indexOf('no goal')>=0)return 'هدف اتلغى';
+  if(x.indexOf('no penalty')>=0)return 'ضربة جزاء اتلغت';
+  if(x.indexOf('upgraded')>=0||x.indexOf('card')>=0)return 'الكارت اتغير';
+  if(x.indexOf('confirmed')>=0)return 'القرار اتأكد';
+  return 'مراجعة'};
+ const rows=list.sort((a,b)=>((a.clock&&a.clock.value)||0)-((b.clock&&b.clock.value)||0)).map(p=>{
+  const tm=(p.team||{}).displayName||'';
+  return `<tr><td dir="ltr">${(p.clock&&p.clock.displayValue)||'؟'}</td><td class="mut">${tm}</td><td><b>${kind(p)}</b></td></tr>`});
+ const up=list.filter(p=>kind(p)=='هدف اتلغى').length;
+ const pen=list.filter(p=>kind(p)=='ضربة جزاء اتلغت').length;
+ const cd=list.filter(p=>kind(p)=='الكارت اتغير').length;
+ card('🎥 الـVAR: القرارات اللي اتلغت أو اتأكدت',
+  `<div style="font-size:13px;line-height:1.9">كل تدخل من الـVAR في الماتش ده، بوقته وفريقه ونوع القرار. الأرقام من أحداث ESPN المسجلة، ومش بتقول إن القرار صح أو غلط.</div>`+
+  `<table style="margin-top:8px"><tr><th>الدقيقة</th><th>الفريق</th><th>القرار</th></tr>`+rows.join('')+'</table>'+
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">`+
+  (up?`<b>${up}</b> هدف اتلغى بعد المراجعة. `:'')+(pen?`<b>${pen}</b> ضربة جزاء اتلغت. `:'')+(cd?`<b>${cd}</b> كارت اتغير بعد المراجعة. `:'')+
+  `في العينة (146 ماتش) كان فيه 57 تدخل من الـVAR، يعني حوالي تدخل كل ماتشين ونص.</div>`+
+  `<div class="mut" style="font-size:11px;margin-top:6px">العينة 146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026. ESPN ساعات بتسجل نفس القرار مرتين (مرة للفريق ومرة للنتيجة)، فشيلت السطور المكررة.</div>`);
+};
