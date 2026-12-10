@@ -605,3 +605,25 @@ window.mkGoals87=function(card,hn,an,s,plays){
 };
 
 window.NT42='انت محلل كورة بتشرح بالعربي المصري ببساطة لمتعلم. اعتمد فقط على الحقائق المعطاة ولا تخترع.';
+
+// v162: who led at half time, and what that's worth across the 146-match sample (real counts, not a model)
+window.mkHT=function(card,hn,an,s,gh,ga){
+ const pm=dv=>{const q=String(dv||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1]+(+(q[2]||0))):0};
+ const ke=((s&&s.keyEvents)||[]).filter(e=>e&&e.scoringPlay&&!e.shootout);
+ const ht={};ht[hn]=0;ht[an]=0;
+ ke.forEach(e=>{const t=(e.team&&e.team.displayName)||'';if(t!==hn&&t!==an)return;if(pm(e.clock&&e.clock.displayValue)<=45)ht[t]++});
+ const d=ht[hn]-ht[an],ad=Math.abs(d);
+ const k=d===0?'level':(ad===1?'lead1':'lead2');
+ const rows=[{k:'lead1',t:'متقدم بهدف',n:63,w:66.7,dr:19.0,l:14.3},{k:'lead2',t:'متقدم بـ2 أو أكتر',n:25,w:88.0,dr:8.0,l:4.0},{k:'level',t:'متعادل في النص',n:58,w:34.5,dr:39.7,l:25.9}];
+ const cur=rows.find(r=>r.k===k);
+ const lead=d>0?hn:(d<0?an:'');
+ const fin=lead?(gh>ga?(lead===hn?'خلص كاسب':'خلص خاسر'):(gh===ga?'خلص متعادل':(lead===hn?'خلص خاسر':'خلص كاسب'))):'';
+ const tr=r=>`<tr${r.k===k?' style="background:#0f2a1d"':''}><td>${r.t}</td><td>${r.n}</td><td><b>${r.w.toFixed(1)}%</b></td><td>${r.dr.toFixed(1)}%</td><td>${r.l.toFixed(1)}%</td></tr>`;
+ const line1=`نص الماتش هنا: <bdi>${hn}</bdi> <b dir="ltr">${ht[hn]}-${ht[an]}</b> <bdi>${an}</bdi>`+(lead?`، و<bdi>${lead}</bdi> كان متقدم ${ad===1?'بهدف':('بـ'+ad+' أهداف')}`:'، يعني الاتنين متعادلين');
+ const line2=lead?`<bdi>${lead}</bdi> ${fin} في الآخر (النتيجة <b dir="ltr">${gh}-${ga}</b>). الفريق اللي بيدخل نص الماتش متقدم ${k==='lead1'?'بهدف':'بهدفين أو أكتر'} بيكسب في <b>${cur.w.toFixed(1)}%</b> من الحالات في السامبل (${cur.n} ماتش).`
+  :`النتيجة النهائية <b dir="ltr">${gh}-${ga}</b>، يعني ${gh===ga?'خلصت تعادل':((gh>ga?hn:an)+' كسب')}. الماتشات اللي كانت متعادلة في نص الماتش خلصت بتعادل في <b>${rows[2].dr.toFixed(1)}%</b> من الحالات في السامبل (${rows[2].n} ماتش).`;
+ card('⏱️ اللي متقدم في نص الماتش: بيكسب قد إيه؟',
+  `<div style="font-size:13px;line-height:1.9">${line1}.<br>${line2}</div>`+
+  `<table style="margin-top:10px"><tr><th>نص الماتش</th><th>ماتشات</th><th>كسب</th><th>تعادل</th><th>خسر</th></tr>`+rows.map(tr).join('')+'</table>'+
+  `<div class="mut" style="font-size:11px">146 ماتش في السامبل. النسب للفريق اللي كان متقدم في نص الماتش، والنتيجة في النص محسوبة من دقايق الأهداف الرسمية في ESPN (keyEvents) مش من التعليق. ده إحصاء حقيقي على السامبل، مش تقدير.</div>`);
+};
