@@ -326,7 +326,9 @@ window.mkGap=function(card,plays,hn,an,gh,ga){
  card('⚠️ دقة البيانات: ESPN وصف '+g+' أهداف من '+tot,
   `<div style="font-size:13px;line-height:1.9">النتيجة الرسمية ${gh}-${ga}، لكن وصف ESPN للماتش فيه <b>${g}</b> أهداف بس، يعني <b>${miss}</b> ${miss===1?'هدف':'أهداف'} مش موصوف${miss===1?'':'ة'}. عشان كده أي كارت في الصفحة بيعد الأهداف أو بيحسب وقتها (تحليل الأهداف، تدفق الخطورة، أهداف آخر الدقايق، الرد بعد الهدف) بيطلع أقل من الحقيقة.</div>`+
   `<div style="font-size:13px;line-height:1.9;margin-top:8px">التسديدات كذلك ممكن تكون أقل من الواقع: الصفحة شايفة <b>${sh}</b> تسديدة من الفريقين. الأرقام اللي جاية من جدول ESPN الرسمي (الاستحواذ، التسديدات الكلية، التمريرات، الركنيات) سليمة ومش متأثرة.</div>`+
+  `<div style="margin-top:10px"><button onclick="window.fullGoals&&window.fullGoals();window.toFull&&window.toFull()" style="padding:10px 14px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">حمّل الأرقام الكاملة دلوقتي</button></div>`+
   `<div class="mut" style="font-size:11px;margin-top:6px">دي مشكلة في مصدر البيانات المجاني مش في الحساب. الكارت ده بيظهر بس لما يكون فيه فرق بين الوصف والنتيجة.</div>`);
+ window.toFull=function(){try{const h=[...document.querySelectorAll('.card h3')].find(x=>x.textContent.indexOf('الأرقام الرسمية')>=0);if(!h)return;const c=h.closest('.card');window.scrollTo(0,c.getBoundingClientRect().top+window.pageYOffset-200)}catch(e){}};
 };
 
 window.mkFullGoals=function(card,hn,an,gh,ga,slug,comps){
