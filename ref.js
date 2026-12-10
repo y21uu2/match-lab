@@ -377,6 +377,7 @@ window.mkFullGoals=function(card,hn,an,gh,ga,slug,comps){
     bigT+cmp+
     `<div style="font-size:12.5px;margin-top:6px">أكبر فرق بين الموديلين: <b>${big.n}</b> بفارق ${big.d>0?'+':''}${big.d.toFixed(2)} (${big.d>0?'ESPN أعلى':'موديلي أعلى'}).</div>`+
     `<div style="margin-top:8px"><button onclick="location.reload()" style="padding:9px 13px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">حدّث الصفحة بالأرقام الكاملة</button></div>`;
+   if(window.toFull)window.toFull();
   }catch(e){el.innerHTML='<div class="mut" style="font-size:12px">التحميل فشل ('+String(e.message||e)+'). جرّب تاني.</div>';}
  };
 };
