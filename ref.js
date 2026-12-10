@@ -655,3 +655,27 @@ window.mkDef=function(card,hn,an,stH,stA){
   `<div style="font-size:13px;margin-top:6px">في السامبل، الفريق اللي بيعمل تدخلات أكتر من خصمه كسب <b>37.9%</b> وخسر <b>37.9%</b> (140 ماتش)، يعني كتر التدخلات مش دليل إنه كان أحسن. اللي بيعترض أكتر كسب <b>44.1%</b> (136 ماتش).</div>`+
   `<div class="mut" style="font-size:11px">الأرقام من إحصائيات ESPN الرسمية للماتش، والمتوسطات من 146 ماتش في السامبل (292 فريق). النسب محسوبة على الفريق اللي رقمه أعلى من خصمه.</div>`);
 };
+
+// v165: how unusual this match is against the 146-match sample (both teams combined, deciles from the sample)
+window.mkOdd=function(card,hn,an,stH,stA,gh,ga){
+ const g=(a,k)=>{const x=(a||[]).find(y=>y.name==k);const n=parseFloat(String(x&&x.displayValue));return isNaN(n)?0:n};
+ const tot=k=>g(stH,k)+g(stA,k);
+ if(tot('totalShots')<=0)return;
+ const M=[
+  {k:'أهداف',v:gh+ga,m:2.9,p10:1,p25:2,p75:4,p90:5},
+  {k:'تسديدات',v:tot('totalShots'),m:28.4,p10:20,p25:24,p75:32,p90:37},
+  {k:'تسديدات على المرمى',v:tot('shotsOnTarget'),m:9.5,p10:5,p25:7,p75:12,p90:14},
+  {k:'ركنيات',v:tot('wonCorners'),m:10.3,p10:6,p25:8,p75:12,p90:15},
+  {k:'أخطاء',v:tot('foulsCommitted'),m:23.6,p10:17,p25:19,p75:27,p90:31},
+  {k:'كروت',v:tot('yellowCards')+tot('redCards'),m:4.1,p10:2,p25:3,p75:5,p90:7}
+ ];
+ const where=o=>o.v>o.p90?{t:'أعلى من 90% من ماتشات السامبل',s:o.v-o.p90}:o.v<o.p10?{t:'من أقل 10% في السامبل',s:o.p10-o.v}:o.v>o.p75?{t:'أعلى من 75%',s:(o.v-o.p75)/2}:o.v<o.p25?{t:'من أقل 25%',s:(o.p25-o.v)/2}:{t:'في النص',s:0};
+ const rows=M.map(o=>({k:o.k,v:o.v,m:o.m,w:where(o)}));
+ const top=rows.filter(o=>o.w.s>0).sort((a,b)=>b.w.s-a.w.s).slice(0,2);
+ card('🧪 الماتش ده غريب قد إيه؟ مقابل 146 ماتش',
+  `<table><tr><th>البند</th><th>الماتش ده</th><th>متوسط السامبل</th></tr>`+
+  rows.map(o=>`<tr><td class="mut">${o.k}</td><td><b>${Math.round(o.v*10)/10}</b></td><td>${o.m}</td></tr>`).join('')+
+  '</table>'+
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">${top.length?top.map(o=>`<div><b>${o.k}:</b> ${Math.round(o.v*10)/10} — ${o.w.t}</div>`).join(''):'<div>كل أرقام الماتش ده قريبة من متوسط السامبل، مفيش حاجة طالعة بره المألوف.</div>'}</div>`+
+  `<div class="mut" style="font-size:11px">الأرقام للفريقين مع بعض في الماتش. الحدود من 146 ماتش في السامبل (10% و25% و75% و90% لكل بند)، والمتوسط لكل ماتش. ده إحصاء حقيقي على السامبل، مش تقدير.</div>`);
+};
