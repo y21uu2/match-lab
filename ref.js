@@ -77,23 +77,29 @@ window.mkBlk=function(card,xgCalc,plays,hn,an){
   }
  };
 
-window.mkGM133=function(card,plays,hn,an){
+window.mkGM133=function(card,plays,hn,an,s){
  const B=[[0,15],[15,30],[30,45],[45,60],[60,75],[75,90],[90,999]];
  const L=['0-15','15-30','30-45','45-60','60-75','75-90','90+'];
- const S=[13.4,14.9,14.1,18.8,15.6,16.3,6.8];
+ const S=[13.4,15.1,13.9,19.3,15.6,16.0,6.6];
  const g=[];
- (plays||[]).forEach(p=>{const t=(p.type&&p.type.type)||'';
-  if(!/^goal/.test(t)&&t!='penalty---scored')return;
-  const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return;
-  const m=((p.clock&&p.clock.value)||0)/60;
-  g.push({m,tm,min:(p.clock&&p.clock.displayValue)||'؟'})});
+ const ke=(s&&s.keyEvents)||[];
+ if(ke.length){
+  ke.forEach(e=>{if(!e||!e.scoringPlay||e.shootout)return;const tm=(e.team&&e.team.displayName)||'';if(tm!=hn&&tm!=an)return;
+   g.push({m:((e.clock&&e.clock.value)||0)/60,tm,min:(e.clock&&e.clock.displayValue)||'؟'})});
+ }else{
+  (plays||[]).forEach(p=>{const t=(p.type&&p.type.type)||'';
+   if(!/^goal/.test(t)&&t!='penalty---scored')return;
+   const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return;
+   const m=((p.clock&&p.clock.value)||0)/60;
+   g.push({m,tm,min:(p.clock&&p.clock.displayValue)||'؟'})});
+ }
  const cnt=B.map(b=>g.filter(o=>o.m>=b[0]&&o.m<b[1]).length);
  const mx=S.indexOf(Math.max.apply(null,S));
  const rows=B.map((b,i)=>`<tr><td class="mut" dir="ltr">${L[i]}</td><td dir="ltr">${S[i].toFixed(1)}%</td><td><b>${cnt[i]}</b></td></tr>`).join('');
  const mins=g.slice().sort((x,y)=>x.m-y.m).map(o=>o.min).join('، ');
  const heavy=cnt.indexOf(Math.max.apply(null,cnt));
  card('⏰ إمتى بتيجي الأهداف: الماتش ده مقابل 146 ماتش',
-  `<div style="font-size:13px;line-height:1.9">الأهداف مش بتتوزع بالتساوي على الماتش. دي نسبة الأهداف في كل فترة من <b>146 ماتش</b> (<b>410 هدف</b>) في نفس الدوريات، وجنبها أهداف الماتش ده.</div>`+
+  `<div style="font-size:13px;line-height:1.9">الأهداف مش بتتوزع بالتساوي على الماتش. دي نسبة الأهداف في كل فترة من <b>146 ماتش</b> (<b>424 هدف</b>) في نفس الدوريات، وجنبها أهداف الماتش ده.</div>`+
   `<table style="margin-top:8px"><tr><th>الفترة (دقيقة)</th><th>العينة</th><th>الماتش ده</th></tr>`+rows+'</table>'+
   `<div style="font-size:13px;line-height:1.9;margin-top:8px">أكتر فترة بتولد أهداف في العينة هي <b>${L[mx]}</b> بـ<b>${S[mx].toFixed(1)}%</b>، وأقلها <b>${L[S.indexOf(Math.min.apply(null,S))]}</b>.`+
   (g.length?` الماتش ده أهدافه جت في: <span dir="ltr">${mins}</span>${cnt[heavy]>1?`، وأكتر فترة شافت أهداف كانت <b>${L[heavy]}</b> (${cnt[heavy]}).`:'.'}`:` الماتش ده لسه من غير أهداف.`)+`</div>`+
