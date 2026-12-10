@@ -447,4 +447,54 @@ window.mkFirst=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;margin-top:6px">الترتيب من أحداث ESPN الرسمية (keyEvents) اللي فيها الأهداف بترتيب الدقايق. أهداف الأحداث الرسمية طابقت النتيجة النهائية في 146 ماتش من 146، وده أدق من التعليق اللي بيسيب أهداف. النسب على 137 ماتش فيها أهداف، والـ9 الباقيين خلصوا 0-0.</div>`);
 };
 
+// v155: pin favourite sections (452 sections is a lot to scroll)
+(function(){
+ const KEY='mlpins',get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}},save=a=>{try{localStorage.setItem(KEY,JSON.stringify(a.slice(0,12)))}catch(e){}};
+ const ctitle=c=>{
+  if(c.getAttribute('data-pt')!==null)return c.getAttribute('data-pt');
+  const h=c.querySelector('h3');let t='';
+  if(h){const cl=h.cloneNode(true);cl.querySelectorAll('.pinb').forEach(x=>x.remove());t=cl.textContent.trim()}
+  c.setAttribute('data-pt',t);return t;
+ };
+ let bar=null;
+ const draw=()=>{
+  const h=document.querySelector('header');if(!h)return;
+  if(!bar){bar=document.createElement('div');bar.className='row';bar.id='pinsbar';bar.style.cssText='margin-top:6px';h.appendChild(bar)}
+  const a=get();
+  bar.innerHTML=a.length?a.map(t=>`<button data-pin="${t.replace(/"/g,'&quot;')}" style="font-size:12px">★ ${t.length>26?t.slice(0,26)+'…':t}</button>`).join('')+'<button id="pinclear" style="font-size:12px;color:#8fa0c4">مسح</button>':'';
+  bar.style.display=a.length?'flex':'none';
+  bar.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>jump(b.getAttribute('data-pin')));
+  const cl=bar.querySelector('#pinclear');if(cl)cl.onclick=()=>{save([]);draw();paint()};
+ };
+ const paint=()=>{
+  const a=get();
+  document.querySelectorAll('.card').forEach(c=>{
+   const h=c.querySelector('h3');if(!h)return;
+   const t=ctitle(c);if(!t)return;
+   let b=h.querySelector('.pinb');
+   if(!b){
+    b=document.createElement('button');b.className='pinb';b.title='ثبّت القسم ده فوق';
+    b.style.cssText='float:left;background:none;border:0;font-size:15px;padding:0 2px;cursor:pointer;line-height:1.2';
+    b.onclick=ev=>{ev.stopPropagation();toggle(t)};
+    h.appendChild(b);
+   }
+   const on=a.indexOf(t)>=0;b.textContent=on?'★':'☆';b.style.color=on?'#ffd45a':'#7f8db0';
+  });
+ };
+ const toggle=t=>{let a=get();a=a.indexOf(t)>=0?a.filter(x=>x!==t):a.concat([t]);save(a);draw();paint()};
+ const jump=(t,n)=>{
+  n=n||0;const cards=[...document.querySelectorAll('.card')];
+  const c=cards.find(x=>ctitle(x)===t);
+  if(c){window.scrollBy(0,c.getBoundingClientRect().top-230);return}
+  if(n>3)return;
+  const bs=[...document.querySelectorAll('#tocb button')];
+  const b=bs.find(x=>x.textContent.trim()===t)||bs.find(x=>x.textContent.indexOf(t)>=0);
+  if(b){const i=parseInt((b.getAttribute('onclick')||'').replace(/[^0-9]/g,''),10);
+   if(!isNaN(i)&&window._jumpTo){window._jumpTo(i);setTimeout(()=>jump(t,n+1),1600);return}
+   b.click();setTimeout(()=>jump(t,n+1),1600);return}
+ };
+ setInterval(()=>{try{paint();draw()}catch(e){}},1000);
+ window.mlPins={get:get,clear:()=>{save([]);draw();paint()}};
+})();
+
 window.NT42='انت محلل كورة بتشرح بالعربي المصري ببساطة لمتعلم. اعتمد فقط على الحقائق المعطاة ولا تخترع.';
