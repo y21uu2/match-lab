@@ -332,14 +332,14 @@ window.mkGap=function(card,plays,hn,an,gh,ga){
 window.mkFullGoals=function(card,hn,an,gh,ga,slug){
  const mid=(location.hash||'').replace(/[^0-9]/g,'');
  if(!mid)return;
+ const done=(function(){try{return !!sessionStorage.getItem('fg_'+mid)}catch(e){return false}})();
  card('📜 الأهداف الرسمية: القائمة الكاملة من ESPN',
-  `<div style="font-size:13px;line-height:1.9">لو وصف ESPN المختصر ناقص هدف أو اتنين، الزرار ده بيحمّل <b>كل أحداث الماتش</b> من سيرفر ESPN التاني (حوالي 2 ميجا) وبيطلع منها قائمة الأهداف الكاملة بدقايقها ونتيجتها لحظة الهدف.</div>`+
-  `<div style="margin-top:8px"><button onclick="fullGoals()" style="padding:10px 14px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">حمّل الأهداف الكاملة</button></div>`+
+  `<div style="font-size:13px;line-height:1.9">لو وصف ESPN المختصر ناقص هدف أو اتنين، الزرار ده بيحمّل <b>كل أحداث الماتش</b> من سيرفر ESPN التاني (حوالي 2 ميجا) وبيصلّح بيهم كل الكروت اللي بتعد الأهداف في الصفحة دي.</div>`+
+  `<div style="margin-top:8px"><button onclick="fullGoals()" style="padding:10px 14px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">${done?'الصفحة محمّلة بالأهداف الكاملة، اضغط لتحديثها':'حمّل الأهداف الكاملة'}</button></div>`+
   `<div id="fg144" style="margin-top:8px"></div>`+
-  `<div class="mut" style="font-size:11px;margin-top:6px">التحميل مرة واحدة لكل ماتش. لو النت بطيء استنى شوية.</div>`);
+  `<div class="mut" style="font-size:11px;margin-top:6px">التحميل مرة واحدة لكل ماتش وبيتخزن في المتصفح، فمش بيتكرر. لو النت بطيء استنى شوية.</div>`);
  window.fullGoals=async function(){
   const el=document.getElementById('fg144');if(!el)return;
-  if(el.getAttribute('data-done'))return;
   el.innerHTML='<div class="mut" style="font-size:12px">بحمّل الأحداث...</div>';
   const base='https://sports.core.api.espn.com/v2/sports/soccer/leagues/'+slug+'/events/'+mid+'/competitions/'+mid+'/plays?limit=1000';
   try{
@@ -347,18 +347,27 @@ window.mkFullGoals=function(card,hn,an,gh,ga,slug){
    do{const r=await fetch(base+'&page='+page);if(!r.ok)throw new Error('http '+r.status);
     const d=await r.json();pc=d.pageCount||1;all=all.concat(d.items||[]);page++;}
    while(page<=pc&&page<=4);
-   let ph=0,pa=0;const gs=[];all.forEach(x=>{const h=x.homeScore,a=x.awayScore;if(h==null||a==null)return;if(h>ph||a>pa)gs.push(x);ph=h;pa=a;});
+   let ph=0,pa=0;const gs=[];all.forEach(x=>{const h=x.homeScore,a=x.awayScore;if(h==null||a==null)return;
+    if(h>ph||a>pa){x.__who=(h>ph)?hn:an;gs.push(x)}ph=h;pa=a;});
    if(!gs.length){el.innerHTML='<div class="mut" style="font-size:12px">مفيش أهداف في البيانات الكاملة.</div>';return;}
-   gs.sort((a,b)=>((a.clock&&a.clock.value)||0)-((b.clock&&b.clock.value)||0));
    const nm=p=>{const a=(p.participants&&p.participants[0]&&p.participants[0].athlete)||{};if(a.displayName)return a.displayName;const t=(p.text||'').replace(/^Goal!\s*/,'');const af=t.indexOf('. ')>-1?t.slice(t.indexOf('. ')+2):t;return af.split(' (')[0]||'-'};
-   const tm=p=>((p.team&&p.team.displayName)||'');
-   let ph2=0,pa2=0;const rows=gs.map(p=>{const dv=(p.clock&&p.clock.displayValue)||(Math.floor(((p.clock&&p.clock.value)||0)/60)+"'");const h=p.homeScore,a=p.awayScore;const who=(h>ph2)?hn:(a>pa2?an:'');ph2=h;pa2=a;return `<tr><td dir="ltr">${dv}</td><td>${nm(p)}</td><td class="mut">${who}</td><td dir="ltr">${h}-${a}</td></tr>`}).join('');
+   const rows=gs.map(p=>`<tr><td dir="ltr">${(p.clock&&p.clock.displayValue)||''}</td><td>${nm(p)}</td><td class="mut">${p.__who||''}</td><td dir="ltr">${p.homeScore}-${p.awayScore}</td></tr>`).join('');
    const tot=(isFinite(gh)?gh:0)+(isFinite(ga)?ga:0);
-   el.setAttribute('data-done','1');
+   try{sessionStorage.setItem('fg_'+mid,JSON.stringify(gs.map(p=>({id:p.id,type:p.type,text:p.text,shortText:p.shortText,participants:p.participants,clock:p.clock,fieldPositionX:p.fieldPositionX,fieldPositionY:p.fieldPositionY,homeScore:p.homeScore,awayScore:p.awayScore,__who:p.__who}))))}catch(e){}
    el.innerHTML=`<table><tr><th>الدقيقة</th><th>اللاعب</th><th>الفريق</th><th>النتيجة</th></tr>${rows}</table>`+
-    `<div style="font-size:12.5px;margin-top:6px">${gs.length} هدف في القائمة، والنتيجة الرسمية ${gh}-${ga}${gs.length===tot?'، يعني القائمة كاملة.':'، يعني لسه فيه فرق.'}</div>`;
+    `<div style="font-size:12.5px;margin-top:6px">${gs.length} هدف في القائمة، والنتيجة الرسمية ${gh}-${ga}${gs.length===tot?'، يعني القائمة كاملة.':'، يعني لسه فيه فرق.'}</div>`+
+    `<div style="margin-top:8px"><button onclick="location.reload()" style="padding:9px 13px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">حدّث الصفحة بالأرقام الكاملة</button></div>`;
   }catch(e){el.innerHTML='<div class="mut" style="font-size:12px">التحميل فشل ('+String(e.message||e)+'). جرّب تاني.</div>';}
  };
+};
+window.mkMerge=function(plays,mid){
+ try{
+  const raw=sessionStorage.getItem('fg_'+mid);if(!raw)return plays;
+  const gs=JSON.parse(raw),have={};
+  plays.forEach(p=>{have[String(p.id)]=1});
+  const add=gs.filter(g=>!have[String(g.id)]).map(g=>({id:g.id,type:{type:(g.type&&g.type.type)||'goal',text:'Goal'},team:{displayName:g.__who||''},clock:g.clock||{},text:g.text||'',shortText:g.shortText||'',participants:g.participants||[],fieldPositionX:g.fieldPositionX,fieldPositionY:g.fieldPositionY,scoringPlay:true}));
+  return add.length?plays.concat(add):plays;
+ }catch(e){return plays}
 };
 
 window.NT42='انت محلل كورة بتشرح بالعربي المصري ببساطة لمتعلم. اعتمد فقط على الحقائق المعطاة ولا تخترع.';
