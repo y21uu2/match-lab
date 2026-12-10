@@ -199,7 +199,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
  const bt=s.boxscore?.teams||[],stH=bt.find(t=>t.team.id==hid)?.statistics||[],stA=bt.find(t=>t.team.id==aid)?.statistics||[];
  const g=(arr,k)=>num(arr.find(x=>x.name==k)?.displayValue);
  const key=s.keyEvents||[],com=(s.commentary||[]).filter(c=>c.play).map(c=>c.play);
- const dup=new Map();com.forEach(p=>dup.set(p.id,p));const plays=[...dup.values()];
+ const dup=new Map();com.forEach(p=>dup.set(p.id,p));const plays=(window.mkMerge?window.mkMerge([...dup.values()],(location.hash||'').replace(/[^0-9]/g,'')):[...dup.values()]);
  const isShotP=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
  // 1 header
  const sH103=scv103(H),sA103=scv103(A);
