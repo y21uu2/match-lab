@@ -1847,7 +1847,7 @@ try{ // v130 where does my xG model miss? distance bands and technique, this mat
  const C=(n,...a)=>{try{const f=window[n];if(f)f(card,...a)}catch(e){console.error(n,e)}};
  const gH=g(stH,'possessionPct'),gA=g(stA,'possessionPct'),xr=xgCalc(plays,hn,an);
  C('mkBlk',xgCalc,plays,hn,an);
- C('mkGM133',plays,hn,an);
+ C('mkGM133',plays,hn,an,s);
  C('mkOff',plays,hn,an);
  C('mkBook',plays,hn,an);
  C('mkMin',plays,hn,an,s.rosters,xr);
