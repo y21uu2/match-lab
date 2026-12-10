@@ -509,4 +509,27 @@ window.mkHome=function(card,hn,an,gh,ga){
   `<div class="mut" style="font-size:11px;margin-top:6px">الأرقام من نتيجة الماتشات الرسمية (146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026)، والأرض والضيف من بيانات ESPN. الفرق بين 1.62 و1.29 صغير في ماتش واحد بس، فمتقراهوش كحكم على فريق.</div>`);
 };
 
+window.mkGsrc=function(card,hn,an,s,gh,ga){
+ const KE=((s&&s.keyEvents)||[]).filter(e=>e&&e.scoringPlay&&!e.shootout);
+ const cls=t=>{t=(t||'').toLowerCase();
+  if(t.indexOf('own goal')>=0)return 'own';
+  if(t.indexOf('penalty')>=0)return 'penalty';
+  if(t.indexOf('following a corner')>=0||t.indexOf('from a corner')>=0||t.indexOf('after a corner')>=0||t.indexOf('corner kick')>=0)return 'corner';
+  if(t.indexOf('free kick')>=0||t.indexOf('free-kick')>=0)return 'freekick';
+  if(t.indexOf('fast break')>=0||t.indexOf('counter')>=0)return 'counter';
+  if(t.indexOf('through ball')>=0||t.indexOf('throughball')>=0)return 'through';
+  if(t.indexOf('with a cross')>=0||t.indexOf('cross from')>=0||t.indexOf('following a cross')>=0)return 'cross';
+  return 'open'};
+ const L=[['open','لعب مفتوح',48.8],['counter','هجمة مرتدة',12.0],['corner','من كورنر',11.3],['cross','من عرضية',10.4],['penalty','ركلة جزاء',8.3],['through','بينية',4.5],['own','هدف عكسي',3.3],['freekick','من فري كيك',1.4]];
+ const mine={};KE.forEach(e=>{const k=cls(e.text);mine[k]=(mine[k]||0)+1});
+ const tot=KE.length;
+ const mineTxt=tot?L.filter(x=>mine[x[0]]).map(x=>`${mine[x[0]]} ${x[1]}`).join('، '):'';
+ const rows=L.map(x=>`<tr><td>${x[1]}</td><td dir="ltr">${mine[x[0]]||0}</td><td dir="ltr">${x[2]}%</td></tr>`).join('');
+ card('🧩 إزاي بتتجاب الأهداف؟ من نص الهدف الرسمي',
+  `<div style="font-size:13px;line-height:1.9">في الماتش ده ${tot?`<b>${tot} ${tot===2?'هدفين':(tot>=3&&tot<=10?'أهداف':'هدف')}</b>: ${mineTxt}`:'مفيش أهداف'}. وفي الـ146 ماتش (424 هدف) توزيع الأهداف كده:</div>`+
+  `<table style="margin-top:8px"><tr><th>طريقة الهدف</th><th>الماتش ده</th><th>السامبل</th></tr>`+rows+`</table>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">القراءة السريعة: <b>نص الأهداف تقريبًا من لعب مفتوح</b>، والهجمة المرتدة (12%) بتجيب أهداف أكتر من الكورنر (11.3%) والعرضية (10.4%)، والركلات الجزاء لوحدها <b>8.3%</b> من كل الأهداف، وده رقم أكبر من اللي الناس بتفتكره.</div>`+
+  `<div class="mut" style="font-size:11px;margin-top:6px">التصنيف من نص الهدف الرسمي في أحداث ESPN (زي "following a fast break" أو "with a cross"). الهدف اللي النص مش بيقول سببه بيتحسب لعب مفتوح، فخانة اللعب المفتوح سقف مش رقم دقيق. الأهداف العكسية منسوبة للفريق اللي استفاد.</div>`);
+};
+
 window.NT42='انت محلل كورة بتشرح بالعربي المصري ببساطة لمتعلم. اعتمد فقط على الحقائق المعطاة ولا تخترع.';
