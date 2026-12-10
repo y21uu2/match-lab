@@ -497,4 +497,16 @@ window.mkFirst=function(card,hn,an,s,gh,ga){
  window.mlPins={get:get,clear:()=>{save([]);draw();paint()}};
 })();
 
+window.mkHome=function(card,hn,an,gh,ga){
+ if(!isFinite(gh)||!isFinite(ga))return;
+ const N=146,HW=43.8,DR=25.3,AW=30.8,AH=1.62,AA=1.29,CS=31.5,BTS=53.4;
+ const res=gh>ga?'صاحب الأرض كسب':(gh===ga?'اتعادلوا':'الضيف كسب');
+ const cs=ga===0,bts=gh>0&&ga>0;
+ card('🏟️ أرضك ولا برّه: أرقام السامبل',
+  `<div style="font-size:13px;line-height:1.9">الماتش ده <b>${hn}</b> على أرضه ضد <b>${an}</b>، والنتيجة <b dir="ltr">${gh}-${ga}</b> يعني <b>${res}</b>.</div>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:6px">في الـ${N} ماتش بتوع السامبل: صاحب الأرض كسب <b>${HW}%</b>، والتعادل <b>${DR}%</b>، والضيف كسب <b>${AW}%</b>. ومعدل أهداف صاحب الأرض <b>${AH}</b> للماتش مقابل <b>${AA}</b> للضيف، يعني أرضه بتساوي حوالي <b>تلت هدف</b> في الماتش.</div>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:6px">شبكة صاحب الأرض فضلت نظيفة في <b>${CS}%</b> من الماتشات${cs?` (وحصلت في الماتش ده)`:''}، والفريقين سجلوا في <b>${BTS}%</b>${bts?` (وحصلت في الماتش ده برضه)`:''}.</div>`+
+  `<div class="mut" style="font-size:11px;margin-top:6px">الأرقام من نتيجة الماتشات الرسمية (146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026)، والأرض والضيف من بيانات ESPN. الفرق بين 1.62 و1.29 صغير في ماتش واحد بس، فمتقراهوش كحكم على فريق.</div>`);
+};
+
 window.NT42='انت محلل كورة بتشرح بالعربي المصري ببساطة لمتعلم. اعتمد فقط على الحقائق المعطاة ولا تخترع.';
