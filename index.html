@@ -13,7 +13,7 @@ h1{font-size:18px;margin:0 0 8px}main{max-width:900px;margin:auto;padding:12px}
 button,select,input{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit}
 button.on{background:var(--a);color:#04210f;border-color:var(--a);font-weight:700}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;overflow-x:auto}
-@media(max-width:420px){table{font-size:11.5px}th,td{padding:3px 4px}.card{padding:10px 8px}.card svg,.card img{max-width:100%;height:auto}}
+@media(max-width:420px){table{font-size:11.5px}th,td{padding:3px 4px}.card::-webkit-scrollbar{height:4px}.card::-webkit-scrollbar-thumb{background:#35d07f99;border-radius:4px}.card{padding:10px 8px}.card svg,.card img{max-width:100%;height:auto}[style*="justify-content:space-between"]{flex-wrap:wrap;row-gap:2px}}
 .card h3{margin:0 0 8px;font-size:15px;color:var(--b)}
 .m{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
 .m img,.tl img{width:28px;height:28px;object-fit:contain}.tm{display:flex;align-items:center;gap:8px;flex:1}.tm.e{justify-content:flex-end}
@@ -29,6 +29,7 @@ button.on{background:var(--a);color:#04210f;border-color:var(--a);font-weight:70
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:5px;border-bottom:1px solid var(--line);text-align:right}
 .big{font-size:13px;line-height:1.9}.lesson{border-right:3px solid var(--y);padding:4px 10px;margin:6px 0;background:#ffd45a12}
 details summary{cursor:pointer;color:var(--b)}
+#top{position:fixed;bottom:16px;left:16px;z-index:9;display:none;width:44px;height:44px;border-radius:50%;background:#35d07f;color:#04210f;font-size:20px;font-weight:700;border:0;box-shadow:0 4px 14px #0008;align-items:center;justify-content:center;padding:0}
 </style></head><body>
 <header><h1>⚽ محلل الماتشات بالذكاء الاصطناعي <span class="mut" id="fc"></span></h1>
 <div class="row" id="lg"></div><div class="row" style="margin-top:6px"><button id="pd">▶</button><input type="date" id="dt"><button id="nd">◀</button>
@@ -37,6 +38,8 @@ details summary{cursor:pointer;color:var(--b)}
 <script src="pitch.js?v=3"></script>
 <script src="recon.js?v=3"></script>
 <script src="match3d.js?v=37"></script>
-<script src="ref.js?v=156"></script>
-<script src="app.js?v=156"></script><script src="leagues.js?v=5"></script>
+<script src="ref.js?v=157"></script>
+<script src="app.js?v=157"></script><script src="leagues.js?v=5"></script>
+<button id="top" title="لفوق">↑</button>
+<script>var tb=document.getElementById("top");addEventListener("scroll",function(){tb.style.display=scrollY>700?"flex":"none"},{passive:true});tb.onclick=function(){scrollTo({top:0,behavior:"smooth"})};</script>
 </body></html>
