@@ -627,3 +627,31 @@ window.mkHT=function(card,hn,an,s,gh,ga){
   `<table style="margin-top:10px"><tr><th>نص الماتش</th><th>ماتشات</th><th>كسب</th><th>تعادل</th><th>خسر</th></tr>`+rows.map(tr).join('')+'</table>'+
   `<div class="mut" style="font-size:11px">146 ماتش في السامبل. النسب للفريق اللي كان متقدم في نص الماتش، والنتيجة في النص محسوبة من دقايق الأهداف الرسمية في ESPN (keyEvents) مش من التعليق. ده إحصاء حقيقي على السامبل، مش تقدير.</div>`);
 };
+
+// v163: defensive work without the ball (tackles, interceptions, clearances, passing) against the 146-match sample means
+window.mkDef=function(card,hn,an,stH,stA){
+ const g=(a,k)=>{const x=(a||[]).find(y=>y.name==k);const v=x&&x.displayValue;const n=parseFloat(String(v));return isNaN(n)?null:n};
+ const T=g(stH,'totalTackles'),TA=g(stA,'totalTackles');
+ if(T==null||TA==null)return;
+ const S={t:17.0,tp:62,i:9.1,c:25.3,p:81};
+ const pct=v=>v==null?'—':Math.round(v*100)+'%';
+ const num=v=>v==null?'—':String(v);
+ const tr=(k,h,a,s)=>`<tr><td class="mut">${k}</td><td><b>${h}</b></td><td><b>${a}</b></td><td>${s}</td></tr>`;
+ const tH=g(stH,'totalTackles'),tA=g(stA,'totalTackles');
+ const pkH=g(stH,'tacklePct'),pkA=g(stA,'tacklePct');
+ const iH=g(stH,'interceptions'),iA=g(stA,'interceptions');
+ const cH=g(stH,'totalClearance'),cA=g(stA,'totalClearance');
+ const pH=g(stH,'passPct'),pA=g(stA,'passPct');
+ const cmp=(h,a,avg)=>h==null||a==null?'':(h>avg&&a>avg?'الاتنين فوق متوسط السامبل':(h<avg&&a<avg?'الاتنين تحت متوسط السامبل':'واحد فوق المتوسط والتاني تحته'));
+ card('🧱 الشغل من غير كورة: تدخلات واعتراضات',
+  `<table><tr><th>البند</th><th>${hn}</th><th>${an}</th><th>متوسط السامبل</th></tr>`+
+  tr('تدخلات',num(tH),num(tA),S.t.toFixed(1))+
+  tr('نجاح التدخلات',pct(pkH),pct(pkA),S.tp+'%')+
+  tr('اعتراضات',num(iH),num(iA),S.i.toFixed(1))+
+  tr('تشتيت',num(cH),num(cA),S.c.toFixed(1))+
+  tr('دقة التمرير',pct(pH),pct(pA),S.p+'%')+
+  '</table>'+
+  `<div style="font-size:13px;line-height:1.9">الماتش ده في التدخلات: ${cmp(tH,tA,S.t)}، وفي الاعتراضات: ${cmp(iH,iA,S.i)}.</div>`+
+  `<div style="font-size:13px;margin-top:6px">في السامبل، الفريق اللي بيعمل تدخلات أكتر من خصمه كسب <b>37.9%</b> وخسر <b>37.9%</b> (140 ماتش)، يعني كتر التدخلات مش دليل إنه كان أحسن. اللي بيعترض أكتر كسب <b>44.1%</b> (136 ماتش).</div>`+
+  `<div class="mut" style="font-size:11px">الأرقام من إحصائيات ESPN الرسمية للماتش، والمتوسطات من 146 ماتش في السامبل (292 فريق). النسب محسوبة على الفريق اللي رقمه أعلى من خصمه.</div>`);
+};
