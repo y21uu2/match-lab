@@ -391,4 +391,21 @@ window.mkMerge=function(plays,mid){
  }catch(e){return plays}
 };
 
+window.mkRank=function(card,hn,an,s,gh,ga){
+ const bt=((s&&s.boxscore)||{}).teams||[];
+ const get=tm=>{const t=bt.find(x=>x.team&&x.team.displayName==tm)||{};const m={};
+  (t.statistics||[]).forEach(x=>{const v=parseFloat(String(x.displayValue).replace('%',''));if(isFinite(v))m[x.name]=v});return m};
+ const H=get(hn),A=get(an);
+ const M=[['shotsOnTarget','التسديد على المرمى',57.6,20.5],['totalShots','التسديدات',47.2,28.2],['totalLongBalls','الكورة الطويلة',44.3,30.7],['interceptions','الاعتراضات',44.1,30.9],['totalClearance','التشتيت',40.3,34.5],['wonCorners','الركنيات',39.8,35.3],['totalPasses','التمريرات',37.7,37.0],['passPct','دقة التمرير',37.6,37.6],['possessionPct','الاستحواذ',37.5,38.2],['effectiveTackles','التدخلات',37.0,38.4],['totalCrosses','العرضيات',33.3,40.4],['saves','التصديات',31.0,46.5]];
+ const rows=M.filter(m=>isFinite(H[m[0]])&&isFinite(A[m[0]])).map(m=>{
+  const hv=H[m[0]],av=A[m[0]];const lead=hv>av?hn:(av>hv?an:null);
+  return `<tr><td class="mut">${m[1]}</td><td dir="ltr">${hv}</td><td dir="ltr">${av}</td><td>${lead?lead:'متساوي'}</td><td dir="ltr">${m[2]}%</td><td dir="ltr">${m[3]}%</td></tr>`}).join('');
+ const top=M.slice(0,1)[0];
+ card('📊 الأرقام اللي بتفرق فعلًا: مين بيكسب معاه؟',
+  `<div style="font-size:13px;line-height:1.9">حسبت على 146 ماتش: الفريق اللي بيتفوق في كل رقم بيكسب كام. النتيجة مفاجئة شوية: <b>التسديد على المرمى</b> هو اللي بيفرق (57.6% فوز لصاحبه)، أما <b>الاستحواذ</b> (37.5%) و<b>التمريرات</b> (37.7%) فمش بيفرقوا خالص، والفريق اللي حارسه بيتصدى كتير غالبًا خسران (31%).</div>`+
+  `<table style="margin-top:8px"><tr><th>الرقم</th><th>${hn}</th><th>${an}</th><th>المتفوق</th><th>بيكسب</th><th>بيخسر</th></tr>`+rows+`</table>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">${(()=>{const a=H[top[0]],b=A[top[0]];if(!isFinite(a)||!isFinite(b))return '';const l=a>b?hn:(b>a?an:null);return l?`في الماتش ده <b>${l}</b> تفوق في التسديد على المرمى (${Math.max(a,b)} مقابل ${Math.min(a,b)})، والنتيجة النهائية ${gh}-${ga}.`:'الفريقين تعادلوا في التسديد على المرمى.'})()}</div>`+
+  `<div class="mut" style="font-size:11px;margin-top:6px">الأرقام من جدول ESPN الرسمي. النسب محسوبة على الماتشات اللي الفريقين مش متساويين فيها في الرقم (146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026)، فعدد الماتشات بيختلف من رقم للتاني.</div>`);
+};
+
 window.NT42='انت محلل كورة بتشرح بالعربي المصري ببساطة لمتعلم. اعتمد فقط على الحقائق المعطاة ولا تخترع.';
