@@ -679,3 +679,30 @@ window.mkOdd=function(card,hn,an,stH,stA,gh,ga){
   `<div style="font-size:13px;line-height:1.9;margin-top:8px">${top.length?top.map(o=>`<div><b>${o.k}:</b> ${Math.round(o.v*10)/10} — ${o.w.t}</div>`).join(''):'<div>كل أرقام الماتش ده قريبة من متوسط السامبل، مفيش حاجة طالعة بره المألوف.</div>'}</div>`+
   `<div class="mut" style="font-size:11px">الأرقام للفريقين مع بعض في الماتش. الحدود من 146 ماتش في السامبل (10% و25% و75% و90% لكل بند)، والمتوسط لكل ماتش. ده إحصاء حقيقي على السامبل، مش تقدير.</div>`);
 };
+
+// v166: what actually decides matches in the 146-match sample (win rates for the side that had more of each thing)
+window.mkTruth=function(card,hn,an,stH,stA,gh,ga){
+ const g=(a,k)=>{const x=(a||[]).find(y=>y.name==k);const n=parseFloat(String(x&&x.displayValue));return isNaN(n)?null:n};
+ const R=[
+  {k:'تسديدات على المرمى أكتر',w:57.6,d:22.0,l:20.5,n:132},
+  {k:'تسديدات أكتر',w:47.2,d:24.6,l:28.2,n:142},
+  {k:'ركنيات أكتر',w:39.8,d:24.8,l:35.3,n:133},
+  {k:'أخطاء أقل',w:37.3,d:26.9,l:35.8,n:134},
+  {k:'استحواذ أكتر',w:37.5,d:24.3,l:38.2,n:144},
+  {k:'دقة تمرير أعلى',w:37.6,d:24.7,l:37.6,n:93}
+ ];
+ const sH=g(stH,'shotsOnTarget'),sA=g(stA,'shotsOnTarget');
+ let line='';
+ if(sH!=null&&sA!=null&&sH!==sA){
+  const hi=sH>sA?hn:an,hv=Math.max(sH,sA),lv=Math.min(sH,sA);
+  const r=gh>ga?(hi===hn?'كسب':'خسر'):(gh===ga?'اتعادل':(hi===hn?'خسر':'كسب'));
+  line=`في الماتش ده <bdi>${hi}</bdi> كان أكتر تسديد على المرمى (<b dir="ltr">${hv}-${lv}</b>) و${r}.`;
+ } else if(sH!=null&&sH===sA){line=`الاتنين سددوا نفس العدد على المرمى (<b dir="ltr">${sH}-${sA}</b>).`;}
+ card('🧠 إيه اللي بيفرق فعلاً؟ 146 ماتش',
+  `<table><tr><th>العامل</th><th>كسب</th><th>تعادل</th><th>خسر</th><th>ماتشات</th></tr>`+
+  R.map(o=>`<tr${o.k.indexOf('على المرمى')>=0?' style="background:#0f2a1d"':''}><td>${o.k}</td><td><b>${o.w.toFixed(1)}%</b></td><td>${o.d.toFixed(1)}%</td><td>${o.l.toFixed(1)}%</td><td>${o.n}</td></tr>`).join('')+
+  '</table>'+
+  (line?`<div style="font-size:13px;margin-top:8px">${line}</div>`:'')+
+  `<div style="font-size:13px;line-height:1.9;margin-top:6px">اللي بيفرق فعلاً هو التسديد على المرمى: الفريق اللي بيسدد على المرمى أكتر من خصمه بيكسب 57.6% من المرات. الاستحواذ ودقة التمرير مش بيفرقوا خالص: اللي استحوذ أكتر كسب 37.5% وخسر 38.2%، ونفس الحكاية في دقة التمرير.</div>`+
+  `<div class="mut" style="font-size:11px">146 ماتش في السامبل. كل صف بيقارن الفريق اللي رقمه أعلى في البند ده بخصمه في نفس الماتش، والماتشات اللي الرقمين فيها متساويين مش محسوبة. النسب من النتائج الرسمية، مش تقدير.</div>`);
+};
