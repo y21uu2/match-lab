@@ -355,12 +355,15 @@ window.mkFullGoals=function(card,hn,an,gh,ga,slug,comps){
    all.forEach(p=>{const t=((p.type||{}).type)||'';
     if(!(/^shot-/.test(t)||t=='goal'||/^penalty/.test(t)))return;
     const nm=TM[tid(p)]||'';if(!nm)return;
-    sh.push({type:{type:t},team:{displayName:nm},clock:p.clock||{},text:p.text||'',fieldPositionX:p.fieldPositionX,fieldPositionY:p.fieldPositionY});
+    sh.push({type:{type:t},team:{displayName:nm},clock:p.clock||{},text:p.text||'',who:((p.participants&&p.participants[0]&&p.participants[0].athlete&&p.participants[0].athlete.displayName)||(function(t){t=String(t||'');const k=t.indexOf('. ');const af=k>-1?t.slice(k+2):t;return af.split(' (')[0]||'-'})(p.text)),fieldPositionX:p.fieldPositionX,fieldPositionY:p.fieldPositionY,xg:(p.expectedGoals!=null?p.expectedGoals:null)});
     if(p.expectedGoals!=null){if(nm==hn)ex.h+=p.expectedGoals;else if(nm==an)ex.a+=p.expectedGoals;}});
    const mine=(window.xgCalc&&sh.length)?window.xgCalc(sh,hn,an):{h:0,a:0};
    const nm2=p=>{const a=(p.participants&&p.participants[0]&&p.participants[0].athlete)||{};if(a.displayName)return a.displayName;const t=(p.text||'').replace(/^Goal!\s*/,'');const af=t.indexOf('. ')>-1?t.slice(t.indexOf('. ')+2):t;return af.split(' (')[0]||'-'};
    const rows=gs.map(p=>`<tr><td dir="ltr">${(p.clock&&p.clock.displayValue)||''}</td><td>${nm2(p)}</td><td class="mut">${p.__who||''}</td><td dir="ltr">${p.homeScore}-${p.awayScore}</td></tr>`).join('');
    const tot=(isFinite(gh)?gh:0)+(isFinite(ga)?ga:0);
+   const top5=sh.filter(x=>x.xg!=null).sort((a,b)=>b.xg-a.xg).slice(0,5);
+   const lab=t=>/^goal/.test(t)?'هدف':t=='shot-on-target'?'على المرمى':t=='shot-blocked'?'اتصدت':t=='shot-hit-woodwork'?'قائم/عارضة':'برا';
+   const bigT=top5.length?`<table style="margin-top:8px"><tr><th>الدقيقة</th><th>اللاعب</th><th>الفريق</th><th>xG ESPN</th><th>النتيجة</th></tr>`+top5.map(x=>`<tr><td dir="ltr">${(x.clock&&x.clock.displayValue)||''}</td><td>${x.who||'-'}</td><td class="mut">${x.team.displayName}</td><td dir="ltr">${x.xg.toFixed(2)}</td><td>${lab(x.type.type)}</td></tr>`).join('')+`</table>`:'';
    const cmp=`<table style="margin-top:8px"><tr><th>الفريق</th><th>تسديدات</th><th>xG بتاعي</th><th>xG ESPN</th><th>أهداف</th></tr>`+
     `<tr><td class="mut">${hn}</td><td dir="ltr">${sh.filter(x=>x.team.displayName==hn).length}</td><td dir="ltr">${mine.h.toFixed(2)}</td><td dir="ltr">${ex.h.toFixed(2)}</td><td dir="ltr">${isFinite(gh)?gh:'-'}</td></tr>`+
     `<tr><td class="mut">${an}</td><td dir="ltr">${sh.filter(x=>x.team.displayName==an).length}</td><td dir="ltr">${mine.a.toFixed(2)}</td><td dir="ltr">${ex.a.toFixed(2)}</td><td dir="ltr">${isFinite(ga)?ga:'-'}</td></tr></table>`;
@@ -369,7 +372,7 @@ window.mkFullGoals=function(card,hn,an,gh,ga,slug,comps){
    try{sessionStorage.setItem('fg_'+mid,JSON.stringify(gs.map(p=>({id:p.id,type:p.type,text:p.text,shortText:p.shortText,participants:p.participants,clock:p.clock,fieldPositionX:p.fieldPositionX,fieldPositionY:p.fieldPositionY,homeScore:p.homeScore,awayScore:p.awayScore,__who:p.__who}))))}catch(e){}
    el.innerHTML=`<table><tr><th>الدقيقة</th><th>اللاعب</th><th>الفريق</th><th>النتيجة</th></tr>${rows}</table>`+
     `<div style="font-size:12.5px;margin-top:6px">${gs.length} هدف في القائمة، والنتيجة الرسمية ${gh}-${ga}${gs.length===tot?'، يعني القائمة كاملة.':'، يعني لسه فيه فرق.'}</div>`+
-    cmp+
+    bigT+cmp+
     `<div style="font-size:12.5px;margin-top:6px">أكبر فرق بين الموديلين: <b>${big.n}</b> بفارق ${big.d>0?'+':''}${big.d.toFixed(2)} (${big.d>0?'ESPN أعلى':'موديلي أعلى'}).</div>`+
     `<div style="margin-top:8px"><button onclick="location.reload()" style="padding:9px 13px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">حدّث الصفحة بالأرقام الكاملة</button></div>`;
   }catch(e){el.innerHTML='<div class="mut" style="font-size:12px">التحميل فشل ('+String(e.message||e)+'). جرّب تاني.</div>';}
