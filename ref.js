@@ -423,4 +423,28 @@ window.mkScore=function(card,hn,an,gh,ga){
   `<div class="mut" style="font-size:11px;margin-top:6px">محسوبة على 146 ماتش من أول نوفمبر لـ 8 ديسمبر 2026 من نتيجة الماتش الرسمية عند ESPN (مش من التعليق). النتائج مكتوبة كبير-صغير، يعني 2-1 معناها الفريق اللي كسب سجل 2. النسب مقرّبة.</div>`);
 };
 
+window.mkFirst=function(card,hn,an,s,gh,ga){
+ const ke=((s&&s.keyEvents)||[]).filter(e=>e&&e.scoringPlay&&!e.shootout);
+ ke.sort((a,b)=>((a.clock&&a.clock.value)||0)-((b.clock&&b.clock.value)||0));
+ const comps=((s&&s.header&&s.header.competitions&&s.header.competitions[0]&&s.header.competitions[0].competitors)||[]);
+ const idOf=tm=>{const c=comps.find(x=>x.team&&x.team.displayName==tm);return c&&c.team?String(c.team.id):''};
+ const fg=ke[0];
+ let head='',tail='';
+ if(fg){
+  const tid=String((fg.team&&fg.team.id)||''),isH=tid&&tid===idOf(hn),who=isH?hn:(tid===idOf(an)?an:'');
+  const min=Math.round(((fg.clock&&fg.clock.value)||0)/60);
+  const res=isH?(gh>ga?'كسب':(gh===ga?'اتعادل':'خسر')):(ga>gh?'كسب':(gh===ga?'اتعادل':'خسر'));
+  head=`الهدف الأول في الماتش ده جه من <b>${who||'فريق'}</b> في الدقيقة <b>${min}</b>، والنتيجة النهائية <b dir="ltr">${gh}-${ga}</b>، يعني الفريق اللي سجل الأول <b>${res}</b>.`;
+ } else if(gh+ga===0){
+  head=`الماتش ده خلص <b dir="ltr">0-0</b>، فمفيش هدف أول. ده حصل في <b>9 ماتشات من 146</b> في السامبل (6.2%).`;
+ } else {
+  head=`مفيش بيانات أهداف مرتبة للماتش ده، فمش هقدر أقول مين سجل الأول.`;
+ }
+ tail=`في الـ146 ماتش: الفريق اللي سجل الأول <b>كسب في 67.2%</b> من الماتشات اللي فيها أهداف (137 ماتش)، واتعادل في 20.4%، وخسر في 12.4% بس. يعني اللي بيسجل الأول بيكسب في حوالي تلتين الماتشات، والتغيير جاي في 1 من كل 8.`;
+ card('⚡ اللي بيسجل الأول: بيكسب كام؟',
+  `<div style="font-size:13px;line-height:1.9">${head}</div>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:6px">${tail}</div>`+
+  `<div class="mut" style="font-size:11px;margin-top:6px">الترتيب من أحداث ESPN الرسمية (keyEvents) اللي فيها الأهداف بترتيب الدقايق. أهداف الأحداث الرسمية طابقت النتيجة النهائية في 146 ماتش من 146، وده أدق من التعليق اللي بيسيب أهداف. النسب على 137 ماتش فيها أهداف، والـ9 الباقيين خلصوا 0-0.</div>`);
+};
+
 window.NT42='انت محلل كورة بتشرح بالعربي المصري ببساطة لمتعلم. اعتمد فقط على الحقائق المعطاة ولا تخترع.';
