@@ -922,30 +922,8 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    card('🧠 أسلوب اللعب',blk86(hn,A86,ra)+blk86(an,B86,rb)+`<div style="font-size:13px;margin-top:6px">${v86}.</div>`+
     window.NT23);
   }}catch(e){console.error('style',e)}
- // v87 how the goals went in: each goal classified by the shot itself (header / free kick / penalty / from outside the box), per team
- try{const pm87=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
-  const ty87=p=>((p.type&&p.type.type)||'');
-  const gs87=plays.filter(p=>/^goal/.test(ty87(p))||ty87(p)=='penalty---scored');
-  if(gs87.length){
-   const cls87=g=>{const t=ty87(g),tx=(g.text||'').toLowerCase();
-    if(/header/.test(t)||/header/.test(tx))return 'رأسية';
-    if(/free-kick/.test(t))return 'كرة ثابتة';
-    if(/penalty/.test(t))return 'بينالتي';
-    if(/volley/.test(t))return 'تسديدة مباشرة';
-    const x=g.fieldPositionX,y=g.fieldPositionY;
-    if(x==null||y==null)return 'مش محدد';
-    const d=Math.hypot(Math.max(.5,(100-x)*1.05),(y-50)*.68);
-    return d>18?'من برا المنطقة':'من جوه المنطقة'};
-   const sh87=g=>{const a=g.participants&&g.participants[0]&&g.participants[0].athlete;return (a&&a.displayName)||((g.text||'').replace(/^Goal!\s*/,'').split(/[,(]/)[0]||'').trim()};
-   const G87=gs87.map(g=>({g,tm:(g.team&&g.team.displayName)||'',m:g.clock&&g.clock.displayValue||'',who:sh87(g),k:cls87(g)}));
-   const blk87=t=>{const mine=G87.filter(o=>o.tm!==t);if(!mine.length)return `<div class="lesson"><b>${t}</b><div style="font-size:13px">ما دخلش عليه ولا هدف.</div></div>`;
-    const c={};mine.forEach(o=>c[o.k]=(c[o.k]||0)+1);
-    const ents=Object.entries(c).sort((a,b)=>b[1]-a[1]),top=ents[0],tied=ents.filter(e=>e[1]===top[1]).length>1;
-    const sum87=tied?('التوزيع: '+ents.map(e=>e[0]+' ('+e[1]+')').join(' • ')):('أغلب اللي دخل عليه: '+top[0]+' ('+top[1]+')');
-    return `<div class="lesson"><b>${t}</b> <span class="pill">دخل عليه ${mine.length}</span><div style="font-size:13px;line-height:1.8">${mine.map(o=>`<div><bdi>${o.m}</bdi> ${o.who||'؟'} — <span class="mut">${o.k}</span></div>`).join('')}</div><div class="mut" style="font-size:12px">${sum87}</div></div>`};
-   card('🚨 إزاي دخلت الأهداف',blk87(hn)+blk87(an)+
-    window.NT5);
-  }}catch(e){console.error('goals87',e)}
+ // v87 how the goals went in (v160: moved to ref.js and rebuilt on keyEvents so own goals count)
+ try{if(window.mkGoals87)window.mkGoals87(card,hn,an,s,plays)}catch(e){console.error('goals87',e)}
  // v88 turning point: which 15-minute block actually decided the direction of the match (xG per block, my model)
  try{const pm88=m=>{const q=String(m||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1])+(+(q[2]||0)):0};
   const ty88=p=>((p.type&&p.type.type)||'');
