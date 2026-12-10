@@ -201,6 +201,8 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
  const key=s.keyEvents||[],com=(s.commentary||[]).filter(c=>c.play).map(c=>c.play);
  const dup=new Map();com.forEach(p=>dup.set(p.id,p));const plays=(window.mkMerge?window.mkMerge([...dup.values()],(location.hash||'').replace(/[^0-9]/g,'')):[...dup.values()]);
  const isShotP=p=>{const t=(p.type&&p.type.type)||'';if(!/^(shot-|goal|penalty)/.test(t)||/own/.test(t))return false;const tm=p.team&&p.team.displayName;if(tm!=hn&&tm!=an)return false;return /^penalty/.test(t)||(p.fieldPositionX!=null&&p.fieldPositionY!=null)};
+ // official goals per team from keyEvents (own goals count for the team that benefits); matches the final score 146/146 in the sample
+ const KG=t=>key.filter(e=>e&&e.scoringPlay&&!e.shootout&&((e.team&&e.team.displayName)==t)).length;
  // 1 header
  const sH103=scv103(H),sA103=scv103(A);
  const scH103=(sH103!=null&&sA103!=null)?`${sH103} - ${sA103}`:`<span style="font-size:16px">${state=='pre'?'لسه ما بدأتش':(state=='in'?'شغالة دلوقتي':'—')}</span>`;
@@ -1036,9 +1038,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   }}catch(e){console.error('drought93',e)}
  // v94 where the defence that lost got hurt: conceded shots by channel and by inside/outside the box
  try{const ty94=p=>((p.type&&p.type.type)||'');
-  const g94={};g94[hn]=0;g94[an]=0;
-  plays.forEach(p=>{const t=ty94(p);const isg=/^goal/.test(t)||t==='penalty---scored';
-   if(!isg||/own/.test(t))return;const tm=p.team&&p.team.displayName;if(tm===hn||tm===an)g94[tm]++});
+  const g94={};g94[hn]=KG(hn);g94[an]=KG(an);
   const xr94=xgCalc(plays,hn,an);
   const loser94=g94[hn]<g94[an]?hn:g94[an]<g94[hn]?an:(xr94.a>xr94.h?hn:an);
   const att94=loser94===hn?an:hn;
@@ -1062,6 +1062,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
     rows94.map(r=>`<tr><td>${r.ch}</td><td>${cell(r.in)}</td><td>${cell(r.out)}</td></tr>`).join('')+'</table>'+
     `<div style="font-size:13px"><bdi>${loser94}</bdi> استقبل ${Math.round(tot94*100)/100} xG من <bdi>${att94}</bdi>، وأكبر مصدر كان من ناحية <b>${worst.ch}</b>، <b>${worst.zone}</b>: ${worst.s} تسديدة بـ${worst.x.toFixed(2)} xG (${share}% من الإجمالي).</div>`+
     (top.length?`<div style="font-size:13px;margin-top:6px">أخطر تسديدتين عليه: ${top.map(o=>`<bdi>${o.who||'؟'}</bdi> د ${o.m} — ${o.v.toFixed(2)} xG${o.isg?' ⚽':''}`).join(' • ')}</div>`:'')+
+    `<div class="mut" style="font-size:11px">الخاسر اتحدد من النتيجة الرسمية (keyEvents)، ولو النتيجة متعادلة من xG.</div>`+
     window.NT16);
   }}catch(e){console.error('def94',e)}
  // v97 dominance index: one number for who actually controlled the match (xG, shots, possession)
@@ -1369,6 +1370,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   const shx113=sh113.filter(p=>p.fieldPositionX!=null&&p.fieldPositionY!=null);
   const gl113=pl113.filter(p=>/^goal/.test(ty113(p))||ty113(p)=='penalty---scored');
   const glx113=gl113.filter(p=>p.fieldPositionX!=null);
+  const kg113=KG(hn)+KG(an);
   const com113=(s.commentary||[]).length;
   const ros113=(s.rosters||[]).filter(t=>t.roster&&t.roster.length).length;
   const box113=(s.boxscore&&s.boxscore.teams||[]).filter(t=>t.statistics&&t.statistics.length).length;
@@ -1382,13 +1384,14 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
    r113('أحداث بمكان على الملعب',`${pl113.filter(p=>p.fieldPositionX!=null).length} (${pct113(pl113.filter(p=>p.fieldPositionX!=null).length,pl113.length)})`,ok(pl113.filter(p=>p.fieldPositionX!=null).length>=10))+
    r113('تسديدات',sh113.length,ok(sh113.length>=3))+
    r113('تسديدات بإحداثيات',`${shx113.length} (${pct113(shx113.length,sh113.length)})`,ok(shx113.length>=3))+
-   r113('أهداف',gl113.length,ok(gl113.length>0))+
-   r113('أهداف بإحداثيات',glx113.length,ok(glx113.length===gl113.length))+
+   r113('أهداف (النتيجة الرسمية)',kg113,ok(kg113>0))+
+   r113('أهداف بمكان على الملعب',glx113.length,ok(glx113.length===kg113))+
    r113('إحصائيات الفريقين',box113?'الاتنين':'—',ok(box113===2))+
    r113('تشكيلات اللاعبين',ros113?'الاتنين':'—',ok(ros113===2))+
    r113('جدول الدوري',st113?'متاح':'—',ok(st113))+
    '</table>'+
    `<div style="font-size:13px;line-height:1.9">${shx113.length<sh113.length?`${sh113.length-shx113.length} تسديدة من غير إحداثيات، فالكروت اللي بتحسب مكان أو مسافة التسديدة بتحسب <b>${shx113.length}</b> بس من <b>${sh113.length}</b> — والنسب جواها بتتحسب على اللي عندها إحداثيات.`:'كل التسديدات عندها إحداثيات، فكروت المسافة والزاوية والخرايط شغالة على الماتش كله.'}</div>`+
+   `<div style="font-size:13px;margin-top:4px">${gl113.length!==kg113?`التعليق النصي سجّل <b>${gl113.length}</b> هدف بس من أصل <b>${kg113}</b>، فكروت الأهداف بتتحسب من الأحداث الرسمية (keyEvents) مش من التعليق.`:`التعليق النصي سجّل نفس عدد الأهداف الرسمية.`}</div>`+
    `<div style="font-size:13px;margin-top:4px">${ros113<2?'مفيش تشكيلات كاملة من ESPN للماتش ده، فكروت اللاعبين والحراس بتظهر ناقصة أو مش بتظهر.':'كروت اللاعبين (أخطاء، حراس، أفضل لاعبين) مبنية على تشكيلات ESPN وإحصائيات كل لاعب.'}</div>`+
    `<div class="mut" style="font-size:11px;margin-top:6px">ده مش تقييم للدقة، ده بيان بالمصادر: كل رقم في الصفحة إما حدث حقيقي من ESPN أو حساب مني على الأحداث دي. الأرقام اللي من عندي مكتوب عليها «تقدير» في كارت كل واحد. مفيش هنا أي بيانات من مصدر مدفوع.</div>`)
  }catch(e){console.error('dq113',e)}
