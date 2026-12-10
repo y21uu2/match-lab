@@ -1844,30 +1844,23 @@ try{ // v130 where does my xG model miss? distance bands and technique, this mat
  }
 }catch(e){console.error('bd130',e)}
 
- try{if(window.mkBlk)window.mkBlk(card,xgCalc,plays,hn,an)}catch(e){console.error('blk132',e)}
-
-
-
- try{if(window.mkGM133)window.mkGM133(card,plays,hn,an)}catch(e){console.error('gm133',e)}
-
- try{if(window.mkOff)window.mkOff(card,plays,hn,an)}catch(e){console.error('off134',e)}
-
- try{if(window.mkBook)window.mkBook(card,plays,hn,an)}catch(e){console.error('book135',e)}
-
- try{if(window.mkMin)window.mkMin(card,plays,hn,an,s.rosters,xgCalc(plays,hn,an))}catch(e){console.error('min136',e)}
-
- try{if(window.mkWin)window.mkWin(card,hn,an,g(stH,'possessionPct'),g(stA,'possessionPct'),xgCalc(plays,hn,an).h,xgCalc(plays,hn,an).a,num(H.score),num(A.score))}catch(e){console.error('win137',e)}
-
- try{if(window.mkFoul)window.mkFoul(card,plays,hn,an,num(H.score),num(A.score))}catch(e){console.error('foul138',e)}
-
- try{if(window.mkVar)window.mkVar(card,plays,hn,an)}catch(e){console.error('var139',e)}
-
- try{if(window.mkBuild)window.mkBuild(card,hn,an,s)}catch(e){console.error('b140',e)}
- try{if(window.mkSpace)window.mkSpace(card,plays,hn,an)}catch(e){console.error('sp141',e)}
- try{if(window.mkShots)window.mkShots(card,plays,hn,an,num(H.score),num(A.score))}catch(e){console.error('sh142',e)}
- try{if(window.mkFullGoals)window.mkFullGoals(card,hn,an,num(H.score),num(A.score),((s.header&&s.header.league&&s.header.league.slug)||S.lg),((s.header&&s.header.competitions&&s.header.competitions[0]&&s.header.competitions[0].competitors)||[]))}catch(e){console.error('fg144',e)}
- try{if(window.mkRank)window.mkRank(card,hn,an,s,num(H.score),num(A.score))}catch(e){console.error('rank150',e)}
- try{if(window.mkScore)window.mkScore(card,hn,an,num(H.score),num(A.score))}catch(e){console.error('score153',e)}
+ const C=(n,...a)=>{try{const f=window[n];if(f)f(card,...a)}catch(e){console.error(n,e)}};
+ const gH=g(stH,'possessionPct'),gA=g(stA,'possessionPct'),xr=xgCalc(plays,hn,an);
+ C('mkBlk',xgCalc,plays,hn,an);
+ C('mkGM133',plays,hn,an);
+ C('mkOff',plays,hn,an);
+ C('mkBook',plays,hn,an);
+ C('mkMin',plays,hn,an,s.rosters,xr);
+ C('mkWin',hn,an,gH,gA,xr.h,xr.a,num(H.score),num(A.score));
+ C('mkFoul',plays,hn,an,num(H.score),num(A.score));
+ C('mkVar',plays,hn,an);
+ C('mkBuild',hn,an,s);
+ C('mkSpace',plays,hn,an);
+ C('mkShots',plays,hn,an,num(H.score),num(A.score));
+ C('mkFullGoals',hn,an,num(H.score),num(A.score),((s.header&&s.header.league&&s.header.league.slug)||S.lg),((s.header&&s.header.competitions&&s.header.competitions[0]&&s.header.competitions[0].competitors)||[]));
+ C('mkRank',hn,an,s,num(H.score),num(A.score));
+ C('mkScore',hn,an,num(H.score),num(A.score));
+ C('mkFirst',hn,an,s,num(H.score),num(A.score));
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
