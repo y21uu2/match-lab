@@ -329,15 +329,16 @@ window.mkGap=function(card,plays,hn,an,gh,ga){
   `<div class="mut" style="font-size:11px;margin-top:6px">دي مشكلة في مصدر البيانات المجاني مش في الحساب. الكارت ده بيظهر بس لما يكون فيه فرق بين الوصف والنتيجة.</div>`);
 };
 
-window.mkFullGoals=function(card,hn,an,gh,ga,slug){
+window.mkFullGoals=function(card,hn,an,gh,ga,slug,comps){
  const mid=(location.hash||'').replace(/[^0-9]/g,'');
  if(!mid)return;
+ const TM={};(comps||[]).forEach(c=>{const id=String((c.team&&c.team.id)||'');if(id)TM[id]=(c.team&&c.team.displayName)||'';});
  const done=(function(){try{return !!sessionStorage.getItem('fg_'+mid)}catch(e){return false}})();
- card('📜 الأهداف الرسمية: القائمة الكاملة من ESPN',
-  `<div style="font-size:13px;line-height:1.9">لو وصف ESPN المختصر ناقص هدف أو اتنين، الزرار ده بيحمّل <b>كل أحداث الماتش</b> من سيرفر ESPN التاني (حوالي 2 ميجا) وبيصلّح بيهم كل الكروت اللي بتعد الأهداف في الصفحة دي.</div>`+
-  `<div style="margin-top:8px"><button onclick="fullGoals()" style="padding:10px 14px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">${done?'الصفحة محمّلة بالأهداف الكاملة، اضغط لتحديثها':'حمّل الأهداف الكاملة'}</button></div>`+
+ card('📜 الأرقام الرسمية الكاملة: الأهداف وxG بتاع ESPN',
+  `<div style="font-size:13px;line-height:1.9">وصف ESPN المختصر بينقص أهداف أحيانًا. الزرار ده بيحمّل <b>كل أحداث الماتش</b> (حوالي 2 ميجا) ويستخدمهم في حاجتين: قائمة الأهداف الكاملة، ومقارنة بين <b>xG بتاعي</b> و<b>xG بتاع ESPN</b> على نفس التسديدات.</div>`+
+  `<div style="margin-top:8px"><button onclick="fullGoals()" style="padding:10px 14px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">${done?'الصفحة محمّلة بالأرقام الكاملة، اضغط لتحديثها':'حمّل الأرقام الكاملة'}</button></div>`+
   `<div id="fg144" style="margin-top:8px"></div>`+
-  `<div class="mut" style="font-size:11px;margin-top:6px">التحميل مرة واحدة لكل ماتش وبيتخزن في المتصفح، فمش بيتكرر. لو النت بطيء استنى شوية.</div>`);
+  `<div class="mut" style="font-size:11px;margin-top:6px">التحميل مرة واحدة لكل ماتش وبيتخزن في المتصفح. xG بتاعي محسوب من المسافة والزاوية، وxG بتاع ESPN من موديلهم، فالفروق طبيعية.</div>`);
  window.fullGoals=async function(){
   const el=document.getElementById('fg144');if(!el)return;
   el.innerHTML='<div class="mut" style="font-size:12px">بحمّل الأحداث...</div>';
@@ -349,13 +350,27 @@ window.mkFullGoals=function(card,hn,an,gh,ga,slug){
    while(page<=pc&&page<=4);
    let ph=0,pa=0;const gs=[];all.forEach(x=>{const h=x.homeScore,a=x.awayScore;if(h==null||a==null)return;
     if(h>ph||a>pa){x.__who=(h>ph)?hn:an;gs.push(x)}ph=h;pa=a;});
-   if(!gs.length){el.innerHTML='<div class="mut" style="font-size:12px">مفيش أهداف في البيانات الكاملة.</div>';return;}
-   const nm=p=>{const a=(p.participants&&p.participants[0]&&p.participants[0].athlete)||{};if(a.displayName)return a.displayName;const t=(p.text||'').replace(/^Goal!\s*/,'');const af=t.indexOf('. ')>-1?t.slice(t.indexOf('. ')+2):t;return af.split(' (')[0]||'-'};
-   const rows=gs.map(p=>`<tr><td dir="ltr">${(p.clock&&p.clock.displayValue)||''}</td><td>${nm(p)}</td><td class="mut">${p.__who||''}</td><td dir="ltr">${p.homeScore}-${p.awayScore}</td></tr>`).join('');
+   const tid=p=>{const r=(p.team&&p.team.$ref)||'';const m=r.match(/teams\/(\d+)/);return m?m[1]:'';};
+   const sh=[],ex={h:0,a:0};
+   all.forEach(p=>{const t=((p.type||{}).type)||'';
+    if(!(/^shot-/.test(t)||t=='goal'||/^penalty/.test(t)))return;
+    const nm=TM[tid(p)]||'';if(!nm)return;
+    sh.push({type:{type:t},team:{displayName:nm},clock:p.clock||{},text:p.text||'',fieldPositionX:p.fieldPositionX,fieldPositionY:p.fieldPositionY});
+    if(p.expectedGoals!=null){if(nm==hn)ex.h+=p.expectedGoals;else if(nm==an)ex.a+=p.expectedGoals;}});
+   const mine=(window.xgCalc&&sh.length)?window.xgCalc(sh,hn,an):{h:0,a:0};
+   const nm2=p=>{const a=(p.participants&&p.participants[0]&&p.participants[0].athlete)||{};if(a.displayName)return a.displayName;const t=(p.text||'').replace(/^Goal!\s*/,'');const af=t.indexOf('. ')>-1?t.slice(t.indexOf('. ')+2):t;return af.split(' (')[0]||'-'};
+   const rows=gs.map(p=>`<tr><td dir="ltr">${(p.clock&&p.clock.displayValue)||''}</td><td>${nm2(p)}</td><td class="mut">${p.__who||''}</td><td dir="ltr">${p.homeScore}-${p.awayScore}</td></tr>`).join('');
    const tot=(isFinite(gh)?gh:0)+(isFinite(ga)?ga:0);
+   const cmp=`<table style="margin-top:8px"><tr><th>الفريق</th><th>تسديدات</th><th>xG بتاعي</th><th>xG ESPN</th><th>أهداف</th></tr>`+
+    `<tr><td class="mut">${hn}</td><td dir="ltr">${sh.filter(x=>x.team.displayName==hn).length}</td><td dir="ltr">${mine.h.toFixed(2)}</td><td dir="ltr">${ex.h.toFixed(2)}</td><td dir="ltr">${isFinite(gh)?gh:'-'}</td></tr>`+
+    `<tr><td class="mut">${an}</td><td dir="ltr">${sh.filter(x=>x.team.displayName==an).length}</td><td dir="ltr">${mine.a.toFixed(2)}</td><td dir="ltr">${ex.a.toFixed(2)}</td><td dir="ltr">${isFinite(ga)?ga:'-'}</td></tr></table>`;
+   const dH=ex.h-mine.h,dA=ex.a-mine.a;
+   const big=Math.abs(dH)>=Math.abs(dA)?{n:hn,d:dH}:{n:an,d:dA};
    try{sessionStorage.setItem('fg_'+mid,JSON.stringify(gs.map(p=>({id:p.id,type:p.type,text:p.text,shortText:p.shortText,participants:p.participants,clock:p.clock,fieldPositionX:p.fieldPositionX,fieldPositionY:p.fieldPositionY,homeScore:p.homeScore,awayScore:p.awayScore,__who:p.__who}))))}catch(e){}
    el.innerHTML=`<table><tr><th>الدقيقة</th><th>اللاعب</th><th>الفريق</th><th>النتيجة</th></tr>${rows}</table>`+
     `<div style="font-size:12.5px;margin-top:6px">${gs.length} هدف في القائمة، والنتيجة الرسمية ${gh}-${ga}${gs.length===tot?'، يعني القائمة كاملة.':'، يعني لسه فيه فرق.'}</div>`+
+    cmp+
+    `<div style="font-size:12.5px;margin-top:6px">أكبر فرق بين الموديلين: <b>${big.n}</b> بفارق ${big.d>0?'+':''}${big.d.toFixed(2)} (${big.d>0?'ESPN أعلى':'موديلي أعلى'}).</div>`+
     `<div style="margin-top:8px"><button onclick="location.reload()" style="padding:9px 13px;border-radius:10px;border:1px solid #35d07f;background:#0f2a1d;color:#8ef0b8;font-weight:700">حدّث الصفحة بالأرقام الكاملة</button></div>`;
   }catch(e){el.innerHTML='<div class="mut" style="font-size:12px">التحميل فشل ('+String(e.message||e)+'). جرّب تاني.</div>';}
  };
