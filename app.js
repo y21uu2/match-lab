@@ -376,9 +376,10 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   if(on.length>=3){const K={};[hn,an].forEach(n=>K[n]={faced:0,xg:0,g:0,sv:0,names:{}});
    const vv=on.map(p=>{const q=xgCalc([p],p.team.displayName,p.team.displayName==hn?an:hn);return q.h+q.a});const mv=vv.reduce((x,y)=>x+y,0)/vv.length||.1;
    on.forEach((p,ix)=>{const atk=p.team.displayName,def=atk==hn?an:hn;const v=Math.min(.95,.30*vv[ix]/mv);const o=K[def];o.faced++;o.xg+=v;if(/^goal/.test(p.type.type))o.g++;else{o.sv++;const m=(p.text||'').match(/saved[^.]*? by ([^()]+?) \(/);if(m){const nm=m[1].trim();o.names[nm]=(o.names[nm]||0)+1}}});
+   K[hn].g=KG(an);K[an].g=KG(hn);
    const row=n=>{const o=K[n];const nm=Object.entries(o.names).sort((a,b)=>b[1]-a[1])[0];const d=o.xg-o.g;const v=o.faced<3?['عدد قليل من التسديدات للحكم','#94a3b8']:d>=0.6?['🧤 أنقذ أكتر من المتوقع (+'+d.toFixed(1)+' هدف)','#34d399']:d<=-0.6?['⚠️ دخل عليه أكتر من المتوقع ('+d.toFixed(1)+' هدف)','#f87171']:['➖ في حدود المتوقع','#94a3b8'];
-    return `<div class="lesson" style="border-inline-start:3px solid ${v[1]}"><b>حارس ${n}</b>${nm?' <span class="mut" style="font-size:12px">'+nm[0]+'</span>':''}<div style="font-size:13px">واجه ${o.faced} تسديدة على المرمى • ${o.sv} تصدي • ${o.g} هدف • xG المتوقع ${o.xg.toFixed(2)}</div><div style="font-size:13px;color:${v[1]}">${v[0]}</div></div>`};
-   card('🧤 أداء الحراس (xG المواجه)',row(hn)+row(an)+window.NT21)}}catch(e){console.error('gk',e)}
+    return `<div class="lesson" style="border-inline-start:3px solid ${v[1]}"><b>حارس ${n}</b>${nm?' <span class="mut" style="font-size:12px">'+nm[0]+'</span>':''}<div style="font-size:13px">واجه ${o.faced} تسديدة على المرمى • ${o.sv} تصدي • ${o.g} هدف (رسمي) • xG المتوقع ${o.xg.toFixed(2)}</div><div style="font-size:13px;color:${v[1]}">${v[0]}</div></div>`};
+   card('🧤 أداء الحراس (xG المواجه)',row(hn)+row(an)+`<div class="mut" style="font-size:11px">عدد الأهداف اللي دخلت من النتيجة الرسمية (keyEvents)، والـxG محسوب من التسديدات اللي عندها إحداثيات على الملعب.</div>`+window.NT21)}}catch(e){console.error('gk',e)}
  // v50 player spotlight: pick a player, see his real event involvement + estimated xG
  try{const ev=plays.filter(p=>p.participants&&p.participants.length&&p.team&&(p.team.displayName==hn||p.team.displayName==an));
   const P={};const nmOf=x=>x&&x.athlete&&x.athlete.displayName;
@@ -864,18 +865,19 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
   const gkName82=t=>{const r=(s.rosters||[]).find(x=>x.team&&x.team.displayName==t);if(!r)return '';const k=(r.roster||[]).find(p=>p.starter&&p.position&&p.position.abbreviation=='G');return k?k.athlete.displayName:''};
   const gk82=t=>{const opp=t==hn?an:hn;
    const shots=plays.filter(p=>p.team&&p.team.displayName==opp&&/^(shot-|goal|penalty)/.test(ty82(p)));
-   let faced=0,on=0,gc=0,noXY=0,best=null;
+   let faced=0,on=0,gc=0,noXY=0,gNoXY=0,best=null;
    shots.forEach(p=>{if(!onT82(p))return;on++;
-    if(p.fieldPositionX==null||p.fieldPositionY==null){noXY++;return}
+    if(p.fieldPositionX==null||p.fieldPositionY==null){noXY++;if(isG82(p))gNoXY++;return}
     const q=xgCalc([p],opp,t),v=q.h+q.a;faced+=v;
     if(isG82(p))gc++;else if(!best||v>best.v)best={v,m:p.clock&&p.clock.displayValue||'',sh:shooter82(p)};});
-   return {t,opp,on,noXY,faced,gc,kept:faced-gc,best,name:gkName82(t),real:t==hn?+A.score:+H.score};
+   const rg=KG(opp);
+   return {t,opp,on,noXY,gNoXY,faced,gc:rg,kept:faced-rg,best,name:gkName82(t),real:t==hn?+A.score:+H.score};
   };
   const K1=gk82(hn),K2=gk82(an);
   if(K1.on+K2.on>=3){
    const row82=(k,n)=>`<div class="lesson"><b>🧤 ${n||('حارس '+k.t)}</b>
     <div style="font-size:13px;line-height:1.7">واجه ${k.on} تسديدة على مرماه بقيمة ${k.faced.toFixed(2)} xG، ودخل ${k.gc} — ${k.kept>=0?'منع':'دخل أكتر من المتوقع بـ'} ${Math.abs(k.kept).toFixed(2)} xG</div>
-    ${k.noXY?`<div class="mut" style="font-size:11px">${k.noXY} تسديدة على مرماه من غير إحداثيات على الملعب، مش داخلة في الحساب${k.real!==k.gc?` (منهم ${k.real-k.gc} هدف)` :''}</div>`:''}
+    ${k.noXY?`<div class="mut" style="font-size:11px">${k.noXY} تسديدة على مرماه من غير إحداثيات، مش داخلة في حساب الـxG${k.gNoXY?` (منها ${k.gNoXY} هدف)` :''}</div>`:''}
     ${k.best?`<div style="font-size:12px" class="mut">أكبر تصدي: الدقيقة ${k.best.m} ضد ${k.best.sh||'الخصم'} (${k.best.v.toFixed(2)} xG)</div>`:''}</div>`;
    const b82=K1.kept>K2.kept?K1:K2.kept>K1.kept?K2:null;
    const other=b82?(b82===K1?K2:K1):null;
