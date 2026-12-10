@@ -208,6 +208,7 @@ function analyze(s){ S.feat=0; const out=[]; const card=(t,b)=>{S.feat++;out.pus
  const when103=(()=>{if(state!=='pre')return '';const d=comp.date?new Date(comp.date):null;if(!d||isNaN(d.getTime()))return det103;try{return d.toLocaleString('ar-EG',{timeZone:'Africa/Cairo',weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}catch(e){return det103}})();
  card('ملخص الماتش',`<div class="m"><div class="tm">${teamLogo(H.team)?`<img src="${teamLogo(H.team)}">`:''}${hn}</div><div class="sc">${scH103}</div><div class="tm e">${an}${teamLogo(A.team)?`<img src="${teamLogo(A.team)}">`:''}</div></div>
  <div class="st">${comp.status.type.description}${state=='pre'&&when103?' • '+when103:''} • ${s.gameInfo?.venue?.fullName||''} ${s.gameInfo?.attendance?'• حضور '+s.gameInfo.attendance.toLocaleString('ar-EG'):''}</div>`);
+ try{if(window.mkGap)window.mkGap(card,plays,hn,an,num(H.score),num(A.score))}catch(e){console.error('gap143',e)}
  try{const pv=window.pitchView&&window.pitchView(s);if(pv){S.feat++;out.push(pv)}}catch(e){console.error('pitch',e)}
  if(state=='pre'){ const pc=s.pickcenter?.[0]; card('قبل الماتش',`<div class="big">${(s.lastFiveGames||[]).map(t=>`<div>${t.team.displayName}: ${(t.events||[]).map(e=>e.gameResult).join(' ')}</div>`).join('')||'مفيش بيانات تحليل قبل الماتش لسه.'}${pc?`<div class="mut">${pc.provider?.name||''}: ${pc.details||''}</div>`:''}</div>`);
   return out.join('')}
@@ -1843,7 +1844,6 @@ try{ // v130 where does my xG model miss? distance bands and technique, this mat
  }
 }catch(e){console.error('bd130',e)}
 
- try{if(window.mkGap)window.mkGap(card,plays,hn,an,num(H.score),num(A.score))}catch(e){console.error('gap143',e)}
  try{if(window.mkBlk)window.mkBlk(card,xgCalc,plays,hn,an)}catch(e){console.error('blk132',e)}
 
 
