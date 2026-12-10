@@ -552,4 +552,56 @@ window.mkStars=function(card,hn,an){
   `<div class="mut" style="font-size:11px;margin-top:6px">الأسماء والأهداف من أحداث ESPN الرسمية للماتشات الـ146 (من أول نوفمبر لـ 8 ديسمبر 2026). دي مش قائمة هدافي الدوري، دي بس الماتشات اللي في العينة، فلاعب من فريق مش موجود في العينة مش هيظهر. الأسيست مش محسوب للاعب لو الهدف جه من ركلة جزاء أو من غير ممرّر.</div>`);
 };
 
+window.mkGoals87=function(card,hn,an,s,plays){
+ const ty=p=>((p.type&&p.type.type)||'');
+ const ke=((s&&s.keyEvents)||[]).filter(e=>e&&e.scoringPlay&&!e.shootout);
+ const dist=(x,y)=>{if(x==null||y==null)return 'مش محدد';const d=Math.hypot(Math.max(.5,(100-x)*1.05),(y-50)*.68);return d>18?'من برا المنطقة':'من جوه المنطقة'};
+ const cmap={};
+ (plays||[]).forEach(p=>{const t=ty(p);if(!/^goal/.test(t)&&t!='penalty---scored'&&!/own/.test(t))return;
+  const tm=(p.team&&p.team.displayName)||'',mm=Math.round(((p.clock&&p.clock.value)||0)/60);
+  (cmap[tm]=cmap[tm]||[]).push({mm,x:p.fieldPositionX,y:p.fieldPositionY})});
+ const near=(tm,km)=>{const a=cmap[tm]||[];let best=null,bd=99;
+  a.forEach(o=>{const d=Math.abs(o.mm-km);if(d<bd&&o.x!=null){bd=d;best=o}});
+  return bd<=2?best:null};
+ let G=[];
+ if(ke.length){
+  G=ke.map(e=>{const tx=(e.text||'').toLowerCase();
+   const who=(((e.participants||[])[0]||{}).athlete||{}).displayName||'';
+   let k;
+   if(tx.indexOf('own goal')>=0)k='هدف عكسي';
+   else if(tx.indexOf('header')>=0)k='رأسية';
+   else if(tx.indexOf('free kick')>=0||tx.indexOf('free-kick')>=0)k='كرة ثابتة';
+   else if(tx.indexOf('penalty')>=0)k='بينالتي';
+   else if(tx.indexOf('volley')>=0)k='تسديدة مباشرة';
+   else{
+    const tm=(e.team&&e.team.displayName)||'',km=Math.round(((e.clock&&e.clock.value)||0)/60);
+    let x=e.fieldPositionX,y=e.fieldPositionY;
+    if(x==null){const f=near(tm,km);if(f){x=f.x;y=f.y}}
+    k=dist(x,y);
+   }
+   return {tm:(e.team&&e.team.displayName)||'',m:(e.clock&&e.clock.displayValue)||'',who,k}});
+ }else{
+  const gs=(plays||[]).filter(p=>/^goal/.test(ty(p))||ty(p)=='penalty---scored'||/own/.test(ty(p)));
+  G=gs.map(g=>{const t=ty(g),tx=(g.text||'').toLowerCase();
+   let k;
+   if(/own/.test(t)||tx.indexOf('own goal')>=0)k='هدف عكسي';
+   else if(/header/.test(t)||tx.indexOf('header')>=0)k='رأسية';
+   else if(/free-kick/.test(t))k='كرة ثابتة';
+   else if(/penalty/.test(t))k='بينالتي';
+   else if(/volley/.test(t))k='تسديدة مباشرة';
+   else k=dist(g.fieldPositionX,g.fieldPositionY);
+   const a=g.participants&&g.participants[0]&&g.participants[0].athlete;
+   const nm=((a&&a.displayName)||((g.text||'').replace(/^Goal!\s*/,'').split(/[,(]/)[0]||'').trim());
+   return {tm:(g.team&&g.team.displayName)||'',m:(g.clock&&g.clock.displayValue)||'',who:nm,k}});
+ }
+ if(!G.length)return;
+ const blk=t=>{const mine=G.filter(o=>o.tm!==t);
+  if(!mine.length)return `<div class="lesson"><b>${t}</b><div style="font-size:13px">ما دخلش عليه ولا هدف.</div></div>`;
+  const c={};mine.forEach(o=>c[o.k]=(c[o.k]||0)+1);
+  const ents=Object.entries(c).sort((a,b)=>b[1]-a[1]),top=ents[0],tied=ents.filter(e=>e[1]===top[1]).length>1;
+  const sum=tied?('التوزيع: '+ents.map(e=>e[0]+' ('+e[1]+')').join(' • ')):('أغلب اللي دخل عليه: '+top[0]+' ('+top[1]+')');
+  return `<div class="lesson"><b>${t}</b> <span class="pill">دخل عليه ${mine.length}</span><div style="font-size:13px;line-height:1.8">${mine.map(o=>`<div><bdi>${o.m}</bdi> ${o.who||'؟'} — <span class="mut">${o.k}</span></div>`).join('')}</div><div class="mut" style="font-size:12px">${sum}</div></div>`};
+ card('🚨 إزاي دخلت الأهداف',blk(hn)+blk(an)+window.NT5);
+};
+
 window.NT42='انت محلل كورة بتشرح بالعربي المصري ببساطة لمتعلم. اعتمد فقط على الحقائق المعطاة ولا تخترع.';
