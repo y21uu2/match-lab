@@ -394,7 +394,7 @@ window.mkMerge=function(plays,mid){
 window.mkRank=function(card,hn,an,s,gh,ga){
  const bt=((s&&s.boxscore)||{}).teams||[];
  const get=tm=>{const t=bt.find(x=>x.team&&x.team.displayName==tm)||{};const m={};
-  (t.statistics||[]).forEach(x=>{const v=parseFloat(String(x.displayValue).replace('%',''));if(isFinite(v))m[x.name]=v});return m};
+  (t.statistics||[]).forEach(x=>{let v=parseFloat(String(x.displayValue).replace('%',''));if(x.name=='passPct'&&isFinite(v)&&v<=1)v=Math.round(v*1000)/10;if(isFinite(v))m[x.name]=v});return m};
  const H=get(hn),A=get(an);
  const M=[['shotsOnTarget','التسديد على المرمى',57.6,20.5],['totalShots','التسديدات',47.2,28.2],['totalLongBalls','الكورة الطويلة',44.3,30.7],['interceptions','الاعتراضات',44.1,30.9],['totalClearance','التشتيت',40.3,34.5],['wonCorners','الركنيات',39.8,35.3],['totalPasses','التمريرات',37.7,37.0],['passPct','دقة التمرير',37.6,37.6],['possessionPct','الاستحواذ',37.5,38.2],['effectiveTackles','التدخلات',37.0,38.4],['totalCrosses','العرضيات',33.3,40.4],['saves','التصديات',31.0,46.5]];
  const rows=M.filter(m=>isFinite(H[m[0]])&&isFinite(A[m[0]])).map(m=>{
