@@ -80,7 +80,7 @@ window.mkBlk=function(card,xgCalc,plays,hn,an){
 window.mkGM133=function(card,plays,hn,an,s){
  const B=[[0,15],[15,30],[30,45],[45,60],[60,75],[75,90],[90,999]];
  const L=['0-15','15-30','30-45','45-60','60-75','75-90','90+'];
- const S=[13.4,15.1,13.9,19.3,15.6,16.0,6.6];
+ const S=[12.9, 14.1, 13.8, 18.8, 16.3, 17.1, 6.9];
  const g=[];
  const ke=(s&&s.keyEvents)||[];
  if(ke.length){
@@ -98,12 +98,12 @@ window.mkGM133=function(card,plays,hn,an,s){
  const rows=B.map((b,i)=>`<tr><td class="mut" dir="ltr">${L[i]}</td><td dir="ltr">${S[i].toFixed(1)}%</td><td><b>${cnt[i]}</b></td></tr>`).join('');
  const mins=g.slice().sort((x,y)=>x.m-y.m).map(o=>o.min).join('، ');
  const heavy=cnt.indexOf(Math.max.apply(null,cnt));
- card('⏰ إمتى بتيجي الأهداف: الماتش ده مقابل 146 ماتش',
-  `<div style="font-size:13px;line-height:1.9">الأهداف مش بتتوزع بالتساوي على الماتش. دي نسبة الأهداف في كل فترة من <b>146 ماتش</b> (<b>424 هدف</b>) في نفس الدوريات، وجنبها أهداف الماتش ده.</div>`+
+ card('⏰ إمتى بتيجي الأهداف: الماتش ده مقابل 617 ماتش',
+  `<div style="font-size:13px;line-height:1.9">الأهداف مش بتتوزع بالتساوي على الماتش. دي نسبة الأهداف في كل فترة من <b>617 ماتش</b> (<b>1878 هدف</b>) في نفس الدوريات، وجنبها أهداف الماتش ده.</div>`+
   `<table style="margin-top:8px"><tr><th>الفترة (دقيقة)</th><th>العينة</th><th>الماتش ده</th></tr>`+rows+'</table>'+
   `<div style="font-size:13px;line-height:1.9;margin-top:8px">أكتر فترة بتولد أهداف في العينة هي <b>${L[mx]}</b> بـ<b>${S[mx].toFixed(1)}%</b>، وأقلها <b>${L[S.indexOf(Math.min.apply(null,S))]}</b>.`+
   (g.length?` الماتش ده أهدافه جت في: <span dir="ltr">${mins}</span>${cnt[heavy]>1?`، وأكتر فترة شافت أهداف كانت <b>${L[heavy]}</b> (${cnt[heavy]}).`:'.'}`:` الماتش ده لسه من غير أهداف.`)+`</div>`+
-  `<div class="mut" style="font-size:11px;margin-top:6px">العينة 146 ماتش خلصوا من أول نوفمبر لـ 8 ديسمبر 2026، والأهداف بتشمل العكسية. النسب تقريبية، والفروق الصغيرة مش معناها حاجة.</div>`);
+  `<div class="mut" style="font-size:11px;margin-top:6px">العينة 617 ماتش خلصوا في 5 دوريات (إنجلترا وإسبانيا وإيطاليا وألمانيا وفرنسا)، والأهداف بتشمل العكسية. النسب تقريبية، والفروق الصغيرة مش معناها حاجة.</div>`);
 };
 
 window.mkOff=function(card,plays,hn,an){
