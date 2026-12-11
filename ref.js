@@ -840,3 +840,39 @@ window.mkCome=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.9;margin-top:8px">في الماتش ده: <b>${firstTeam}</b> كان متقدم <b dir="ltr">${firstTeam===hn?lead.h:lead.a}</b> ${mw(firstTeam===hn?lead.h:lead.a)}، و<b>${secondTeam}</b> متقدم <b dir="ltr">${secondTeam===hn?lead.h:lead.a}</b> ${mw(secondTeam===hn?lead.h:lead.a)}، و<b dir="ltr">${lead.t}</b> ${mw(lead.t)} كانوا متعادلين.</div>`+
   `<div class="mut" style="font-size:11px">الفكرة: الهدف الأول بيفرق، بس اللي بيسجل في أول ربع ساعة مش أضمن من اللي بيسجل في آخر نص ساعة بكتير (15.6% مقابل 6.1% للرجوع). الأرقام من 146 ماتش، والفروق دي مش حكم على فريق.</div>`);
 };
+
+// v172: crossing volume vs crossing accuracy
+window.mkCross=function(card,hn,an,s){
+ const bs=((s&&s.boxscore&&s.boxscore.teams)||[]);
+ if(bs.length!==2)return;
+ const g=(t,n)=>{const x=((t&&t.statistics)||[]).find(y=>y.name===n);return x?x.displayValue:null};
+ const pick=n=>bs.find(t=>(t.team||{}).displayName===n);
+ const H0=pick(hn),A0=pick(an);
+ if(!H0||!A0)return;
+ const v=(t,n)=>{const x=g(t,n);return x==null?null:(+x)};
+ const ct=v(H0,'totalCrosses'),ca=v(A0,'totalCrosses');
+ if(ct==null||ca==null)return;
+ const cp=(t)=>{const x=v(t,'crossPct');return x==null?null:Math.round(x*1000)/10};
+ const ac=(t)=>{const x=v(t,'accurateCrosses');return x==null?null:x};
+ const lb=(t)=>{const x=v(t,'totalLongBalls');return x==null?null:x};
+ const f=x=>x==null?'—':String(x);
+ const more=ct>ca?hn:(ca>ct?an:'');
+ const T='📤 العرضيات: الكتير مش أحسن';
+ card(T,
+  `<table><tr><th>الماتش ده</th><th>${hn}</th><th>${an}</th></tr>`+
+   `<tr><td>عرضيات</td><td dir="ltr">${f(ct)}</td><td dir="ltr">${f(ca)}</td></tr>`+
+   `<tr><td>عرضيات وصلت</td><td dir="ltr">${f(ac(H0))}</td><td dir="ltr">${f(ac(A0))}</td></tr>`+
+   `<tr><td>دقة العرضية</td><td dir="ltr">${f(cp(H0))}%</td><td dir="ltr">${f(cp(A0))}%</td></tr>`+
+   `<tr><td>كرات طويلة</td><td dir="ltr">${f(lb(H0))}</td><td dir="ltr">${f(lb(A0))}</td></tr>`+
+  `</table>`+
+  (more?`<div style="font-size:13px;margin-top:6px">اللي عمل عرضيات أكتر: <b>${more}</b>.</div>`:'<div style="font-size:13px;margin-top:6px">الفريقين عملوا نفس عدد العرضيات.</div>')+
+  `<div style="font-size:13px;margin-top:10px">في السامبل (146 ماتش) مين بيكسب؟</div>`+
+  `<table><tr><th>الحالة</th><th>ماتشات</th><th>كسب</th><th>تعادل</th><th>خسر</th></tr>`+
+   `<tr><td>عمل عرضيات أكتر</td><td>141</td><td dir="ltr">33.3%</td><td dir="ltr">26.2%</td><td dir="ltr">40.4%</td></tr>`+
+   `<tr><td>عمل عرضيات صح أكتر</td><td>139</td><td dir="ltr">36.0%</td><td dir="ltr">23.7%</td><td dir="ltr">40.3%</td></tr>`+
+   `<tr style="background:#0f2a1d"><td>دقته في العرضية أعلى</td><td>112</td><td dir="ltr">42.9%</td><td dir="ltr">25.9%</td><td dir="ltr">31.2%</td></tr>`+
+   `<tr><td>لعب كرات طويلة أكتر</td><td>140</td><td dir="ltr">44.3%</td><td dir="ltr">25.0%</td><td dir="ltr">30.7%</td></tr>`+
+  `</table>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">اللي بيعمل عرضيات أكتر بيخسر أكتر ما بيكسب (40.4% خسارة مقابل 33.3% كسب)، لأن العرضيات بتبقى خطة الفريق اللي ورا في النتيجة. اللي دقة عرضيته أعلى بيكسب 42.9%، يعني <b>الدقة أهم من الكمية</b>. متوسط الفريق في السامبل 17.8 عرضية، منها 4.4 وصلت.</div>`+
+  `<div class="mut" style="font-size:11px">الأرقام دي حسابي على 146 ماتش من 3 دوريات (Serie A، Premier League، La Liga) وعدد العرضيات من إحصائيات ESPN الرسمية. مش حكم على فريق، والفروق بين 33% و43% في سامبل زي ده جزء منها صدفة.</div>`);
+};
