@@ -706,3 +706,29 @@ window.mkTruth=function(card,hn,an,stH,stA,gh,ga){
   `<div style="font-size:13px;line-height:1.9;margin-top:6px">اللي بيفرق فعلاً هو التسديد على المرمى: الفريق اللي بيسدد على المرمى أكتر من خصمه بيكسب 57.6% من المرات. الاستحواذ ودقة التمرير مش بيفرقوا خالص: اللي استحوذ أكتر كسب 37.5% وخسر 38.2%، ونفس الحكاية في دقة التمرير.</div>`+
   `<div class="mut" style="font-size:11px">146 ماتش في السامبل. كل صف بيقارن الفريق اللي رقمه أعلى في البند ده بخصمه في نفس الماتش، والماتشات اللي الرقمين فيها متساويين مش محسوبة. النسب من النتائج الرسمية، مش تقدير.</div>`);
 };
+
+// v167: the sample's market profile (BTTS, over lines, clean sheets, margins) with this match's outcome ticked
+window.mkMkt=function(card,hn,an,s,gh,ga){
+ const pm=dv=>{const q=String(dv||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1]+(+(q[2]||0))):0};
+ const ke=((s&&s.keyEvents)||[]).filter(e=>e&&e.scoringPlay&&!e.shootout);
+ const mins=ke.map(e=>pm(e.clock&&e.clock.displayValue));
+ const tot=gh+ga;
+ const R=[
+  {k:'الاتنين سجلوا',p:53.4,ok:gh>0&&ga>0},
+  {k:'فوق 1.5 هدف',p:78.8,ok:tot>1.5},
+  {k:'فوق 2.5 هدف',p:56.2,ok:tot>2.5},
+  {k:'فوق 3.5 هدف',p:30.8,ok:tot>3.5},
+  {k:'تعادل سلبي 0-0',p:6.2,ok:tot===0},
+  {k:'واحد على الأقل بشباك نضيفة',p:46.6,ok:gh===0||ga===0},
+  {k:'الماتش اتحسم بهدف واحد',p:37.7,ok:Math.abs(gh-ga)===1},
+  {k:'هدف في أول 15 دقيقة',p:30.8,ok:mins.some(m=>m<=15)},
+  {k:'هدف بعد الدقيقة 80',p:40.4,ok:mins.some(m=>m>=80)}
+ ];
+ const tick=o=>o.ok?'<b style="color:#35d07f">✔</b>':'<span class="mut">✖</span>';
+ card('🎲 أسواق السامبل: الماتش ده طلع إيه فيها',
+  `<table><tr><th>الحالة</th><th>في السامبل</th><th>الماتش ده</th></tr>`+
+  R.map(o=>`<tr${o.ok?' style="background:#0f2a1d"':''}><td>${o.k}</td><td>${o.p.toFixed(1)}%</td><td>${tick(o)}</td></tr>`).join('')+
+  '</table>'+
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">الماتش ده خلص <b dir="ltr">${gh}-${ga}</b>، يعني ${tot} ${tot===1?'هدف':(tot===2?'هدفين':'أهداف')} — والعلامة ✔ جنب كل حالة طلعت في الماتش ده.</div>`+
+  `<div class="mut" style="font-size:11px">النسب من 146 ماتش في السامبل، والنتايج رسمية. دي إحصاءات السامبل مش توقعات للماتش ده.</div>`);
+};
