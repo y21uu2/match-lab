@@ -911,3 +911,31 @@ window.mkDefR=function(card,hn,an,stH,stA,gh,ga){
   `<div style="font-size:13px;margin-top:10px">أسهل 5: أكتر تسديدات على مرماه في الماتش</div>`+tbl(worst)+
   `<div class="mut" style="font-size:11px;line-height:1.7">الرقم اللي بين قوسين جانب كل فريق هو عدد ماتشاته في السامبل (من 11 لـ16)، والترتيب ده بيتغير مع الوقت، فخده كإشارة على الشكل الدفاعي مش حكم نهائي. التسديدات والأهداف من إحصائيات ESPN الرسمية.</div>`);
 };
+
+// v177: penalties in this match and in the 617-match sample
+window.mkPen=function(card,hn,an,s,gh,ga){
+ const pm=dv=>{const q=String(dv||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1]+(+(q[2]||0))):0};
+ const ev=((s&&s.keyEvents)||[]).filter(e=>e&&!/shootout/i.test(JSON.stringify(e.shootout||''))&&/Penalty/i.test(((e.type||{}).text)||''));
+ const rows=ev.map(e=>{
+  const t=((e.type||{}).text)||'';
+  const who=(((e.participants||[])[0]||{}).athlete||{}).displayName||'';
+  const team=(e.team&&e.team.displayName)||'';
+  const res=/Scored/i.test(t)?'جول':(/Saved/i.test(t)?'اتصدت':'بره المرمى');
+  return {m:pm(e.clock&&e.clock.displayValue),who:who,team:team,res:res,ok:/Scored/i.test(t)};
+ });
+ const T='🅿️ الركلات: كام ركلة وكم بتتحول؟';
+ const list=rows.length?rows.map(o=>`<div class="ev" style="font-size:13.5px">د <b dir="ltr">${o.m}</b> — <bdi>${o.who||o.team}</bdi> <span class="mut">(${o.team})</span> — <b style="color:${o.ok?'#35d07f':'#ff5d6c'}">${o.res}</b></div>`).join('')
+  :'<div style="font-size:13.5px">الماتش ده مفيش فيه ركلة جزاء.</div>';
+ card(T,
+  `<div style="font-size:14px;line-height:1.95">في السامبل: <b>177</b> ركلة جزاء في 617 ماتش، <b>76.8%</b> منها بقت جول.</div>`+
+  `<div style="font-size:13px;margin-top:8px">في الماتش ده:</div>`+list+
+  `<table style="margin-top:8px"><tr><th>البند</th><th>الرقم</th></tr>`+
+   `<tr><td>ركلات في السامبل</td><td dir="ltr">177</td></tr>`+
+   `<tr><td>دخلت جول</td><td dir="ltr">136 · 76.8%</td></tr>`+
+   `<tr><td>اتصدت من الحارس</td><td dir="ltr">31 · 17.5%</td></tr>`+
+   `<tr><td>بره المرمى</td><td dir="ltr">10 · 5.6%</td></tr>`+
+   `<tr><td>ماتشات فيها ركلة</td><td dir="ltr">143 / 617 · 23.2%</td></tr>`+
+   `<tr><td>اللي خد أول ركلة كسب</td><td dir="ltr">81 / 143 · 56.6%</td></tr>`+
+  `</table>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الركلات من الأحداث الرسمية في ESPN (جول/اتصدت/بره)، والسامبل 617 ماتش من 5 دوريات. معدل الركلات في الماتش 0.29، يعني الركلة مش حاجة بتحصل كل ماتش.</div>`);
+};
