@@ -1001,3 +1001,32 @@ window.mkForm=function(card,hn,an){
   a+b+
   `<div class="mut" style="font-size:11px;line-height:1.7">آخر 3 ماتشات لكل فريق في السامبل (617 ماتش من 5 دوريات، لحد 10 ديسمبر). ممكن الماتش اللي بتقراه يكون واحد منهم لو داخل السامبل، والنتايج رسمية من ESPN.</div>`);
 };
+
+// v180: when each team scores - first half vs second half, from the 617-match sample
+window.HALF={"AS Roma":[14,16],"Frosinone":[15,12],"Lecce":[8,5],"Cagliari":[6,4],"Atalanta":[10,9],"Internazionale":[14,21],"Lazio":[15,14],"Napoli":[6,13],"Torino":[3,10],"Juventus":[6,17],"Genoa":[11,4],"Sassuolo":[8,9],"Fiorentina":[6,12],"Bologna":[7,11],"Monza":[8,10],"AC Milan":[14,16],"Como":[9,12],"Sunderland":[5,5],"Fulham":[7,6],"Tottenham Hotspur":[4,9],"Arsenal":[8,12],"Brentford":[11,15],"Everton":[5,11],"Aston Villa":[8,13],"Ipswich Town":[8,10],"Manchester City":[11,16],"Liverpool":[9,12],"Nottingham Forest":[7,6],"Leeds United":[5,10],"AFC Bournemouth":[12,8],"Manchester United":[7,11],"Coventry City":[5,6],"Chelsea":[9,15],"Crystal Palace":[7,11],"Hull City":[7,12],"Newcastle United":[6,10],"Brighton & Hove Albion":[14,12],"Real Madrid":[18,21],"Barcelona":[22,33],"Atlético Madrid":[14,21],"Villarreal":[6,14],"Real Sociedad":[10,13],"Sevilla":[7,16],"Málaga":[4,7],"Rayo Vallecano":[7,7],"Levante":[6,10],"Racing Santander":[13,11],"Deportivo":[6,11],"Osasuna":[5,8],"Valencia":[4,9],"Celta Vigo":[5,6],"Real Betis":[7,17],"Athletic Club":[10,15],"Alavés":[7,14],"Espanyol":[8,8],"Elche":[5,9],"Lyon":[10,9],"Troyes":[7,5],"Paris Saint-Germain":[11,16],"Lorient":[4,8],"Brest":[14,7],"Stade Rennais":[15,13],"Angers":[6,6],"AS Monaco":[8,11],"Marseille":[11,16],"AJ Auxerre":[6,9],"Lille":[7,8],"Le Havre AC":[3,9],"Toulouse":[4,15],"Nice":[9,12],"Le Mans":[5,12],"Strasbourg":[6,15],"Lens":[6,17],"Paris FC":[7,14],"SV Elversberg":[11,11],"VfB Stuttgart":[7,12],"Borussia Dortmund":[4,15],"Hamburg SV":[5,7],"1. FC Union Berlin":[5,5],"FC Augsburg":[10,19],"Werder Bremen":[5,20],"Eintracht Frankfurt":[10,10],"SC Freiburg":[11,13],"TSG Hoffenheim":[7,10],"Borussia Mönchengladbach":[8,8],"Bayer Leverkusen":[10,19],"Mainz":[8,16],"RB Leipzig":[12,23],"Bayern Munich":[14,17],"SC Paderborn 07":[7,9],"FC Cologne":[6,10]};
+window.mkHalf=function(card,hn,an,s){
+ const H=window.HALF||{};
+ const pm=dv=>{const q=String(dv||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1]+(+(q[2]||0))):0};
+ const ke=((s&&s.keyEvents)||[]).filter(e=>e&&e.scoringPlay&&!e.shootout);
+ const mine=n=>{const a=ke.filter(e=>((e.team||{}).displayName)===n);const h1=a.filter(e=>pm(e.clock&&e.clock.displayValue)<=45).length;return {h1:h1,h2:a.length-h1,n:a.length}};
+ const A=H[hn],B=H[an];
+ const rows=Object.keys(H).map(k=>({k:k,a:H[k][0],b:H[k][1],n:H[k][0]+H[k][1],p:H[k][0]/(H[k][0]+H[k][1])*100})).filter(o=>o.n>=10);
+ if(!rows.length)return;
+ rows.sort((x,y)=>y.p-x.p);
+ const top=rows.slice(0,4), bot=rows.slice(-4).reverse();
+ const line=(n)=>{
+  const a=H[n]; if(!a)return '';
+  const p=Math.round(a[0]/(a[0]+a[1])*1000)/10;
+  const m=mine(n);
+  return `<div style="font-size:13px;line-height:1.95"><b>${n}</b>: في السامبل ${a[0]} في الشوط الأول و${a[1]} في التاني (<b dir="ltr">${p}%</b> في الأول). في الماتش ده ${m.h1} و${m.h2}.</div>`;
+ };
+ const tbl=(list,label)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th>نسبة الشوط الأول</th><th>العدد</th></tr>`+
+  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td>${o.k}</td><td><b dir="ltr">${o.p.toFixed(1)}%</b></td><td dir="ltr">${o.n}</td></tr>`).join('')+'</table>';
+ card('⏱️ أهداف كل فريق: الشوط الأول ولا التاني؟',
+  `<div style="font-size:14px;line-height:1.95">في السامبل <b>40.8%</b> من الأهداف (767 من 1878) جت في الشوط الأول، يعني التاني فيه أهداف أكتر.</div>`+
+  `<div style="margin-top:6px">${line(hn)}${line(an)}</div>`+
+  tbl(top,'أكتر فرق بتسجل في الشوط الأول:')+
+  tbl(bot,'أقل فرق بتسجل في الشوط الأول (يعني بتسجل في التاني):')+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الأرقام من أهداف السامبل الرسمية (617 ماتش، 5 دوريات)، والفرق اللي سجل أقل من 10 أهداف مش داخلة. كل فريق لعب من 11 لـ16 ماتش، فالترتيب ده بيتقلب بسهولة.</div>`);
+};
