@@ -684,12 +684,18 @@ window.mkOdd=function(card,hn,an,stH,stA,gh,ga){
 window.mkTruth=function(card,hn,an,stH,stA,gh,ga){
  const g=(a,k)=>{const x=(a||[]).find(y=>y.name==k);const n=parseFloat(String(x&&x.displayValue));return isNaN(n)?null:n};
  const R=[
-  {k:'تسديدات على المرمى أكتر',w:57.6,d:22.0,l:20.5,n:132},
-  {k:'تسديدات أكتر',w:47.2,d:24.6,l:28.2,n:142},
-  {k:'ركنيات أكتر',w:39.8,d:24.8,l:35.3,n:133},
-  {k:'أخطاء أقل',w:37.3,d:26.9,l:35.8,n:134},
-  {k:'استحواذ أكتر',w:37.5,d:24.3,l:38.2,n:144},
-  {k:'دقة تمرير أعلى',w:37.6,d:24.7,l:37.6,n:93}
+  {k:'تسديدات على المرمى أكتر',w:58.8,n:561},
+  {k:'تسديدات أكتر',w:48.1,n:605},
+  {k:'دقة تمرير أعلى',w:44.3,n:377},
+  {k:'دقة عرضية أعلى',w:43.8,n:484},
+  {k:'كرات طويلة أكتر',w:43.5,n:593},
+  {k:'تدخلات أكتر',w:42.0,n:576},
+  {k:'استحواذ أكتر',w:41.0,n:615},
+  {k:'اعتراضات أكتر',w:40.9,n:562},
+  {k:'ركنيات أكتر',w:39.5,n:564},
+  {k:'أخطاء أكتر',w:37.1,n:569},
+  {k:'تصديات أكتر',w:33.2,n:549},
+  {k:'عرضيات أكتر',w:30.6,n:598}
  ];
  const sH=g(stH,'shotsOnTarget'),sA=g(stA,'shotsOnTarget');
  let line='';
@@ -698,13 +704,14 @@ window.mkTruth=function(card,hn,an,stH,stA,gh,ga){
   const r=gh>ga?(hi===hn?'كسب':'خسر'):(gh===ga?'اتعادل':(hi===hn?'خسر':'كسب'));
   line=`في الماتش ده <bdi>${hi}</bdi> كان أكتر تسديد على المرمى (<b dir="ltr">${hv}-${lv}</b>) و${r}.`;
  } else if(sH!=null&&sH===sA){line=`الاتنين سددوا نفس العدد على المرمى (<b dir="ltr">${sH}-${sA}</b>).`;}
- card('🧠 إيه اللي بيفرق فعلاً؟ 146 ماتش',
-  `<table><tr><th>العامل</th><th>كسب</th><th>تعادل</th><th>خسر</th><th>ماتشات</th></tr>`+
-  R.map(o=>`<tr${o.k.indexOf('على المرمى')>=0?' style="background:#0f2a1d"':''}><td>${o.k}</td><td><b>${o.w.toFixed(1)}%</b></td><td>${o.d.toFixed(1)}%</td><td>${o.l.toFixed(1)}%</td><td>${o.n}</td></tr>`).join('')+
+ card('🧠 إيه اللي بيفرق فعلاً؟ 617 ماتش',
+  `<div style="font-size:14px;line-height:1.9">كل رقم تحت بيقارن الفريق اللي مؤشره أعلى بخصمه في نفس الماتش، ويقول نسبة فوزه.</div>`+
+  `<table><tr><th>المؤشر</th><th>نسبة الفوز</th><th>ماتشات</th></tr>`+
+  R.map(o=>`<tr${o.k.indexOf('على المرمى')>=0?' style="background:#0f2a1d"':''}><td>${o.k}</td><td><b dir="ltr">${o.w.toFixed(1)}%</b></td><td dir="ltr">${o.n}</td></tr>`).join('')+
   '</table>'+
   (line?`<div style="font-size:13px;margin-top:8px">${line}</div>`:'')+
-  `<div style="font-size:13px;line-height:1.9;margin-top:6px">اللي بيفرق فعلاً هو التسديد على المرمى: الفريق اللي بيسدد على المرمى أكتر من خصمه بيكسب 57.6% من المرات. الاستحواذ ودقة التمرير مش بيفرقوا خالص: اللي استحوذ أكتر كسب 37.5% وخسر 38.2%، ونفس الحكاية في دقة التمرير.</div>`+
-  `<div class="mut" style="font-size:11px">146 ماتش في السامبل. كل صف بيقارن الفريق اللي رقمه أعلى في البند ده بخصمه في نفس الماتش، والماتشات اللي الرقمين فيها متساويين مش محسوبة. النسب من النتائج الرسمية، مش تقدير.</div>`);
+  `<div style="font-size:13px;line-height:1.9;margin-top:6px">التسديد على المرمى هو المؤشر الأقوى: اللي بيسدد أكتر على المرمى بيكسب <b>58.8%</b>. الاستحواذ شبه ما بيفرقش (41.0%)، وأكتر حاجة بتخسر هي العرضيات الكتير: اللي بيعمل عرضيات أكتر بيكسب 30.6% بس، لأنها خطة الفريق اللي ورا في النتيجة.</div>`+
+  `<div class="mut" style="font-size:11px">617 ماتش خلصت من 5 دوريات (England، Spain، Italy، Germany، France). الماتشات اللي الرقمين فيها متساويين مش محسوبة، والعدد المكتوب جانب كل مؤشر هو عدد الماتشات اللي اتحسب عليها. النسب من النتائج الرسمية.</div>`);
 };
 
 // v167: the sample's market profile (BTTS, over lines, clean sheets, margins) with this match's outcome ticked
@@ -809,8 +816,8 @@ window.mkCome=function(card,hn,an,s,gh,ga){
  const T='🥇 الهدف الأول: مين سجّله وطلعت إيه';
  if(!ev.length){
   card(T,`<div style="font-size:14px;line-height:1.9">الماتش ده خلص <b dir="ltr">${gh}-${ga}</b>، يعني مفيش هدف أول خالص.</div>`+
-  `<div style="font-size:13px;line-height:1.9;margin-top:6px">في السامبل (146 ماتش) <b dir="ltr">9</b> ماتشات خلصت سلبية، يعني <b dir="ltr">6.2%</b>. مش نادرة زي ما الناس فاكرة، والفرق اللي بيسدد ومبيسجلش بيبقى فيه كلام تاني: جودة التسديد مش عدد التسديدات.</div>`+
-  `<div class="mut" style="font-size:11px">السامبل: 146 ماتش خلصت من 3 دوريات (47 Serie A، 52 Premier League، 47 La Liga).</div>`);
+  `<div style="font-size:13px;line-height:1.9;margin-top:6px">في السامبل (617 ماتش) <b dir="ltr">39</b> ماتش خلصت سلبية، يعني <b dir="ltr">6.3%</b>. مش نادرة زي ما الناس فاكرة، والفرق اللي بيسدد ومبيسجلش بيبقى فيه كلام تاني: جودة التسديد مش عدد التسديدات.</div>`+
+  `<div class="mut" style="font-size:11px">السامبل: 617 ماتش خلصت من 5 دوريات (England، Spain، Italy، Germany، France).</div>`);
   return;
  }
  const f=ev[0],firstTeam=f.h?hn:an,secondTeam=f.h?an:hn;
@@ -820,7 +827,7 @@ window.mkCome=function(card,hn,an,s,gh,ga){
  const seg=(a,b)=>{const d=b-a;if(d>0){if(sc>0)lead.h+=d;else if(sc<0)lead.a+=d;else lead.t+=d;}};
  ev.forEach(e=>{seg(prev,e.m);sc+=e.h?1:-1;prev=e.m;});
  seg(prev,90);
- const B=[{l:'أول 15 دقيقة',n:45,w:7,d:7},{l:'من 16 لـ 30',n:36,w:6,d:8},{l:'من 31 لـ 45',n:23,w:2,d:6},{l:'بعد الدقيقة 45',n:33,w:2,d:7}];
+ const B=[{l:'أول 15 دقيقة',n:204,w:31,d:32},{l:'من 16 لـ 30',n:143,w:24,d:28},{l:'من 31 لـ 45',n:86,w:10,d:22},{l:'بعد الدقيقة 45',n:145,w:10,d:24}];
  const bi=f.m<=15?0:(f.m<=30?1:(f.m<=45?2:3));
  const pc=(x,n)=>Math.round(x/n*1000)/10;
  const mw=n=>n===1?'دقيقة':(n===2?'دقيقتين':(n>=3&&n<=10?'دقايق':'دقيقة'));
@@ -828,17 +835,17 @@ window.mkCome=function(card,hn,an,s,gh,ga){
   `<div style="font-size:14px;line-height:1.9">أول هدف في الماتش جاب <b>${firstTeam}</b>${f.n?` عن طريق <bdi>${f.n}</bdi>${f.own?' (في مرماه)':''}`:''} في الدقيقة <b dir="ltr">${f.m}</b>.</div>`+
   `<div style="font-size:13px;line-height:1.9;margin-top:6px">الماتش خلص <b dir="ltr">${gh}-${ga}</b>، يعني اللي سجل الأول <b>${firstRes}</b>.</div>`+
   `<table style="margin-top:8px"><tr><th>اللي بيسجل الأول في السامبل</th><th>عدد</th><th>%</th></tr>`+
-   `<tr><td>كسب</td><td>92</td><td dir="ltr">67.2</td></tr>`+
-   `<tr><td>اتعادل</td><td>28</td><td dir="ltr">20.4</td></tr>`+
-   `<tr><td>خسر</td><td>17</td><td dir="ltr">12.4</td></tr>`+
+   `<tr><td>كسب</td><td>397</td><td dir="ltr">68.7</td></tr>`+
+   `<tr><td>اتعادل</td><td>106</td><td dir="ltr">18.3</td></tr>`+
+   `<tr><td>خسر</td><td>75</td><td dir="ltr">13.0</td></tr>`+
   `</table>`+
-  `<div class="mut" style="font-size:11px;margin-top:4px">من 137 ماتش فيها أهداف على الأقل (146 ناقص 9 سلبيات).</div>`+
+  `<div class="mut" style="font-size:11px;margin-top:4px">من 578 ماتش فيها أهداف على الأقل.</div>`+
   `<div style="font-size:13px;margin-top:10px">توقيت الهدف الأول بيفرق؟</div>`+
   `<table><tr><th>الهدف الأول</th><th>ماتشات</th><th>اللي اتأخر كسب</th><th>تعادل</th></tr>`+
    B.map((o,i)=>`<tr${i===bi?' style="background:#0f2a1d"':''}><td>${o.l}</td><td>${o.n}</td><td dir="ltr">${pc(o.w,o.n)}%</td><td dir="ltr">${pc(o.d,o.n)}%</td></tr>`).join('')+
   `</table>`+
   `<div style="font-size:13px;line-height:1.9;margin-top:8px">في الماتش ده: <b>${firstTeam}</b> كان متقدم <b dir="ltr">${firstTeam===hn?lead.h:lead.a}</b> ${mw(firstTeam===hn?lead.h:lead.a)}، و<b>${secondTeam}</b> متقدم <b dir="ltr">${secondTeam===hn?lead.h:lead.a}</b> ${mw(secondTeam===hn?lead.h:lead.a)}، و<b dir="ltr">${lead.t}</b> ${mw(lead.t)} كانوا متعادلين.</div>`+
-  `<div class="mut" style="font-size:11px">الفكرة: الهدف الأول بيفرق، بس اللي بيسجل في أول ربع ساعة مش أضمن من اللي بيسجل في آخر نص ساعة بكتير (15.6% مقابل 6.1% للرجوع). الأرقام من 146 ماتش، والفروق دي مش حكم على فريق.</div>`);
+  `<div class="mut" style="font-size:11px">الفكرة: الهدف الأول بيفرق، بس اللي بيسجل في أول ربع ساعة مش أضمن من اللي بيسجل في آخر نص ساعة بكتير (15.2% مقابل 6.9% للرجوع). الأرقام من 617 ماتش (5 دوريات)، والفروق دي مش حكم على فريق.</div>`);
 };
 
 // v172: crossing volume vs crossing accuracy
@@ -866,13 +873,13 @@ window.mkCross=function(card,hn,an,s){
    `<tr><td>كرات طويلة</td><td dir="ltr">${f(lb(H0))}</td><td dir="ltr">${f(lb(A0))}</td></tr>`+
   `</table>`+
   (more?`<div style="font-size:13px;margin-top:6px">اللي عمل عرضيات أكتر: <b>${more}</b>.</div>`:'<div style="font-size:13px;margin-top:6px">الفريقين عملوا نفس عدد العرضيات.</div>')+
-  `<div style="font-size:13px;margin-top:10px">في السامبل (146 ماتش) مين بيكسب؟</div>`+
+  `<div style="font-size:13px;margin-top:10px">في السامبل (617 ماتش) مين بيكسب؟</div>`+
   `<table><tr><th>الحالة</th><th>ماتشات</th><th>كسب</th><th>تعادل</th><th>خسر</th></tr>`+
-   `<tr><td>عمل عرضيات أكتر</td><td>141</td><td dir="ltr">33.3%</td><td dir="ltr">26.2%</td><td dir="ltr">40.4%</td></tr>`+
-   `<tr><td>عمل عرضيات صح أكتر</td><td>139</td><td dir="ltr">36.0%</td><td dir="ltr">23.7%</td><td dir="ltr">40.3%</td></tr>`+
-   `<tr style="background:#0f2a1d"><td>دقته في العرضية أعلى</td><td>112</td><td dir="ltr">42.9%</td><td dir="ltr">25.9%</td><td dir="ltr">31.2%</td></tr>`+
-   `<tr><td>لعب كرات طويلة أكتر</td><td>140</td><td dir="ltr">44.3%</td><td dir="ltr">25.0%</td><td dir="ltr">30.7%</td></tr>`+
+   `<tr><td>عمل عرضيات أكتر</td><td>598</td><td dir="ltr">30.6%</td><td dir="ltr">23.7%</td><td dir="ltr">45.7%</td></tr>`+
+   `<tr><td>عمل عرضيات صح أكتر</td><td>555</td><td dir="ltr">34.6%</td><td dir="ltr">23.4%</td><td dir="ltr">42.0%</td></tr>`+
+   `<tr style="background:#0f2a1d"><td>دقته في العرضية أعلى</td><td>484</td><td dir="ltr">43.8%</td><td dir="ltr">23.8%</td><td dir="ltr">32.4%</td></tr>`+
+   `<tr><td>لعب كرات طويلة أكتر</td><td>593</td><td dir="ltr">43.5%</td><td dir="ltr">23.6%</td><td dir="ltr">32.9%</td></tr>`+
   `</table>`+
-  `<div style="font-size:13px;line-height:1.9;margin-top:8px">اللي بيعمل عرضيات أكتر بيخسر أكتر ما بيكسب (40.4% خسارة مقابل 33.3% كسب)، لأن العرضيات بتبقى خطة الفريق اللي ورا في النتيجة. اللي دقة عرضيته أعلى بيكسب 42.9%، يعني <b>الدقة أهم من الكمية</b>. متوسط الفريق في السامبل 17.8 عرضية، منها 4.4 وصلت.</div>`+
-  `<div class="mut" style="font-size:11px">الأرقام دي حسابي على 146 ماتش من 3 دوريات (Serie A، Premier League، La Liga) وعدد العرضيات من إحصائيات ESPN الرسمية. مش حكم على فريق، والفروق بين 33% و43% في سامبل زي ده جزء منها صدفة.</div>`);
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">اللي بيعمل عرضيات أكتر بيخسر أكتر ما بيكسب (45.7% خسارة مقابل 30.6% كسب)، لأن العرضيات بتبقى خطة الفريق اللي ورا في النتيجة. اللي دقة عرضيته أعلى بيكسب 43.8%، يعني <b>الدقة أهم من الكمية</b>. متوسط الفريق في السامبل 17.3 عرضية، منها 4.3 وصلت.</div>`+
+  `<div class="mut" style="font-size:11px">الأرقام دي حسابي على 617 ماتش من 5 دوريات، وعدد العرضيات من إحصائيات ESPN الرسمية. مش حكم على فريق، والفروق بين 30% و44% في سامبل زي ده جزء منها صدفة.</div>`);
 };
