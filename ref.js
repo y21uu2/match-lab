@@ -1214,8 +1214,8 @@ window.mkSaves=function(card,hn,an,s,gh,ga){
  const most=rows.slice().sort((a,b)=>b.sv-a.sv).slice(0,4);
  const least=rows.slice().sort((a,b)=>a.sv-b.sv).slice(0,4);
  const tbl=(list,label)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
-  `<table><tr><th>الفريق</th><th>ماتشات</th><th>تصديات/ماتش</th><th>أهداف عليه</th></tr>`+
-  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td>${o.k}</td><td dir="ltr">${o.n}</td><td dir="ltr">${o.sv.toFixed(2)}</td><td dir="ltr">${o.ga.toFixed(2)}</td></tr>`).join('')+'</table>';
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">تصديات/ماتش</th><th style="white-space:nowrap">أهداف عليه</th></tr>`+
+  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere">${o.k}</td><td dir="ltr">${o.sv.toFixed(2)}</td><td dir="ltr">${o.ga.toFixed(2)}</td></tr>`).join('')+'</table>';
  const mline=(sh===null||sa===null)?'':
   `<div style="font-size:13px;line-height:1.95;margin-top:6px">في الماتش ده التصديات: <b dir="ltr">${sh}</b> لـ <b>${hn}</b> و<b dir="ltr">${sa}</b> لـ <b>${an}</b>، والنتيجة <b dir="ltr">${gh}-${ga}</b>.</div>`;
  card('🧤 الحارس اللي بيتصدى كتير بيبقى خسران',
