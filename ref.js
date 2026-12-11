@@ -752,3 +752,29 @@ window.mkLg=function(card,s){
   `<div style="font-size:13px;margin-top:6px">أكتر دوري بيسجل: <b>${N[best.k]}</b> (${best.g.toFixed(2)} هدف في الماتش). أقوى أفضلية أرض: <b>${N[home.k]}</b> (${home.h.toFixed(1)}% فوز لصاحب الأرض). أكتر دوري بيتسجل فيه من الفريقين: <b>${N[btts.k]}</b> (${btts.b.toFixed(1)}%).</div>`+
   `<div class="mut" style="font-size:11px">النسب من ماتشات السامبل لكل دوري (146 ماتش إجمالاً)، والنتايج رسمية من ESPN. دي أرقام السامبل مش توقعات.</div>`);
 };
+
+// v169: late goals (after minute 85) in the sample, top teams, and this match's late goals
+window.mkLate=function(card,hn,an,s){
+ const pm=dv=>{const q=String(dv||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1]+(+(q[2]||0))):0};
+ const ke=((s&&s.keyEvents)||[]).filter(e=>e&&e.scoringPlay&&!e.shootout);
+ const mine=ke.filter(e=>pm(e.clock&&e.clock.displayValue)>=85).map(e=>{
+  const t=(e.team&&e.team.displayName)||'';
+  const who=((e.participants||[])[0]||{}).athlete||{};
+  return {t,m:pm(e.clock&&e.clock.displayValue),n:who.displayName||''};
+ });
+ const T=[
+  {n:'Brentford',c:4,g:5},
+  {n:'Chelsea',c:4,g:5},
+  {n:'Crystal Palace',c:3,g:5},
+  {n:'Manchester United',c:3,g:5},
+  {n:'Real Betis',c:3,g:4},
+  {n:'Sevilla',c:3,g:5}
+ ];
+ card('⏰ الوقت القاتل: مين بيسجل بعد الدقيقة 85',
+  `<table><tr><th>الفريق</th><th>أهداف بعد 85</th><th>ماتشات في السامبل</th></tr>`+
+  T.map(o=>`<tr${(o.n===hn||o.n===an)?' style="background:#0f2a1d"':''}><td>${o.n}</td><td><b>${o.c}</b></td><td>${o.g}</td></tr>`).join('')+
+  '</table>'+
+  (mine.length?`<div style="font-size:13px;line-height:1.9;margin-top:8px">في الماتش ده: ${mine.map(o=>`<bdi>${o.n||o.t}</bdi> (${o.t}) د ${o.m}`).join(' • ')}</div>`:'<div style="font-size:13px;margin-top:8px">الماتش ده مفيش فيه أهداف بعد الدقيقة 85.</div>')+
+  `<div style="font-size:13px;margin-top:6px">في السامبل، <b>13.4%</b> من الأهداف (57 من 424) جت بعد الدقيقة 85، يعني الأهداف المتأخرة مش نادرة زي ما الناس فاكرة.</div>`+
+  `<div class="mut" style="font-size:11px">العدد من الأحداث الرسمية (keyEvents) في 146 ماتش، وكل فريق لعب 4 أو 5 ماتشات في السامبل، فالفروق بين الفرق هنا صغيرة ومش حكم على الفريق.</div>`);
+};
