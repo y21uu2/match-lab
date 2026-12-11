@@ -939,3 +939,39 @@ window.mkPen=function(card,hn,an,s,gh,ga){
   `</table>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">الركلات من الأحداث الرسمية في ESPN (جول/اتصدت/بره)، والسامبل 617 ماتش من 5 دوريات. معدل الركلات في الماتش 0.29، يعني الركلة مش حاجة بتحصل كل ماتش.</div>`);
 };
+
+// v178: the two teams side by side on the 617-match sample
+window.mkVersus=function(card,hn,an){
+ const C=window.CONV||{}, D=window.DEFR||{};
+ const row=n=>{
+  const c=C[n], d=D[n];
+  const nn=(c&&c[0])||(d&&d[0])||0;
+  const g=c?c[1]/c[0]:null, sot=c?c[2]/c[0]:null;
+  const sota=d?d[1]/d[0]:null, ga=d?d[2]/d[0]:null;
+  const conv=(c&&c[2])?c[1]/c[2]*100:null;
+  return {n:nn,g:g,sot:sot,sota:sota,ga:ga,conv:conv};
+ };
+ const A=row(hn), B=row(an);
+ if(!A.n&&!B.n)return;
+ const f=(v,d)=>v==null?'—':v.toFixed(d);
+ const win=(a,b,lower)=>a==null||b==null?'':(a===b?'':((lower?(a<b):(a>b))?'left':'right'));
+ const mark=(side)=>(side==='left'||side==='right')?' style="background:#0f2a1d"':'';
+ const tr=(label,va,vb,side)=>`<tr${side?mark(side):''}><td>${label}</td><td><b dir="ltr">${va}</b></td><td><b dir="ltr">${vb}</b></td></tr>`;
+ card('🆚 الفريقين في السامبل: مين أحسن في الأرقام؟',
+  `<table><tr><th>البند</th><th>${hn}</th><th>${an}</th></tr>`+
+   tr('ماتشات في السامبل',A.n,B.n,'')+
+   tr('أهداف/ماتش',f(A.g,2),f(B.g,2),win(A.g,B.g,false))+
+   tr('أهداف دخلت عليه/ماتش',f(A.ga,2),f(B.ga,2),win(A.ga,B.ga,true))+
+   tr('تسديدات على المرمى/ماتش',f(A.sot,1),f(B.sot,1),win(A.sot,B.sot,false))+
+   tr('تسديدات عليه/ماتش',f(A.sota,1),f(B.sota,1),win(A.sota,B.sota,true))+
+   tr('تحويل الفرص %',f(A.conv,1),f(B.conv,1),win(A.conv,B.conv,false))+
+  `</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">${(()=>{
+    const out=[];
+    if(A.g!=null&&B.g!=null&&A.g!==B.g) out.push(`الأكتر تسجيلاً: <b>${A.g>B.g?hn:an}</b>`);
+    if(A.ga!=null&&B.ga!=null&&A.ga!==B.ga) out.push(`الأقوى دفاعاً: <b>${A.ga<B.ga?hn:an}</b>`);
+    if(A.conv!=null&&B.conv!=null&&A.conv!==B.conv) out.push(`الأكفأ في التحويل: <b>${A.conv>B.conv?hn:an}</b>`);
+    return out.join(' • ')||'الفريقين قريبين من بعض في كل البنود';
+   })()}</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الصف الأخضر هو الأفضل في البند. الأرقام من ماتشات السامبل (617 ماتش، 5 دوريات) لكل فريق، وكل فريق لعب من 11 لـ16 ماتش بس، فالفروق الصغيرة مش حكم.</div>`);
+};
