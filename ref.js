@@ -795,3 +795,48 @@ window.mkOdds=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.9;margin-top:4px">الماتش طلع <b dir="ltr">${gh}-${ga}</b> يعني <b>${tot}</b> ${tot===1?'هدف':(tot===2?'هدفين':'أهداف')}، وده <b>${res(tot)}</b>${fav?`، والمفضل <b>${favRes}</b>`:''}.</div>`+
   `<div class="mut" style="font-size:11px">خط الأهداف: فوق ${overO} وتحت ${underO}. الأرقام دي خط السوق اللي ESPN بتنشره (${(o.provider&&o.provider.name)||'مزود'}) قبل الماتش، مش توقع مني، والنتيجة رسمية.</div>`);
 };
+
+// v171: who scored first, and what it was worth
+window.mkCome=function(card,hn,an,s,gh,ga){
+ const pm=dv=>{const q=String(dv||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1]+(+(q[2]||0))):0};
+ const comps=(s&&s.header&&s.header.competitions&&s.header.competitions[0]&&s.header.competitions[0].competitors)||[];
+ const idOf=n=>{const c=comps.find(x=>x.team&&x.team.displayName===n);return c&&c.team?String(c.team.id):n};
+ const hid=idOf(hn),aid=idOf(an);
+ const ev=((s&&s.keyEvents)||[]).filter(e=>e&&e.scoringPlay&&!e.shootout).map(e=>{
+  const t=e.team||{},who=(((e.participants||[])[0]||{}).athlete)||{};
+  return {m:Math.min(90,pm(e.clock&&e.clock.displayValue)),h:String(t.id||t.displayName||'')===hid,n:who.displayName||'',own:!!e.ownGoal};
+ }).sort((a,b)=>a.m-b.m);
+ const T='🥇 الهدف الأول: مين سجّله وطلعت إيه';
+ if(!ev.length){
+  card(T,`<div style="font-size:14px;line-height:1.9">الماتش ده خلص <b dir="ltr">${gh}-${ga}</b>، يعني مفيش هدف أول خالص.</div>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:6px">في السامبل (146 ماتش) <b dir="ltr">9</b> ماتشات خلصت سلبية، يعني <b dir="ltr">6.2%</b>. مش نادرة زي ما الناس فاكرة، والفرق اللي بيسدد ومبيسجلش بيبقى فيه كلام تاني: جودة التسديد مش عدد التسديدات.</div>`+
+  `<div class="mut" style="font-size:11px">السامبل: 146 ماتش خلصت من 3 دوريات (47 Serie A، 52 Premier League، 47 La Liga).</div>`);
+  return;
+ }
+ const f=ev[0],firstTeam=f.h?hn:an,secondTeam=f.h?an:hn;
+ const fs=f.h?gh:ga, ss=f.h?ga:gh;
+ const firstRes=fs>ss?'كسب':(fs===ss?'اتعادل':'خسر');
+ let sc=0,prev=0,lead={h:0,a:0,t:0};
+ const seg=(a,b)=>{const d=b-a;if(d>0){if(sc>0)lead.h+=d;else if(sc<0)lead.a+=d;else lead.t+=d;}};
+ ev.forEach(e=>{seg(prev,e.m);sc+=e.h?1:-1;prev=e.m;});
+ seg(prev,90);
+ const B=[{l:'أول 15 دقيقة',n:45,w:7,d:7},{l:'من 16 لـ 30',n:36,w:6,d:8},{l:'من 31 لـ 45',n:23,w:2,d:6},{l:'بعد الدقيقة 45',n:33,w:2,d:7}];
+ const bi=f.m<=15?0:(f.m<=30?1:(f.m<=45?2:3));
+ const pc=(x,n)=>Math.round(x/n*1000)/10;
+ const mw=n=>n===1?'دقيقة':(n===2?'دقيقتين':(n>=3&&n<=10?'دقايق':'دقيقة'));
+ card(T,
+  `<div style="font-size:14px;line-height:1.9">أول هدف في الماتش جاب <b>${firstTeam}</b>${f.n?` عن طريق <bdi>${f.n}</bdi>${f.own?' (في مرماه)':''}`:''} في الدقيقة <b dir="ltr">${f.m}</b>.</div>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:6px">الماتش خلص <b dir="ltr">${gh}-${ga}</b>، يعني اللي سجل الأول <b>${firstRes}</b>.</div>`+
+  `<table style="margin-top:8px"><tr><th>اللي بيسجل الأول في السامبل</th><th>عدد</th><th>%</th></tr>`+
+   `<tr><td>كسب</td><td>92</td><td dir="ltr">67.2</td></tr>`+
+   `<tr><td>اتعادل</td><td>28</td><td dir="ltr">20.4</td></tr>`+
+   `<tr><td>خسر</td><td>17</td><td dir="ltr">12.4</td></tr>`+
+  `</table>`+
+  `<div class="mut" style="font-size:11px;margin-top:4px">من 137 ماتش فيها أهداف على الأقل (146 ناقص 9 سلبيات).</div>`+
+  `<div style="font-size:13px;margin-top:10px">توقيت الهدف الأول بيفرق؟</div>`+
+  `<table><tr><th>الهدف الأول</th><th>ماتشات</th><th>اللي اتأخر كسب</th><th>تعادل</th></tr>`+
+   B.map((o,i)=>`<tr${i===bi?' style="background:#0f2a1d"':''}><td>${o.l}</td><td>${o.n}</td><td dir="ltr">${pc(o.w,o.n)}%</td><td dir="ltr">${pc(o.d,o.n)}%</td></tr>`).join('')+
+  `</table>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">في الماتش ده: <b>${firstTeam}</b> كان متقدم <b dir="ltr">${firstTeam===hn?lead.h:lead.a}</b> ${mw(firstTeam===hn?lead.h:lead.a)}، و<b>${secondTeam}</b> متقدم <b dir="ltr">${secondTeam===hn?lead.h:lead.a}</b> ${mw(secondTeam===hn?lead.h:lead.a)}، و<b dir="ltr">${lead.t}</b> ${mw(lead.t)} كانوا متعادلين.</div>`+
+  `<div class="mut" style="font-size:11px">الفكرة: الهدف الأول بيفرق، بس اللي بيسجل في أول ربع ساعة مش أضمن من اللي بيسجل في آخر نص ساعة بكتير (15.6% مقابل 6.1% للرجوع). الأرقام من 146 ماتش، والفروق دي مش حكم على فريق.</div>`);
+};
