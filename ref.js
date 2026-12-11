@@ -539,17 +539,17 @@ window.mkGsrc=function(card,hn,an,s,gh,ga){
 };
 
 window.mkStars=function(card,hn,an){
- const SC=[['Raphinha',6,'Barcelona'],['Pio Esposito',6,'Internazionale'],['Donyell Malen',5,'AS Roma'],['Marcus Thuram',4,'Internazionale'],['Oliver McBurnie',4,'Hull City'],['Rodrigo Muniz',4,'Fulham']];
- const AS=[['Julián Álvarez',5,'Atlético Madrid'],['Lamine Yamal',4,'Barcelona'],['Nicola Zalewski',4,'Atalanta'],['Arda Güler',4,'Real Madrid'],['Tijjani Noslin',3,'Lazio'],['Bruno Fernandes',3,'Manchester United']];
+ const SC=[['Raphinha',18,'Barcelona'],['Kylian Mbappé',14,'Real Madrid'],['Patrik Schick',13,'Bayer Leverkusen'],['Erling Haaland',12,'Manchester City'],['Yassir Zabiri',12,'Racing Santander'],['Esteban Lepaul',11,'Stade Rennais']];
+ const AS=[['Lamine Yamal',11,'Barcelona'],['Florian Thauvin',8,'Lens'],['Harry Kane',8,'Bayern Munich'],['Javi Hernandez',7,'Espanyol'],['Antonio Nusa',7,'RB Leipzig'],['Álex Berenguer',6,'Athletic Club']];
  const row=(x,i,n)=>{const mine=x[2]==hn||x[2]==an;return `<tr${mine?' style="background:#35d07f1a"':''}><td dir="ltr">${i+1}</td><td>${x[0]}</td><td class="mut" style="font-size:11px">${x[2]}</td><td dir="ltr"><b>${x[1]}</b></td></tr>`};
  const t1=SC.map(row).join(''),t2=AS.map(row).join('');
- card('👑 نجوم السامبل: أكتر هدافين وصنّاع في 146 ماتش',
-  `<div style="font-size:13px;line-height:1.9">أرقام من الـ146 ماتش نفسها (424 هدف). الصف الملوّن هو لاعب من فريق في الماتش ده.</div>`+
+ card('👑 نجوم السامبل: أكتر هدافين وصنّاع في 617 ماتش',
+  `<div style="font-size:13px;line-height:1.9">أرقام من الـ617 ماتش نفسها (1878 هدف). الصف الملوّن هو لاعب من فريق في الماتش ده.</div>`+
   `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">`+
   `<table style="flex:1;min-width:250px"><tr><th>#</th><th>الهداف</th><th>فريقه</th><th>أهداف</th></tr>${t1}</table>`+
   `<table style="flex:1;min-width:250px"><tr><th>#</th><th>الصانع</th><th>فريقه</th><th>أسيست</th></tr>${t2}</table>`+
   `</div>`+
-  `<div class="mut" style="font-size:11px;margin-top:6px">الأسماء والأهداف من أحداث ESPN الرسمية للماتشات الـ146 (من أول نوفمبر لـ 8 ديسمبر 2026). دي مش قائمة هدافي الدوري، دي بس الماتشات اللي في العينة، فلاعب من فريق مش موجود في العينة مش هيظهر. الأسيست مش محسوب للاعب لو الهدف جه من ركلة جزاء أو من غير ممرّر.</div>`);
+  `<div class="mut" style="font-size:11px;margin-top:6px">الأسماء والأهداف من أحداث ESPN الرسمية للماتشات الـ617 (5 دوريات). دي مش قائمة هدافي الدوري، دي بس الماتشات اللي في العينة، فلاعب من فريق مش موجود في العينة مش هيظهر. الأسيست مش محسوب للاعب لو الهدف جه من ركلة جزاء أو من غير ممرّر.</div>`);
 };
 
 window.mkGoals87=function(card,hn,an,s,plays){
