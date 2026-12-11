@@ -1117,3 +1117,29 @@ window.mkBack=function(card,hn,an,s,gh,ga){
   tbl(worst,'أقل فرق بترجع بعد ما تخد الهدف الأول:')+
   `<div class="mut" style="font-size:11px;line-height:1.7">الترتيب للفرق اللي خدت الهدف الأول في وشها 5 مرات على الأقل (74 فريق). 5 لـ10 ماتشات لكل فريق، فالفروق هنا إشارة مش حكم. ترتيب الأهداف من دقايق الأهداف الرسمية، والنتايج النهائية رسمية.</div>`);
 };
+window.POSS={"Lecce":[11,39.2,4,1,6],"Genoa":[14,42.4,5,2,7],"Atalanta":[11,50.2,3,3,5],"Parma":[12,38.8,2,2,8],"Nottingham Forest":[14,45.2,3,5,6],"Brighton & Hove Albion":[14,60.6,7,3,4],"Arsenal":[13,59.2,8,4,1],"Manchester City":[14,61.0,8,3,3],"Lazio":[12,55.7,9,3,0],"Osasuna":[11,42.8,3,3,5],"Elche":[13,51.6,2,4,7],"Internazionale":[13,61.7,9,3,1],"Racing Santander":[15,49.2,6,2,7],"Deportivo":[13,47.2,4,4,5],"Athletic Club":[14,56.3,6,5,3],"Real Madrid":[16,54.6,12,1,3],"Hull City":[14,33.0,5,6,3],"AFC Bournemouth":[14,49.7,6,4,4],"Fulham":[13,54.1,2,7,4],"Udinese":[11,51.2,2,3,6],"Fiorentina":[12,47.8,3,2,7],"Rayo Vallecano":[12,52.0,5,1,6],"Levante":[13,43.5,2,4,7],"Como":[13,63.0,8,2,3],"Juventus":[14,55.2,7,3,4],"Alavés":[14,39.9,5,4,5],"Brentford":[14,46.9,5,7,2],"Newcastle United":[12,47.0,5,4,3],"Everton":[14,44.8,4,6,4],"Tottenham Hotspur":[13,61.1,4,5,4],"Ipswich Town":[14,45.4,3,3,8],"Getafe":[11,38.3,3,2,6],"Atlético Madrid":[16,56.6,11,1,4],"Real Sociedad":[14,53.3,6,0,8],"Málaga":[13,50.5,0,4,9],"Bologna":[12,46.9,6,4,2],"AS Roma":[11,59.0,7,3,1],"Espanyol":[15,48.8,4,5,6],"Barcelona":[14,68.6,13,0,1],"Villarreal":[13,56.7,5,3,5],"Celta Vigo":[12,46.5,2,5,5],"Valencia":[15,43.2,4,4,7],"Real Betis":[13,50.7,7,3,3],"Manchester United":[14,54.2,2,5,7],"Aston Villa":[13,52.4,4,7,2],"Sassuolo":[14,46.6,2,3,9],"Liverpool":[14,55.2,7,4,3],"Sevilla":[13,44.1,6,3,4],"Sunderland":[14,42.2,3,3,8],"Coventry City":[12,41.8,4,0,8],"Venezia":[13,49.5,3,1,9],"Frosinone":[13,45.6,6,3,4],"Monza":[13,42.7,3,1,9],"Crystal Palace":[14,43.8,2,2,10],"AC Milan":[14,58.2,10,3,1],"Chelsea":[13,54.5,6,1,6],"Torino":[11,49.7,2,3,6],"Napoli":[14,54.1,5,4,5],"Cagliari":[12,40.1,4,1,7],"Leeds United":[13,48.2,5,5,3],"Troyes":[13,38.7,3,2,8],"Lyon":[12,55.6,7,2,3],"Toulouse":[12,48.8,4,5,3],"Paris Saint-Germain":[12,67.1,9,2,1],"Strasbourg":[13,52.7,4,1,8],"Lorient":[12,44.9,5,4,3],"Stade Rennais":[13,53.2,6,2,5],"Brest":[12,41.8,5,3,4],"Paris FC":[13,55.5,7,3,3],"Le Mans":[13,44.2,3,6,4],"AS Monaco":[13,52.3,6,5,2],"Angers":[13,45.3,2,2,9],"Marseille":[13,56.9,8,0,5],"Nice":[13,51.2,6,2,5],"Lille":[12,52.3,5,4,3],"AJ Auxerre":[13,41.6,3,3,7],"Lens":[13,52.4,5,2,6],"Le Havre AC":[13,46.2,1,2,10],"SV Elversberg":[12,46.7,5,1,6],"VfB Stuttgart":[12,53.8,4,2,6],"Schalke 04":[12,41.1,1,4,7],"Borussia Dortmund":[12,54.3,8,3,1],"1. FC Union Berlin":[12,42.1,1,4,7],"Hamburg SV":[12,42.4,5,1,6],"FC Augsburg":[12,45.8,5,3,4],"FC Cologne":[12,48.6,3,4,5],"Eintracht Frankfurt":[12,50.7,5,4,3],"Werder Bremen":[12,48.1,5,4,3],"SC Freiburg":[12,50.8,7,3,2],"TSG Hoffenheim":[12,53.8,4,1,7],"Bayer Leverkusen":[12,59.7,8,1,3],"Borussia Mönchengladbach":[12,42.7,1,2,9],"RB Leipzig":[12,56.6,7,1,4],"Mainz":[12,48.0,5,1,6],"Bayern Munich":[12,66.4,7,5,0],"SC Paderborn 07":[12,48.4,3,4,5]};
+
+window.mkPoss=function(card,hn,an,s,gh,ga){
+ const P=window.POSS||{};
+ const bs=(s&&s.boxscore&&s.boxscore.teams)||[];
+ const poss=n=>{const t=bs.find(x=>((x.team||{}).displayName||'')===n);if(!t)return null;
+  const st=(t.statistics||[]).find(z=>z&&z.name==='possessionPct');if(!st)return null;
+  const v=parseFloat(String(st.displayValue||'').replace('%',''));return isNaN(v)?null:v;};
+ const ph=poss(hn),pa=poss(an);
+ const rows=Object.keys(P).map(k=>({k:k,n:P[k][0],p:P[k][1],w:P[k][2],d:P[k][3],l:P[k][4]})).filter(o=>o.n>=5);
+ if(!rows.length)return;
+ rows.forEach(o=>{o.wr=o.w/o.n*100});
+ const top=rows.slice().sort((a,b)=>b.p-a.p).slice(0,4);
+ const dull=rows.filter(o=>o.p>=53&&o.wr<34).sort((a,b)=>a.wr-b.wr).slice(0,4);
+ const tbl=(list,label)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th>ماتشات</th><th>استحواذ</th><th>فوز</th></tr>`+
+  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td>${o.k}</td><td dir="ltr">${o.n}</td><td dir="ltr">${o.p.toFixed(1)}%</td><td><b dir="ltr">${o.wr.toFixed(0)}%</b></td></tr>`).join('')+'</table>';
+ const mline=(ph===null||pa===null)?'':
+  `<div style="font-size:13px;line-height:1.95;margin-top:6px">في الماتش ده الاستحواذ <b dir="ltr">${ph}%</b> لـ <b>${hn}</b> و<b dir="ltr">${pa}%</b> لـ <b>${an}</b>، والنتيجة <b dir="ltr">${gh}-${ga}</b>.</div>`;
+ card('🔄 الاستحواذ لوحده مش بيكسب',
+  `<div style="font-size:14px;line-height:1.95">في 617 ماتش: الفريق اللي مسك الكورة أكتر من <b>60%</b> كسب <b>45.6%</b> من اللي لعبهم (261 حالة). اللي بين 45% و55% كسب <b>38.2%</b>، واللي تحت 45% كسب <b>35.0%</b>. يعني الاستحواذ بيفرق لما يبقى ساحق، وإنما بين 45 و55 فمفيش فرق حقيقي.</div>`+
+  mline+
+  tbl(top,'أكتر فرق بتمسك الكورة:')+
+  (dull.length?tbl(dull,'بيمسكوا الكورة ومش بيكسبوا:'):'')+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الاستحواذ رقم ESPN الرسمي لكل ماتش. الجداول للفرق اللي عندها 5 ماتشات على الأقل (${rows.length} فريق). 5 لـ10 ماتشات لكل فريق، فالأرقام إشارة مش حكم نهائي.</div>`);
+};
