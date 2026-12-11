@@ -868,3 +868,24 @@ window.mkCross=function(card,hn,an,s){
   `<div style="font-size:13px;line-height:1.9;margin-top:8px">اللي بيعمل عرضيات أكتر بيخسر أكتر ما بيكسب (45.7% خسارة مقابل 30.6% كسب)، لأن العرضيات بتبقى خطة الفريق اللي ورا في النتيجة. اللي دقة عرضيته أعلى بيكسب 43.8%، يعني <b>الدقة أهم من الكمية</b>. متوسط الفريق في السامبل 17.3 عرضية، منها 4.3 وصلت.</div>`+
   `<div class="mut" style="font-size:11px">الأرقام دي حسابي على 617 ماتش من 5 دوريات، وعدد العرضيات من إحصائيات ESPN الرسمية. مش حكم على فريق، والفروق بين 30% و44% في سامبل زي ده جزء منها صدفة.</div>`);
 };
+
+// v175: who converts their chances (goals per shot on target) across the 617-match sample
+window.CONV={"AS Roma":[11,30,72],"Monza":[13,18,67],"Frosinone":[13,27,88],"Torino":[11,13,42],"Napoli":[14,19,84],"Lecce":[11,13,52],"Cagliari":[12,10,37],"Atalanta":[11,19,63],"Sassuolo":[14,17,60],"Internazionale":[13,35,85],"Como":[13,21,74],"Lazio":[12,29,58],"Venezia":[13,9,54],"Udinese":[11,9,44],"Juventus":[14,23,72],"Genoa":[14,15,45],"Fiorentina":[12,18,70],"Parma":[12,9,33],"Bologna":[12,18,59],"AC Milan":[14,30,65],"Nottingham Forest":[14,13,50],"Brighton & Hove Albion":[14,26,72],"Newcastle United":[12,16,37],"Sunderland":[14,10,43],"Tottenham Hotspur":[13,13,57],"Fulham":[13,13,57],"Brentford":[14,26,55],"Arsenal":[13,20,65],"Aston Villa":[13,21,59],"Everton":[14,16,65],"Ipswich Town":[14,18,50],"Manchester City":[14,27,72],"Liverpool":[14,21,70],"Manchester United":[14,18,78],"Leeds United":[13,15,49],"AFC Bournemouth":[14,20,74],"Hull City":[14,19,51],"Coventry City":[12,11,50],"Chelsea":[13,24,76],"Crystal Palace":[14,18,53],"Real Sociedad":[14,23,70],"Real Madrid":[16,39,114],"Barcelona":[14,55,108],"Atlético Madrid":[16,35,97],"Villarreal":[13,20,67],"Sevilla":[13,23,63],"Málaga":[13,11,45],"Rayo Vallecano":[12,14,62],"Levante":[13,16,47],"Racing Santander":[15,24,79],"Deportivo":[13,17,57],"Osasuna":[11,13,43],"Elche":[13,14,46],"Getafe":[11,6,30],"Valencia":[15,13,42],"Celta Vigo":[12,11,46],"Real Betis":[13,24,71],"Athletic Club":[14,25,70],"Alavés":[14,21,64],"Espanyol":[15,16,51],"Troyes":[13,12,47],"Lyon":[12,19,53],"Toulouse":[12,19,48],"Paris Saint-Germain":[12,27,90],"Strasbourg":[13,21,73],"Lorient":[12,12,37],"Stade Rennais":[13,28,79],"Brest":[12,21,62],"Paris FC":[13,21,74],"Le Mans":[13,17,51],"AS Monaco":[13,19,56],"Angers":[13,12,40],"Marseille":[13,27,62],"Nice":[13,21,58],"Lille":[12,15,57],"AJ Auxerre":[13,15,54],"Lens":[13,23,75],"Le Havre AC":[13,12,58],"SV Elversberg":[12,22,60],"VfB Stuttgart":[12,19,65],"Schalke 04":[12,6,42],"Borussia Dortmund":[12,19,59],"1. FC Union Berlin":[12,10,46],"Hamburg SV":[12,12,46],"FC Augsburg":[12,29,84],"FC Cologne":[12,16,58],"Eintracht Frankfurt":[12,20,68],"Werder Bremen":[12,25,77],"SC Freiburg":[12,24,58],"TSG Hoffenheim":[12,17,57],"Bayer Leverkusen":[12,29,81],"Borussia Mönchengladbach":[12,16,56],"RB Leipzig":[12,35,84],"Mainz":[12,24,64],"Bayern Munich":[12,31,94],"SC Paderborn 07":[12,16,49]};
+window.mkConv=function(card,hn,an,stH,stA,gh,ga){
+ const g=(a,k)=>{const x=(a||[]).find(y=>y.name===k);const n=parseFloat(String(x&&x.displayValue));return isNaN(n)?null:n};
+ const C=window.CONV||{};
+ const rows=Object.keys(C).map(k=>({k:k,p:Math.round(C[k][1]/C[k][2]*1000)/10,n:C[k][0],g:C[k][1],s:C[k][2]})).filter(o=>o.n>=10).sort((a,b)=>b.p-a.p);
+ if(rows.length<10)return;
+ const top=rows.slice(0,5), bot=rows.slice(-5).reverse();
+ const one=n=>{const o=rows.find(r=>r.k===n);return o?`<div><b>${n}</b>: ${o.g} هدف من ${o.s} تسديدة على المرمى في ${o.n} ماتش، يعني <b dir="ltr">${o.p.toFixed(1)}%</b>.</div>`:''};
+ const sH=g(stH,'shotsOnTarget'),sA=g(stA,'shotsOnTarget');
+ const tbl=(list,cls)=>`<table><tr><th>الفريق</th><th>هدف/تسديدة على المرمى</th><th>ماتشات</th></tr>`+
+  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td>${o.k}</td><td><b dir="ltr">${o.p.toFixed(1)}%</b></td><td dir="ltr">${o.n}</td></tr>`).join('')+'</table>';
+ card('🎯 مين بيحوّل فرصه؟ هدف لكل تسديدة على المرمى',
+  `<div style="font-size:14px;line-height:1.95">في السامبل، كل <b>31.8%</b> من التسديدات اللي على المرمى بتتحول لهدف (1878 هدف من 5901 تسديدة على المرمى في 617 ماتش).</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">في الماتش ده: <bdi>${hn}</bdi> جاب <b dir="ltr">${gh}</b> من <b dir="ltr">${sH==null?'—':sH}</b> على المرمى، و<bdi>${an}</bdi> جاب <b dir="ltr">${ga}</b> من <b dir="ltr">${sA==null?'—':sA}</b>.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:4px">${one(hn)}${one(an)}</div>`+
+  `<div style="font-size:13px;margin-top:10px">أعلى 5 في السامبل:</div>`+tbl(top)+
+  `<div style="font-size:13px;margin-top:10px">أقل 5:</div>`+tbl(bot)+
+  `<div class="mut" style="font-size:11px;line-height:1.7">كل فريق لعب من 11 لـ16 ماتش في السامبل، والفرق بين 50% و20% في عدد ماتشات زي ده فيه حظ كبير، فخد الأرقام كإشارة مش كحكم. التسديدات على المرمى من إحصائيات ESPN الرسمية.</div>`);
+};
