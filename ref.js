@@ -1085,3 +1085,35 @@ window.mkLead=function(card,hn,an,s,gh,ga){
   tbl(best,'أكتر فرق حافظت على تقدمها:')+
   `<div class="mut" style="font-size:11px;line-height:1.7">الترتيب للفرق اللي كانت متقدمة في النص 5 مرات على الأقل، وده 5 لـ10 ماتشات لكل فريق، فالفروق هنا إشارة مش حكم. النتيجة في النص من دقايق الأهداف الرسمية، والنتايج النهائية رسمية.</div>`);
 };
+window.BACK={"Lecce":[7,0,1,6],"Atalanta":[6,0,2,4],"Arsenal":[5,2,2,1],"Elche":[7,0,0,7],"Genoa":[8,0,2,6],"Deportivo":[10,3,2,5],"Real Madrid":[5,1,1,3],"Brighton & Hove Albion":[5,0,1,4],"Fulham":[5,0,3,2],"Fiorentina":[9,3,1,5],"Levante":[8,0,2,6],"Juventus":[7,0,3,4],"Manchester City":[5,1,1,3],"Newcastle United":[5,0,2,3],"Ipswich Town":[11,2,2,7],"Getafe":[7,1,0,6],"Real Sociedad":[8,0,0,8],"Racing Santander":[10,4,1,5],"Málaga":[10,0,2,8],"Manchester United":[10,1,2,7],"Sassuolo":[8,0,1,7],"Liverpool":[6,1,2,3],"Everton":[8,1,4,3],"Hull City":[6,0,3,3],"Tottenham Hotspur":[6,0,2,4],"Sunderland":[9,0,1,8],"Parma":[9,0,1,8],"Udinese":[7,0,1,6],"Valencia":[7,0,1,6],"Monza":[8,0,0,8],"Venezia":[9,1,0,8],"Crystal Palace":[10,2,0,8],"Espanyol":[7,0,2,5],"Chelsea":[5,1,0,4],"Internazionale":[6,3,2,1],"Torino":[7,1,1,5],"Napoli":[5,0,1,4],"Aston Villa":[5,1,2,2],"Como":[6,2,1,3],"Nottingham Forest":[5,0,0,5],"Coventry City":[7,0,0,7],"Leeds United":[5,1,2,2],"Rayo Vallecano":[7,1,1,5],"Osasuna":[5,0,1,4],"Troyes":[8,1,0,7],"Toulouse":[5,0,2,3],"Strasbourg":[8,2,0,6],"Stade Rennais":[6,1,0,5],"AS Monaco":[8,3,3,2],"Nice":[6,2,1,3],"Lille":[5,0,2,3],"Lens":[9,2,2,5],"Le Havre AC":[8,0,0,8],"AJ Auxerre":[9,1,1,7],"Angers":[6,0,0,6],"Paris Saint-Germain":[5,3,2,0],"Le Mans":[7,1,2,4],"Marseille":[5,1,0,4],"Villarreal":[6,1,2,3],"Alavés":[5,0,1,4],"VfB Stuttgart":[5,0,0,5],"Schalke 04":[7,0,0,7],"1. FC Union Berlin":[7,0,1,6],"FC Cologne":[7,1,1,5],"Eintracht Frankfurt":[5,1,2,2],"TSG Hoffenheim":[6,0,1,5],"Bayer Leverkusen":[6,3,0,3],"RB Leipzig":[6,1,1,4],"SC Paderborn 07":[6,0,1,5],"Werder Bremen":[7,1,4,2],"SV Elversberg":[7,1,0,6],"Mainz":[8,2,0,6],"Hamburg SV":[6,0,0,6],"Borussia Mönchengladbach":[7,1,0,6]};
+
+window.mkBack=function(card,hn,an,s,gh,ga){
+ const B=window.BACK||{};
+ const pm=dv=>{const q=String(dv||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1]+(+(q[2]||0))):0};
+ const ev=((s&&s.keyEvents)||[]).filter(e=>e&&e.scoringPlay&&!e.shootout).map(e=>{
+  const t=e.team||{};return {m:pm(e.clock&&e.clock.displayValue),n:String(t.displayName||'')};
+ }).sort((a,b)=>a.m-b.m);
+ const firstTeam=ev.length?ev[0].n:'';
+ const conc=firstTeam===hn?an:(firstTeam===an?hn:'');
+ const rows=Object.keys(B).map(k=>({k:k,n:B[k][0],w:B[k][1],d:B[k][2]})).filter(o=>o.n>=5);
+ if(!rows.length)return;
+ rows.forEach(o=>{o.bk=o.w+o.d;o.p=o.bk/o.n*100});
+ rows.sort((a,b)=>b.p-a.p||b.n-a.n);
+ const best=rows.slice(0,4), worst=rows.slice(-4).reverse();
+ const tbl=(list,label)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th>خد الأول</th><th>رجع</th><th>%</th></tr>`+
+  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td>${o.k}</td><td dir="ltr">${o.n}</td><td dir="ltr">${o.bk}</td><td><b dir="ltr">${o.p.toFixed(0)}%</b></td></tr>`).join('')+'</table>';
+ let mline='';
+ if(!ev.length){
+  mline=`<div style="font-size:13px;line-height:1.95;margin-top:6px">الماتش ده خلص سلبية، يعني محدش خد هدف في وشه أصلاً.</div>`;
+ }else{
+  const res=conc?(conc===hn?(gh>ga?'كسب':(gh===ga?'اتعادل':'خسر')):(ga>gh?'كسب':(gh===ga?'اتعادل':'خسر'))):'';
+  mline=`<div style="font-size:13px;line-height:1.95;margin-top:6px">في الماتش ده أول هدف جابه <b>${firstTeam}</b>، يعني <b>${conc}</b> خد الهدف في وشه والماتش خلص <b dir="ltr">${gh}-${ga}</b>: <b>${res}</b>.</div>`;
+ }
+ card('🩹 اللي بياخد الهدف الأول في وشه، بيرجع؟',
+  `<div style="font-size:14px;line-height:1.95">في السامبل <b>578</b> ماتش فيه أهداف، الفريق اللي خد الهدف الأول في وشه ما خسرش في <b>181</b> منهم (<b>31.3%</b>): كسب <b>75</b> (<b>13.0%</b>) وتعادل <b>106</b> (<b>18.3%</b>). يعني الرجوع مش أسطورة، بس هو الحالة الأقل.</div>`+
+  mline+
+  tbl(best,'أكتر فرق بترجع بعد ما تخد الهدف الأول:')+
+  tbl(worst,'أقل فرق بترجع بعد ما تخد الهدف الأول:')+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الترتيب للفرق اللي خدت الهدف الأول في وشها 5 مرات على الأقل (74 فريق). 5 لـ10 ماتشات لكل فريق، فالفروق هنا إشارة مش حكم. ترتيب الأهداف من دقايق الأهداف الرسمية، والنتايج النهائية رسمية.</div>`);
+};
