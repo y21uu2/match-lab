@@ -1030,3 +1030,30 @@ window.mkHalf=function(card,hn,an,s){
   tbl(bot,'أقل فرق بتسجل في الشوط الأول (يعني بتسجل في التاني):')+
   `<div class="mut" style="font-size:11px;line-height:1.7">الأرقام من أهداف السامبل الرسمية (617 ماتش، 5 دوريات)، والفرق اللي سجل أقل من 10 أهداف مش داخلة. كل فريق لعب من 11 لـ16 ماتش، فالترتيب ده بيتقلب بسهولة.</div>`);
 };
+
+// v181: substitution timing - the team that changes first usually loses
+window.mkSub=function(card,hn,an,s,gh,ga){
+ const pm=dv=>{const q=String(dv||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1]+(+(q[2]||0))):0};
+ const ev=((s&&s.keyEvents)||[]).filter(e=>e&&(((e.type||{}).text)==='Substitution'));
+ if(!ev.length)return;
+ const per={};
+ ev.forEach(e=>{const t=((e.team||{}).displayName)||'';const m=pm(e.clock&&e.clock.displayValue);
+  const o=per[t]=per[t]||{n:0,first:null,list:[]};
+  const who=(((e.participants||[])[1]||{}).athlete||{}).displayName||((((e.participants||[])[0]||{}).athlete)||{}).displayName||'';
+  o.n++; o.list.push({m:m,who:who});
+  if(o.first==null||m<o.first)o.first=m;});
+ const A=per[hn],B=per[an];
+ const f=x=>x==null?'—':String(x);
+ const row=(lab,a,b)=>`<tr><td>${lab}</td><td><b dir="ltr">${f(a)}</b></td><td><b dir="ltr">${f(b)}</b></td></tr>`;
+ const early=(A&&B&&A.first!=null&&B.first!=null)?(A.first<B.first?hn:(B.first<A.first?an:'')):'';
+ const earlyRes=!early?'':(gh>ga?(early===hn?'كسب':'خسر'):(gh===ga?'اتعادل':(early===an?'كسب':'خسر')));
+ card('🔁 التبديلات: مين بدّل بدري وطلعت إيه؟',
+  `<table><tr><th>البند</th><th>${hn}</th><th>${an}</th></tr>`+
+   row('عدد التبديلات',A?A.n:null,B?B.n:null)+
+   row('أول تبديل (دقيقة)',A?A.first:null,B?B.first:null)+
+  `</table>`+
+  (early?`<div style="font-size:13px;line-height:1.95;margin-top:8px">اللي بدّل الأول: <b>${early}</b> في الدقيقة <b dir="ltr">${early===hn?A.first:B.first}</b>، و${earlyRes} في الآخر (<b dir="ltr">${gh}-${ga}</b>).</div>`:'')+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل (569 ماتش الفريقين فيهم بدّلوا): الفريق اللي بدّل الأول <b>كسب 29.5%</b> بس، و<b>خسر 47.1%</b>. مش لأن التبديل بيخسّر، لكن لأن الفريق اللي ورا في النتيجة هو اللي بيسرّع ويبدّل.</div>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:6px">متوسط أول تبديل في السامبل الدقيقة <b dir="ltr">48.8</b>، ومتوسط التبديلات 9.3 في الماتش (5767 تبديل في 617 ماتش).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">التبديلات من أحداث ESPN الرسمية. النسب ارتباط مش سببية، والترتيب ده مش نصيحة تدريب.</div>`);
+};
