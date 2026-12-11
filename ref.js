@@ -732,3 +732,23 @@ window.mkMkt=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.9;margin-top:8px">الماتش ده خلص <b dir="ltr">${gh}-${ga}</b>، يعني ${tot} ${tot===1?'هدف':(tot===2?'هدفين':'أهداف')} — والعلامة ✔ جنب كل حالة طلعت في الماتش ده.</div>`+
   `<div class="mut" style="font-size:11px">النسب من 146 ماتش في السامبل، والنتايج رسمية. دي إحصاءات السامبل مش توقعات للماتش ده.</div>`);
 };
+
+// v168: how each league in the sample plays (goals, home edge, BTTS, cards), with this match's league highlighted
+window.mkLg=function(card,s){
+ const lg=(((s||{}).header||{}).league||{}).slug||'';
+ const N={'ita.1':'الدوري الإيطالي','eng.1':'الدوري الإنجليزي','esp.1':'الدوري الإسباني'};
+ const L=[
+  {k:'ita.1',n:47,g:2.87,h:53.2,d:21.3,a:25.5,b:42.6,o:57.4,c:3.23},
+  {k:'eng.1',n:52,g:2.77,h:44.2,d:32.7,a:23.1,b:55.8,o:50.0,c:4.37},
+  {k:'esp.1',n:47,g:3.09,h:34.0,d:21.3,a:44.7,b:61.7,o:61.7,c:4.81}
+ ];
+ const cur=L.find(x=>x.k===lg);
+ const best=L.slice().sort((x,y)=>y.g-x.g)[0], home=L.slice().sort((x,y)=>y.h-x.h)[0], btts=L.slice().sort((x,y)=>y.b-x.b)[0];
+ card('🌍 الدوريات في السامبل: دوريك بيلعب إزاي',
+  `<table><tr><th>الدوري</th><th>ماتشات</th><th>أهداف/ماتش</th><th>فوز الأرض</th><th>تعادل</th><th>فوز الضيف</th><th>الاتنين سجلوا</th><th>كروت/ماتش</th></tr>`+
+  L.map(o=>`<tr${o.k===lg?' style="background:#0f2a1d"':''}><td>${N[o.k]||o.k}</td><td>${o.n}</td><td><b>${o.g.toFixed(2)}</b></td><td>${o.h.toFixed(1)}%</td><td>${o.d.toFixed(1)}%</td><td>${o.a.toFixed(1)}%</td><td>${o.b.toFixed(1)}%</td><td>${o.c.toFixed(2)}</td></tr>`).join('')+
+  '</table>'+
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">${cur?`دوريك (${N[lg]}) في السامبل بيسجل ${cur.g.toFixed(2)} هدف في الماتش، وصاحب الأرض بيكسب ${cur.h.toFixed(1)}%، والاتنين بيسجلوا في ${cur.b.toFixed(1)}% من ماتشاته.`:'الدوري ده مش من التلاتة اللي في السامبل، فالجدول ده للمقارنة بس.'}</div>`+
+  `<div style="font-size:13px;margin-top:6px">أكتر دوري بيسجل: <b>${N[best.k]}</b> (${best.g.toFixed(2)} هدف في الماتش). أقوى أفضلية أرض: <b>${N[home.k]}</b> (${home.h.toFixed(1)}% فوز لصاحب الأرض). أكتر دوري بيتسجل فيه من الفريقين: <b>${N[btts.k]}</b> (${btts.b.toFixed(1)}%).</div>`+
+  `<div class="mut" style="font-size:11px">النسب من ماتشات السامبل لكل دوري (146 ماتش إجمالاً)، والنتايج رسمية من ESPN. دي أرقام السامبل مش توقعات.</div>`);
+};
