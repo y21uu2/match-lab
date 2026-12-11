@@ -778,3 +778,20 @@ window.mkLate=function(card,hn,an,s){
   `<div style="font-size:13px;margin-top:6px">في السامبل، <b>13.4%</b> من الأهداف (57 من 424) جت بعد الدقيقة 85، يعني الأهداف المتأخرة مش نادرة زي ما الناس فاكرة.</div>`+
   `<div class="mut" style="font-size:11px">العدد من الأحداث الرسمية (keyEvents) في 146 ماتش، وكل فريق لعب 4 أو 5 ماتشات في السامبل، فالفروق بين الفرق هنا صغيرة ومش حكم على الفريق.</div>`);
 };
+
+// v170: the market line (DraftKings) next to what actually happened
+window.mkOdds=function(card,hn,an,s,gh,ga){
+ const o=((s&&s.odds)||[])[0];
+ if(!o||o.overUnder==null)return;
+ const tot=gh+ga, line=o.overUnder;
+ const fav=(o.homeTeamOdds&&o.homeTeamOdds.favorite)?hn:((o.awayTeamOdds&&o.awayTeamOdds.favorite)?an:'');
+ const res=v=>v>line?'فوق الخط':(v<line?'تحت الخط':'على الخط بالظبط');
+ const favRes=!fav?'':(gh>ga?(fav===hn?'كسب':'خسر'):(gh===ga?'اتعادل':(fav===an?'كسب':'خسر')));
+ const ml=t=>{const v=t==hn?(o.homeTeamOdds||{}).moneyLine:(o.awayTeamOdds||{}).moneyLine;return v==null?'—':(v>0?'+'+v:String(v))};
+ const overO=o.overOdds==null?'—':(o.overOdds>0?'+'+o.overOdds:String(o.overOdds));
+ const underO=o.underOdds==null?'—':(o.underOdds>0?'+'+o.underOdds:String(o.underOdds));
+ card('🎰 خط السوق: كان متوقع إيه وطلع إيه',
+  `<div style="font-size:13px;line-height:1.9">السوق (${(o.provider&&o.provider.name)||'السوق'}) كان محدد <b>${line}</b> هدف للماتش${fav?`، و<bdi>${fav}</bdi> كان المفضل (${ml(fav)})`:''}.</div>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:4px">الماتش طلع <b dir="ltr">${gh}-${ga}</b> يعني <b>${tot}</b> ${tot===1?'هدف':(tot===2?'هدفين':'أهداف')}، وده <b>${res(tot)}</b>${fav?`، والمفضل <b>${favRes}</b>`:''}.</div>`+
+  `<div class="mut" style="font-size:11px">خط الأهداف: فوق ${overO} وتحت ${underO}. الأرقام دي خط السوق اللي ESPN بتنشره (${(o.provider&&o.provider.name)||'مزود'}) قبل الماتش، مش توقع مني، والنتيجة رسمية.</div>`);
+};
