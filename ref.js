@@ -889,3 +889,25 @@ window.mkConv=function(card,hn,an,stH,stA,gh,ga){
   `<div style="font-size:13px;margin-top:10px">أقل 5:</div>`+tbl(bot)+
   `<div class="mut" style="font-size:11px;line-height:1.7">كل فريق لعب من 11 لـ16 ماتش في السامبل، والفرق بين 50% و20% في عدد ماتشات زي ده فيه حظ كبير، فخد الأرقام كإشارة مش كحكم. التسديدات على المرمى من إحصائيات ESPN الرسمية.</div>`);
 };
+
+// v176: defensive profile - shots on target allowed per match across the 617-match sample
+window.DEFR={"AS Roma":[11,53,12],"Monza":[13,76,29],"Frosinone":[13,79,23],"Torino":[11,52,19],"Napoli":[14,52,15],"Lecce":[11,50,17],"Cagliari":[12,75,17],"Atalanta":[11,73,24],"Sassuolo":[14,96,33],"Internazionale":[13,53,18],"Como":[13,38,11],"Lazio":[12,53,11],"Venezia":[13,72,23],"Udinese":[11,59,21],"Juventus":[14,41,15],"Genoa":[14,64,22],"Fiorentina":[12,61,24],"Parma":[12,76,21],"Bologna":[12,47,13],"AC Milan":[14,54,14],"Nottingham Forest":[14,48,18],"Brighton & Hove Albion":[14,46,10],"Newcastle United":[12,57,12],"Sunderland":[14,60,21],"Tottenham Hotspur":[13,46,12],"Fulham":[13,49,15],"Brentford":[14,67,13],"Arsenal":[13,42,11],"Aston Villa":[13,63,22],"Everton":[14,60,19],"Ipswich Town":[14,79,28],"Manchester City":[14,53,17],"Liverpool":[14,54,15],"Manchester United":[14,76,30],"Leeds United":[13,48,11],"AFC Bournemouth":[14,45,17],"Hull City":[14,77,14],"Coventry City":[12,57,23],"Chelsea":[13,65,22],"Crystal Palace":[14,91,35],"Real Sociedad":[14,83,32],"Real Madrid":[16,63,14],"Barcelona":[14,52,16],"Atlético Madrid":[16,63,20],"Villarreal":[13,41,17],"Sevilla":[13,57,20],"Málaga":[13,78,30],"Rayo Vallecano":[12,56,21],"Levante":[13,70,24],"Racing Santander":[15,91,35],"Deportivo":[13,67,21],"Osasuna":[11,49,21],"Elche":[13,58,22],"Getafe":[11,57,20],"Valencia":[15,77,21],"Celta Vigo":[12,52,15],"Real Betis":[13,72,21],"Athletic Club":[14,50,14],"Alavés":[14,62,20],"Espanyol":[15,74,16],"Troyes":[13,58,24],"Lyon":[12,53,11],"Toulouse":[12,52,18],"Paris Saint-Germain":[12,43,12],"Strasbourg":[13,65,26],"Lorient":[12,57,9],"Stade Rennais":[13,66,28],"Brest":[12,55,16],"Paris FC":[13,36,11],"Le Mans":[13,70,22],"AS Monaco":[13,53,14],"Angers":[13,81,30],"Marseille":[13,74,17],"Nice":[13,63,17],"Lille":[12,40,11],"AJ Auxerre":[13,70,28],"Lens":[13,60,19],"Le Havre AC":[13,78,28],"SV Elversberg":[12,57,26],"VfB Stuttgart":[12,76,22],"Schalke 04":[12,76,20],"Borussia Dortmund":[12,45,9],"1. FC Union Berlin":[12,80,30],"Hamburg SV":[12,67,25],"FC Augsburg":[12,68,21],"FC Cologne":[12,63,17],"Eintracht Frankfurt":[12,66,23],"Werder Bremen":[12,60,20],"SC Freiburg":[12,39,13],"TSG Hoffenheim":[12,59,23],"Bayer Leverkusen":[12,50,19],"Borussia Mönchengladbach":[12,94,32],"RB Leipzig":[12,75,19],"Mainz":[12,65,24],"Bayern Munich":[12,41,10],"SC Paderborn 07":[12,67,17]};
+window.mkDefR=function(card,hn,an,stH,stA,gh,ga){
+ const g=(a,k)=>{const x=(a||[]).find(y=>y.name===k);const n=parseFloat(String(x&&x.displayValue));return isNaN(n)?null:n};
+ const D=window.DEFR||{};
+ const rows=Object.keys(D).map(k=>({k:k,n:D[k][0],spm:D[k][1]/D[k][0],gpm:D[k][2]/D[k][0]})).filter(o=>o.n>=10);
+ if(rows.length<10)return;
+ rows.sort((a,b)=>a.spm-b.spm);
+ const best=rows.slice(0,5), worst=rows.slice(-5).reverse();
+ const mine=n=>{const o=rows.find(r=>r.k===n);return o?`<div><b>${n}</b>: في السامبل ${o.spm.toFixed(1)} تسديدة على مرماه في الماتش و${o.gpm.toFixed(2)} هدف دخلوا عليه (${o.n} ماتش).</div>`:''};
+ const sH=g(stH,'shotsOnTarget'),sA=g(stA,'shotsOnTarget');
+ const tbl=list=>`<table><tr><th>الفريق</th><th>تسديدات</th><th>أهداف</th></tr>`+
+  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td>${o.k} <span class="mut" style="font-size:11px">(${o.n})</span></td><td><b dir="ltr">${o.spm.toFixed(1)}</b></td><td dir="ltr">${o.gpm.toFixed(2)}</td></tr>`).join('')+'</table>';
+ card('🧱 مين أصعب فريق تتسدد عليه؟ 617 ماتش',
+  `<div style="font-size:14px;line-height:1.95">متوسط الفريق في السامبل بيستقبل <b>4.8</b> تسديدة على مرماه في الماتش، و<b>1.52</b> هدف.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">في الماتش ده: <bdi>${hn}</bdi> استقبل <b dir="ltr">${sA==null?'—':sA}</b> تسديدة على مرماه و<b dir="ltr">${ga}</b> هدف، و<bdi>${an}</bdi> استقبل <b dir="ltr">${sH==null?'—':sH}</b> و<b dir="ltr">${gh}</b>.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:4px">${mine(hn)}${mine(an)}</div>`+
+  `<div style="font-size:13px;margin-top:10px">أصعب 5: أقل تسديدات على مرماه في الماتش</div>`+tbl(best)+
+  `<div style="font-size:13px;margin-top:10px">أسهل 5: أكتر تسديدات على مرماه في الماتش</div>`+tbl(worst)+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الرقم اللي بين قوسين جانب كل فريق هو عدد ماتشاته في السامبل (من 11 لـ16)، والترتيب ده بيتغير مع الوقت، فخده كإشارة على الشكل الدفاعي مش حكم نهائي. التسديدات والأهداف من إحصائيات ESPN الرسمية.</div>`);
+};
