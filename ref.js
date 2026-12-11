@@ -614,30 +614,30 @@ window.mkHT=function(card,hn,an,s,gh,ga){
  ke.forEach(e=>{const t=(e.team&&e.team.displayName)||'';if(t!==hn&&t!==an)return;if(pm(e.clock&&e.clock.displayValue)<=45)ht[t]++});
  const d=ht[hn]-ht[an],ad=Math.abs(d);
  const k=d===0?'level':(ad===1?'lead1':'lead2');
- const rows=[{k:'lead1',t:'متقدم بهدف',n:63,w:66.7,dr:19.0,l:14.3},{k:'lead2',t:'متقدم بـ2 أو أكتر',n:25,w:88.0,dr:8.0,l:4.0},{k:'level',t:'متعادل في النص',n:58,w:34.5,dr:39.7,l:25.9}];
+ const rows=[{k:'lead1',t:'متقدم بهدف',n:252,w:66.3,dr:21.4,l:12.3},{k:'lead2',t:'متقدم بـ2 أو أكتر',n:114,w:89.5,dr:8.8,l:1.8},{k:'level',t:'متعادل في النص',n:251,w:38.2,dr:32.3,l:29.5}];
  const cur=rows.find(r=>r.k===k);
  const lead=d>0?hn:(d<0?an:'');
  const fin=lead?(gh>ga?(lead===hn?'خلص كاسب':'خلص خاسر'):(gh===ga?'خلص متعادل':(lead===hn?'خلص خاسر':'خلص كاسب'))):'';
- const tr=r=>`<tr${r.k===k?' style="background:#0f2a1d"':''}><td>${r.t}</td><td>${r.n}</td><td><b>${r.w.toFixed(1)}%</b></td><td>${r.dr.toFixed(1)}%</td><td>${r.l.toFixed(1)}%</td></tr>`;
+ const tr=r=>`<tr${r.k===k?' style="background:#0f2a1d"':''}><td>${r.t}</td><td dir="ltr">${r.n}</td><td><b dir="ltr">${r.w.toFixed(1)}%</b></td></tr>`;
  const line1=`نص الماتش هنا: <bdi>${hn}</bdi> <b dir="ltr">${ht[hn]}-${ht[an]}</b> <bdi>${an}</bdi>`+(lead?`، و<bdi>${lead}</bdi> كان متقدم ${ad===1?'بهدف':('بـ'+ad+' أهداف')}`:'، يعني الاتنين متعادلين');
- const line2=lead?`<bdi>${lead}</bdi> ${fin} في الآخر (النتيجة <b dir="ltr">${gh}-${ga}</b>). الفريق اللي بيدخل نص الماتش متقدم ${k==='lead1'?'بهدف':'بهدفين أو أكتر'} بيكسب في <b>${cur.w.toFixed(1)}%</b> من الحالات في السامبل (${cur.n} ماتش).`
-  :`النتيجة النهائية <b dir="ltr">${gh}-${ga}</b>، يعني ${gh===ga?'خلصت تعادل':((gh>ga?hn:an)+' كسب')}. الماتشات اللي كانت متعادلة في نص الماتش خلصت بتعادل في <b>${rows[2].dr.toFixed(1)}%</b> من الحالات في السامبل (${rows[2].n} ماتش).`;
+ const line2=lead?`<bdi>${lead}</bdi> ${fin} في الآخر (النتيجة <b dir="ltr">${gh}-${ga}</b>). اللي بيدخل نص الماتش متقدم ${k==='lead1'?'بهدف':'بهدفين أو أكتر'} بيكسب في <b>${cur.w.toFixed(1)}%</b> من الحالات (${cur.n} ماتش).`
+  :`النتيجة النهائية <b dir="ltr">${gh}-${ga}</b>، يعني ${gh===ga?'خلصت تعادل':((gh>ga?hn:an)+' كسب')}. الماتشات اللي كانت متعادلة في نص الماتش خلصت بتعادل في <b>${rows[2].dr.toFixed(1)}%</b> من الحالات (${rows[2].n} ماتش).`;
  card('⏱️ اللي متقدم في نص الماتش: بيكسب قد إيه؟',
-  `<div style="font-size:13px;line-height:1.9">${line1}.<br>${line2}</div>`+
-  `<table style="margin-top:10px"><tr><th>نص الماتش</th><th>ماتشات</th><th>كسب</th><th>تعادل</th><th>خسر</th></tr>`+rows.map(tr).join('')+'</table>'+
-  `<div class="mut" style="font-size:11px">146 ماتش في السامبل. النسب للفريق اللي كان متقدم في نص الماتش، والنتيجة في النص محسوبة من دقايق الأهداف الرسمية في ESPN (keyEvents) مش من التعليق. ده إحصاء حقيقي على السامبل، مش تقدير.</div>`);
+  `<div style="font-size:14px;line-height:1.95">${line1}.<br>${line2}</div>`+
+  `<table style="margin-top:10px"><tr><th>نص الماتش</th><th>ماتشات</th><th>كسب</th></tr>`+rows.map(tr).join('')+'</table>'+
+  `<div style="font-size:13px;line-height:1.9;margin-top:6px">اللي متقدم بهدف في النص بيكسب 66.3%، واللي متقدم بهدفين بيكسب 89.5%، والمتعادلين في النص بيكسبوا 38.2% بس.</div>`+
+  `<div class="mut" style="font-size:11px">617 ماتش في السامبل (5 دوريات). النسب للفريق اللي كان متقدم في نص الماتش، والنتيجة في النص محسوبة من دقايق الأهداف الرسمية في ESPN (keyEvents) مش من التعليق.</div>`);
 };
 
 // v163: defensive work without the ball (tackles, interceptions, clearances, passing) against the 146-match sample means
 window.mkDef=function(card,hn,an,stH,stA){
- const g=(a,k)=>{const x=(a||[]).find(y=>y.name==k);const v=x&&x.displayValue;const n=parseFloat(String(v));return isNaN(n)?null:n};
+ const g=(a,k)=>{const x=(a||[]).find(y=>y.name===k);const v=x&&x.displayValue;const n=parseFloat(String(v));return isNaN(n)?null:n};
  const T=g(stH,'totalTackles'),TA=g(stA,'totalTackles');
  if(T==null||TA==null)return;
- const S={t:17.0,tp:62,i:9.1,c:25.3,p:81};
+ const S={t:16.6,tp:60,i:9.5,c:24.6,p:80};
  const pct=v=>v==null?'—':Math.round(v*100)+'%';
  const num=v=>v==null?'—':String(v);
  const tr=(k,h,a,s)=>`<tr><td class="mut">${k}</td><td><b>${h}</b></td><td><b>${a}</b></td><td>${s}</td></tr>`;
- const tH=g(stH,'totalTackles'),tA=g(stA,'totalTackles');
  const pkH=g(stH,'tacklePct'),pkA=g(stA,'tacklePct');
  const iH=g(stH,'interceptions'),iA=g(stA,'interceptions');
  const cH=g(stH,'totalClearance'),cA=g(stA,'totalClearance');
@@ -645,39 +645,39 @@ window.mkDef=function(card,hn,an,stH,stA){
  const cmp=(h,a,avg)=>h==null||a==null?'':(h>avg&&a>avg?'الاتنين فوق متوسط السامبل':(h<avg&&a<avg?'الاتنين تحت متوسط السامبل':'واحد فوق المتوسط والتاني تحته'));
  card('🧱 الشغل من غير كورة: تدخلات واعتراضات',
   `<table><tr><th>البند</th><th>${hn}</th><th>${an}</th><th>متوسط السامبل</th></tr>`+
-  tr('تدخلات',num(tH),num(tA),S.t.toFixed(1))+
+  tr('تدخلات',num(T),num(TA),S.t.toFixed(1))+
   tr('نجاح التدخلات',pct(pkH),pct(pkA),S.tp+'%')+
   tr('اعتراضات',num(iH),num(iA),S.i.toFixed(1))+
   tr('تشتيت',num(cH),num(cA),S.c.toFixed(1))+
   tr('دقة التمرير',pct(pH),pct(pA),S.p+'%')+
   '</table>'+
-  `<div style="font-size:13px;line-height:1.9">الماتش ده في التدخلات: ${cmp(tH,tA,S.t)}، وفي الاعتراضات: ${cmp(iH,iA,S.i)}.</div>`+
-  `<div style="font-size:13px;margin-top:6px">في السامبل، الفريق اللي بيعمل تدخلات أكتر من خصمه كسب <b>37.9%</b> وخسر <b>37.9%</b> (140 ماتش)، يعني كتر التدخلات مش دليل إنه كان أحسن. اللي بيعترض أكتر كسب <b>44.1%</b> (136 ماتش).</div>`+
-  `<div class="mut" style="font-size:11px">الأرقام من إحصائيات ESPN الرسمية للماتش، والمتوسطات من 146 ماتش في السامبل (292 فريق). النسب محسوبة على الفريق اللي رقمه أعلى من خصمه.</div>`);
+  `<div style="font-size:13px;line-height:1.9">الماتش ده في التدخلات: ${cmp(T,TA,S.t)}، وفي الاعتراضات: ${cmp(iH,iA,S.i)}.</div>`+
+  `<div style="font-size:13px;margin-top:6px">في السامبل، الفريق اللي بيعمل تدخلات أكتر من خصمه كسب <b>42.0%</b> وخسر <b>34.5%</b> (576 ماتش)، يعني كتر التدخلات مش دليل إنه كان أحسن. اللي بيعترض أكتر كسب <b>40.9%</b> (562 ماتش).</div>`+
+  `<div class="mut" style="font-size:11px">الأرقام من إحصائيات ESPN الرسمية للماتش، والمتوسطات من 617 ماتش في السامبل (1234 فريق). النسب محسوبة على الفريق اللي رقمه أعلى من خصمه.</div>`);
 };
 
 // v165: how unusual this match is against the 146-match sample (both teams combined, deciles from the sample)
 window.mkOdd=function(card,hn,an,stH,stA,gh,ga){
- const g=(a,k)=>{const x=(a||[]).find(y=>y.name==k);const n=parseFloat(String(x&&x.displayValue));return isNaN(n)?0:n};
+ const g=(a,k)=>{const x=(a||[]).find(y=>y.name===k);const n=parseFloat(String(x&&x.displayValue));return isNaN(n)?0:n};
  const tot=k=>g(stH,k)+g(stA,k);
  if(tot('totalShots')<=0)return;
  const M=[
-  {k:'أهداف',v:gh+ga,m:2.9,p10:1,p25:2,p75:4,p90:5},
-  {k:'تسديدات',v:tot('totalShots'),m:28.4,p10:20,p25:24,p75:32,p90:37},
-  {k:'تسديدات على المرمى',v:tot('shotsOnTarget'),m:9.5,p10:5,p25:7,p75:12,p90:14},
-  {k:'ركنيات',v:tot('wonCorners'),m:10.3,p10:6,p25:8,p75:12,p90:15},
-  {k:'أخطاء',v:tot('foulsCommitted'),m:23.6,p10:17,p25:19,p75:27,p90:31},
-  {k:'كروت',v:tot('yellowCards')+tot('redCards'),m:4.1,p10:2,p25:3,p75:5,p90:7}
+  {k:'أهداف',v:gh+ga,m:3.0,p10:1,p25:2,p75:4,p90:5},
+  {k:'تسديدات',v:tot('totalShots'),m:28.3,p10:20,p25:24,p75:32,p90:37},
+  {k:'تسديدات على المرمى',v:tot('shotsOnTarget'),m:9.6,p10:5,p25:7,p75:12,p90:14},
+  {k:'ركنيات',v:tot('wonCorners'),m:9.8,p10:6,p25:7,p75:12,p90:15},
+  {k:'أخطاء',v:tot('foulsCommitted'),m:23.4,p10:17,p25:20,p75:27,p90:31},
+  {k:'كروت',v:tot('yellowCards')+tot('redCards'),m:3.7,p10:1,p25:2,p75:5,p90:6}
  ];
  const where=o=>o.v>o.p90?{t:'أعلى من 90% من ماتشات السامبل',s:o.v-o.p90}:o.v<o.p10?{t:'من أقل 10% في السامبل',s:o.p10-o.v}:o.v>o.p75?{t:'أعلى من 75%',s:(o.v-o.p75)/2}:o.v<o.p25?{t:'من أقل 25%',s:(o.p25-o.v)/2}:{t:'في النص',s:0};
  const rows=M.map(o=>({k:o.k,v:o.v,m:o.m,w:where(o)}));
  const top=rows.filter(o=>o.w.s>0).sort((a,b)=>b.w.s-a.w.s).slice(0,2);
- card('🧪 الماتش ده غريب قد إيه؟ مقابل 146 ماتش',
+ card('🧪 الماتش ده غريب قد إيه؟ مقابل 617 ماتش',
   `<table><tr><th>البند</th><th>الماتش ده</th><th>متوسط السامبل</th></tr>`+
-  rows.map(o=>`<tr><td class="mut">${o.k}</td><td><b>${Math.round(o.v*10)/10}</b></td><td>${o.m}</td></tr>`).join('')+
+  rows.map(o=>`<tr><td class="mut">${o.k}</td><td><b dir="ltr">${Math.round(o.v*10)/10}</b></td><td dir="ltr">${o.m}</td></tr>`).join('')+
   '</table>'+
   `<div style="font-size:13px;line-height:1.9;margin-top:8px">${top.length?top.map(o=>`<div><b>${o.k}:</b> ${Math.round(o.v*10)/10} — ${o.w.t}</div>`).join(''):'<div>كل أرقام الماتش ده قريبة من متوسط السامبل، مفيش حاجة طالعة بره المألوف.</div>'}</div>`+
-  `<div class="mut" style="font-size:11px">الأرقام للفريقين مع بعض في الماتش. الحدود من 146 ماتش في السامبل (10% و25% و75% و90% لكل بند)، والمتوسط لكل ماتش. ده إحصاء حقيقي على السامبل، مش تقدير.</div>`);
+  `<div class="mut" style="font-size:11px">الأرقام للفريقين مع بعض في الماتش. الحدود من 617 ماتش في السامبل (10% و25% و75% و90% لكل بند)، والمتوسط لكل ماتش.</div>`);
 };
 
 // v166: what actually decides matches in the 146-match sample (win rates for the side that had more of each thing)
@@ -721,43 +721,45 @@ window.mkMkt=function(card,hn,an,s,gh,ga){
  const mins=ke.map(e=>pm(e.clock&&e.clock.displayValue));
  const tot=gh+ga;
  const R=[
-  {k:'الاتنين سجلوا',p:53.4,ok:gh>0&&ga>0},
-  {k:'فوق 1.5 هدف',p:78.8,ok:tot>1.5},
-  {k:'فوق 2.5 هدف',p:56.2,ok:tot>2.5},
-  {k:'فوق 3.5 هدف',p:30.8,ok:tot>3.5},
-  {k:'تعادل سلبي 0-0',p:6.2,ok:tot===0},
-  {k:'واحد على الأقل بشباك نضيفة',p:46.6,ok:gh===0||ga===0},
-  {k:'الماتش اتحسم بهدف واحد',p:37.7,ok:Math.abs(gh-ga)===1},
-  {k:'هدف في أول 15 دقيقة',p:30.8,ok:mins.some(m=>m<=15)},
-  {k:'هدف بعد الدقيقة 80',p:40.4,ok:mins.some(m=>m>=80)}
+  {k:'الاتنين سجلوا',p:56.2,ok:gh>0&&ga>0},
+  {k:'فوق 1.5 هدف',p:79.7,ok:tot>1.5},
+  {k:'فوق 2.5 هدف',p:58.0,ok:tot>2.5},
+  {k:'فوق 3.5 هدف',p:36.0,ok:tot>3.5},
+  {k:'تعادل سلبي 0-0',p:6.3,ok:tot===0},
+  {k:'واحد على الأقل بشباك نضيفة',p:43.8,ok:gh===0||ga===0},
+  {k:'الماتش اتحسم بهدف واحد',p:37.3,ok:Math.abs(gh-ga)===1},
+  {k:'هدف في أول 15 دقيقة',p:33.1,ok:mins.some(m=>m<=15)},
+  {k:'هدف بعد الدقيقة 80',p:45.1,ok:mins.some(m=>m>=80)}
  ];
  const tick=o=>o.ok?'<b style="color:#35d07f">✔</b>':'<span class="mut">✖</span>';
  card('🎲 أسواق السامبل: الماتش ده طلع إيه فيها',
   `<table><tr><th>الحالة</th><th>في السامبل</th><th>الماتش ده</th></tr>`+
-  R.map(o=>`<tr${o.ok?' style="background:#0f2a1d"':''}><td>${o.k}</td><td>${o.p.toFixed(1)}%</td><td>${tick(o)}</td></tr>`).join('')+
+  R.map(o=>`<tr${o.ok?' style="background:#0f2a1d"':''}><td>${o.k}</td><td dir="ltr">${o.p.toFixed(1)}%</td><td>${tick(o)}</td></tr>`).join('')+
   '</table>'+
-  `<div style="font-size:13px;line-height:1.9;margin-top:8px">الماتش ده خلص <b dir="ltr">${gh}-${ga}</b>، يعني ${tot} ${tot===1?'هدف':(tot===2?'هدفين':'أهداف')} — والعلامة ✔ جنب كل حالة طلعت في الماتش ده.</div>`+
-  `<div class="mut" style="font-size:11px">النسب من 146 ماتش في السامبل، والنتايج رسمية. دي إحصاءات السامبل مش توقعات للماتش ده.</div>`);
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">الماتش ده خلص <b dir="ltr">${gh}-${ga}</b>، يعني ${tot} ${tot===1?'هدف':(tot===2?'هدفين':'أهداف')}، والعلامة ✔ جنب كل حالة طلعت في الماتش ده.</div>`+
+  `<div class="mut" style="font-size:11px">النسب من 617 ماتش في السامبل (5 دوريات)، والنتايج رسمية. دي إحصاءات السامبل مش توقعات.</div>`);
 };
 
 // v168: how each league in the sample plays (goals, home edge, BTTS, cards), with this match's league highlighted
 window.mkLg=function(card,s){
  const lg=(((s||{}).header||{}).league||{}).slug||'';
- const N={'ita.1':'الدوري الإيطالي','eng.1':'الدوري الإنجليزي','esp.1':'الدوري الإسباني'};
+ const N={'ita.1':'إيطاليا','eng.1':'إنجلترا','esp.1':'إسبانيا','fra.1':'فرنسا','ger.1':'ألمانيا'};
  const L=[
-  {k:'ita.1',n:47,g:2.87,h:53.2,d:21.3,a:25.5,b:42.6,o:57.4,c:3.23},
-  {k:'eng.1',n:52,g:2.77,h:44.2,d:32.7,a:23.1,b:55.8,o:50.0,c:4.37},
-  {k:'esp.1',n:47,g:3.09,h:34.0,d:21.3,a:44.7,b:61.7,o:61.7,c:4.81}
+  {k:'ger.1',n:108,g:3.43,h:49.1,d:22.2,b:59.3},
+  {k:'esp.1',n:135,g:3.11,h:43.0,d:21.5,b:57.8},
+  {k:'ita.1',n:125,g:3.06,h:47.2,d:20.0,b:54.4},
+  {k:'fra.1',n:114,g:2.99,h:44.7,d:21.9,b:60.5},
+  {k:'eng.1',n:135,g:2.70,h:41.5,d:31.1,b:50.4}
  ];
  const cur=L.find(x=>x.k===lg);
- const best=L.slice().sort((x,y)=>y.g-x.g)[0], home=L.slice().sort((x,y)=>y.h-x.h)[0], btts=L.slice().sort((x,y)=>y.b-x.b)[0];
+ const best=L.slice().sort((x,y)=>y.g-x.g)[0], home=L.slice().sort((x,y)=>y.h-x.h)[0], btts=L.slice().sort((x,y)=>y.b-x.b)[0], draw=L.slice().sort((x,y)=>y.d-x.d)[0];
  card('🌍 الدوريات في السامبل: دوريك بيلعب إزاي',
-  `<table><tr><th>الدوري</th><th>ماتشات</th><th>أهداف/ماتش</th><th>فوز الأرض</th><th>تعادل</th><th>فوز الضيف</th><th>الاتنين سجلوا</th><th>كروت/ماتش</th></tr>`+
-  L.map(o=>`<tr${o.k===lg?' style="background:#0f2a1d"':''}><td>${N[o.k]||o.k}</td><td>${o.n}</td><td><b>${o.g.toFixed(2)}</b></td><td>${o.h.toFixed(1)}%</td><td>${o.d.toFixed(1)}%</td><td>${o.a.toFixed(1)}%</td><td>${o.b.toFixed(1)}%</td><td>${o.c.toFixed(2)}</td></tr>`).join('')+
+  `<table><tr><th>الدوري</th><th>ماتشات</th><th>أهداف/ماتش</th><th>فوز الأرض</th><th>الاتنين سجلوا</th></tr>`+
+  L.map(o=>`<tr${o.k===lg?' style="background:#0f2a1d"':''}><td>${N[o.k]||o.k}</td><td dir="ltr">${o.n}</td><td><b dir="ltr">${o.g.toFixed(2)}</b></td><td dir="ltr">${o.h.toFixed(1)}%</td><td dir="ltr">${o.b.toFixed(1)}%</td></tr>`).join('')+
   '</table>'+
-  `<div style="font-size:13px;line-height:1.9;margin-top:8px">${cur?`دوريك (${N[lg]}) في السامبل بيسجل ${cur.g.toFixed(2)} هدف في الماتش، وصاحب الأرض بيكسب ${cur.h.toFixed(1)}%، والاتنين بيسجلوا في ${cur.b.toFixed(1)}% من ماتشاته.`:'الدوري ده مش من التلاتة اللي في السامبل، فالجدول ده للمقارنة بس.'}</div>`+
-  `<div style="font-size:13px;margin-top:6px">أكتر دوري بيسجل: <b>${N[best.k]}</b> (${best.g.toFixed(2)} هدف في الماتش). أقوى أفضلية أرض: <b>${N[home.k]}</b> (${home.h.toFixed(1)}% فوز لصاحب الأرض). أكتر دوري بيتسجل فيه من الفريقين: <b>${N[btts.k]}</b> (${btts.b.toFixed(1)}%).</div>`+
-  `<div class="mut" style="font-size:11px">النسب من ماتشات السامبل لكل دوري (146 ماتش إجمالاً)، والنتايج رسمية من ESPN. دي أرقام السامبل مش توقعات.</div>`);
+  `<div style="font-size:13px;line-height:1.9;margin-top:8px">${cur?`دوريك (${N[lg]}) بيسجل ${cur.g.toFixed(2)} هدف في الماتش، وصاحب الأرض بيكسب ${cur.h.toFixed(1)}%، والاتنين بيسجلوا في ${cur.b.toFixed(1)}% من ماتشاته.`:'الدوري ده مش من الخمسة اللي في السامبل، فالجدول للمقارنة بس.'}</div>`+
+  `<div style="font-size:13px;margin-top:6px">${(()=>{const seen={};const out=[];[['أكتر دوري بيسجل',best,x=>x.g.toFixed(2)],['أقوى أفضلية أرض',home,x=>x.h.toFixed(1)+'%'],['أكتر دوري بيتسجل فيه من الفريقين',btts,x=>x.b.toFixed(1)+'%'],['أعلى تعادل',draw,x=>x.d.toFixed(1)+'%']].forEach(function(it){if(seen[it[1].k])return;seen[it[1].k]=1;out.push(it[0]+': <b>'+N[it[1].k]+'</b> ('+it[2](it[1])+')')});return out.join(' • ')})()}</div>`+
+  `<div class="mut" style="font-size:11px">النسب من ماتشات السامبل لكل دوري (617 ماتش إجمالاً)، والنتايج رسمية من ESPN.</div>`);
 };
 
 // v169: late goals (after minute 85) in the sample, top teams, and this match's late goals
@@ -770,37 +772,20 @@ window.mkLate=function(card,hn,an,s){
   return {t,m:pm(e.clock&&e.clock.displayValue),n:who.displayName||''};
  });
  const T=[
-  {n:'Brentford',c:4,g:5},
-  {n:'Chelsea',c:4,g:5},
-  {n:'Crystal Palace',c:3,g:5},
-  {n:'Manchester United',c:3,g:5},
-  {n:'Real Betis',c:3,g:4},
-  {n:'Sevilla',c:3,g:5}
+  {n:'Mainz',c:9,g:12},
+  {n:'AS Roma',c:8,g:11},
+  {n:'Atlético Madrid',c:8,g:16},
+  {n:'Alavés',c:7,g:14},
+  {n:'Real Madrid',c:7,g:16},
+  {n:'Werder Bremen',c:7,g:12}
  ];
  card('⏰ الوقت القاتل: مين بيسجل بعد الدقيقة 85',
   `<table><tr><th>الفريق</th><th>أهداف بعد 85</th><th>ماتشات في السامبل</th></tr>`+
-  T.map(o=>`<tr${(o.n===hn||o.n===an)?' style="background:#0f2a1d"':''}><td>${o.n}</td><td><b>${o.c}</b></td><td>${o.g}</td></tr>`).join('')+
+  T.map(o=>`<tr${(o.n===hn||o.n===an)?' style="background:#0f2a1d"':''}><td>${o.n}</td><td><b dir="ltr">${o.c}</b></td><td dir="ltr">${o.g}</td></tr>`).join('')+
   '</table>'+
   (mine.length?`<div style="font-size:13px;line-height:1.9;margin-top:8px">في الماتش ده: ${mine.map(o=>`<bdi>${o.n||o.t}</bdi> (${o.t}) د ${o.m}`).join(' • ')}</div>`:'<div style="font-size:13px;margin-top:8px">الماتش ده مفيش فيه أهداف بعد الدقيقة 85.</div>')+
-  `<div style="font-size:13px;margin-top:6px">في السامبل، <b>13.4%</b> من الأهداف (57 من 424) جت بعد الدقيقة 85، يعني الأهداف المتأخرة مش نادرة زي ما الناس فاكرة.</div>`+
-  `<div class="mut" style="font-size:11px">العدد من الأحداث الرسمية (keyEvents) في 146 ماتش، وكل فريق لعب 4 أو 5 ماتشات في السامبل، فالفروق بين الفرق هنا صغيرة ومش حكم على الفريق.</div>`);
-};
-
-// v170: the market line (DraftKings) next to what actually happened
-window.mkOdds=function(card,hn,an,s,gh,ga){
- const o=((s&&s.odds)||[])[0];
- if(!o||o.overUnder==null)return;
- const tot=gh+ga, line=o.overUnder;
- const fav=(o.homeTeamOdds&&o.homeTeamOdds.favorite)?hn:((o.awayTeamOdds&&o.awayTeamOdds.favorite)?an:'');
- const res=v=>v>line?'فوق الخط':(v<line?'تحت الخط':'على الخط بالظبط');
- const favRes=!fav?'':(gh>ga?(fav===hn?'كسب':'خسر'):(gh===ga?'اتعادل':(fav===an?'كسب':'خسر')));
- const ml=t=>{const v=t==hn?(o.homeTeamOdds||{}).moneyLine:(o.awayTeamOdds||{}).moneyLine;return v==null?'—':(v>0?'+'+v:String(v))};
- const overO=o.overOdds==null?'—':(o.overOdds>0?'+'+o.overOdds:String(o.overOdds));
- const underO=o.underOdds==null?'—':(o.underOdds>0?'+'+o.underOdds:String(o.underOdds));
- card('🎰 خط السوق: كان متوقع إيه وطلع إيه',
-  `<div style="font-size:13px;line-height:1.9">السوق (${(o.provider&&o.provider.name)||'السوق'}) كان محدد <b>${line}</b> هدف للماتش${fav?`، و<bdi>${fav}</bdi> كان المفضل (${ml(fav)})`:''}.</div>`+
-  `<div style="font-size:13px;line-height:1.9;margin-top:4px">الماتش طلع <b dir="ltr">${gh}-${ga}</b> يعني <b>${tot}</b> ${tot===1?'هدف':(tot===2?'هدفين':'أهداف')}، وده <b>${res(tot)}</b>${fav?`، والمفضل <b>${favRes}</b>`:''}.</div>`+
-  `<div class="mut" style="font-size:11px">خط الأهداف: فوق ${overO} وتحت ${underO}. الأرقام دي خط السوق اللي ESPN بتنشره (${(o.provider&&o.provider.name)||'مزود'}) قبل الماتش، مش توقع مني، والنتيجة رسمية.</div>`);
+  `<div style="font-size:13px;line-height:1.9;margin-top:6px">في السامبل <b>14.0%</b> من الأهداف (262 من 1878) جت بعد الدقيقة 85، يعني الأهداف المتأخرة مش نادرة زي ما الناس فاكرة.</div>`+
+  `<div class="mut" style="font-size:11px">العدد من الأحداث الرسمية (keyEvents) في 617 ماتش، وكل فريق لعب من 11 لـ16 ماتش في السامبل، فالفروق بين الفرق هنا صغيرة ومش حكم على الفريق.</div>`);
 };
 
 // v171: who scored first, and what it was worth
