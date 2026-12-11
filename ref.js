@@ -1057,3 +1057,31 @@ window.mkSub=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.9;margin-top:6px">متوسط أول تبديل في السامبل الدقيقة <b dir="ltr">48.8</b>، ومتوسط التبديلات 9.3 في الماتش (5767 تبديل في 617 ماتش).</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">التبديلات من أحداث ESPN الرسمية. النسب ارتباط مش سببية، والترتيب ده مش نصيحة تدريب.</div>`);
 };
+
+// v182: who throws away a half-time lead
+window.LEAD={"AS Roma":[6,5,1],"Internazionale":[5,4,1],"Lazio":[8,6,2],"Genoa":[5,5,0],"AC Milan":[8,7,0],"Como":[5,5,0],"Frosinone":[6,4,2],"Arsenal":[5,3,2],"AFC Bournemouth":[8,5,2],"Manchester City":[6,5,1],"Hull City":[5,3,2],"Brentford":[6,4,1],"Brighton & Hove Albion":[6,6,0],"Barcelona":[10,10,0],"Osasuna":[5,3,1],"Atlético Madrid":[7,6,0],"Real Madrid":[7,7,0],"Lyon":[6,6,0],"Paris Saint-Germain":[8,7,0],"Stade Rennais":[5,4,1],"Strasbourg":[5,3,0],"Brest":[9,5,2],"Marseille":[5,4,0],"AS Monaco":[5,3,2],"Lille":[5,3,2],"Bayern Munich":[8,7,1],"FC Augsburg":[6,3,1],"VfB Stuttgart":[5,4,1],"Eintracht Frankfurt":[5,2,2],"Bayer Leverkusen":[5,4,1],"TSG Hoffenheim":[5,3,0],"RB Leipzig":[5,5,0]};
+window.mkLead=function(card,hn,an,s,gh,ga){
+ const L=window.LEAD||{};
+ const pm=dv=>{const q=String(dv||'0').match(/(\d+)'?(?:\+(\d+))?/);return q?(+q[1]+(+(q[2]||0))):0};
+ const ke=((s&&s.keyEvents)||[]).filter(e=>e&&e.scoringPlay&&!e.shootout);
+ const ht={};ht[hn]=0;ht[an]=0;
+ ke.forEach(e=>{const t=((e.team||{}).displayName)||'';if(t!==hn&&t!==an)return;if(pm(e.clock&&e.clock.displayValue)<=45)ht[t]++});
+ const rows=Object.keys(L).map(k=>({k:k,n:L[k][0],w:L[k][1],d:L[k][2]})).filter(o=>o.n>=5);
+ if(!rows.length)return;
+ rows.forEach(o=>{o.bl=o.n-o.w;o.p=o.bl/o.n*100});
+ rows.sort((a,b)=>b.p-a.p||b.bl-a.bl);
+ const worst=rows.slice(0,4), best=rows.slice(-4).reverse();
+ const tbl=(list,label)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th>تقدم في النص</th><th>ضيّعه</th><th>%</th></tr>`+
+  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td>${o.k}</td><td dir="ltr">${o.n}</td><td dir="ltr">${o.bl}</td><td><b dir="ltr">${o.p.toFixed(0)}%</b></td></tr>`).join('')+'</table>';
+ const d=ht[hn]-ht[an];
+ const lead=d>0?hn:(d<0?an:'');
+ const leadRes=!lead?'':(gh>ga?(lead===hn?'كسب':'خسر'):(gh===ga?'اتعادل':(lead===an?'كسب':'خسر')));
+ card('🧨 مين بيضيّع تقدمه؟ التقدم في نص الماتش',
+  `<div style="font-size:14px;line-height:1.95">في السامبل <b>366</b> ماتش كان فيه فريق متقدم في نص الماتش، و<b>97</b> منهم (<b>26.5%</b>) ضيّعوا التقدم ومكسبوش.</div>`+
+  (lead?`<div style="font-size:13px;line-height:1.95;margin-top:6px">في الماتش ده <b>${lead}</b> كان متقدم في النص (<b dir="ltr">${ht[hn]}-${ht[an]}</b>) و${leadRes} في الآخر (<b dir="ltr">${gh}-${ga}</b>).</div>`
+      :`<div style="font-size:13px;line-height:1.95;margin-top:6px">نص الماتش ده كان <b dir="ltr">${ht[hn]}-${ht[an]}</b>، يعني مفيش فريق كان متقدم.</div>`)+
+  tbl(worst,'أكتر فرق ضيّعت تقدمها في النص:')+
+  tbl(best,'أكتر فرق حافظت على تقدمها:')+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الترتيب للفرق اللي كانت متقدمة في النص 5 مرات على الأقل، وده 5 لـ10 ماتشات لكل فريق، فالفروق هنا إشارة مش حكم. النتيجة في النص من دقايق الأهداف الرسمية، والنتايج النهائية رسمية.</div>`);
+};
