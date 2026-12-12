@@ -1768,3 +1768,25 @@ window.mkCTime=function(card,hn,an,s,gh,ga){
   `<div style="font-size:14px;line-height:1.95;margin-top:10px">إسبانيول أغرب حالة: <b dir="ltr">16</b> هدف دخلوا مرماه، <b dir="ltr">44%</b> منهم بعد 75 و<b dir="ltr">44%</b> في أول 30، يعني نص أهدافه عليه في الطرفين ومفيش وسط. ومونشنغلادباخ <b dir="ltr">32</b> هدف عليهم، <b dir="ltr">14</b> منهم بعد الدقيقة 75.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف من أحداث ESPN الرسمية (keyEvents، من غير ركلات الترجيح)، ودقيقة الهدف من ساعة الماتش. الجدولين للفرق اللي عندها 5 ماتشات و12 هدف عليهم على الأقل (${cand.length} فريق داخل الجدولين من ${rows.length}). 12 ل32 هدف لكل فريق، فالنسبة بتتحرك بهدف أو اتنين.</div>`);
 };
+
+window.DRAW={"Fulham":[13,7,1],"Aston Villa":[13,7,2],"Brentford":[14,7,0],"Le Mans":[13,6,1],"Everton":[14,6,1],"Hull City":[14,6,1],"Celta Vigo":[12,5,4],"Toulouse":[12,5,1],"Bayern Munich":[12,5,2],"Tottenham Hotspur":[13,5,2],"Leeds United":[13,5,2],"AS Monaco":[13,5,0],"Nottingham Forest":[14,5,2],"Manchester United":[14,5,0],"Athletic Club":[14,5,2],"Bologna":[12,4,1],"Newcastle United":[12,4,0],"Espanyol":[15,5,2],"Lorient":[12,4,2],"Lille":[12,4,0],"Schalke 04":[12,4,4],"1. FC Union Berlin":[12,4,1],"FC Cologne":[12,4,1],"Eintracht Frankfurt":[12,4,0],"Werder Bremen":[12,4,0],"SC Paderborn 07":[12,4,2],"Arsenal":[13,4,0],"Málaga":[13,4,1],"Levante":[13,4,2],"Deportivo":[13,4,1],"Elche":[13,4,2],"Napoli":[14,4,1],"Liverpool":[14,4,1],"AFC Bournemouth":[14,4,1],"Alavés":[14,4,2],"AS Roma":[11,3,1],"Torino":[11,3,0],"Atalanta":[11,3,0],"Udinese":[11,3,1],"Osasuna":[11,3,0],"Valencia":[15,4,2],"Lazio":[12,3,0],"Brest":[12,3,0],"Borussia Dortmund":[12,3,1],"FC Augsburg":[12,3,0],"SC Freiburg":[12,3,0],"Frosinone":[13,3,0],"Internazionale":[13,3,0],"Villarreal":[13,3,1],"Sevilla":[13,3,1],"Real Betis":[13,3,1],"Paris FC":[13,3,3],"AJ Auxerre":[13,3,0],"Sassuolo":[14,3,1],"Juventus":[14,3,0],"AC Milan":[14,3,0],"Brighton & Hove Albion":[14,3,2],"Sunderland":[14,3,2],"Ipswich Town":[14,3,0],"Manchester City":[14,3,0],"Getafe":[11,2,1],"Fiorentina":[12,2,0],"Parma":[12,2,1],"Lyon":[12,2,1],"Paris Saint-Germain":[12,2,0],"VfB Stuttgart":[12,2,1],"Borussia Mönchengladbach":[12,2,1],"Como":[13,2,1],"Troyes":[13,2,2],"Stade Rennais":[13,2,0],"Angers":[13,2,2],"Nice":[13,2,1],"Lens":[13,2,0],"Le Havre AC":[13,2,1],"Genoa":[14,2,0],"Crystal Palace":[14,2,1],"Racing Santander":[15,2,0],"Lecce":[11,1,0],"Monza":[13,1,0],"Cagliari":[12,1,0],"Venezia":[13,1,1],"Chelsea":[13,1,0],"Rayo Vallecano":[12,1,0],"Strasbourg":[13,1,0],"SV Elversberg":[12,1,1],"Hamburg SV":[12,1,1],"TSG Hoffenheim":[12,1,0],"Bayer Leverkusen":[12,1,0],"RB Leipzig":[12,1,0],"Mainz":[12,1,1],"Real Madrid":[16,1,0],"Atlético Madrid":[16,1,0],"Coventry City":[12,0,0],"Real Sociedad":[14,0,0],"Barcelona":[14,0,0],"Marseille":[13,0,0]};
+
+window.mkDraw=function(card,hn,an,s,gh,ga){
+ const V=window.DRAW||{};
+ const rows=Object.keys(V).map(k=>{const a=V[k];return {k:k,n:a[0],d:a[1],z:a[2],r:Math.round(a[1]/a[0]*100)};});
+ if(!rows.length)return;
+ const most=rows.slice().sort((a,b)=>b.d-a.d||b.r-a.r).slice(0,4);
+ const few=rows.slice().sort((a,b)=>a.d-b.d||a.r-b.r).slice(0,4);
+ const tbl=(list,label)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">تعادل</th><th style="white-space:nowrap">نسبة</th></tr>`+
+  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.k}</bdi></td><td dir="ltr">${o.d}</td><td dir="ltr">${o.r}%</td></tr>`).join('')+'</table>';
+ const one=k=>{const o=rows.find(r=>r.k===k);if(!o)return '';return `تعادل في <b dir="ltr">${o.d}</b> من <b dir="ltr">${o.n}</b> ماتش (<b dir="ltr">${o.r}%</b>)، ومنهم <b dir="ltr">${o.z}</b> سلبية`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في الماتش ده: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('🤝 التعادل: مين بيخلص ماتشاته تعادل ومين ما بيعرفش يتعادل',
+  `<div style="font-size:14px;line-height:1.95">في 617 ماتش: <b dir="ltr">145</b> تعادل (<b>23.5%</b>)، منهم <b dir="ltr">39</b> سلبية من غير أهداف، يعني <b>6.3%</b> من كل الماتشات و<b>27%</b> من التعادلات. التعادل مش حظ متساوي بين الفرق: فيه فرق بتخلص نص ماتشاتها تعادل وفيه فرق ما بتتعادلش خالص.</div>`+
+  mline+
+  tbl(most,'أكتر فرق بتخلص تعادل:')+
+  tbl(few,'أقل فرق بتتعادل:')+
+  `<div style="font-size:14px;line-height:1.95;margin-top:10px">فولهام وأستون فيلا تعادلوا <b dir="ltr">7</b> مرات من <b dir="ltr">13</b> ماتش لكل واحد فيهم (<b dir="ltr">54%</b>). وعلى الناحية التانية برشلونة وريال سوسيداد ومارسيليا وكوفنتري ما تعادلوش ولا مرة، وريال مدريد تعادل مرة واحدة في <b dir="ltr">16</b> ماتش.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">النتايج من بيانات ESPN الرسمية للسامبل (617 ماتش، 5 دوريات). الجدولين للفرق اللي عندها 5 ماتشات على الأقل (${rows.length} فريق)، والعدد في كل خانة 5 ل16 ماتش، فتعادل واحد بيغير النسبة بشكل واضح.</div>`);
+};
