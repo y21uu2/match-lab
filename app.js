@@ -1871,6 +1871,25 @@ try{ // v130 where does my xG model miss? distance bands and technique, this mat
  C('mkPass',hn,an,s,num(H.score),num(A.score));
  C('mkSaves',hn,an,s,num(H.score),num(A.score));
  C('mkCorn',hn,an,s,num(H.score),num(A.score));
+ C('mkOffT',hn,an,s,num(H.score),num(A.score));
+ C('mkLong',hn,an,s,num(H.score),num(A.score));
+ C('mkClear',hn,an,s,num(H.score),num(A.score));
+ C('mkInter',hn,an,s,num(H.score),num(A.score));
+ C('mkTack',hn,an,s,num(H.score),num(A.score));
+ C('mkCrossT',hn,an,s,num(H.score),num(A.score));
+ C('mkSaveP',hn,an,s,num(H.score),num(A.score));
+ C('mkBlockT',hn,an,s,num(H.score),num(A.score));
+ C('mkStab',hn,an,s,num(H.score),num(A.score));
+ C('mkSos',hn,an,s,num(H.score),num(A.score));
+ C('mkCS',hn,an,s,num(H.score),num(A.score));
+ C('mkTime',hn,an,s,num(H.score),num(A.score));
+ C('mkLateP',hn,an,s,num(H.score),num(A.score));
+ C('mkComeT',hn,an,s,num(H.score),num(A.score));
+ C('mkHA',hn,an,s,num(H.score),num(A.score));
+ C('mkFPrint',hn,an,s,num(H.score),num(A.score));
+ C('mkFirstG',hn,an,s,num(H.score),num(A.score));
+ C('mkTrend',hn,an,s,num(H.score),num(A.score));
+ C('mkTotG',hn,an,s,num(H.score),num(A.score));
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
@@ -1926,60 +1945,7 @@ try{ // v130 where does my xG model miss? distance bands and technique, this mat
  card('دروس مستفادة',L.map(x=>`<div class="lesson">${x}</div>`).join('')||'<div class="lesson">ماتش متوازن من غير فروق كبيرة في الأرقام.</div>');
  
 // ESPN English commentary -> Egyptian Arabic (template-based; unmatched lines stay English)
-function arShot(d){return d
- .replace(/right footed shot/g,'شوت بالرجل اليمنى').replace(/left footed shot/g,'شوت بالرجل الشمال')
- .replace(/header/g,'رأسية')
- .replace(/from the centre of the box/g,'من نص المنطقة').replace(/from outside the box/g,'من بره المنطقة')
- .replace(/from the left side of the box/g,'من شمال المنطقة').replace(/from the right side of the box/g,'من يمين المنطقة')
- .replace(/from the centre of the field/g,'من نص الملعب').replace(/from close range/g,'من قريب')
- .replace(/from a free kick/g,'من ضربة حرة').replace(/from the penalty spot/g,'من نقطة الجزاء')
- .replace(/to the centre of the goal/g,'في نص المرمى')
- .replace(/to the top right corner/g,'في الزاوية اليمين العليا').replace(/to the top left corner/g,'في الزاوية الشمال العليا')
- .replace(/to the bottom right corner/g,'في الزاوية اليمين السفلى').replace(/to the bottom left corner/g,'في الزاوية الشمال السفلى')
- .replace(/to the right/g,'على اليمين').replace(/to the left/g,'على الشمال')
- .replace(/in the bottom right corner/g,'في الزاوية اليمين السفلى').replace(/in the bottom left corner/g,'في الزاوية الشمال السفلى')
- .replace(/in the top right corner/g,'في الزاوية اليمين العليا').replace(/in the top left corner/g,'في الزاوية الشمال العليا')
- .replace(/in the centre of the goal/g,'في نص المرمى')
- .replace(/is saved in/g,'اتصدت في').replace(/is saved/g,'اتصدت').replace(/is blocked/g,'اتحظرت')
- .replace(/misses to the right/g,'تعدي على اليمين').replace(/misses to the left/g,'تعدي على الشمال')
- .replace(/is too high/g,'تطلع فوق العارضة')
- .replace(/hits the right post/g,'في القائم اليمين').replace(/hits the left post/g,'في القائم الشمال').replace(/hits the bar/g,'في العارضة')
- .replace(/Assisted by ([^.,]+)(?: with a cross)?/g,'بصناعة $1')
- .replace(/for a bad foul/g,'بسبب تدخل عنيف').replace(/for dissent/g,'بسبب الاعتراض').replace(/for hand ball/g,'بسبب لمسة يد')
- .replace(/following a corner/g,'بعد كورنر').replace(/following a fast break/g,'من هجمة مرتدة')
- .replace(/with a through ball/g,'بكرة بينية')}
-function arComm(t){if(!t)return t;let m;
- if(m=t.match(/^Goal!\s*(.+?)\s*(\d+),\s*(.+?)\s*(\d+)\.\s*(.+?)\s*\((.+?)\)\s*(.*)$/))return '⚽ جووون! '+m[5]+' ('+m[6]+') يسجل'+(m[7]?' '+arShot(m[7]):'')+' النتيجة: '+m[1]+' '+m[2]+' - '+m[3]+' '+m[4]+'.';
- if(m=t.match(/^Own Goal (?:by )?(.+?),\s*(.+?)\s*(\d+),\s*(.+?)\s*(\d+)\.?(.*)$/))return '⚽ هدف في مرماه من '+m[1]+'! النتيجة: '+m[2]+' '+m[3]+' - '+m[4]+' '+m[5]+'.';
- if(m=t.match(/^Penalty (?:scored|converted)!?\s*(.+?)\s*(\d+),\s*(.+?)\s*(\d+)\.\s*(.+?)\s*\((.+?)\)(.*)$/))return '⚽ ضربة جزاء في المرمى! '+m[5]+' ('+m[6]+'). النتيجة: '+m[1]+' '+m[2]+' - '+m[3]+' '+m[4]+'.';
- if(m=t.match(/^Attempt saved\.\s*(.+?)\s*\((.+?)\)\s*(.*)$/))return '🧤 الحارس يتصدى! '+m[1]+' ('+m[2]+'): '+arShot(m[3]);
- if(m=t.match(/^Attempt missed\.\s*(.+?)\s*\((.+?)\)\s*(.*)$/))return 'تسديدة '+m[1]+' ('+m[2]+') تضيع: '+arShot(m[3])+'.';
- if(m=t.match(/^Attempt blocked\.\s*(.+?)\s*\((.+?)\)\s*(.*)$/))return 'تسديدة '+m[1]+' ('+m[2]+') اتحظرت: '+arShot(m[3])+'.';
- if(m=t.match(/^Penalty saved!\s*(.+?)\s*\((.+?)\)\s*(.*)$/))return '🧤 ضربة جزاء متصدودة! '+m[1]+' ('+m[2]+').';
- if(m=t.match(/^Penalty missed!\s*(.+?)\s*\((.+?)\)(.*)$/))return 'ضربة جزاء ضايعة من '+m[1]+' ('+m[2]+')!';
- if(m=t.match(/^Foul by\s*(.+?)\s*\((.+?)\)\.?\s*$/))return 'فاول من '+m[1]+' ('+m[2]+').';
- if(m=t.match(/^(.+?)\s*\((.+?)\)\s*wins a free kick in the attacking half/))return 'ضربة حرة هجومية لـ '+m[1]+' ('+m[2]+').';
- if(m=t.match(/^(.+?)\s*\((.+?)\)\s*wins a free kick/))return 'ضربة حرة لـ '+m[1]+' ('+m[2]+').';
- if(m=t.match(/^Corner,\s*(.+?)\.\s*Conceded by\s*(.+?)\.?\s*$/))return 'كورنر لـ '+m[1]+' بعد تدخل '+m[2]+'.';
- if(m=t.match(/^Corner,\s*(.+?)\.?\s*$/))return 'كورنر لـ '+m[1]+'.';
- if(m=t.match(/^Offside,\s*(.+?)\..*?but\s*(.+?)\s*is caught offside/))return '🚩 تسلل على '+m[2]+' ('+m[1]+').';
- if(m=t.match(/^Offside,\s*(.+?)\.?\s*$/))return '🚩 تسلل ضد '+m[1]+'.';
- if(m=t.match(/^Substitution,\s*(.+?)\.\s*(.+?)\s*replaces\s*(.+?)\.?\s*$/))return '🔁 تبديل في '+m[1]+': '+m[2]+' ينزل مكان '+m[3]+'.';
- if(m=t.match(/^(.+?)\s*\((.+?)\)\s*is shown the yellow card\s*(.*)$/))return '🟨 كارت أصفر لـ '+m[1]+' ('+m[2]+')'+(m[3]?' - '+arShot(m[3].replace(/\.*$/,'')):'')+'.';
- if(m=t.match(/^(.+?)\s*\((.+?)\)\s*is shown the red card\s*(.*)$/))return '🟥 كارت أحمر لـ '+m[1]+' ('+m[2]+')!';
- if(m=t.match(/^Second yellow card to\s*(.+?)\s*\((.+?)\)/))return '🟨🟥 إنذار تاني وطرد لـ '+m[1]+' ('+m[2]+')!';
- if(m=t.match(/^First Half ends,\s*(.+?)\s*(\d+),\s*(.+?)\s*(\d+)/))return 'نهاية الشوط الأول: '+m[1]+' '+m[2]+' - '+m[3]+' '+m[4]+'.';
- if(m=t.match(/^Second Half ends,\s*(.+?)\s*(\d+),\s*(.+?)\s*(\d+)/))return 'صافرة النهاية! '+m[1]+' '+m[2]+' - '+m[3]+' '+m[4]+'.';
- if(m=t.match(/^Match ends,\s*(.+?)\s*(\d+),\s*(.+?)\s*(\d+)/))return 'انتهى الماتش: '+m[1]+' '+m[2]+' - '+m[3]+' '+m[4]+'.';
- if(/^First Half begins/.test(t))return 'بداية الشوط الأول.';
- if(/^Second Half begins/.test(t))return 'بداية الشوط التاني.';
- if(/^Match begins/.test(t))return 'بداية الماتش.';
- if(/^Delay over/.test(t))return 'الماتش رجع يشتغل.';
- if(/^Lineups are announced/.test(t))return 'التشكيل معلن.';
- if(/^VAR Decision/.test(t))return 'قرار الفار: '+t.replace(/^VAR Decision:?\s*/,'')+'.';
- if(/^Hand ball by\s*(.+?)\s*\((.+?)\)/.exec(t)&&(m=t.match(/^Hand ball by\s*(.+?)\s*\((.+?)\)/)))return 'لمسة يد على '+m[1]+' ('+m[2]+').';
- const s2=arShot(t);return s2===t?t:s2}
-window.arComm=arComm;
+
 
 // 14 article & commentary
  if(s.article?.headline)card('الخبر',`<b>${s.article.headline}</b><div class="big mut">${s.article.description||''}</div>`);
