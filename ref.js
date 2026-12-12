@@ -1225,3 +1225,29 @@ window.mkSaves=function(card,hn,an,s,gh,ga){
   tbl(least,'أقل فرق بتتصدى:')+
   `<div class="mut" style="font-size:11px;line-height:1.7">التصديات والأهداف من boxscore ESPN الرسمي. الجداول للفرق اللي عندها 5 ماتشات على الأقل (${rows.length} فريق). 5 لـ10 ماتشات لكل فريق، فالأرقام إشارة مش حكم نهائي.</div>`);
 };
+window.CORN={"Lecce":[11,5.09,1.18,4,1,6],"Genoa":[14,4.29,1.07,5,2,7],"Atalanta":[11,3.91,1.73,3,3,5],"Parma":[12,2.83,0.75,2,2,8],"Nottingham Forest":[14,4.07,0.93,3,5,6],"Brighton & Hove Albion":[14,5.0,1.86,7,3,4],"Arsenal":[13,5.31,1.54,8,4,1],"Manchester City":[14,5.79,1.93,8,3,3],"Lazio":[12,5.33,2.42,9,3,0],"Osasuna":[11,3.45,1.18,3,3,5],"Elche":[13,4.92,1.08,2,4,7],"Internazionale":[13,5.77,2.69,9,3,1],"Racing Santander":[15,5.13,1.6,6,2,7],"Deportivo":[13,5.77,1.31,4,4,5],"Athletic Club":[14,6.21,1.79,6,5,3],"Real Madrid":[16,7.0,2.44,12,1,3],"Hull City":[14,4.21,1.36,5,6,3],"AFC Bournemouth":[14,5.0,1.43,6,4,4],"Fulham":[13,5.23,1.0,2,7,4],"Udinese":[11,4.82,0.82,2,3,6],"Fiorentina":[12,5.17,1.5,3,2,7],"Rayo Vallecano":[12,4.92,1.17,5,1,6],"Levante":[13,4.0,1.23,2,4,7],"Como":[13,6.23,1.62,8,2,3],"Juventus":[14,8.0,1.64,7,3,4],"Alavés":[14,4.21,1.5,5,4,5],"Brentford":[14,4.29,1.86,5,7,2],"Newcastle United":[12,5.25,1.33,5,4,3],"Everton":[14,5.07,1.14,4,6,4],"Tottenham Hotspur":[13,7.15,1.0,4,5,4],"Ipswich Town":[14,3.36,1.29,3,3,8],"Getafe":[11,3.91,0.55,3,2,6],"Atlético Madrid":[16,5.62,2.19,11,1,4],"Real Sociedad":[14,6.29,1.64,6,0,8],"Málaga":[13,4.92,0.85,0,4,9],"Bologna":[12,5.17,1.5,6,4,2],"AS Roma":[11,7.27,2.73,7,3,1],"Espanyol":[15,3.4,1.07,4,5,6],"Barcelona":[14,5.86,3.93,13,0,1],"Villarreal":[13,6.46,1.54,5,3,5],"Celta Vigo":[12,2.75,0.92,2,5,5],"Valencia":[15,3.87,0.87,4,4,7],"Real Betis":[13,5.46,1.85,7,3,3],"Manchester United":[14,5.71,1.29,2,5,7],"Aston Villa":[13,5.15,1.62,4,7,2],"Sassuolo":[14,3.64,1.21,2,3,9],"Liverpool":[14,6.36,1.5,7,4,3],"Sevilla":[13,3.62,1.77,6,3,4],"Sunderland":[14,3.21,0.71,3,3,8],"Coventry City":[12,3.83,0.92,4,0,8],"Venezia":[13,3.77,0.69,3,1,9],"Frosinone":[13,7.0,2.08,6,3,4],"Monza":[13,3.92,1.38,3,1,9],"Crystal Palace":[14,3.21,1.29,2,2,10],"AC Milan":[14,3.57,2.14,10,3,1],"Chelsea":[13,5.85,1.85,6,1,6],"Torino":[11,4.09,1.18,2,3,6],"Napoli":[14,6.36,1.36,5,4,5],"Cagliari":[12,3.0,0.83,4,1,7],"Leeds United":[13,4.38,1.15,5,5,3],"Troyes":[13,6.0,0.92,3,2,8],"Lyon":[12,4.25,1.58,7,2,3],"Toulouse":[12,4.08,1.58,4,5,3],"Paris Saint-Germain":[12,6.0,2.25,9,2,1],"Strasbourg":[13,3.62,1.62,4,1,8],"Lorient":[12,3.25,1.0,5,4,3],"Stade Rennais":[13,5.85,2.15,6,2,5],"Brest":[12,3.75,1.75,5,3,4],"Paris FC":[13,4.31,1.62,7,3,3],"Le Mans":[13,3.23,1.31,3,6,4],"AS Monaco":[13,4.31,1.46,6,5,2],"Angers":[13,5.08,0.92,2,2,9],"Marseille":[13,4.46,2.08,8,0,5],"Nice":[13,5.38,1.62,6,2,5],"Lille":[12,4.42,1.25,5,4,3],"AJ Auxerre":[13,4.38,1.15,3,3,7],"Lens":[13,6.0,1.77,5,2,6],"Le Havre AC":[13,4.77,0.92,1,2,10],"SV Elversberg":[12,5.0,1.83,5,1,6],"VfB Stuttgart":[12,5.92,1.58,4,2,6],"Schalke 04":[12,3.25,0.5,1,4,7],"Borussia Dortmund":[12,5.25,1.58,8,3,1],"1. FC Union Berlin":[12,3.25,0.83,1,4,7],"Hamburg SV":[12,4.42,1.0,5,1,6],"FC Augsburg":[12,5.33,2.42,5,3,4],"FC Cologne":[12,4.75,1.33,3,4,5],"Eintracht Frankfurt":[12,6.33,1.67,5,4,3],"Werder Bremen":[12,4.17,2.08,5,4,3],"SC Freiburg":[12,4.42,2.0,7,3,2],"TSG Hoffenheim":[12,6.08,1.42,4,1,7],"Bayer Leverkusen":[12,7.67,2.42,8,1,3],"Borussia Mönchengladbach":[12,5.08,1.33,1,2,9],"RB Leipzig":[12,5.5,2.92,7,1,4],"Mainz":[12,5.42,2.0,5,1,6],"Bayern Munich":[12,7.75,2.58,7,5,0],"SC Paderborn 07":[12,4.17,1.33,3,4,5]};
+
+window.mkCorn=function(card,hn,an,s,gh,ga){
+ const V=window.CORN||{};
+ const bs=(s&&s.boxscore&&s.boxscore.teams)||[];
+ const cn=n=>{const t=bs.find(x=>((x.team||{}).displayName||'')===n);if(!t)return null;
+  const st=(t.statistics||[]).find(z=>z&&z.name==='wonCorners');if(!st)return null;
+  const v=parseFloat(String(st.displayValue||'').replace('%',''));return isNaN(v)?null:v;};
+ const ch=cn(hn),ca=cn(an);
+ const rows=Object.keys(V).map(k=>({k:k,n:V[k][0],c:V[k][1],gf:V[k][2],w:V[k][3],d:V[k][4],l:V[k][5]})).filter(o=>o.n>=5);
+ if(!rows.length)return;
+ rows.forEach(o=>{o.wr=o.w/o.n*100});
+ const most=rows.slice().sort((a,b)=>b.c-a.c).slice(0,4);
+ const least=rows.slice().sort((a,b)=>a.c-b.c).slice(0,4);
+ const tbl=(list,label)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">كورنر/ماتش</th><th style="white-space:nowrap">فوز</th></tr>`+
+  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere">${o.k}</td><td dir="ltr">${o.c.toFixed(2)}</td><td><b dir="ltr">${o.wr.toFixed(0)}%</b></td></tr>`).join('')+'</table>';
+ const mline=(ch===null||ca===null)?'':
+  `<div style="font-size:13px;line-height:1.95;margin-top:6px">في الماتش ده الكورنرات: <b dir="ltr">${ch}</b> لـ <b>${hn}</b> و<b dir="ltr">${ca}</b> لـ <b>${an}</b>، والنتيجة <b dir="ltr">${gh}-${ga}</b>.</div>`;
+ card('⛳ الكورنر: مين بيجيب أكتر وبيستفيد إيه',
+  `<div style="font-size:14px;line-height:1.95">في 617 ماتش: <b>4.92</b> كورنر لكل فريق في الماتش. الفريق اللي جاب كورنرات أكتر من خصمه كسب <b>39.5%</b> بس من 564 ماتش. الكورنر الكتير معناه إن الفريق بيوصل لمنطقة الجزاء، بس مش معناه إنه بيتحكم في النتيجة.</div>`+
+  mline+
+  tbl(most,'أكتر فرق بتجيب كورنرات:')+
+  tbl(least,'أقل فرق بتجيب كورنرات:')+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الكورنرات من boxscore ESPN الرسمي. الجداول للفرق اللي عندها 5 ماتشات على الأقل (${rows.length} فريق). 5 لـ10 ماتشات لكل فريق، فالأرقام إشارة مش حكم نهائي.</div>`);
+};
