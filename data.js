@@ -68,3 +68,15 @@ window.SC=[["Raphinha","Barcelona",18],["Kylian Mbappé","Real Madrid",14],["Pat
 window.SCT={"AS Roma":30,"Frosinone":27,"Lecce":13,"Cagliari":10,"Atalanta":19,"Internazionale":35,"Lazio":29,"Napoli":19,"Torino":13,"Venezia":9,"Udinese":9,"Juventus":23,"Genoa":15,"Sassuolo":17,"Fiorentina":18,"Parma":9,"Bologna":18,"Monza":18,"AC Milan":30,"Como":21,"Sunderland":10,"Fulham":13,"Tottenham Hotspur":13,"Arsenal":20,"Brentford":26,"Everton":16,"Aston Villa":21,"Ipswich Town":18,"Manchester City":27,"Liverpool":21,"Nottingham Forest":13,"Leeds United":15,"AFC Bournemouth":20,"Manchester United":18,"Coventry City":11,"Chelsea":24,"Crystal Palace":18,"Hull City":19,"Newcastle United":16,"Brighton & Hove Albion":26,"Real Madrid":39,"Barcelona":55,"Atlético Madrid":35,"Villarreal":20,"Real Sociedad":23,"Sevilla":23,"Málaga":11,"Rayo Vallecano":14,"Levante":16,"Racing Santander":24,"Deportivo":17,"Osasuna":13,"Valencia":13,"Celta Vigo":11,"Real Betis":24,"Athletic Club":25,"Alavés":21,"Espanyol":16,"Elche":14,"Getafe":6,"Lyon":19,"Troyes":12,"Paris Saint-Germain":27,"Lorient":12,"Brest":21,"Stade Rennais":28,"Angers":12,"AS Monaco":19,"Marseille":27,"AJ Auxerre":15,"Lille":15,"Le Havre AC":12,"Toulouse":19,"Nice":21,"Le Mans":17,"Strasbourg":21,"Lens":23,"Paris FC":21,"SV Elversberg":22,"VfB Stuttgart":19,"Borussia Dortmund":19,"Hamburg SV":12,"1. FC Union Berlin":10,"FC Augsburg":29,"Werder Bremen":25,"Eintracht Frankfurt":20,"SC Freiburg":24,"TSG Hoffenheim":17,"Borussia Mönchengladbach":16,"Bayer Leverkusen":29,"Mainz":24,"RB Leipzig":35,"Bayern Munich":31,"SC Paderborn 07":16,"Schalke 04":6,"FC Cologne":16};
 
 window.FAST=[["Alysson","Aston Villa","1'"],["Amine Harit","Marseille","1'"],["Anton Kade","FC Augsburg","1'"],["Ezechiel Banzuzi","RB Leipzig","1'"],["Ezequiel Fernandez","Bayer Leverkusen","1'"],["Lassine Sinayoko","Paris FC","1'"]];
+
+window.mkFAST=function(card,hn,an,s,gh,ga){
+ const R=window.FAST||[];
+ if(!R.length)return;
+ const rows=R.map(o=>`<tr><td style="overflow-wrap:anywhere"><bdi>${o[0]}</bdi></td><td style="overflow-wrap:anywhere"><bdi>${o[1]}</bdi></td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('⏱️ أسرع الأهداف: مين سجل في أول دقيقة',
+  `<div style="font-size:14px;line-height:1.95">في السامبل <b dir="ltr">1878</b> هدف: <b dir="ltr">68</b> منهم في أول 5 دقايق يعني <b>3.6%</b>، و<b dir="ltr">243</b> في أول ربع ساعة (<b>12.9%</b>)، و<b dir="ltr">8</b> أهداف في الدقيقة الأولى نفسها. يعني الهدف المبكر جدا مش نادر زي ما الناس فاكرة، بس برضه مش هو الغالب.</div>`+
+  `<div style="font-size:13px;margin-top:10px">أسرع 6 أهداف في السامبل:</div>`+
+  `<table><tr><th>اللاعب</th><th>الفريق</th><th style="white-space:nowrap">الدقيقة</th></tr>${rows}</table>`+
+  `<div style="font-size:14px;line-height:1.95;margin-top:10px">أوجسبورج سجل مرتين في الدقيقة الأولى، ومرسيليا عندها هدفين في أول دقيقتين.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف وتوقيتها من keyEvents بتاعة ESPN لـ617 ماتش (1878 هدف). الأهداف العكسية مش محسوبة على لاعب، والدقيقة من توقيت الماتش الرسمي.</div>`);
+};
