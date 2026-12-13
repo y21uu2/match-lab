@@ -1838,3 +1838,26 @@ window.mkNarrow=function(card,hn,an,s,gh,ga){
   `<div style="font-size:14px;line-height:1.95;margin-top:10px">برشلونة كسب <b dir="ltr">13</b> ماتش، <b dir="ltr">10</b> منهم بفارق هدفين أو أكتر. ولايبزيج <b dir="ltr">7</b> انتصارات كلهم بفارق كبير، ما كسبش ولا ماتش بفارق هدف. وعلى الناحية التانية أستون فيلا كسب <b dir="ltr">4</b> ماتشات كلهم بفارق هدف واحد، وكالياري <b dir="ltr">4</b> من <b dir="ltr">4</b>.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">النتايج من بيانات ESPN الرسمية للسامبل (617 ماتش). الجدولين للفرق اللي عندها 4 انتصارات على الأقل (${cand.length} فريق من ${rows.length}). عدد الانتصارات لكل فريق 4 ل11، فنسبة الفريق اللي عنده 4 انتصارات بتتحرك بانتصار واحد.</div>`);
 };
+
+window.LCARD={"AS Roma":[11,21,7],"Monza":[13,23,7],"Frosinone":[13,27,6],"Torino":[11,14,2],"Napoli":[14,16,7],"Lecce":[11,21,6],"Cagliari":[12,22,9],"Atalanta":[11,16,8],"Sassuolo":[14,21,7],"Internazionale":[13,18,4],"Como":[13,13,4],"Lazio":[12,15,6],"Venezia":[13,29,8],"Udinese":[11,16,4],"Juventus":[14,17,3],"Genoa":[14,26,12],"Fiorentina":[12,23,7],"Parma":[12,21,7],"Bologna":[12,24,6],"AC Milan":[14,23,10],"Nottingham Forest":[14,31,12],"Brighton & Hove Albion":[14,36,10],"Newcastle United":[12,38,13],"Sunderland":[14,32,10],"Tottenham Hotspur":[13,25,7],"Fulham":[13,27,9],"Brentford":[14,29,13],"Arsenal":[13,23,10],"Aston Villa":[13,29,10],"Everton":[14,27,11],"Ipswich Town":[14,28,9],"Manchester City":[14,20,11],"Liverpool":[14,35,9],"Manchester United":[14,31,14],"Leeds United":[13,24,6],"AFC Bournemouth":[14,35,13],"Hull City":[14,40,7],"Coventry City":[12,12,4],"Chelsea":[13,28,10],"Crystal Palace":[14,29,12],"Real Sociedad":[14,30,6],"Real Madrid":[16,36,16],"Barcelona":[14,26,10],"Atlético Madrid":[16,35,16],"Villarreal":[13,37,18],"Sevilla":[13,41,20],"Málaga":[13,29,10],"Rayo Vallecano":[12,31,14],"Levante":[13,20,10],"Racing Santander":[15,36,10],"Deportivo":[13,26,14],"Osasuna":[11,30,11],"Elche":[13,32,13],"Getafe":[11,34,9],"Valencia":[15,37,12],"Celta Vigo":[12,22,9],"Real Betis":[13,28,14],"Athletic Club":[14,34,13],"Alavés":[14,33,10],"Espanyol":[15,45,23],"Troyes":[13,21,8],"Lyon":[12,18,8],"Toulouse":[12,25,7],"Paris Saint-Germain":[12,12,6],"Strasbourg":[13,23,7],"Lorient":[12,15,5],"Stade Rennais":[13,29,8],"Brest":[12,17,4],"Paris FC":[13,31,11],"Le Mans":[13,33,13],"AS Monaco":[13,23,6],"Angers":[13,21,8],"Marseille":[13,21,13],"Nice":[13,29,14],"Lille":[12,25,11],"AJ Auxerre":[13,30,9],"Lens":[13,26,10],"Le Havre AC":[13,23,10],"SV Elversberg":[12,19,8],"VfB Stuttgart":[12,19,4],"Schalke 04":[12,18,10],"Borussia Dortmund":[12,24,10],"1. FC Union Berlin":[12,30,8],"Hamburg SV":[12,22,8],"FC Augsburg":[12,19,3],"FC Cologne":[12,27,11],"Eintracht Frankfurt":[12,25,10],"Werder Bremen":[12,22,5],"SC Freiburg":[12,25,8],"TSG Hoffenheim":[12,22,9],"Bayer Leverkusen":[12,25,9],"Borussia Mönchengladbach":[12,34,13],"RB Leipzig":[12,13,1],"Mainz":[12,28,14],"Bayern Munich":[12,13,4],"SC Paderborn 07":[12,14,5]};
+
+window.mkLCard=function(card,hn,an,s,gh,ga){
+ const V=window.LCARD||{};
+ const rows=Object.keys(V).map(k=>{const a=V[k];return {k:k,n:a[0],c:a[1],l:a[2],p:a[1]?Math.round(a[2]/a[1]*100):0};});
+ if(!rows.length)return;
+ const cand=rows.filter(o=>o.c>=10);
+ const hi=cand.slice().sort((a,b)=>b.p-a.p||b.l-a.l).slice(0,4);
+ const lo=cand.slice().sort((a,b)=>a.p-b.p||a.l-b.l).slice(0,4);
+ const tbl=(list,label)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">كروت</th><th style="white-space:nowrap">بعد 75</th></tr>`+
+  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.k}</bdi></td><td dir="ltr">${o.c}</td><td dir="ltr">${o.l} (${o.p}%)</td></tr>`).join('')+'</table>';
+ const one=k=>{const o=rows.find(r=>r.k===k);if(!o)return '';return `أخد <b dir="ltr">${o.c}</b> كارت في <b dir="ltr">${o.n}</b> ماتش، <b dir="ltr">${o.l}</b> منهم بعد الدقيقة 75 (<b dir="ltr">${o.p}%</b>)`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في الماتش ده: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('🟨 الكروت المتأخرة: مين بيفقد أعصابه في آخر ربع ساعة',
+  `<div style="font-size:14px;line-height:1.95">في السامبل <b dir="ltr">2,448</b> كارت (أصفر وأحمر)، <b dir="ltr">886</b> منهم طلعوا بعد الدقيقة 75، يعني <b>36.2%</b> من كل الكروت في آخر ربع ساعة. الوقت ده فيه تعب وقرارات متسرعة، والفرق بتختلف فيه بشكل واضح.</div>`+
+  mline+
+  tbl(hi,'أكتر فرق بتاخد كروت متأخرة:')+
+  tbl(lo,'أقل فرق بتاخد كروت متأخرة:')+
+  `<div style="font-size:14px;line-height:1.95;margin-top:10px">مارسيليا أخد <b dir="ltr">13</b> كارت بعد الدقيقة 75 من <b dir="ltr">21</b> (<b dir="ltr">62%</b>)، وإسبانيول <b dir="ltr">23</b> من <b dir="ltr">45</b>. وعلى الناحية التانية لايبزيج كارت واحد بس بعد 75 من <b dir="ltr">13</b> كارت، وتورينو <b dir="ltr">2</b> من <b dir="ltr">14</b>.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الكروت من أحداث ESPN الرسمية (keyEvents، أصفر وأحمر)، ودقيقة الكارت من ساعة الماتش. الجدولين للفرق اللي عندها 5 ماتشات و10 كروت على الأقل (${cand.length} فريق من ${rows.length}). 10 ل45 كارت لكل فريق، فالنسبة بتتحرك بكارت أو اتنين.</div>`);
+};
