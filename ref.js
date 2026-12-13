@@ -1983,6 +1983,8 @@ window.mkL90=function(card,hn,an,s,gh,ga){
   mline+
   `<div style="font-size:14px;line-height:1.95;margin-top:10px">رين سجل <b dir="ltr">6</b> أهداف في 90+ من <b dir="ltr">28</b>، وإنتر وإبسويتش وألافيس وماينز <b dir="ltr">5</b> لكل واحد. وريال مدريد <b dir="ltr">4</b> من <b dir="ltr">39</b> وروما <b dir="ltr">4</b> من <b dir="ltr">30</b>.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">التوقيت من keyEvents بتاعة ESPN، والنتيجة النهائية من النتيجة الرسمية. 617 ماتش و1878 هدف. الجدول للفرق اللي لعبت 10 ماتشات على الأقل (${cand.length} فريق من ${rows.length}). "الوقت بدل الضائع" = الدقيقة 90 أو أكتر، و45+ للشوط الأول.</div>`);
+ if(window.mkREC)window.mkREC(card,hn,an,s,gh,ga);
+ if(window.mkSC)window.mkSC(card,hn,an,s,gh,ga);
 };
 
 window.mkEARLY=function(card,hn,an,s,gh,ga){
