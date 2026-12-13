@@ -1984,3 +1984,27 @@ window.mkL90=function(card,hn,an,s,gh,ga){
   `<div style="font-size:14px;line-height:1.95;margin-top:10px">رين سجل <b dir="ltr">6</b> أهداف في 90+ من <b dir="ltr">28</b>، وإنتر وإبسويتش وألافيس وماينز <b dir="ltr">5</b> لكل واحد. وريال مدريد <b dir="ltr">4</b> من <b dir="ltr">39</b> وروما <b dir="ltr">4</b> من <b dir="ltr">30</b>.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">التوقيت من keyEvents بتاعة ESPN، والنتيجة النهائية من النتيجة الرسمية. 617 ماتش و1878 هدف. الجدول للفرق اللي لعبت 10 ماتشات على الأقل (${cand.length} فريق من ${rows.length}). "الوقت بدل الضائع" = الدقيقة 90 أو أكتر، و45+ للشوط الأول.</div>`);
 };
+
+window.mkEARLY=function(card,hn,an,s,gh,ga){
+ const V=window.EARLY||{};
+ const rows=Object.keys(V).map(k=>{const a=V[k];return {k:k,n:a[0],e:a[1],p:a[0]?Math.round(a[1]/a[0]*100):0};});
+ if(!rows.length)return;
+ const cand=rows.filter(o=>o.n>=10);
+ const most=cand.slice().sort((a,b)=>b.e-a.e||b.p-a.p).slice(0,4);
+ const none=cand.filter(o=>o.e===0).sort((a,b)=>b.n-a.n).slice(0,4);
+ const tbl=(list,label)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">أهداف أول 10</th><th style="white-space:nowrap">من ماتشات</th></tr>`+
+  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.k}</bdi></td><td dir="ltr">${o.e}</td><td dir="ltr">${o.n} (${o.p}%)</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.k===k);if(!o)return '';return `سجل في أول 10 دقايق في <b dir="ltr">${o.e}</b> من <b dir="ltr">${o.n}</b> ماتش (<b dir="ltr">${o.p}%</b>)`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في الماتش ده: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ const tm=`<table><tr><th>دقيقة أول هدف</th><th style="white-space:nowrap">ماتشات</th><th style="white-space:nowrap">كسب صاحب الهدف</th></tr>`+
+  [['أول 10 دقايق',138,98],['11 لـ30',209,134],['31 لـ45',92,59],['بعد الشوط الأول',139,106]].map(r=>`<tr><td>${r[0]}</td><td dir="ltr">${r[1]}</td><td dir="ltr">${r[2]} (${(r[2]/r[1]*100).toFixed(1)}%)</td></tr>`).join('')+`</table>`;
+ card('⚡ الهدف المبكر: توقيت أول هدف بيفرق في النتيجة؟',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">578</b> ماتش فيهم أهداف، الفريق اللي سجل الأول كسب في <b>68.7%</b> منهم. بس التوقيت بيفرق: لما أول هدف جه في أول 10 دقايق كسب في <b>71.0%</b>، ولما جه بين 11 و45 كسب في <b>64.1%</b>، ولما جه بعد الشوط الأول كسب في <b>76.3%</b>. يعني الهدف المبكر بيدي أفضلية واضحة، لكن الهدف المتأخر أقوى لأنه بيسب مساحة أقل للرد.</div>`+
+  `<div style="font-size:13px;margin-top:10px">كسب صاحب أول هدف حسب توقيته:</div>`+
+  tm+
+  tbl(most,'أكتر فرق بتسجل في أول 10 دقايق:')+
+  tbl(none,'فرق ما سجلتش في أول 10 دقايق ولا مرة:')+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">التوقيت والترتيب من keyEvents بتاعة ESPN، والنتيجة النهائية من النتيجة الرسمية. 617 ماتش، منهم 578 فيهم هدف واحد على الأقل و39 سلبية. الجداول للفرق اللي لعبت 10 ماتشات على الأقل (${cand.length} فريق من ${rows.length}). الأعداد صغيرة لكل فريق، فالنِسَب للاستدلال مش للحكم.</div>`);
+};
