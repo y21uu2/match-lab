@@ -143,3 +143,24 @@ window.mkEC=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">التوقيت من keyEvents بتاعة ESPN والنتائج الرسمية، 617 ماتش. "النتيجة" مكتوبة كسب-تعادل-خسارة من ناحية الفريق في الماتشات اللي استقبل فيها بدري. الجدولين للفرق اللي لعبت 10 ماتشات على الأقل (${cand.length} فريق من ${rows.length}). ارتباط مش سببية: الفريق الأضعف بيستقبل بدري وبيخسر أكتر برضه.</div>`);
 };
+
+window.BB={"AS Roma":[0,0,7,4],"Monza":[9,3,2,0],"Frosinone":[4,3,6,1],"Torino":[6,1,2,0],"Napoli":[4,1,5,0],"Lecce":[6,2,3,1],"Cagliari":[6,2,4,1],"Atalanta":[5,1,3,0],"Sassuolo":[8,1,2,0],"Internazionale":[1,1,9,5],"Como":[2,1,8,5],"Lazio":[0,0,9,6],"Venezia":[9,2,2,0],"Udinese":[5,0,2,0],"Juventus":[4,4,6,1],"Genoa":[7,3,5,2],"Fiorentina":[7,3,2,0],"Parma":[7,0,2,0],"Bologna":[2,1,5,3],"AC Milan":[1,1,9,6],"Nottingham Forest":[6,2,3,0],"Brighton & Hove Albion":[4,1,7,4],"Newcastle United":[2,1,5,1],"Sunderland":[8,3,2,0],"Tottenham Hotspur":[4,1,4,2],"Fulham":[4,1,2,1],"Brentford":[2,1,5,1],"Arsenal":[1,1,8,6],"Aston Villa":[2,1,4,1],"Everton":[4,1,4,1],"Ipswich Town":[7,2,3,0],"Manchester City":[3,0,8,6],"Liverpool":[2,2,7,2],"Manchester United":[7,2,1,0],"Leeds United":[3,2,4,2],"AFC Bournemouth":[3,1,6,5],"Hull City":[3,1,4,2],"Coventry City":[7,4,4,0],"Chelsea":[6,3,5,2],"Crystal Palace":[10,1,2,0],"Real Sociedad":[7,3,6,3],"Real Madrid":[3,3,12,8],"Barcelona":[1,1,12,11],"Atlético Madrid":[3,2,11,7],"Villarreal":[5,3,4,1],"Sevilla":[4,0,5,3],"Málaga":[8,0,0,0],"Rayo Vallecano":[5,4,5,1],"Levante":[6,1,2,0],"Racing Santander":[6,4,6,2],"Deportivo":[5,2,3,1],"Osasuna":[5,1,2,0],"Elche":[6,1,2,0],"Getafe":[5,2,3,0],"Valencia":[7,3,3,0],"Celta Vigo":[4,0,2,0],"Real Betis":[3,2,6,2],"Athletic Club":[3,3,5,2],"Alavés":[5,0,5,3],"Espanyol":[6,1,4,0],"Troyes":[7,1,3,0],"Lyon":[3,3,6,1],"Toulouse":[2,1,4,0],"Paris Saint-Germain":[1,1,8,8],"Strasbourg":[7,3,4,1],"Lorient":[3,3,4,1],"Stade Rennais":[5,3,5,2],"Brest":[3,2,5,2],"Paris FC":[3,2,7,3],"Le Mans":[4,0,3,1],"AS Monaco":[2,0,5,3],"Angers":[8,1,2,0],"Marseille":[5,2,7,5],"Nice":[4,3,6,3],"Lille":[3,1,5,1],"AJ Auxerre":[7,2,3,1],"Lens":[5,1,5,2],"Le Havre AC":[10,1,0,0],"SV Elversberg":[6,3,4,1],"VfB Stuttgart":[5,3,4,1],"Schalke 04":[6,0,1,0],"Borussia Dortmund":[1,1,7,4],"1. FC Union Berlin":[6,1,1,0],"Hamburg SV":[6,2,4,2],"FC Augsburg":[4,1,4,3],"FC Cologne":[4,1,3,0],"Eintracht Frankfurt":[3,3,4,0],"Werder Bremen":[2,2,5,1],"SC Freiburg":[2,1,7,4],"TSG Hoffenheim":[7,3,4,1],"Bayer Leverkusen":[3,2,7,5],"Borussia Mönchengladbach":[8,1,1,0],"RB Leipzig":[3,3,7,3],"Mainz":[6,3,4,1],"Bayern Munich":[0,0,6,2],"SC Paderborn 07":[4,2,3,0]};
+window.mkBB=function(card,hn,an,s,gh,ga){
+ const V=window.BB||{};
+ const rows=Object.keys(V).map(k=>{const a=V[k];return {k:k,nl:a[0],wl:a[1],nw:a[2],ww:a[3],p:a[0]?Math.round(a[1]/a[0]*100):0};});
+ if(!rows.length)return;
+ const cand=rows.filter(o=>o.nl>=6);
+ const best=cand.slice().sort((a,b)=>b.p-a.p||b.wl-a.wl).slice(0,4);
+ const worst=cand.slice().sort((a,b)=>a.p-b.p||a.wl-b.wl).slice(0,4);
+ const tbl=(list,label)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">بعد خسارة</th><th style="white-space:nowrap">كسب</th></tr>`+
+  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.k}</bdi></td><td dir="ltr">${o.nl}</td><td dir="ltr">${o.wl} (${o.p}%)</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.k===k);if(!o)return '';return `بعد خسارته كسب في <b dir="ltr">${o.wl}</b> من <b dir="ltr">${o.nl}</b> ماتش (<b dir="ltr">${o.p}%</b>)`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في الماتش ده: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('🔁 الرد بعد الخسارة: مين بيقوم ومين بيكمّل نازل',
+  `<div style="font-size:14px;line-height:1.95">في السامبل الفريق بعد الخسارة بيكسب الماتش اللي بعده في <b>36.5%</b> من الحالات (<b dir="ltr">159</b> من <b dir="ltr">436</b>)، وبعد الكسب بيكسب في <b>40.5%</b>، وبعد التعادل <b>37.0%</b>. يعني مفيش "رد فعل" حقيقي بعد الخسارة: الفرق بتكمل بنفس معدلها تقريبًا.</div>`+
+  tbl(best,'أحسن فرق في الرد بعد الخسارة:')+
+  tbl(worst,'فرق بتكمّل نازل بعد الخسارة:')+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">النتائج من النتيجة الرسمية عند ESPN، والماتشات مرتبة بالتاريخ داخل السامبل (617 ماتش). الجدولين للفرق اللي خسرت 6 ماتشات على الأقل في السامبل (${cand.length} فريق من ${rows.length})، والسامبل 11-16 ماتش لكل فريق فالمقارنة تقريبية.</div>`);
+};
