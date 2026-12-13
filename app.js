@@ -1902,6 +1902,8 @@ C('mkLEAD2',hn,an,s,num(H.score),num(A.score));
 C('mkQUICK',hn,an,s,num(H.score),num(A.score));
 C('mkL90',hn,an,s,num(H.score),num(A.score));
 C('mkEARLY',hn,an,s,num(H.score),num(A.score));
+C('mkREC',hn,an,s,num(H.score),num(A.score));
+C('mkSC',hn,an,s,num(H.score),num(A.score));
  // 6 momentum
  const bk=Array.from({length:7},()=>({h:0,a:0}));plays.forEach(p=>{const t=p.type?.type||'';if(!/shot|goal|corner|save|penalty/.test(t))return;const sd=side(p.team?.id||p.team?.displayName);const s2=p.team?.displayName==hn?'h':p.team?.displayName==an?'a':sd;if(!s2)return;const b=Math.min(6,Math.floor(mn(p.clock)/15));bk[b][s2]++});
  const mx=Math.max(1,...bk.map(b=>Math.max(b.h,b.a)));
