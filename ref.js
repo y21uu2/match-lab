@@ -2008,3 +2008,40 @@ window.mkEARLY=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">التوقيت والترتيب من keyEvents بتاعة ESPN، والنتيجة النهائية من النتيجة الرسمية. 617 ماتش، منهم 578 فيهم هدف واحد على الأقل و39 سلبية. الجداول للفرق اللي لعبت 10 ماتشات على الأقل (${cand.length} فريق من ${rows.length}). الأعداد صغيرة لكل فريق، فالنِسَب للاستدلال مش للحكم.</div>`);
 };
+
+window.mkREC=function(card,hn,an,s,gh,ga){
+ const R=window.REC||{};
+ if(!R.top)return;
+ const rows=(list,extra)=>`<table><tr><th>الفريق</th><th style="white-space:nowrap">النتيجة</th><th>الخصم</th></tr>`+
+  list.map(o=>`<tr${(o[0]===hn||o[0]===an||o[2]===hn||o[2]===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o[0]}</bdi></td><td dir="ltr" style="white-space:nowrap">${o[1]}</td><td style="overflow-wrap:anywhere"><bdi>${o[2]}</bdi></td></tr>`).join('')+`</table>`;
+ const fm=o=>`<bdi>${o[0]}</bdi> <span dir="ltr" style="white-space:nowrap">${o[1]}</span> <bdi>${o[2]}</bdi>`;
+ const tot=gh+ga;
+ const mline=(!isFinite(gh)||!isFinite(ga))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">الماتش ده فيه <b dir="ltr">${tot}</b> ${tot===1?'هدف':(tot===2?'هدفين':'أهداف')}${Math.abs(gh-ga)>=3?' وفارق <b dir="ltr">'+Math.abs(gh-ga)+'</b> أهداف، يعني داخل في قايمة الفروق الكبيرة':''}.</div>`;
+ card('🏆 الأرقام القياسية: أعلى النتائج وأكبر فوز في السامبل',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${R.n}</b> ماتش: <b dir="ltr">${R.n7}</b> ماتش فيهم 7 أهداف أو أكتر، و<b dir="ltr">${R.n4}</b> ماتش انتهوا بفارق 4 أهداف أو أكتر، و<b dir="ltr">${R.n5}</b> بفارق 5 أو أكتر. يعني الماتشات اللي بتتحول لضرب عددها مش قليل زي ما الناس فاكرة.</div>`+
+  `<div style="font-size:13px;margin-top:10px">أعلى نتائج من ناحية عدد الأهداف:</div>`+
+  rows(R.top)+
+  `<div style="font-size:13px;margin-top:10px">أكبر فروق فوز:</div>`+
+  rows(R.big)+
+  mline+
+  `<div style="font-size:14px;line-height:1.95;margin-top:10px">أعلى نتيجة في السامبل: ${fm(R.top[0])} بـ<b dir="ltr">${R.top[0][3]}</b> هدف، وبعدها ${fm(R.top[1])} و${fm(R.top[2])}. وأكبر فارق: ${fm(R.big[0])} و${fm(R.big[1])}.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">كل الأرقام من النتيجة الرسمية عند ESPN لـ617 ماتش في 5 دوريات. ده مش كل ماتشات الموسم، فممكن تكون فيه نتائج أكبر برة السامبل.</div>`);
+};
+
+window.mkSC=function(card,hn,an,s,gh,ga){
+ const L=window.SC||[]; const T=window.SCT||{};
+ if(!L.length)return;
+ const top=L.slice(0,6);
+ const tbl=`<table><tr><th>اللاعب</th><th>الفريق</th><th style="white-space:nowrap">أهداف</th></tr>`+
+  top.map(o=>`<tr${(o[1]===hn||o[1]===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o[0]}</bdi></td><td style="overflow-wrap:anywhere"><bdi>${o[1]}</bdi></td><td dir="ltr">${o[2]}</td></tr>`).join('')+`</table>`;
+ const best=t=>{const r=L.filter(o=>o[1]===t).sort((a,b)=>b[2]-a[2])[0];if(!r)return null;return {n:r[0],g:r[2],tot:T[t]||0,p:T[t]?Math.round(r[2]/T[t]*100):0};};
+ const one=t=>{const b=best(t);if(!b)return '';return `هدافه <bdi>${b.n}</bdi> بـ<b dir="ltr">${b.g}</b> ${b.g===1?'هدف':(b.g===2?'هدفين':'أهداف')} من <b dir="ltr">${b.tot}</b> للفريق (<b dir="ltr">${b.p}%</b>)`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في الماتش ده: <b>${hn}</b> ${one(hn)||'مفيش لاعب عنده 4 أهداف'}; و<b>${an}</b> ${one(an)||'مفيش لاعب عنده 4 أهداف'}.</div>`;
+ card('👟 هدافو السامبل: مين أكتر واحد بيسجل',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">617</b> ماتش اتسجل <b dir="ltr">1878</b> هدف على <b dir="ltr">895</b> لاعب مختلف. الهداف الأول <bdi>Raphinha</bdi> بـ<b dir="ltr">18</b> هدف، وبعده <bdi>Kylian Mbappé</bdi> <b dir="ltr">14</b> و<bdi>Patrik Schick</bdi> <b dir="ltr">13</b>. فيه <b dir="ltr">79</b> لاعب عندهم 5 أهداف أو أكتر، يعني الأهداف مش موزعة على شوية ناس بس.</div>`+
+  `<div style="font-size:13px;margin-top:10px">أعلى 6 هدافين:</div>`+
+  tbl+
+  mline+
+  `<div style="font-size:14px;line-height:1.95;margin-top:10px">أغرب اسم في القايمة <bdi>Yassir Zabiri</bdi> بتاع <bdi>Racing Santander</bdi> بـ<b dir="ltr">12</b> هدف، وأقل أسماء متوقعة زي <bdi>Gustavo Varela</bdi> بتاع <bdi>Monza</bdi> بـ<b dir="ltr">10</b>. و<bdi>Lamine Yamal</bdi> عنده <b dir="ltr">10</b> لبرشلونة، يعني برشلونة عندها اتنين في القايمة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف واللاعبين من keyEvents بتاعة ESPN للسامبل (617 ماتش، 1878 هدف). الأهداف العكسية مش محسوبة على أي لاعب. القايمة للاعبين اللي عندهم 4 أهداف أو أكتر (${L.length} لاعب)، والموسم لسه مكملش فالأرقام هتتغير.</div>`);
+};
