@@ -1961,3 +1961,26 @@ window.mkQUICK=function(card,hn,an,s,gh,ga){
   `<div style="font-size:14px;line-height:1.95;margin-top:10px">ريال بيتيس وفريق فرانكفورت ردوا في 10 دقايق في <b dir="ltr">5</b> من <b dir="ltr">21</b> و<b dir="ltr">23</b>، وساسولو وأتالانتا وماينز <b dir="ltr">5</b> لـ<b dir="ltr">7</b> من <b dir="ltr">24</b> لـ<b dir="ltr">33</b>. وعلى الناحية التانية خيتافي استقبل <b dir="ltr">20</b> هدف ورد في <b dir="ltr">1</b> بس قبل ما الخصم يسجل تاني، وجنوى وكوفنتري ورايو فاييكانو صفر رد سريع.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف وترتيبها من keyEvents بتاعة ESPN. "رد في 10 دقايق" = الفريق سجل هدف في أول 10 دقايق بعد ما استقبل، و"قبل ما الخصم يسجل تاني" = الفريق سجل الهدف اللي بعده. 617 ماتش، 1878 هدف. الجدولين للفرق اللي استقبلت 20 هدف على الأقل (${cand.length} فريق من ${rows.length})، والأعداد صغيرة نسبيًا.</div>`);
 };
+
+window.mkL90=function(card,hn,an,s,gh,ga){
+ const V=window.L90||{}; const F=window.L90F||[];
+ const rows=Object.keys(V).map(k=>{const a=V[k];return {k:k,n:a[3],g:a[0],st45:a[1],st90:a[2],p:a[0]?Math.round(a[2]/a[0]*100):0};});
+ if(!rows.length)return;
+ const cand=rows.filter(o=>o.n>=10);
+ const best=cand.slice().sort((a,b)=>b.st90-a.st90||b.p-a.p).slice(0,5);
+ const flipTbl=`<div style="font-size:13px;margin-top:10px">نماذج من ${F.length} ماتش نتيجتها اتغيرت بهدف في الوقت بدل الضائع:</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">النتيجة</th><th>الخصم</th></tr>`+
+  F.slice(0,6).map(o=>`<tr><td style="overflow-wrap:anywhere"><bdi>${o[0]}</bdi></td><td dir="ltr" style="white-space:nowrap">${o[1]}</td><td style="overflow-wrap:anywhere"><bdi>${o[2]}</bdi></td></tr>`).join('')+`</table>`;
+ const tbl=`<div style="font-size:13px;margin-top:10px">أكتر فرق بتسجل في الوقت بدل الضائع:</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">أهداف 90+</th><th style="white-space:nowrap">من إجمالي</th></tr>`+
+  best.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.k}</bdi></td><td dir="ltr">${o.st90}</td><td dir="ltr">${o.g} (${o.p}%)</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.k===k);if(!o)return '';const pl=n=>n===1?'هدف':(n===2?'هدفين':'أهداف');if(!o.st90)return `ما سجلش ولا هدف في الوقت بدل الضائع من <b dir="ltr">${o.g}</b> هدف`;return `سجل <b dir="ltr">${o.st90}</b> ${pl(o.st90)} في الوقت بدل الضائع من <b dir="ltr">${o.g}</b> هدف (<b dir="ltr">${o.p}%</b>)`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في الماتش ده: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('⏱️ الوقت بدل الضائع: مين بينقذ نفسه في الدقايق الأخيرة',
+  `<div style="font-size:14px;line-height:1.95">من <b dir="ltr">1878</b> هدف في السامبل، <b dir="ltr">150</b> منهم اتسجلوا بعد الدقيقة 90 يعني <b>8.0%</b>، وفيه <b dir="ltr">44</b> هدف كمان في الوقت بدل الضائع بتاع الشوط الأول. والأهم: <b dir="ltr">49</b> ماتش من <b dir="ltr">617</b> (7.9%) نتيجتهم اتغيرت بسبب هدف في الوقت بدل الضائع.</div>`+
+  tbl+
+  flipTbl+
+  mline+
+  `<div style="font-size:14px;line-height:1.95;margin-top:10px">رين سجل <b dir="ltr">6</b> أهداف في 90+ من <b dir="ltr">28</b>، وإنتر وإبسويتش وألافيس وماينز <b dir="ltr">5</b> لكل واحد. وريال مدريد <b dir="ltr">4</b> من <b dir="ltr">39</b> وروما <b dir="ltr">4</b> من <b dir="ltr">30</b>.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">التوقيت من keyEvents بتاعة ESPN، والنتيجة النهائية من النتيجة الرسمية. 617 ماتش و1878 هدف. الجدول للفرق اللي لعبت 10 ماتشات على الأقل (${cand.length} فريق من ${rows.length}). "الوقت بدل الضائع" = الدقيقة 90 أو أكتر، و45+ للشوط الأول.</div>`);
+};
