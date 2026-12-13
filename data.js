@@ -80,3 +80,25 @@ window.mkFAST=function(card,hn,an,s,gh,ga){
   `<div style="font-size:14px;line-height:1.95;margin-top:10px">أوجسبورج سجل مرتين في الدقيقة الأولى، ومرسيليا عندها هدفين في أول دقيقتين.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف وتوقيتها من keyEvents بتاعة ESPN لـ617 ماتش (1878 هدف). الأهداف العكسية مش محسوبة على لاعب، والدقيقة من توقيت الماتش الرسمي.</div>`);
 };
+
+window.W2={"1. FC Union Berlin":[1,0,1,0],"AC Milan":[10,8,1,1],"AFC Bournemouth":[8,6,2,0],"AJ Auxerre":[3,2,0,1],"AS Monaco":[6,5,1,0],"AS Roma":[9,7,2,0],"Alavés":[5,4,1,0],"Angers":[4,2,0,2],"Arsenal":[7,5,2,0],"Aston Villa":[7,3,4,0],"Atalanta":[6,2,3,1],"Athletic Club":[6,6,0,0],"Atlético Madrid":[11,9,1,1],"Barcelona":[13,13,0,0],"Bayer Leverkusen":[11,8,1,2],"Bayern Munich":[8,6,2,0],"Bologna":[6,5,1,0],"Borussia Dortmund":[6,4,2,0],"Borussia Mönchengladbach":[4,1,1,2],"Brentford":[7,5,2,0],"Brest":[6,3,2,1],"Brighton & Hove Albion":[7,6,0,1],"Cagliari":[2,1,0,1],"Celta Vigo":[2,2,0,0],"Chelsea":[8,6,1,1],"Como":[7,7,0,0],"Coventry City":[3,3,0,0],"Crystal Palace":[6,2,1,3],"Deportivo":[5,4,0,1],"Eintracht Frankfurt":[7,3,4,0],"Elche":[5,2,0,3],"Espanyol":[3,2,1,0],"Everton":[5,2,3,0],"FC Augsburg":[10,5,2,3],"FC Cologne":[3,3,0,0],"Fiorentina":[4,3,1,0],"Frosinone":[8,6,2,0],"Fulham":[2,0,1,1],"Genoa":[5,4,1,0],"Getafe":[1,1,0,0],"Hamburg SV":[4,4,0,0],"Hull City":[7,4,3,0],"Internazionale":[11,8,3,0],"Ipswich Town":[7,3,2,2],"Juventus":[8,6,1,1],"Lazio":[10,8,2,0],"Le Havre AC":[2,0,0,2],"Le Mans":[6,3,2,1],"Lecce":[3,3,0,0],"Leeds United":[3,3,0,0],"Lens":[6,5,1,0],"Levante":[3,2,0,1],"Lille":[4,3,1,0],"Liverpool":[8,6,2,0],"Lorient":[3,2,1,0],"Lyon":[6,6,0,0],"Mainz":[6,4,0,2],"Manchester City":[7,6,1,0],"Manchester United":[4,2,2,0],"Marseille":[9,7,0,2],"Monza":[6,3,0,3],"Málaga":[2,0,0,2],"Napoli":[5,3,1,1],"Newcastle United":[7,4,3,0],"Nice":[7,6,0,1],"Nottingham Forest":[4,3,1,0],"Osasuna":[4,2,0,2],"Paris FC":[6,6,0,0],"Paris Saint-Germain":[9,7,2,0],"Parma":[2,2,0,0],"RB Leipzig":[8,7,1,0],"Racing Santander":[10,6,2,2],"Rayo Vallecano":[4,4,0,0],"Real Betis":[6,4,0,2],"Real Madrid":[11,11,0,0],"Real Sociedad":[7,5,0,2],"SC Freiburg":[7,5,2,0],"SC Paderborn 07":[4,2,2,0],"SV Elversberg":[5,5,0,0],"Sassuolo":[6,2,1,3],"Schalke 04":[1,1,0,0],"Sevilla":[4,4,0,0],"Stade Rennais":[9,5,1,3],"Strasbourg":[4,4,0,0],"Sunderland":[1,0,0,1],"TSG Hoffenheim":[7,4,0,3],"Torino":[3,2,1,0],"Tottenham Hotspur":[5,4,0,1],"Toulouse":[7,4,3,0],"Troyes":[4,3,0,1],"Udinese":[2,1,0,1],"Valencia":[3,1,1,1],"Venezia":[4,2,0,2],"VfB Stuttgart":[6,3,1,2],"Villarreal":[9,5,2,2],"Werder Bremen":[8,5,3,0]};
+window.mkW2=function(card,hn,an,s,gh,ga){
+ const V=window.W2||{};
+ const rows=Object.keys(V).map(k=>{const a=V[k];return {k:k,n:a[0],w:a[1],d:a[2],l:a[3],lp:a[0]?Math.round(a[3]/a[0]*100):0,wp:a[0]?Math.round(a[1]/a[0]*100):0};});
+ if(!rows.length)return;
+ const cand=rows.filter(o=>o.n>=8);
+ const waste=cand.slice().sort((a,b)=>b.lp-a.lp||b.l-a.l).slice(0,4);
+ const best=cand.slice().sort((a,b)=>b.wp-a.wp||b.n-a.n).slice(0,4);
+ const tbl=(list,label,col)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">سجل 2+</th><th style="white-space:nowrap">${col}</th></tr>`+
+  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.k}</bdi></td><td dir="ltr">${o.n}</td><td dir="ltr">${col==='خسر'?o.l+' ('+o.lp+'%)':o.w+' ('+o.wp+'%)'}</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.k===k);if(!o)return '';return `سجل هدفين أو أكتر في <b dir="ltr">${o.n}</b> ماتش، وكسب <b dir="ltr">${o.w}</b> منهم (<b dir="ltr">${o.wp}%</b>) وخسر <b dir="ltr">${o.l}</b>`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في الماتش ده: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('🥅 التسجيل مرتين كفاية؟ مين بيضيّع ماتشات سجل فيها 2+',
+  `<div style="font-size:14px;line-height:1.95">في السامبل <b dir="ltr">551</b> ماتش فريق سجل فيهم هدفين أو أكتر: كسب <b dir="ltr">386</b> منهم يعني <b>70.1%</b>، وتعادل في <b dir="ltr">94</b>، وخسر <b dir="ltr">71</b> (12.9%). يعني حتى لو سجلت مرتين، فيه حوالي واحدة من كل 8 بتخسرها.</div>`+
+  tbl(best,'أحسن فرق بتحوّل التسجيل لانتصارات:','كسب')+
+  tbl(waste,'فرق ضيّعت ماتشات سجلت فيها 2+:','خسر')+
+  mline+
+  `<div style="font-size:14px;line-height:1.95;margin-top:10px">برشلونة <b dir="ltr">13</b> من <b dir="ltr">13</b> وريال مدريد <b dir="ltr">11</b> من <b dir="ltr">11</b>، مقابل رين خسر <b dir="ltr">3</b> من <b dir="ltr">9</b> وأوجسبورج <b dir="ltr">3</b> من <b dir="ltr">10</b> بعد ما سجلوا هدفين أو أكتر.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">النتائج من النتيجة الرسمية عند ESPN لـ617 ماتش. الجدولين للفرق اللي سجلت هدفين أو أكتر في 8 ماتشات على الأقل (${cand.length} فريق من ${rows.length}). الأعداد صغيرة، فالنِسَب للاستدلال مش للحكم.</div>`);
+};
