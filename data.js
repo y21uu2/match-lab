@@ -507,3 +507,23 @@ window.mkUPS=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">«الأقوى» و«الأضعف» هنا حسب ترتيب نقاط الماتشات في السامبل بس (617 ماتش)، مش حسب جدول الدوري الرسمي ولا قوة الفريق الحقيقية. الماتشات اللي انتهت بتعادل مش داخلة.</div>`);
 };
+window.S90={"AS Roma":[11,3,0],"Monza":[13,1,2],"Frosinone":[13,3,2],"Torino":[11,2,3],"Napoli":[14,1,1],"Lecce":[11,0,0],"Cagliari":[12,0,1],"Atalanta":[11,1,1],"Sassuolo":[14,1,6],"Internazionale":[13,5,2],"Como":[13,2,1],"Lazio":[12,1,1],"Venezia":[13,0,0],"Udinese":[11,1,1],"Juventus":[14,2,2],"Genoa":[14,0,1],"Fiorentina":[12,3,2],"Parma":[12,1,0],"Bologna":[12,1,0],"AC Milan":[14,0,2],"Nottingham Forest":[14,0,3],"Brighton & Hove Albion":[14,3,2],"Newcastle United":[12,0,2],"Sunderland":[14,1,3],"Tottenham Hotspur":[13,2,1],"Fulham":[13,0,1],"Brentford":[14,2,0],"Arsenal":[13,1,0],"Aston Villa":[13,2,3],"Everton":[14,2,0],"Ipswich Town":[14,2,1],"Manchester City":[14,1,0],"Liverpool":[14,2,1],"Manchester United":[14,2,4],"Leeds United":[13,2,1],"AFC Bournemouth":[14,2,2],"Hull City":[14,3,1],"Coventry City":[12,0,2],"Chelsea":[13,2,3],"Crystal Palace":[14,4,3],"Real Sociedad":[14,2,3],"Real Madrid":[16,3,0],"Barcelona":[14,4,0],"Atlético Madrid":[16,2,2],"Villarreal":[13,3,0],"Sevilla":[13,3,2],"Málaga":[13,1,2],"Rayo Vallecano":[12,0,4],"Levante":[13,3,3],"Racing Santander":[15,1,3],"Deportivo":[13,0,1],"Osasuna":[11,0,1],"Elche":[13,0,2],"Getafe":[11,1,4],"Valencia":[15,0,2],"Celta Vigo":[12,1,0],"Real Betis":[13,4,3],"Athletic Club":[14,3,1],"Alavés":[14,4,1],"Espanyol":[15,1,2],"Troyes":[13,2,4],"Lyon":[12,0,2],"Toulouse":[12,1,3],"Paris Saint-Germain":[12,3,1],"Strasbourg":[13,1,5],"Lorient":[12,1,0],"Stade Rennais":[13,6,4],"Brest":[12,3,2],"Paris FC":[13,3,0],"Le Mans":[13,3,2],"AS Monaco":[13,1,0],"Angers":[13,0,0],"Marseille":[13,4,1],"Nice":[13,3,1],"Lille":[12,1,3],"AJ Auxerre":[13,0,3],"Lens":[13,2,1],"Le Havre AC":[13,0,2],"SV Elversberg":[12,2,4],"VfB Stuttgart":[12,0,2],"Schalke 04":[12,1,4],"Borussia Dortmund":[12,1,1],"1. FC Union Berlin":[12,2,3],"Hamburg SV":[12,2,4],"FC Augsburg":[12,5,2],"FC Cologne":[12,1,1],"Eintracht Frankfurt":[12,3,1],"Werder Bremen":[12,4,1],"SC Freiburg":[12,0,2],"TSG Hoffenheim":[12,2,2],"Bayer Leverkusen":[12,2,3],"Borussia Mönchengladbach":[12,1,4],"RB Leipzig":[12,5,1],"Mainz":[12,6,3],"Bayern Munich":[12,2,2],"SC Paderborn 07":[12,2,1]};
+
+window.mkS90=function(card,hn,an,s,gh,ga){
+ const D=window.S90||{};
+ const rows=Object.keys(D).map(k=>({t:k,m:D[k][0],f:D[k][1],a:D[k][2]})).filter(o=>o.m>=8);
+ if(rows.length<20)return;
+ const scored=rows.slice().sort((a,b)=>b.f-a.f||b.m-a.m).filter(o=>o.f>0).slice(0,5);
+ const conc=rows.slice().sort((a,b)=>b.a-a.a||b.m-a.m).filter(o=>o.a>0).slice(0,5);
+ const tbl=(label,list,key)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">في 90+</th><th style="white-space:nowrap">ماتشات</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${o[key]}</td><td dir="ltr" style="white-space:nowrap">${o.m}</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';return `سجل <b dir="ltr">${o.f}</b> واستقبل <b dir="ltr">${o.a}</b> في 90+ من ${o.m} ماتش`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('⏱️ الوقت بدل الضايع: مين بيسجل في 90+',
+  `<div style="font-size:14px;line-height:1.95">في السامبل <b dir="ltr">172</b> هدف اتسجل في الوقت بدل الضايع (90+)، في <b dir="ltr">148</b> ماتش من <b dir="ltr">617</b> (<b>24%</b>). يعني ماتش من كل 4 بيتحسم أو يتغير في الوقت الضايع.</div>`+
+  tbl('أكتر 5 فرق بتسجل في 90+:',scored,'f')+
+  tbl('أكتر 5 فرق بتستقبل في 90+:',conc,'a')+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الهدف محسوب 90+ لو وقته في الأحداث الرسمية مكتوب زي 90+3. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة، وأهداف الترجيح مش محسوبة.</div>`);
+};
