@@ -551,21 +551,21 @@ window.CRN={"AS Roma":[11,80,30],"Monza":[13,51,18],"Frosinone":[13,91,27],"Tori
 
 window.mkCRN=function(card,hn,an,s,gh,ga){
  const D=window.CRN||{};
- const rows=Object.keys(D).map(k=>({t:k,m:D[k][0],c:D[k][1],g:D[k][2]})).filter(o=>o.m>=8&&o.c>0);
+ const rows=Object.keys(D).map(k=>({t:k,m:D[k][0],c:D[k][1]})).filter(o=>o.m>=8&&o.c>0);
  if(rows.length<20)return;
- rows.forEach(o=>{o.cm=o.c/o.m; o.per=o.g?o.c/o.g:0;});
+ rows.forEach(o=>{o.cm=o.c/o.m;});
  const most=rows.slice().sort((a,b)=>b.cm-a.cm||b.m-a.m).slice(0,5);
- const tc=rows.reduce((a,o)=>a+o.c,0), tg=rows.reduce((a,o)=>a+o.g,0);
- const best=rows.filter(o=>o.cm>=5&&o.g>0).sort((a,b)=>a.per-b.per).slice(0,3);
- const tbl=(label,list,val,unit)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
-  `<table><tr><th>الفريق</th><th style="white-space:nowrap">ركنيات/ماتش</th><th style="white-space:nowrap">${unit}</th></tr>`+
-  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${o.cm.toFixed(1)}</td><td dir="ltr" style="white-space:nowrap">${val(o)}</td></tr>`).join('')+`</table>`;
- const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';return `بيجيب <b dir="ltr">${o.cm.toFixed(1)}</b> ركنية في الماتش، وكل <b dir="ltr">${o.per.toFixed(1)}</b> ركنية بيجيله هدف`;};
+ const least=rows.slice().sort((a,b)=>a.cm-b.cm||b.m-a.m).slice(0,5);
+ const tc=rows.reduce((a,o)=>a+o.c,0), tmatches=617;
+ const tbl=(label,list)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">ركنيات/ماتش</th><th style="white-space:nowrap">إجمالي</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${o.cm.toFixed(1)}</td><td dir="ltr" style="white-space:nowrap">${o.c}</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';return `بيجيب <b dir="ltr">${o.cm.toFixed(1)}</b> ركنية في الماتش (${o.c} في ${o.m} ماتش)`;};
  const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
- card('🚩 الركنيات: مين بيجيبها أكتر ومين بيستفيد منها',
-  `<div style="font-size:14px;line-height:1.95">في السامبل <b dir="ltr">${tc}</b> ركنية اتلعبت و<b dir="ltr">${tg}</b> هدف، يعني هدف كل <b dir="ltr">${(tc/tg).toFixed(1)}</b> ركنية في المتوسط. الكورة الثابتة بتجيب أهداف، بس مش كل فريق بيعرف يستغلها.</div>`+
-  tbl('أكتر 5 فرق في الركنيات:',most,o=>o.per.toFixed(1),'هدف كل كام ركنية')+
-  (best.length?tbl('أحسن استغلال (5+ ركنيات/ماتش):',best,o=>o.per.toFixed(1),'هدف كل كام ركنية'):'')+
+ card('🚩 الركنيات: مين بيجيبها أكتر ومين أقل',
+  `<div style="font-size:14px;line-height:1.95">في السامبل <b dir="ltr">${tc}</b> ركنية في <b dir="ltr">${tmatches}</b> ماتش، يعني حوالي <b dir="ltr">9.8</b> ركنية في الماتش (لكل فريق <b dir="ltr">4.9</b> في المتوسط). الرقم ده من إحصائيات ESPN الرسمية.</div>`+
+  tbl('أكتر 5 فرق في الركنيات:',most)+
+  tbl('أقل 5 فرق في الركنيات:',least)+
   mline+
-  `<div class="mut" style="font-size:11px;line-height:1.7">الركنيات من إحصائيات الماتشات الرسمية. «هدف كل كام ركنية» محسوب من إجمالي أهداف الفريق في السامبل مش من أهداف جاية من الركنية نفسها، فهو مؤشر تقريبي مش نسبة دقيقة. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة.</div>`);
+  `<div class="mut" style="font-size:11px;line-height:1.7">دي أعداد ركنيات بس. بيانات ESPN هنا مش بتربط الهدف بالركنية اللي جت منه، فمينفعش نحسب «هدف كل كام ركنية» ولا نرتب الفرق بالاستغلال من الركنيات، وأي رقم من النوع ده هيبقى قسمة ركنيات على إجمالي أهداف الفريق، وده مش استغلال للركنيات. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة.</div>`);
 };
