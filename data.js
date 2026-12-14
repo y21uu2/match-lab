@@ -547,3 +547,25 @@ window.mkSCL=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">الماتش ده نتيجته <b dir="ltr">${mine}</b>${hit?`، وهي من أكتر النتايج تكرارًا (<b dir="ltr">${hit[2]}</b> ماتش)`:''}.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">النتايج مكتوبة الأكبر الأول (يعني 2-1 معناها فوز 2-1 سواء على أرضه أو بره). الأرقام من نتايج الماتشات الرسمية في السامبل، مش تقدير.</div>`);
 };
+window.CRN={"AS Roma":[11,80,30],"Monza":[13,51,18],"Frosinone":[13,91,27],"Torino":[11,45,13],"Napoli":[14,89,19],"Lecce":[11,56,13],"Cagliari":[12,36,10],"Atalanta":[11,43,19],"Sassuolo":[14,51,17],"Internazionale":[13,75,35],"Como":[13,81,21],"Lazio":[12,64,29],"Venezia":[13,49,9],"Udinese":[11,53,9],"Juventus":[14,112,23],"Genoa":[14,60,15],"Fiorentina":[12,62,18],"Parma":[12,34,9],"Bologna":[12,62,18],"AC Milan":[14,50,30],"Nottingham Forest":[14,57,13],"Brighton & Hove Albion":[14,70,26],"Newcastle United":[12,63,16],"Sunderland":[14,45,10],"Tottenham Hotspur":[13,93,13],"Fulham":[13,68,13],"Brentford":[14,60,26],"Arsenal":[13,69,20],"Aston Villa":[13,67,21],"Everton":[14,71,16],"Ipswich Town":[14,47,18],"Manchester City":[14,81,27],"Liverpool":[14,89,21],"Manchester United":[14,80,18],"Leeds United":[13,57,15],"AFC Bournemouth":[14,70,20],"Hull City":[14,59,19],"Coventry City":[12,46,11],"Chelsea":[13,76,24],"Crystal Palace":[14,45,18],"Real Sociedad":[14,88,23],"Real Madrid":[16,112,39],"Barcelona":[14,82,55],"Atlético Madrid":[16,90,35],"Villarreal":[13,84,20],"Sevilla":[13,47,23],"Málaga":[13,64,11],"Rayo Vallecano":[12,59,14],"Levante":[13,52,16],"Racing Santander":[15,77,24],"Deportivo":[13,75,17],"Osasuna":[11,38,13],"Elche":[13,64,14],"Getafe":[11,43,6],"Valencia":[15,58,13],"Celta Vigo":[12,33,11],"Real Betis":[13,71,24],"Athletic Club":[14,87,25],"Alavés":[14,59,21],"Espanyol":[15,51,16],"Troyes":[13,78,12],"Lyon":[12,51,19],"Toulouse":[12,49,19],"Paris Saint-Germain":[12,72,27],"Strasbourg":[13,47,21],"Lorient":[12,39,12],"Stade Rennais":[13,76,28],"Brest":[12,45,21],"Paris FC":[13,56,21],"Le Mans":[13,42,17],"AS Monaco":[13,56,19],"Angers":[13,66,12],"Marseille":[13,58,27],"Nice":[13,70,21],"Lille":[12,53,15],"AJ Auxerre":[13,57,15],"Lens":[13,78,23],"Le Havre AC":[13,62,12],"SV Elversberg":[12,60,22],"VfB Stuttgart":[12,71,19],"Schalke 04":[12,39,6],"Borussia Dortmund":[12,63,19],"1. FC Union Berlin":[12,39,10],"Hamburg SV":[12,53,12],"FC Augsburg":[12,64,29],"FC Cologne":[12,57,16],"Eintracht Frankfurt":[12,76,20],"Werder Bremen":[12,50,25],"SC Freiburg":[12,53,24],"TSG Hoffenheim":[12,73,17],"Bayer Leverkusen":[12,92,29],"Borussia Mönchengladbach":[12,61,16],"RB Leipzig":[12,66,35],"Mainz":[12,65,24],"Bayern Munich":[12,93,31],"SC Paderborn 07":[12,50,16]};
+
+window.mkCRN=function(card,hn,an,s,gh,ga){
+ const D=window.CRN||{};
+ const rows=Object.keys(D).map(k=>({t:k,m:D[k][0],c:D[k][1],g:D[k][2]})).filter(o=>o.m>=8&&o.c>0);
+ if(rows.length<20)return;
+ rows.forEach(o=>{o.cm=o.c/o.m; o.per=o.g?o.c/o.g:0;});
+ const most=rows.slice().sort((a,b)=>b.cm-a.cm||b.m-a.m).slice(0,5);
+ const tc=rows.reduce((a,o)=>a+o.c,0), tg=rows.reduce((a,o)=>a+o.g,0);
+ const best=rows.filter(o=>o.cm>=5&&o.g>0).sort((a,b)=>a.per-b.per).slice(0,3);
+ const tbl=(label,list,val,unit)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">ركنيات/ماتش</th><th style="white-space:nowrap">${unit}</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${o.cm.toFixed(1)}</td><td dir="ltr" style="white-space:nowrap">${val(o)}</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';return `بيجيب <b dir="ltr">${o.cm.toFixed(1)}</b> ركنية في الماتش، وكل <b dir="ltr">${o.per.toFixed(1)}</b> ركنية بيجيله هدف`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('🚩 الركنيات: مين بيجيبها أكتر ومين بيستفيد منها',
+  `<div style="font-size:14px;line-height:1.95">في السامبل <b dir="ltr">${tc}</b> ركنية اتلعبت و<b dir="ltr">${tg}</b> هدف، يعني هدف كل <b dir="ltr">${(tc/tg).toFixed(1)}</b> ركنية في المتوسط. الكورة الثابتة بتجيب أهداف، بس مش كل فريق بيعرف يستغلها.</div>`+
+  tbl('أكتر 5 فرق في الركنيات:',most,o=>o.per.toFixed(1),'هدف كل كام ركنية')+
+  (best.length?tbl('أحسن استغلال (5+ ركنيات/ماتش):',best,o=>o.per.toFixed(1),'هدف كل كام ركنية'):'')+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الركنيات من إحصائيات الماتشات الرسمية. «هدف كل كام ركنية» محسوب من إجمالي أهداف الفريق في السامبل مش من أهداف جاية من الركنية نفسها، فهو مؤشر تقريبي مش نسبة دقيقة. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة.</div>`);
+};
