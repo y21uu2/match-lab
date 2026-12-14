@@ -527,3 +527,23 @@ window.mkS90=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">الهدف محسوب 90+ لو وقته في الأحداث الرسمية مكتوب زي 90+3. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة، وأهداف الترجيح مش محسوبة.</div>`);
 };
+window.SCLD=145;
+window.SCL=[[2,1,98],[1,0,86],[2,0,75],[1,1,59],[3,1,44],[0,0,39],[2,2,39],[3,0,38]];
+
+window.mkSCL=function(card,hn,an,s,gh,ga){
+ const R=window.SCL||[];
+ if(R.length<6)return;
+ const tot=R.reduce((a,r)=>a+r[2],0);
+ const all=617;
+ const top6=R.slice(0,6).reduce((a,r)=>a+r[2],0);
+ const draws=window.SCLD||0;
+ const tbl=`<table><tr><th>النتيجة</th><th style="white-space:nowrap">ماتشات</th><th style="white-space:nowrap">نسبة</th></tr>`+
+  R.map(r=>`<tr><td dir="ltr" style="white-space:nowrap">${r[0]}-${r[1]}</td><td dir="ltr" style="white-space:nowrap">${r[2]}</td><td dir="ltr" style="white-space:nowrap">${Math.round(r[2]/all*100)}%</td></tr>`).join('')+`</table>`;
+ const mine=[[gh,ga],[ga,gh]].map(p=>{const hi=Math.max(p[0],p[1]),lo=Math.min(p[0],p[1]);return hi+'-'+lo;})[0];
+ const hit=R.find(r=>r[0]===Math.max(gh,ga)&&r[1]===Math.min(gh,ga));
+ card('🎲 النتايج اللي بتتكرر: أكتر نتيجة في السامبل',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${all}</b> ماتش في السامبل، أكتر 6 نتايج غطّوا <b dir="ltr">${Math.round(top6/all*100)}%</b> من الماتشات، والتعادل حصل في <b dir="ltr">${draws}</b> ماتش (<b dir="ltr">${Math.round(draws/all*100)}%</b>). أشهر نتيجة <b dir="ltr">2-1</b> بـ <b dir="ltr">98</b> ماتش.</div>`+
+  tbl+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الماتش ده نتيجته <b dir="ltr">${mine}</b>${hit?`، وهي من أكتر النتايج تكرارًا (<b dir="ltr">${hit[2]}</b> ماتش)`:''}.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">النتايج مكتوبة الأكبر الأول (يعني 2-1 معناها فوز 2-1 سواء على أرضه أو بره). الأرقام من نتايج الماتشات الرسمية في السامبل، مش تقدير.</div>`);
+};
