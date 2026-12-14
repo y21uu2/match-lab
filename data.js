@@ -415,3 +415,22 @@ window.mkCB=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">الحالة محسوبة من توقيت الأهداف في keyEvents بتاعة ESPN لـ617 ماتش: النتيجة عند الدقيقة 70 من الأهداف اللي قبلها بس، والنتيجة النهائية من سجل الماتش. من غير ركلات الترجيح. الجدول فيه 6 من ${R.length} كومباك، مرتبة بعدد الأهداف في الماتش.</div>`);
 };
 window.CB=[["Chelsea","Crystal Palace",2,1],["Barcelona","Villarreal",3,2],["AS Roma","Atalanta",2,1],["Como","Torino",3,1],["Internazionale","Napoli",3,2],["Torino","Fiorentina",2,1],["Bologna","AC Milan",4,2],["Internazionale","Fiorentina",2,1],["Le Mans","Marseille",3,2],["Paris Saint-Germain","Strasbourg",3,1],["Nice","Strasbourg",2,1],["Stade Rennais","Angers",2,1],["Brentford","Nottingham Forest",2,0],["Ipswich Town","Fulham",2,1],["Manchester City","AFC Bournemouth",2,1],["Deportivo","Valencia",3,1],["Eintracht Frankfurt","Werder Bremen",2,1],["Bayer Leverkusen","Borussia Mönchengladbach",3,1],["Mainz","1. FC Union Berlin",2,1],["Werder Bremen","FC Augsburg",3,2],["SV Elversberg","Borussia Mönchengladbach",4,3],["FC Cologne","TSG Hoffenheim",3,2]];
+
+window.mkSMPL=function(card,hn,an,s,gh,ga){
+ const P=window.TPROF||{};
+ const rows=Object.keys(P).map(k=>({t:k,m:P[k][0],p:P[k][1],gf:P[k][2],ga:P[k][3],w:P[k][4]})).filter(o=>o.m>=8);
+ if(rows.length<10)return;
+ const top=rows.slice().sort((a,b)=>b.p-a.p||b.gf-a.gf).slice(0,5);
+ const low=rows.slice().sort((a,b)=>a.p-b.p||a.gf-b.gf).slice(0,5);
+ const tbl=(label,list)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">نقاط/ماتش</th><th style="white-space:nowrap">فوز %</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr">${o.p}</td><td dir="ltr">${o.w}</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';return `<b dir="ltr">${o.p}</b> نقطة في الماتش من <b dir="ltr">${o.m}</b> ماتش`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('🏅 جدول السامبل: مين أحسن فريق في البيانات اللي عندنا',
+  `<div style="font-size:14px;line-height:1.95">ده مش جدول الدوري الرسمي، ده ترتيب الفرق بنقاط الماتشات اللي في السامبل بس (<b dir="ltr">617</b> ماتش). الفرق اللي لعبت 8 ماتشات على الأقل (<b dir="ltr">${rows.length}</b> فريق من 96) بس اللي داخلة الترتيب.</div>`+
+  tbl('أعلى 5 فرق:',top)+
+  tbl('أقل 5 فرق:',low)+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">النقاط من نتائج ماتشات السامبل نفسها (3 للفوز و1 للتعادل)، مش من جدول الدوري الرسمي. الفرق اللي لعبت أقل من 8 ماتشات مش داخلة، والترتيب مش تصنيف قوة، هو بس اللي حصل في الماتشات دي.</div>`);
+};
