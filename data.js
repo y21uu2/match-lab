@@ -164,3 +164,24 @@ window.mkBB=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">النتائج من النتيجة الرسمية عند ESPN، والماتشات مرتبة بالتاريخ داخل السامبل (617 ماتش). الجدولين للفرق اللي خسرت 6 ماتشات على الأقل في السامبل (${cand.length} فريق من ${rows.length})، والسامبل 11-16 ماتش لكل فريق فالمقارنة تقريبية.</div>`);
 };
+
+window.H2={"1. FC Union Berlin":[5,5],"AC Milan":[14,16],"AFC Bournemouth":[13,7],"AJ Auxerre":[6,9],"AS Monaco":[8,11],"AS Roma":[14,16],"Alavés":[8,13],"Angers":[6,6],"Arsenal":[8,12],"Aston Villa":[9,12],"Atalanta":[10,9],"Athletic Club":[12,13],"Atlético Madrid":[14,21],"Barcelona":[24,31],"Bayer Leverkusen":[10,19],"Bayern Munich":[14,17],"Bologna":[7,11],"Borussia Dortmund":[5,14],"Borussia Mönchengladbach":[8,8],"Brentford":[11,15],"Brest":[14,7],"Brighton & Hove Albion":[14,12],"Cagliari":[6,4],"Celta Vigo":[5,6],"Chelsea":[9,15],"Como":[10,11],"Coventry City":[5,6],"Crystal Palace":[9,9],"Deportivo":[6,11],"Eintracht Frankfurt":[12,8],"Elche":[5,9],"Espanyol":[8,8],"Everton":[5,11],"FC Augsburg":[12,17],"FC Cologne":[6,10],"Fiorentina":[7,11],"Frosinone":[17,10],"Fulham":[7,6],"Genoa":[11,4],"Getafe":[0,6],"Hamburg SV":[5,7],"Hull City":[8,11],"Internazionale":[15,20],"Ipswich Town":[8,10],"Juventus":[6,17],"Lazio":[16,13],"Le Havre AC":[3,9],"Le Mans":[7,10],"Lecce":[8,5],"Leeds United":[5,10],"Lens":[8,15],"Levante":[7,9],"Lille":[7,8],"Liverpool":[9,12],"Lorient":[4,8],"Lyon":[10,9],"Mainz":[9,15],"Manchester City":[11,16],"Manchester United":[7,11],"Marseille":[12,15],"Monza":[8,10],"Málaga":[4,7],"Napoli":[6,13],"Newcastle United":[6,10],"Nice":[11,10],"Nottingham Forest":[7,6],"Osasuna":[5,8],"Paris FC":[9,12],"Paris Saint-Germain":[11,16],"Parma":[2,7],"RB Leipzig":[13,22],"Racing Santander":[13,11],"Rayo Vallecano":[7,7],"Real Betis":[9,15],"Real Madrid":[18,21],"Real Sociedad":[11,12],"SC Freiburg":[11,13],"SC Paderborn 07":[8,8],"SV Elversberg":[12,10],"Sassuolo":[8,9],"Schalke 04":[2,4],"Sevilla":[7,16],"Stade Rennais":[15,13],"Strasbourg":[6,15],"Sunderland":[6,4],"TSG Hoffenheim":[8,9],"Torino":[4,9],"Tottenham Hotspur":[4,9],"Toulouse":[5,14],"Troyes":[7,5],"Udinese":[5,4],"Valencia":[4,9],"Venezia":[1,8],"VfB Stuttgart":[7,12],"Villarreal":[7,13],"Werder Bremen":[5,20]};
+window.mkH2=function(card,hn,an,s,gh,ga){
+ const V=window.H2||{};
+ const rows=Object.keys(V).map(k=>{const a=V[k];const t=a[0]+a[1];return {k:k,f:a[0],s:a[1],t:t,p:t?Math.round(a[1]/t*100):0};});
+ if(!rows.length)return;
+ const cand=rows.filter(o=>o.t>=15);
+ const late=cand.slice().sort((a,b)=>b.p-a.p||b.t-a.t).slice(0,4);
+ const early=cand.slice().sort((a,b)=>a.p-b.p||b.t-a.t).slice(0,4);
+ const tbl=(list,label)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">الشوط التاني</th><th style="white-space:nowrap">من أهدافه</th></tr>`+
+  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.k}</bdi></td><td dir="ltr">${o.s} من ${o.t}</td><td dir="ltr">${o.p}%</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.k===k);if(!o)return '';return `سجل <b dir="ltr">${o.s}</b> من <b dir="ltr">${o.t}</b> هدف في الشوط التاني (<b dir="ltr">${o.p}%</b>)`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في الماتش ده: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('⏱️ الشوط التاني بيشيل مين: نسبة أهداف كل فريق بعد الاستراحة',
+  `<div style="font-size:14px;line-height:1.95">من <b dir="ltr">1878</b> هدف في السامبل، <b dir="ltr">1067</b> اتسجلوا في الشوط التاني يعني <b>56.8%</b>، و<b dir="ltr">811</b> في الأول. الفرق مش كبير في المجمل، بس على مستوى الفريق فيه ناس بتعتمد على الشوط التاني أكتر بكتير.</div>`+
+  tbl(late,'فرق أهدافها كلها تقريبًا في الشوط التاني:')+
+  tbl(early,'فرق بتخلص شغلها في الشوط الأول:')+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف وتوقيتها من keyEvents بتاعة ESPN لـ617 ماتش. الجدولين للفرق اللي سجلت 15 هدف على الأقل في السامبل (${cand.length} فريق من ${rows.length}). التوقيت الرسمي بيحسب الوقت بدل الضائع داخل الشوط، فالأهداف في 45+ محسوبة شوط أول و90+ شوط تاني.</div>`);
+};
