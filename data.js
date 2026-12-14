@@ -399,3 +399,19 @@ window.mkFIRST=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">أول هدف من keyEvents بتاعة ESPN في 617 ماتش، من غير ركلات الترجيح. الجدول للاعبين اللي فتحوا النتيجة 4 مرات على الأقل (${rows.length} من ${Object.keys(P).length} لاعب سجلوا 4+). أسماء اللاعبين زي ما ESPN كتبها، ومفيش عمود للفريق لأن ESPN بيحط الفريق غلط في بعض الأحداث فمش موثوق.</div>`);
 };
 window.FIRSTP={"هدف عكسي":[19,"Brighton & Hove Albion"],"Milutin Osmajic":[4,"Genoa"],"Gustavo Varela":[4,"Monza"],"Erling Haaland":[6,"Manchester City"],"Marcus Tavernier":[4,"AFC Bournemouth"],"Alejandro Grimaldo":[5,"Atlético Madrid"],"Ante Budimir":[4,"Osasuna"],"Kylian Mbappé":[4,"Real Madrid"],"Amine Gouiri":[4,"Marseille"],"Lassine Sinayoko":[4,"Paris FC"]};
+
+window.mkCB=function(card,hn,an,s,gh,ga){
+ const R=window.CB||[];
+ if(!R.length)return;
+ const big=R.slice().sort((a,b)=>(b[2]+b[3])-(a[2]+a[3])||b[2]-a[2]).slice(0,6);
+ const tbl=`<table><tr><th>الفريق</th><th style="white-space:nowrap">الخصم</th><th style="white-space:nowrap">النتيجة</th></tr>`+
+  big.map(r=>`<tr${(r[0]===hn||r[0]===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${r[0]}</bdi></td><td style="overflow-wrap:anywhere"><bdi>${r[1]}</bdi></td><td dir="ltr" style="white-space:nowrap">${r[2]}-${r[3]}</td></tr>`).join('')+`</table>`;
+ const mine=R.filter(r=>r[0]===hn||r[0]===an);
+ const mline=mine.length?`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: ${mine.map(r=>`<b>${r[0]}</b> كان متأخر بعد 70 وقلبها على <bdi>${r[1]}</bdi> <b dir="ltr">${r[2]}-${r[3]}</b>`).join('؛ ')}.</div>`:'';
+ card('🔄 اللي كان خسران بعد 70 دقيقة: الماتشات اللي اتقلبت',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">432</b> حالة فريق كان متأخر بعد الدقيقة 70 في السامبل، <b dir="ltr">22</b> بس منهم كسبوا الماتش (<b>5.1%</b>)، و<b dir="ltr">57</b> عادلوا (<b>13.2%</b>)، والباقي خسر. يعني الفريق اللي متأخر بعد 70 بيكسب في حالة واحدة من كل 20 تقريبًا، وبياخد نقطة أو أكتر في واحدة من كل 5 ونص.</div>`+
+  `<div style="font-size:13px;margin-top:10px">أكبر الكومباك في السامبل:</div>`+tbl+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الحالة محسوبة من توقيت الأهداف في keyEvents بتاعة ESPN لـ617 ماتش: النتيجة عند الدقيقة 70 من الأهداف اللي قبلها بس، والنتيجة النهائية من سجل الماتش. من غير ركلات الترجيح. الجدول فيه 6 من ${R.length} كومباك، مرتبة بعدد الأهداف في الماتش.</div>`);
+};
+window.CB=[["Chelsea","Crystal Palace",2,1],["Barcelona","Villarreal",3,2],["AS Roma","Atalanta",2,1],["Como","Torino",3,1],["Internazionale","Napoli",3,2],["Torino","Fiorentina",2,1],["Bologna","AC Milan",4,2],["Internazionale","Fiorentina",2,1],["Le Mans","Marseille",3,2],["Paris Saint-Germain","Strasbourg",3,1],["Nice","Strasbourg",2,1],["Stade Rennais","Angers",2,1],["Brentford","Nottingham Forest",2,0],["Ipswich Town","Fulham",2,1],["Manchester City","AFC Bournemouth",2,1],["Deportivo","Valencia",3,1],["Eintracht Frankfurt","Werder Bremen",2,1],["Bayer Leverkusen","Borussia Mönchengladbach",3,1],["Mainz","1. FC Union Berlin",2,1],["Werder Bremen","FC Augsburg",3,2],["SV Elversberg","Borussia Mönchengladbach",4,3],["FC Cologne","TSG Hoffenheim",3,2]];
