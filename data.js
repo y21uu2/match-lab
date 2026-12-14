@@ -589,3 +589,23 @@ window.mkS2S=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف محسوبة من توقيت الأحداث الرسمية (من الدقيقة 46 لـ 50). الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة، وأهداف الترجيح مش محسوبة.</div>`);
 };
+window.STRK={"AS Roma":[11,7,1],"Monza":[13,9,1],"Frosinone":[13,4,1],"Torino":[11,6,1],"Napoli":[14,6,2],"Lecce":[11,2,1],"Cagliari":[12,3,2],"Atalanta":[11,4,1],"Sassuolo":[14,7,3],"Internazionale":[13,13,0],"Como":[13,4,2],"Lazio":[12,12,0],"Venezia":[13,2,3],"Udinese":[11,4,4],"Juventus":[14,6,1],"Genoa":[14,5,2],"Fiorentina":[12,8,2],"Parma":[12,3,2],"Bologna":[12,8,1],"AC Milan":[14,14,0],"Nottingham Forest":[14,2,1],"Brighton & Hove Albion":[14,7,4],"Newcastle United":[12,4,1],"Sunderland":[14,3,3],"Tottenham Hotspur":[13,4,4],"Fulham":[13,10,1],"Brentford":[14,9,1],"Arsenal":[13,9,1],"Aston Villa":[13,7,2],"Everton":[14,3,2],"Ipswich Town":[14,5,1],"Manchester City":[14,8,1],"Liverpool":[14,4,1],"Manchester United":[14,3,2],"Leeds United":[13,3,2],"AFC Bournemouth":[14,7,2],"Hull City":[14,4,1],"Coventry City":[12,3,4],"Chelsea":[13,4,1],"Crystal Palace":[14,5,3],"Real Sociedad":[14,8,1],"Real Madrid":[16,12,1],"Barcelona":[14,14,0],"Atlético Madrid":[16,12,1],"Villarreal":[13,4,2],"Sevilla":[13,9,1],"Málaga":[13,5,3],"Rayo Vallecano":[12,5,2],"Levante":[13,5,2],"Racing Santander":[15,4,1],"Deportivo":[13,3,1],"Osasuna":[11,8,2],"Elche":[13,4,2],"Getafe":[11,3,4],"Valencia":[15,3,2],"Celta Vigo":[12,3,3],"Real Betis":[13,7,1],"Athletic Club":[14,4,2],"Alavés":[14,4,2],"Espanyol":[15,8,1],"Troyes":[13,3,3],"Lyon":[12,4,1],"Toulouse":[12,5,2],"Paris Saint-Germain":[12,12,0],"Strasbourg":[13,6,1],"Lorient":[12,6,1],"Stade Rennais":[13,8,1],"Brest":[12,8,1],"Paris FC":[13,5,2],"Le Mans":[13,6,1],"AS Monaco":[13,6,1],"Angers":[13,3,4],"Marseille":[13,9,1],"Nice":[13,8,2],"Lille":[12,9,1],"AJ Auxerre":[13,9,1],"Lens":[13,5,1],"Le Havre AC":[13,3,1],"SV Elversberg":[12,3,2],"VfB Stuttgart":[12,3,1],"Schalke 04":[12,1,3],"Borussia Dortmund":[12,6,1],"1. FC Union Berlin":[12,3,1],"Hamburg SV":[12,3,3],"FC Augsburg":[12,12,0],"FC Cologne":[12,5,2],"Eintracht Frankfurt":[12,5,1],"Werder Bremen":[12,8,1],"SC Freiburg":[12,12,0],"TSG Hoffenheim":[12,7,2],"Bayer Leverkusen":[12,6,1],"Borussia Mönchengladbach":[12,4,1],"RB Leipzig":[12,8,1],"Mainz":[12,11,1],"Bayern Munich":[12,8,1],"SC Paderborn 07":[12,2,3]};
+
+window.mkSTRK=function(card,hn,an,s,gh,ga){
+ const D=window.STRK||{};
+ const rows=Object.keys(D).map(k=>({t:k,m:D[k][0],r:D[k][1],b:D[k][2]})).filter(o=>o.m>=8);
+ if(rows.length<20)return;
+ const best=rows.slice().sort((a,b)=>b.r-a.r||b.m-a.m).slice(0,5);
+ const worst=rows.slice().sort((a,b)=>b.b-a.b||b.m-a.m).slice(0,5);
+ const tbl=(label,list,key)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">${key==='r'?'ماتشات ورا بعض':'صيام ورا بعض'}</th><th style="white-space:nowrap">إجمالي ماتشاته</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${o[key]}</td><td dir="ltr" style="white-space:nowrap">${o.m}</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';return `أطول سلسلة تسجيل عنده <b dir="ltr">${o.r}</b> ماتش، وأطول صيام <b dir="ltr">${o.b}</b> ماتش (من ${o.m})`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('🔥 السلاسل: مين بيسجل في كل ماتش ومين بغى فترات صيام',
+  `<div style="font-size:14px;line-height:1.95">في السامبل <b dir="ltr">96</b> فريق، أطول سلسلة تسجيل متواصلة <b dir="ltr">14</b> ماتش (Barcelona وAC Milan سجلوا في كل ماتشاتهم اللي في العينة)، وأطول فترة من غير ولا هدف <b dir="ltr">7</b> ماتشات (Brighton). السلسلة محسوبة بترتيب تواريخ الماتشات.</div>`+
+  tbl('أطول 5 سلاسل تسجيل:',best,'r')+
+  tbl('أطول 5 فترات من غير هدف:',worst,'b')+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الترتيب بترتيب تواريخ الماتشات في السامبل، والسامبل مش الموسم كامل، فالسلسلة دي أطول سلسلة في العينة مش في الموسم. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة.</div>`);
+};
