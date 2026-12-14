@@ -1,6 +1,7 @@
 
 const API='https://site.api.espn.com/apis/site/v2/sports/soccer/';
 const LG={'eng.1':'الدوري الإنجليزي','esp.1':'الدوري الإسباني','ita.1':'الدوري الإيطالي','ger.1':'الدوري الألماني','fra.1':'الدوري الفرنسي','uefa.champions':'دوري الأبطال','uefa.europa':'الدوري الأوروبي','caf.champions':'دوري أبطال أفريقيا','egy.1':'الدوري المصري','ksa.1':'الدوري السعودي','eng.2':'التشامبيونشيب','ned.1':'الهولندي','por.1':'البرتغالي'};
+window.LG=LG;
 const S={lg:'esp.1',date:new Date(),f:'all',ev:[],feat:0};window.__lg=()=>S.lg;
 const $=s=>document.querySelector(s),ymd=d=>d.toISOString().slice(0,10).replaceAll('-','');
 const J=async u=>{for(const x of [u,u.replace('site.api','site.web.api')]){try{const r=await fetch(x);if(r.ok)return await r.json()}catch(e){}}throw 0};
