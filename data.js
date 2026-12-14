@@ -344,7 +344,7 @@ window.mkPROF=function(card,hn,an,s,gh,ga){
  const P=window.TPROF||{};
  const H=P[hn], A=P[an];
  if(!H||!A)return;
- const row=(lbl,h,a,hi)=>`<tr><td style="overflow-wrap:anywhere">${lbl}</td><td dir="ltr"${hi==='h'?' style="background:#0f2a1d"':''}>${h}</td><td dir="ltr"${hi==='a'?' style="background:#0f2a1d"':''}>${a}</td></tr>`;
+ const row=(lbl,h,a)=>`<tr><td style="overflow-wrap:anywhere">${lbl}</td><td dir="ltr">${h}</td><td dir="ltr">${a}</td></tr>`;
  const rows=[
   ['ماتشات في السامبل',H[0],A[0],''],
   ['نقاط لكل ماتش',H[1],A[1],H[1]===A[1]?'':(H[1]>A[1]?'h':'a')],
@@ -356,9 +356,9 @@ window.mkPROF=function(card,hn,an,s,gh,ga){
   ['أهداف دخلت مرماه بعد 75',H[7],A[7],H[7]===A[7]?'':(H[7]<A[7]?'h':'a')]
  ];
  card('⚖️ الفريقين وجه لوجه: بروفايل كل واحد في السامبل',
-  `<div style="font-size:14px;line-height:1.95">كل رقم هنا محسوب من ماتشات الفريق في السامبل، مش من الترتيب الرسمي. الخلفية الخضرا على الرقم الأحسن في كل صف.</div>`+
+  `<div style="font-size:14px;line-height:1.95">كل رقم هنا محسوب من ماتشات الفريق في السامبل، مش من الترتيب الرسمي.</div>`+
   `<table><tr><th>المقياس</th><th style="white-space:nowrap;font-size:12px"><bdi>${hn}</bdi></th><th style="white-space:nowrap;font-size:12px"><bdi>${an}</bdi></th></tr>`+
-  rows.map(r=>row(r[0],r[1],r[2],r[3])).join('')+`</table>`+
+  rows.map(r=>row(r[0],r[1],r[2])).join('')+`</table>`+
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفرق بينهم في نقاط الماتش: <b dir="ltr">${Math.abs(H[1]-A[1]).toFixed(2)}</b>، وفي الأهداف المسجلة: <b dir="ltr">${Math.abs(H[2]-A[2]).toFixed(2)}</b> لكل ماتش.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">من 617 ماتش خلصت، فرق لعبت 5 ماتشات على الأقل (${Object.keys(P).length} فريق). النقاط من نتائج الماتشات دي مش من جدول الدوري، والأهداف بعد 75 من توقيت keyEvents بتاعة ESPN.</div>`);
 };
