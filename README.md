@@ -4,6 +4,8 @@ Free, open-source football match analysis in Arabic. A static web app with no ba
 
 **Live:** https://y21uu2.github.io/match-lab/
 
+![Match Lab: league chips and today's matches](docs/screenshot.png)
+
 ## What it does
 
 Most people watch a match and remember the goals. Match Lab reads the real event data of a finished match and turns it into something you can learn from:
