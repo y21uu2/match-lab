@@ -185,3 +185,25 @@ window.mkH2=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف وتوقيتها من keyEvents بتاعة ESPN لـ617 ماتش. الجدولين للفرق اللي سجلت 15 هدف على الأقل في السامبل (${cand.length} فريق من ${rows.length}). التوقيت الرسمي بيحسب الوقت بدل الضائع داخل الشوط، فالأهداف في 45+ محسوبة شوط أول و90+ شوط تاني.</div>`);
 };
+
+
+window.mkRC=function(card,hn,an,s,gh,ga){
+ const V=window.RC||{};
+ const rows=Object.keys(V).map(k=>{const a=V[k];return {k:k,r:a[0],m:a[1],p:a[2],gc:a[3],gs:a[4],ppm:a[1]?a[2]/a[1]:0};});
+ if(!rows.length)return;
+ const many=rows.slice().sort((a,b)=>b.r-a.r||a.ppm-b.ppm||b.m-a.m).slice(0,6);
+ const live=rows.slice().sort((a,b)=>b.ppm-a.ppm||b.r-a.r||b.m-a.m).slice(0,6);
+ const tbl=(list,label)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">طرد</th><th style="white-space:nowrap">نقاط/المتاح</th></tr>`+
+  list.map(o=>`<tr${(o.k===hn||o.k===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.k}</bdi></td><td dir="ltr">${o.r}</td><td dir="ltr">${o.p}/${o.m*3}</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.k===k);if(!o)return '';return `خد <b dir="ltr">${o.r}</b> طرد في <b dir="ltr">${o.m}</b> ماتش وجاب <b dir="ltr">${o.p}</b> نقطة من <b dir="ltr">${o.m*3}</b>`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('🟥 الطرد: مين بيدفع التمن ومين بيكمّل بعشرة',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">99</b> ماتش من <b dir="ltr">617</b> (<b>16.0%</b>) كان فيه طرد، بإجمالي <b dir="ltr">105</b> كارت أحمر. الفريق اللي بياخد طرد بيجيب <b>24.9%</b> بس من النقاط المتاحة له (77 من 309) مقابل <b>46.1%</b> متوسط السامبل كله. وبعد الطرد الخصم سجل <b dir="ltr">97</b> هدف مقابل <b dir="ltr">29</b> سجلهم الفريق الناقص.</div>`+
+  tbl(many,'أكتر فرق بتاخد طرد:')+
+  tbl(live,'أحسن ناس عاشت بعشرة:')+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الخصم بيسجل بعد الطرد في <b dir="ltr">57</b> من <b dir="ltr">103</b> حالة، والوسيط <b dir="ltr">9</b> دقايق بعد الكارت.</div>`+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الطرد من keyEvents بتاعة ESPN (red-card) في 617 ماتش، من غير ركلات الترجيح. الجدولين للفرق اللي خدت طردين على الأقل (${rows.length} فريق من 96). النقاط من نتيجة الماتش النهائية، والأهداف بعد الطرد محسوبة من دقيقته، والهدف العكسي محسوب للفريق المستفيد. النسبة 24.9% مش تقدير، دي النقاط الفعلية اللي جابوها في الماتشات دي.</div>`);
+};
+window.RC={"Parma":[2,2,0,2,1],"Cagliari":[2,2,0,1,0],"Sassuolo":[2,2,0,5,1],"Newcastle United":[2,2,0,1,0],"Manchester United":[2,2,0,5,0],"Liverpool":[2,2,0,5,0],"Sunderland":[4,4,0,4,0],"Brighton & Hove Albion":[2,2,3,2,1],"Brentford":[3,2,0,3,0],"Getafe":[4,4,0,5,0],"Real Madrid":[4,4,4,3,2],"Espanyol":[2,2,1,1,0],"Villarreal":[2,2,3,0,1],"Valencia":[2,2,0,1,0],"Sevilla":[3,3,4,2,2],"Le Havre AC":[4,4,0,4,2],"AJ Auxerre":[3,3,0,7,2],"Lens":[2,2,3,1,0],"Crystal Palace":[2,2,0,4,1],"Real Sociedad":[2,2,6,1,1],"Deportivo":[3,3,3,0,0],"Athletic Club":[2,2,0,4,1],"Rayo Vallecano":[2,1,3,0,0],"TSG Hoffenheim":[4,4,3,5,1],"Borussia Mönchengladbach":[2,2,0,5,0]};
