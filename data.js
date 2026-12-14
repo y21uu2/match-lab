@@ -383,3 +383,19 @@ window.mkHTL=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">نتيجة نص الماتش من linescores بتاعة ESPN في 617 ماتش. الجدولين للفرق اللي لعبت 5 ماتشات على الأقل وهي متعادلة في نصها (${rows.length} فريق).</div>`);
 };
 window.HTL={"Torino":[1,7],"Monza":[1,5],"Venezia":[2,8],"Juventus":[3,6],"Napoli":[4,8],"Sassuolo":[2,7],"Parma":[0,7],"Bologna":[3,6],"Cagliari":[3,5],"AC Milan":[3,5],"Nottingham Forest":[1,8],"Arsenal":[5,6],"Aston Villa":[0,5],"Sunderland":[1,8],"Leeds United":[3,6],"Tottenham Hotspur":[1,6],"Hull City":[2,6],"Everton":[2,8],"Fulham":[1,8],"Liverpool":[2,5],"Chelsea":[3,7],"Coventry City":[2,5],"Manchester United":[1,7],"Real Sociedad":[2,7],"Real Madrid":[4,7],"Villarreal":[4,10],"Racing Santander":[2,7],"Deportivo":[2,8],"Getafe":[2,7],"Valencia":[3,9],"Athletic Club":[1,7],"Alavés":[2,9],"Espanyol":[2,10],"Celta Vigo":[1,6],"Real Betis":[4,8],"Sevilla":[2,6],"Levante":[1,6],"Elche":[0,6],"Atlético Madrid":[6,9],"Internazionale":[5,5],"Lorient":[4,7],"Paris FC":[2,6],"Le Mans":[0,5],"Angers":[1,6],"Marseille":[4,6],"Nice":[1,5],"AJ Auxerre":[1,5],"Toulouse":[2,5],"1. FC Union Berlin":[1,6],"Hamburg SV":[4,8],"FC Cologne":[1,5],"Eintracht Frankfurt":[3,6],"Werder Bremen":[2,5],"SC Freiburg":[3,5],"Borussia Mönchengladbach":[1,6],"VfB Stuttgart":[0,5],"SV Elversberg":[0,5],"Schalke 04":[0,5],"Borussia Dortmund":[4,6]};
+
+window.mkFIRST=function(card,hn,an,s,gh,ga){
+ const P=window.FIRSTP||{};
+ const rows=Object.keys(P).map(k=>({p:k,n:P[k][0],t:P[k][1]})).filter(o=>o.n>=4&&o.p!=='هدف عكسي').sort((a,b)=>b.n-a.n||a.p.localeCompare(b.p)).slice(0,6);
+ if(!rows.length)return;
+ const og=P['هدف عكسي']?P['هدف عكسي'][0]:0;
+ const tbl=`<table><tr><th>اللاعب</th><th style="white-space:nowrap">فتح النتيجة</th></tr>`+
+  rows.map(o=>`<tr><td style="overflow-wrap:anywhere"><bdi>${o.p}</bdi></td><td dir="ltr">${o.n}</td></tr>`).join('')+`</table>`;
+ const mline='';
+ card('🥇 أول هدف في الماتش: مين بيفتح النتيجة',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">578</b> ماتش من <b dir="ltr">617</b> (<b>93.7%</b>) كان فيه أهداف، والباقي <b dir="ltr">39</b> ماتش خلصوا 0-0. أول هدف بييجي في المتوسط عند الدقيقة <b dir="ltr">29.4</b> (الوسيط <b dir="ltr">24</b>)، و<b dir="ltr">204</b> ماتش (<b>35.3%</b>) اتفتحوا بهدف في أول ربع ساعة. و<b dir="ltr">${og}</b> ماتش اتفتحوا بهدف عكسي.</div>`+
+  `<div style="font-size:13px;margin-top:10px">أكتر لاعبين بيفتحوا النتيجة:</div>`+tbl+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">أول هدف من keyEvents بتاعة ESPN في 617 ماتش، من غير ركلات الترجيح. الجدول للاعبين اللي فتحوا النتيجة 4 مرات على الأقل (${rows.length} من ${Object.keys(P).length} لاعب سجلوا 4+). أسماء اللاعبين زي ما ESPN كتبها، ومفيش عمود للفريق لأن ESPN بيحط الفريق غلط في بعض الأحداث فمش موثوق.</div>`);
+};
+window.FIRSTP={"هدف عكسي":[19,"Brighton & Hove Albion"],"Milutin Osmajic":[4,"Genoa"],"Gustavo Varela":[4,"Monza"],"Erling Haaland":[6,"Manchester City"],"Marcus Tavernier":[4,"AFC Bournemouth"],"Alejandro Grimaldo":[5,"Atlético Madrid"],"Ante Budimir":[4,"Osasuna"],"Kylian Mbappé":[4,"Real Madrid"],"Amine Gouiri":[4,"Marseille"],"Lassine Sinayoko":[4,"Paris FC"]};
