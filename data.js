@@ -293,3 +293,27 @@ window.mkLATE75=function(card,hn,an,s,gh,ga){
 };
 window.LATE75={"Donyell Malen":[3,7,"AS Roma"],"Igor Thiago":[3,3,"Brentford"],"Raphinha":[3,18,"Barcelona"],"Alejandro Grimaldo":[3,7,"Atlético Madrid"],"Adrián Niño":[3,7,"Málaga"],"Carlos Espí":[3,3,"Real Madrid"],"Ludovic Ajorque":[3,5,"Brest"],"Estéban Lepaul":[4,11,"Stade Rennais"],"Gessime Yassine":[3,4,"Strasbourg"],"Lassine Sinayoko":[3,9,"Paris FC"],"Georges Mikautadze":[3,6,"Villarreal"],"Kylian Mbappé":[3,14,"Real Madrid"],"Álex Baena":[3,7,"Atlético Madrid"],"Patrik Schick":[7,13,"Bayer Leverkusen"],"Niclas Füllkrug":[4,11,"Werder Bremen"],"Phillip Tietz":[4,8,"Mainz"],"Felix Nmecha":[3,6,"Borussia Dortmund"],"Rômulo":[3,6,"RB Leipzig"]};
 window.TEAM75={"AS Roma":[9,29],"Frosinone":[4,27],"Atalanta":[3,19],"Internazionale":[9,33],"Lazio":[4,28],"Juventus":[9,22],"Genoa":[1,15],"Sassuolo":[4,16],"Fiorentina":[4,17],"Bologna":[3,17],"Monza":[1,17],"AC Milan":[1,28],"Como":[5,21],"Napoli":[4,18],"Arsenal":[4,20],"Brentford":[9,25],"Everton":[4,15],"Aston Villa":[5,21],"Ipswich Town":[6,18],"Manchester City":[5,27],"Liverpool":[5,20],"Leeds United":[5,15],"AFC Bournemouth":[1,18],"Manchester United":[6,17],"Chelsea":[6,24],"Crystal Palace":[4,17],"Hull City":[4,19],"Newcastle United":[3,16],"Brighton & Hove Albion":[5,23],"Real Madrid":[10,37],"Barcelona":[11,53],"Atlético Madrid":[11,35],"Villarreal":[6,19],"Real Sociedad":[3,23],"Sevilla":[9,23],"Levante":[7,16],"Racing Santander":[3,24],"Real Betis":[7,23],"Athletic Club":[5,25],"Alavés":[8,21],"Espanyol":[3,15],"Lyon":[5,19],"Paris Saint-Germain":[7,26],"Brest":[4,21],"Stade Rennais":[7,27],"AS Monaco":[3,18],"Marseille":[7,27],"Lille":[4,15],"Toulouse":[3,19],"Nice":[4,19],"Le Mans":[4,17],"Strasbourg":[7,19],"Lens":[5,22],"Paris FC":[4,21],"SV Elversberg":[6,22],"VfB Stuttgart":[4,19],"Borussia Dortmund":[7,17],"Werder Bremen":[10,25],"Eintracht Frankfurt":[2,18],"SC Freiburg":[5,22],"TSG Hoffenheim":[3,16],"Borussia Mönchengladbach":[2,16],"Bayer Leverkusen":[10,29],"Mainz":[11,23],"RB Leipzig":[10,35],"Bayern Munich":[5,30],"SC Paderborn 07":[3,16],"FC Cologne":[5,16],"FC Augsburg":[6,26]};
+
+window.mkSAMPLE=function(card,hn,an,s,gh,ga){
+ const rows=[
+  ['ماتشات خلصت في السامبل','617',''],
+  ['دوريات','5','إنجليزي، إسباني، إيطالي، ألماني، فرنسي'],
+  ['فرق','96',''],
+  ['أهداف','1878','3.04 لكل ماتش'],
+  ['ماتشات سلبية 0-0','39','6.3%'],
+  ['كروت صفرا','2343','3.8 لكل ماتش'],
+  ['كروت حمرا','105','0.17 لكل ماتش'],
+  ['ركلات جزاء','177','136 مسجلة (76.8%)'],
+  ['أهداف عكسية','63',''],
+  ['أهداف بالرأس','257','14.2% من الأهداف'],
+  ['أهداف بعد الدقيقة 75','436','24.0%'],
+  ['أهداف في الوقت بدل الضائع 90+','148','8.2%']
+ ];
+ const tbl=`<table><tr><th>البند</th><th style="white-space:nowrap">العدد</th><th>ملاحظة</th></tr>`+
+  rows.map(r=>`<tr><td style="overflow-wrap:anywhere">${r[0]}</td><td dir="ltr" style="white-space:nowrap">${r[1]}</td><td style="font-size:12px;color:#8fa0c4">${r[2]}</td></tr>`).join('')+`</table>`;
+ card('📋 بطاقة السامبل: الأرقام اللي كل التحليلات دي مبنية عليها',
+  `<div style="font-size:14px;line-height:1.95">كل كارت في الصفحة دي محسوب من نفس الـ<b dir="ltr">617</b> ماتش اللي خلصت في 5 دوريات. مفيش أرقام مولّدة ولا تقديرات في الجداول، أي حاجة تقديرية مكتوب جنبها إنها تقدير.</div>`+
+  `<div style="font-size:13px;margin-top:10px">الأساس:</div>`+tbl+
+  `<div style="font-size:13px;line-height:1.95;margin-top:10px">اللي مش موجود في البيانات: xG رسمي، تتبع حركة اللاعبين، تمريرات كاملة لكل لاعب، وتقييمات جاهزة. أي حاجة زي كده في التطبيق بتتحسب هنا ومكتوب إنها تقدير.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">المصدر: ESPN public soccer JSON، ماتشات خلصت بس، من غير ركلات الترجيح. النسب محسوبة من 1878 هدف أو من 617 ماتش زي ما مكتوب في كل صف.</div>`);
+};
