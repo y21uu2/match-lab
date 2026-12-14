@@ -609,3 +609,18 @@ window.mkSTRK=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">الترتيب بترتيب تواريخ الماتشات في السامبل، والسامبل مش الموسم كامل، فالسلسلة دي أطول سلسلة في العينة مش في الموسم. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة.</div>`);
 };
+window.GTM=[243,265,259,354,306,451];
+
+window.mkGTM=function(card,hn,an,s,gh,ga){
+ const B=window.GTM||[];
+ if(B.length!==6)return;
+ const tot=B.reduce((a,b)=>a+b,0);
+ const labs=['1-15','16-30','31-45','46-60','61-75','76-90'];
+ const h1=B[0]+B[1]+B[2], h2=B[3]+B[4]+B[5];
+ const tbl=`<table><tr><th>الدقايق</th><th style="white-space:nowrap">أهداف</th><th style="white-space:nowrap">نسبة</th></tr>`+
+  B.map((n,i)=>`<tr><td dir="ltr" style="white-space:nowrap">${labs[i]}</td><td dir="ltr" style="white-space:nowrap">${n}</td><td dir="ltr" style="white-space:nowrap">${(n/tot*100).toFixed(1)}%</td></tr>`).join('')+`</table>`;
+ card('📈 إمتى بتتسجل الأهداف: السامبل بيميل للتاني',
+  `<div style="font-size:14px;line-height:1.95">من <b dir="ltr">${tot}</b> هدف في السامبل، <b dir="ltr">${B[5]}</b> منهم (<b>${(B[5]/tot*100).toFixed(0)}%</b>) اتسجلوا في آخر ربع ساعة، مقابل <b dir="ltr">${B[0]}</b> بس (<b>${(B[0]/tot*100).toFixed(0)}%</b>) في أول ربع. الشوط التاني شايل <b>${(h2/tot*100).toFixed(0)}%</b> من الأهداف (<b dir="ltr">${h2}</b>) والأول <b>${(h1/tot*100).toFixed(0)}%</b> (<b dir="ltr">${h1}</b>).</div>`+
+  tbl+
+  `<div class="mut" style="font-size:11px;line-height:1.7">التوقيت من أحداث الماتشات الرسمية. الأهداف العكسية والبلنتيات محسوبة كأهداف، وأهداف الترجيح مش محسوبة. الفترات ستة متساوية من 15 دقيقة.</div>`);
+};
