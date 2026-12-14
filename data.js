@@ -434,3 +434,76 @@ window.mkSMPL=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">النقاط من نتائج ماتشات السامبل نفسها (3 للفوز و1 للتعادل)، مش من جدول الدوري الرسمي. الفرق اللي لعبت أقل من 8 ماتشات مش داخلة، والترتيب مش تصنيف قوة، هو بس اللي حصل في الماتشات دي.</div>`);
 };
+window.CRD={"AS Roma":[11,114,20],"Monza":[13,152,22],"Frosinone":[13,207,27],"Torino":[11,115,14],"Napoli":[14,129,14],"Lecce":[11,148,20],"Cagliari":[12,147,19],"Atalanta":[11,101,15],"Sassuolo":[14,140,19],"Internazionale":[13,124,18],"Como":[13,103,13],"Lazio":[12,125,14],"Venezia":[13,138,29],"Udinese":[11,115,16],"Juventus":[14,164,16],"Genoa":[14,135,24],"Fiorentina":[12,148,23],"Parma":[12,129,19],"Bologna":[12,151,24],"AC Milan":[14,135,23],"Nottingham Forest":[14,192,31],"Brighton & Hove Albion":[14,185,33],"Newcastle United":[12,157,34],"Sunderland":[14,170,26],"Tottenham Hotspur":[13,179,24],"Fulham":[13,139,26],"Brentford":[14,177,25],"Arsenal":[13,140,23],"Aston Villa":[13,137,28],"Everton":[14,119,26],"Ipswich Town":[14,167,26],"Manchester City":[14,153,19],"Liverpool":[14,188,31],"Manchester United":[14,159,28],"Leeds United":[13,176,24],"AFC Bournemouth":[14,189,33],"Hull City":[14,151,40],"Coventry City":[12,132,11],"Chelsea":[13,122,26],"Crystal Palace":[14,149,27],"Real Sociedad":[14,161,27],"Real Madrid":[16,132,31],"Barcelona":[14,156,25],"Atlético Madrid":[16,188,34],"Villarreal":[13,153,34],"Sevilla":[13,200,38],"Málaga":[13,148,27],"Rayo Vallecano":[12,150,29],"Levante":[13,145,20],"Racing Santander":[15,180,35],"Deportivo":[13,149,22],"Osasuna":[11,168,28],"Elche":[13,172,31],"Getafe":[11,159,29],"Valencia":[15,200,34],"Celta Vigo":[12,157,22],"Real Betis":[13,127,27],"Athletic Club":[14,185,32],"Alavés":[14,200,32],"Espanyol":[15,229,43],"Troyes":[13,163,21],"Lyon":[12,149,17],"Toulouse":[12,181,25],"Paris Saint-Germain":[12,88,10],"Strasbourg":[13,156,22],"Lorient":[12,120,15],"Stade Rennais":[13,164,28],"Brest":[12,163,17],"Paris FC":[13,182,31],"Le Mans":[13,185,32],"AS Monaco":[13,157,23],"Angers":[13,136,20],"Marseille":[13,145,19],"Nice":[13,128,29],"Lille":[12,144,24],"AJ Auxerre":[13,213,27],"Lens":[13,162,23],"Le Havre AC":[13,197,19],"SV Elversberg":[12,142,19],"VfB Stuttgart":[12,121,19],"Schalke 04":[12,117,17],"Borussia Dortmund":[12,122,23],"1. FC Union Berlin":[12,138,29],"Hamburg SV":[12,154,22],"FC Augsburg":[12,112,18],"FC Cologne":[12,114,27],"Eintracht Frankfurt":[12,128,23],"Werder Bremen":[12,128,22],"SC Freiburg":[12,117,23],"TSG Hoffenheim":[12,149,16],"Bayer Leverkusen":[12,127,25],"Borussia Mönchengladbach":[12,166,30],"RB Leipzig":[12,126,13],"Mainz":[12,159,26],"Bayern Munich":[12,113,12],"SC Paderborn 07":[12,120,14]};
+
+window.mkCRD=function(card,hn,an,s,gh,ga){
+ const D=window.CRD||{};
+ const rows=Object.keys(D).map(k=>({t:k,m:D[k][0],f:D[k][1],y:D[k][2]})).filter(o=>o.m>=8&&o.y>0);
+ if(rows.length<20)return;
+ const tm=rows.reduce((a,o)=>a+o.m,0), tf=rows.reduce((a,o)=>a+o.f,0), ty=rows.reduce((a,o)=>a+o.y,0);
+ const avgF=(tf/tm).toFixed(1), avgY=(ty/tm).toFixed(2), avgR=(tf/ty).toFixed(2);
+ rows.forEach(o=>{o.fm=o.f/o.m; o.ym=o.y/o.m; o.ratio=o.f/o.y;});
+ const harsh=rows.slice().sort((a,b)=>a.ratio-b.ratio||b.ym-a.ym).slice(0,5);
+ const soft=rows.slice().sort((a,b)=>b.ratio-a.ratio||a.ym-b.ym).slice(0,5);
+ const tbl=(label,list)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">أخطاء/ماتش</th><th style="white-space:nowrap">كارت كل كام خطأ</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${o.fm.toFixed(1)}</td><td dir="ltr" style="white-space:nowrap">${o.ratio.toFixed(1)}</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';return `<b dir="ltr">${o.fm.toFixed(1)}</b> خطأ في الماتش وكارت كل <b dir="ltr">${o.ratio.toFixed(1)}</b> خطأ (${o.y} كارت في ${o.m} ماتش)`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('🟨 كل كام خطأ بيطلع كارت في السامبل: مين الحكام بيحاسبوهم أسرع',
+  `<div style="font-size:14px;line-height:1.95">في السامبل كل فريق بيعمل <b dir="ltr">${avgF}</b> خطأ في الماتش وبياخد <b dir="ltr">${avgY}</b> كارت أصفر، يعني كارت كل <b dir="ltr">${avgR}</b> خطأ في المتوسط (${tf} خطأ و${ty} كارت في ${tm} ماتش-فريق). الأرقام دي من إحصائيات الماتشات الرسمية، مش تقدير.</div>`+
+  tbl('أسرع 5 فرق في الكروت (كارت كل عدد خطأ أقل):',harsh)+
+  tbl('أبطأ 5 فرق (الحكام بيسيبوهم يلعبوا):',soft)+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الكارت هنا أصفر بس، والطرد مش داخل في النسبة. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة. النسبة دي بتتأثر بالحكم اللي بيدير الماتش كمان مش بس بخشونة الفريق، فخدها كمؤشر مش حكم.</div>`);
+};
+window.LWP=[["Nottingham Forest","Manchester City",22.0,3,1],["Alavés","Villarreal",24.1,1,0],["Chelsea","Brighton & Hove Albion",25.6,4,3],["Alavés","Real Madrid",25.7,2,1],["Hull City","AFC Bournemouth",27.2,2,0],["Hull City","Manchester United",28.5,2,0],["Osasuna","Elche",28.6,2,0],["Lecce","Venezia",28.9,2,0]];
+
+window.mkLWP=function(card,hn,an,s,gh,ga){
+ const R=window.LWP||[];
+ if(R.length<5)return;
+ const tbl=`<table><tr><th>الفريق</th><th style="white-space:nowrap">استحواذ</th><th style="white-space:nowrap">النتيجة</th></tr>`+
+  R.map(r=>`<tr${(r[0]===hn||r[0]===an||r[1]===hn||r[1]===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${r[0]}</bdi></td><td dir="ltr" style="white-space:nowrap">${r[2].toFixed(1)}%</td><td dir="ltr" style="white-space:nowrap">${r[3]}-${r[4]}</td></tr>`).join('')+`</table>`;
+ card('🪄 كسب من غير كورة: أقل استحواذ في ماتش متكسب',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">472</b> ماتش محسوم في السامبل، الفريق الكسبان كان متوسط استحواذه <b dir="ltr">51.4%</b>، و<b dir="ltr">152</b> ماتش منهم (<b>32%</b>) الفريق الكسبان كان استحواذه أقل من 45%. يعني الاستحواذ مش شرط للفوز، وفي حالات كتير الكسبان بيسيب الكورة وبياخد النتيجة.</div>`+
+  `<div style="font-size:13px;margin-top:10px">أقل 8 استحواذ لفريق كسب الماتش:</div>`+tbl+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الاستحواذ والنتيجة من إحصائيات الماتشات الرسمية. الماتشات اللي انتهت بتعادل مش داخلة (لأن مفيش كسبان)، والاستحواذ مقرّب من ESPN.</div>`);
+};
+window.BLNK={"AS Roma":[11,2],"Monza":[13,2],"Frosinone":[13,3],"Torino":[11,2],"Napoli":[14,4],"Lecce":[11,3],"Cagliari":[12,4],"Atalanta":[11,2],"Sassuolo":[14,4],"Internazionale":[13,0],"Como":[13,4],"Lazio":[12,0],"Venezia":[13,8],"Udinese":[11,5],"Juventus":[14,3],"Genoa":[14,4],"Fiorentina":[12,3],"Parma":[12,6],"Bologna":[12,2],"AC Milan":[14,0],"Nottingham Forest":[14,7],"Brighton & Hove Albion":[14,5],"Newcastle United":[12,3],"Sunderland":[14,6],"Tottenham Hotspur":[13,5],"Fulham":[13,2],"Brentford":[14,1],"Arsenal":[13,1],"Aston Villa":[13,3],"Everton":[14,4],"Ipswich Town":[14,4],"Manchester City":[14,1],"Liverpool":[14,4],"Manchester United":[14,6],"Leeds United":[13,4],"AFC Bournemouth":[14,3],"Hull City":[14,3],"Coventry City":[12,6],"Chelsea":[13,3],"Crystal Palace":[14,5],"Real Sociedad":[14,3],"Real Madrid":[16,1],"Barcelona":[14,0],"Atlético Madrid":[16,1],"Villarreal":[13,4],"Sevilla":[13,1],"Málaga":[13,5],"Rayo Vallecano":[12,4],"Levante":[13,4],"Racing Santander":[15,4],"Deportivo":[13,3],"Osasuna":[11,2],"Elche":[13,6],"Getafe":[11,7],"Valencia":[15,6],"Celta Vigo":[12,6],"Real Betis":[13,2],"Athletic Club":[14,3],"Alavés":[14,3],"Espanyol":[15,3],"Troyes":[13,6],"Lyon":[12,2],"Toulouse":[12,4],"Paris Saint-Germain":[12,0],"Strasbourg":[13,4],"Lorient":[12,3],"Stade Rennais":[13,1],"Brest":[12,1],"Paris FC":[13,5],"Le Mans":[13,3],"AS Monaco":[13,1],"Angers":[13,6],"Marseille":[13,2],"Nice":[13,4],"Lille":[12,1],"AJ Auxerre":[13,2],"Lens":[13,3],"Le Havre AC":[13,4],"SV Elversberg":[12,5],"VfB Stuttgart":[12,3],"Schalke 04":[12,8],"Borussia Dortmund":[12,1],"1. FC Union Berlin":[12,4],"Hamburg SV":[12,6],"FC Augsburg":[12,0],"FC Cologne":[12,3],"Eintracht Frankfurt":[12,2],"Werder Bremen":[12,1],"SC Freiburg":[12,0],"TSG Hoffenheim":[12,3],"Bayer Leverkusen":[12,1],"Borussia Mönchengladbach":[12,4],"RB Leipzig":[12,1],"Mainz":[12,1],"Bayern Munich":[12,2],"SC Paderborn 07":[12,7]};
+
+window.mkBLNK=function(card,hn,an,s,gh,ga){
+ const D=window.BLNK||{};
+ const rows=Object.keys(D).map(k=>({t:k,m:D[k][0],b:D[k][1]})).filter(o=>o.m>=8);
+ if(rows.length<20)return;
+ const tm=rows.reduce((a,o)=>a+o.m,0), tb=rows.reduce((a,o)=>a+o.b,0);
+ const rate=Math.round(tb/tm*100);
+ rows.forEach(o=>{o.pc=Math.round(o.b/o.m*100);});
+ const most=rows.slice().sort((a,b)=>b.pc-a.pc||b.b-a.b||b.m-a.m).slice(0,5);
+ const none=rows.filter(o=>o.b===0).sort((a,b)=>b.m-a.m).slice(0,5);
+ const tbl=(label,list)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">سكت</th><th style="white-space:nowrap">نسبة</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${o.b}/${o.m}</td><td dir="ltr" style="white-space:nowrap">${o.pc}%</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';return `سكت في <b dir="ltr">${o.b}</b> من <b dir="ltr">${o.m}</b> ماتش (<b dir="ltr">${o.pc}%</b>)`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('🧊 مين بيسكت: ماتشات من غير ولا هدف',
+  `<div style="font-size:14px;line-height:1.95">في السامبل <b dir="ltr">${tb}</b> من <b dir="ltr">${tm}</b> ماتش-فريق (<b dir="ltr">${rate}%</b>) الفريق خرج من غير ولا هدف. يعني في كل 4 ماتشات تقريبًا فريق واحد بيسكت تمامًا.</div>`+
+  tbl('أكتر 5 فرق بتسكت:',most)+
+  (none.length?tbl('فرق مسجلتش صفر خالص:',none):'')+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة (96 فريق). الأرقام من نتايج الماتشات الرسمية، مش تقدير.</div>`);
+};
+window.UPS=[["Como","Monza",0,2],["Real Betis","Levante",2,5],["Juventus","Sassuolo",2,3],["Bayer Leverkusen","TSG Hoffenheim",0,3],["Real Madrid","Alavés",1,2],["Manchester City","Nottingham Forest",1,3]];
+
+window.mkUPS=function(card,hn,an,s,gh,ga){
+ const R=window.UPS||[]; const P=window.TPROF||{};
+ if(R.length<5)return;
+ const tbl=`<table><tr><th>الأقوى في السامبل</th><th>اللي كسب</th><th style="white-space:nowrap">النتيجة</th></tr>`+
+  R.map(r=>`<tr${(r[0]===hn||r[0]===an||r[1]===hn||r[1]===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${r[0]}</bdi></td><td style="overflow-wrap:anywhere"><bdi>${r[1]}</bdi></td><td dir="ltr" style="white-space:nowrap">${r[2]}-${r[3]}</td></tr>`).join('')+`</table>`;
+ const pp=k=>{const o=P[k];return o?`<b dir="ltr">${o[1]}</b> نقطة/ماتش`:'';};
+ const mline=(!pp(hn)&&!pp(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${pp(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${pp(an)||'مش في الجدول'}.</div>`;
+ card('😱 المفاجآت: مين بيخسر من الأضعف',
+  `<div style="font-size:14px;line-height:1.95">من <b dir="ltr">472</b> ماتش محسوم في السامبل، في <b dir="ltr">115</b> منهم (<b>24.4%</b>) الفريق الأضعف في جدول السامبل هو اللي كسب. يعني تقريبًا كل 4 ماتشات، واحد بيطلع عكس المتوقع.</div>`+
+  `<div style="font-size:13px;margin-top:10px">أكبر 6 مفاجآت (بفارق نقاط/ماتش بين الفريقين):</div>`+tbl+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">«الأقوى» و«الأضعف» هنا حسب ترتيب نقاط الماتشات في السامبل بس (617 ماتش)، مش حسب جدول الدوري الرسمي ولا قوة الفريق الحقيقية. الماتشات اللي انتهت بتعادل مش داخلة.</div>`);
+};
