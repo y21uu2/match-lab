@@ -569,3 +569,23 @@ window.mkCRN=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">دي أعداد ركنيات بس. بيانات ESPN هنا مش بتربط الهدف بالركنية اللي جت منه، فمينفعش نحسب «هدف كل كام ركنية» ولا نرتب الفرق بالاستغلال من الركنيات، وأي رقم من النوع ده هيبقى قسمة ركنيات على إجمالي أهداف الفريق، وده مش استغلال للركنيات. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة.</div>`);
 };
+window.S2S={"AS Roma":[11,1,3],"Monza":[13,1,3],"Frosinone":[13,2,3],"Torino":[11,0,3],"Napoli":[14,4,1],"Lecce":[11,0,0],"Cagliari":[12,0,0],"Atalanta":[11,3,2],"Sassuolo":[14,0,4],"Internazionale":[13,1,1],"Como":[13,1,0],"Lazio":[12,1,1],"Venezia":[13,2,0],"Udinese":[11,1,0],"Juventus":[14,0,0],"Genoa":[14,1,1],"Fiorentina":[12,2,0],"Parma":[12,1,1],"Bologna":[12,1,0],"AC Milan":[14,1,0],"Nottingham Forest":[14,0,0],"Brighton & Hove Albion":[14,1,0],"Newcastle United":[12,2,1],"Sunderland":[14,0,1],"Tottenham Hotspur":[13,0,1],"Fulham":[13,0,0],"Brentford":[14,1,0],"Arsenal":[13,2,2],"Aston Villa":[13,1,0],"Everton":[14,1,2],"Ipswich Town":[14,0,0],"Manchester City":[14,1,0],"Liverpool":[14,0,0],"Manchester United":[14,1,2],"Leeds United":[13,0,0],"AFC Bournemouth":[14,1,0],"Hull City":[14,2,0],"Coventry City":[12,0,1],"Chelsea":[13,1,2],"Crystal Palace":[14,1,3],"Real Sociedad":[14,1,0],"Real Madrid":[16,0,0],"Barcelona":[14,4,0],"Atlético Madrid":[16,1,3],"Villarreal":[13,0,0],"Sevilla":[13,2,2],"Málaga":[13,1,2],"Rayo Vallecano":[12,2,0],"Levante":[13,0,1],"Racing Santander":[15,2,2],"Deportivo":[13,1,2],"Osasuna":[11,1,2],"Elche":[13,2,1],"Getafe":[11,0,0],"Valencia":[15,0,2],"Celta Vigo":[12,0,0],"Real Betis":[13,2,0],"Athletic Club":[14,1,3],"Alavés":[14,0,0],"Espanyol":[15,0,0],"Troyes":[13,0,2],"Lyon":[12,2,0],"Toulouse":[12,3,1],"Paris Saint-Germain":[12,0,0],"Strasbourg":[13,1,1],"Lorient":[12,1,1],"Stade Rennais":[13,0,1],"Brest":[12,0,2],"Paris FC":[13,1,0],"Le Mans":[13,1,0],"AS Monaco":[13,0,1],"Angers":[13,2,1],"Marseille":[13,2,0],"Nice":[13,0,0],"Lille":[12,0,0],"AJ Auxerre":[13,1,2],"Lens":[13,2,2],"Le Havre AC":[13,0,2],"SV Elversberg":[12,0,1],"VfB Stuttgart":[12,1,0],"Schalke 04":[12,0,0],"Borussia Dortmund":[12,0,0],"1. FC Union Berlin":[12,0,2],"Hamburg SV":[12,1,2],"FC Augsburg":[12,3,0],"FC Cologne":[12,0,1],"Eintracht Frankfurt":[12,1,2],"Werder Bremen":[12,0,1],"SC Freiburg":[12,2,0],"TSG Hoffenheim":[12,1,2],"Bayer Leverkusen":[12,2,1],"Borussia Mönchengladbach":[12,1,1],"RB Leipzig":[12,3,1],"Mainz":[12,1,1],"Bayern Munich":[12,1,0],"SC Paderborn 07":[12,0,2]};
+
+window.mkS2S=function(card,hn,an,s,gh,ga){
+ const D=window.S2S||{};
+ const rows=Object.keys(D).map(k=>({t:k,m:D[k][0],f:D[k][1],a:D[k][2]})).filter(o=>o.m>=8);
+ if(rows.length<20)return;
+ const sc=rows.slice().sort((a,b)=>b.f-a.f||b.m-a.m).filter(o=>o.f>0).slice(0,5);
+ const co=rows.slice().sort((a,b)=>b.a-a.a||b.m-a.m).filter(o=>o.a>0).slice(0,5);
+ const tbl=(label,list,key)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">أهداف 46-50</th><th style="white-space:nowrap">ماتشات</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${o[key]}</td><td dir="ltr" style="white-space:nowrap">${o.m}</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';return `سجل <b dir="ltr">${o.f}</b> واستقبل <b dir="ltr">${o.a}</b> في الخمس دقايق دي من ${o.m} ماتش`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('🔔 أول 5 دقايق بعد الاستراحة: مين بيدخل نايم',
+  `<div style="font-size:14px;line-height:1.95">في السامبل <b dir="ltr">91</b> هدف اتسجل في الدقايق <b dir="ltr">46-50</b>، في <b dir="ltr">90</b> ماتش من <b dir="ltr">617</b> (<b>14.6%</b>). يعني ماتش من كل 7 تقريبًا بيتحرك فيه النتيجة أول ما الشوط التاني يبدأ.</div>`+
+  tbl('أكتر 5 فرق بتسجل في 46-50:',sc,'f')+
+  tbl('أكتر 5 فرق بتستقبل في 46-50:',co,'a')+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف محسوبة من توقيت الأحداث الرسمية (من الدقيقة 46 لـ 50). الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة، وأهداف الترجيح مش محسوبة.</div>`);
+};
