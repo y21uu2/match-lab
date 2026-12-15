@@ -594,3 +594,17 @@ window.mkCTIME=function(card,hn,an,s,gh,ga){
   D.b.map(row).join('')+`</table>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">الكروت من أحداث ESPN الرسمية (أصفر + أحمر) بتوقيتاتها، والدقيقة 45 وما قبلها شوط أول. شريحة 90+ فيها الوقت بدل الضايع. السامبل 617 ماتش مش الموسم كامل.</div>`);
 };
+window.H12={"r":0.125,"n":617,"h1":1.24,"h2":1.8,"b":[[0,184,1.66],[1,204,1.71],[2,149,1.88],[3,80,2.21]]};
+window.mkH12=function(card,hn,an,s,gh,ga){
+ const D=window.H12||null;
+ if(!D||!D.b||D.b.length<4)return;
+ const lab={0:'صفر',1:'هدف',2:'هدفين',3:'3 أو أكتر'};
+ const t=`<table><tr><th>أهداف الشوط الأول</th><th style="white-space:nowrap">ماتشات</th><th style="white-space:nowrap">متوسط التاني</th></tr>`+
+  D.b.map(o=>`<tr><td style="overflow-wrap:anywhere">${lab[o[0]]||o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[1]}</td><td dir="ltr" style="white-space:nowrap">${o[2].toFixed(2)}</td></tr>`).join('')+`</table>`;
+ const lo=D.b[0], hi=D.b[D.b.length-1];
+ card('🌊 الشوط الأول المفتوح بيولّد شوط تاني مفتوح',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> ماتش، متوسط أهداف الشوط الأول <b dir="ltr">${D.h1}</b> ومتوسط الشوط التاني <b dir="ltr">${D.h2}</b>. الارتباط بين الاتنين <b dir="ltr">${D.r}</b>، يعني علاقة <b>ضعيفة</b> بس ماشية في اتجاه واحد: الماتش اللي شوطه الأول فيه أهداف بيبقى شوطه التاني أهدافه أكتر.</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الماتشات اللي خلص شوطها الأول من غير أهداف جابت <b dir="ltr">${lo[2].toFixed(2)}</b> هدف في المتوسط في الشوط التاني، واللي كان فيها <b>${lab[hi[0]]||hi[0]}</b> في الأول جابت <b dir="ltr">${hi[2].toFixed(2)}</b>. الفرق موجود بس مش كبير.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف من أحداث ESPN الرسمية، والدقيقة 45 وما قبلها شوط أول والباقي شوط تاني (الوقت بدل الضايع محسوب). ده ارتباط في السامبل مش سبب ونتيجة. السامبل 617 ماتش مش الموسم كامل.</div>`);
+};
