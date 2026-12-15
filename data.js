@@ -677,3 +677,25 @@ window.mkDEF=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">الأرقام من نتايج الماتشات الرسمية. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة (96 فريق)، والسامبل مش الموسم كامل.</div>`);
 };
+window.SHT={"AS Roma":[11,226,72,30],"Monza":[13,172,67,18],"Frosinone":[13,250,88,27],"Torino":[11,127,42,13],"Napoli":[14,239,84,19],"Lecce":[11,136,52,13],"Cagliari":[12,108,37,10],"Atalanta":[11,157,63,19],"Sassuolo":[14,185,60,17],"Internazionale":[13,268,85,35],"Como":[13,221,74,21],"Lazio":[12,169,58,29],"Venezia":[13,189,54,9],"Udinese":[11,158,44,9],"Juventus":[14,214,72,23],"Genoa":[14,163,45,15],"Fiorentina":[12,202,70,18],"Parma":[12,108,33,9],"Bologna":[12,164,59,18],"AC Milan":[14,171,65,30],"Nottingham Forest":[14,217,50,13],"Brighton & Hove Albion":[14,240,72,26],"Newcastle United":[12,146,37,16],"Sunderland":[14,151,43,10],"Tottenham Hotspur":[13,193,57,13],"Fulham":[13,163,57,13],"Brentford":[14,191,55,26],"Arsenal":[13,184,65,20],"Aston Villa":[13,188,59,21],"Everton":[14,193,65,16],"Ipswich Town":[14,153,50,18],"Manchester City":[14,208,72,27],"Liverpool":[14,245,70,21],"Manchester United":[14,265,78,18],"Leeds United":[13,168,49,15],"AFC Bournemouth":[14,209,74,20],"Hull City":[14,146,51,19],"Coventry City":[12,141,50,11],"Chelsea":[13,187,76,24],"Crystal Palace":[14,146,53,18],"Real Sociedad":[14,217,70,23],"Real Madrid":[16,282,114,39],"Barcelona":[14,280,108,55],"Atlético Madrid":[16,259,97,35],"Villarreal":[13,200,67,20],"Sevilla":[13,164,63,23],"Málaga":[13,149,45,11],"Rayo Vallecano":[12,191,62,14],"Levante":[13,163,47,16],"Racing Santander":[15,203,79,24],"Deportivo":[13,156,57,17],"Osasuna":[11,124,43,13],"Elche":[13,142,46,14],"Getafe":[11,125,30,6],"Valencia":[15,147,42,13],"Celta Vigo":[12,131,46,11],"Real Betis":[13,189,71,24],"Athletic Club":[14,218,70,25],"Alavés":[14,182,64,21],"Espanyol":[15,174,51,16],"Troyes":[13,178,47,12],"Lyon":[12,150,53,19],"Toulouse":[12,128,48,19],"Paris Saint-Germain":[12,234,90,27],"Strasbourg":[13,186,73,21],"Lorient":[12,114,37,12],"Stade Rennais":[13,215,79,28],"Brest":[12,192,62,21],"Paris FC":[13,187,74,21],"Le Mans":[13,142,51,17],"AS Monaco":[13,157,56,19],"Angers":[13,152,40,12],"Marseille":[13,175,62,27],"Nice":[13,157,58,21],"Lille":[12,160,57,15],"AJ Auxerre":[13,142,54,15],"Lens":[13,198,75,23],"Le Havre AC":[13,192,58,12],"SV Elversberg":[12,159,60,22],"VfB Stuttgart":[12,201,65,19],"Schalke 04":[12,143,42,6],"Borussia Dortmund":[12,183,59,19],"1. FC Union Berlin":[12,137,46,10],"Hamburg SV":[12,145,46,12],"FC Augsburg":[12,208,84,29],"FC Cologne":[12,171,58,16],"Eintracht Frankfurt":[12,195,68,20],"Werder Bremen":[12,193,77,25],"SC Freiburg":[12,179,58,24],"TSG Hoffenheim":[12,199,57,17],"Bayer Leverkusen":[12,237,81,29],"Borussia Mönchengladbach":[12,178,56,16],"RB Leipzig":[12,221,84,35],"Mainz":[12,187,64,24],"Bayern Munich":[12,263,94,31],"SC Paderborn 07":[12,172,49,16]};
+
+window.mkSHT=function(card,hn,an,s,gh,ga){
+ const D=window.SHT||{};
+ const rows=Object.keys(D).map(k=>({t:k,m:D[k][0],sh:D[k][1],ot:D[k][2]})).filter(o=>o.m>=8&&o.sh>0);
+ if(rows.length<20)return;
+ rows.forEach(o=>{o.sm=o.sh/o.m; o.acc=o.ot/o.sh*100;});
+ const ts=rows.reduce((a,o)=>a+o.sh,0), to=rows.reduce((a,o)=>a+o.ot,0);
+ const most=rows.slice().sort((a,b)=>b.sm-a.sm||b.acc-a.acc).slice(0,5);
+ const acc=rows.slice().sort((a,b)=>b.acc-a.acc||b.sm-a.sm).slice(0,5);
+ const tbl=(label,list)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">تسديدات/ماتش</th><th style="white-space:nowrap">دقة %</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${o.sm.toFixed(1)}</td><td dir="ltr" style="white-space:nowrap">${o.acc.toFixed(1)}</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';return `بيسدد <b dir="ltr">${o.sm.toFixed(1)}</b> في الماتش ودقته <b dir="ltr">${o.acc.toFixed(1)}%</b> (${o.ot} على المرمى من ${o.sh})`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('🎯 التسديد: مين بيسدد أكتر ومين بيسدد صح',
+  `<div style="font-size:14px;line-height:1.95">في السامبل <b dir="ltr">${ts}</b> تسديدة، <b dir="ltr">${to}</b> منهم على المرمى (<b>${(to/ts*100).toFixed(1)}%</b>). يعني تقريبًا كل 3 تسديدات واحدة بتوصل للمرمى. الفريق اللي بيسدد كتير مش دايمًا الأدق.</div>`+
+  tbl('أكتر 5 فرق تسديدًا:',most)+
+  tbl('أدق 5 فرق:',acc)+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">التسديدات والتسديدات على المرمى من إحصائيات الماتشات الرسمية، والدقة محسوبة منهم (على المرمى ÷ التسديدات) لأنهم نفس الإحصائية. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة.</div>`);
+};
