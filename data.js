@@ -624,3 +624,18 @@ window.mkGTM=function(card,hn,an,s,gh,ga){
   tbl+
   `<div class="mut" style="font-size:11px;line-height:1.7">التوقيت من أحداث الماتشات الرسمية. الأهداف العكسية والبلنتيات محسوبة كأهداف، وأهداف الترجيح مش محسوبة. الفترات ستة متساوية من 15 دقيقة.</div>`);
 };
+window.HTS=[[1,0,194],[0,0,178],[2,0,88],[1,1,66],[2,1,46],[3,0,17]];
+window.HTLD=[214,250,153];
+
+window.mkHTS=function(card,hn,an,s,gh,ga){
+ const R=window.HTS||[], L=window.HTLD||[];
+ if(R.length<6||L.length!==3)return;
+ const tot=617, home=L[0], draw=L[1], away=L[2];
+ const zero=R.find(r=>r[0]===0&&r[1]===0);
+ const tbl=`<table><tr><th>نتيجة الشوط الأول</th><th style="white-space:nowrap">ماتشات</th><th style="white-space:nowrap">نسبة</th></tr>`+
+  R.map(r=>`<tr><td dir="ltr" style="white-space:nowrap">${r[0]}-${r[1]}</td><td dir="ltr" style="white-space:nowrap">${r[2]}</td><td dir="ltr" style="white-space:nowrap">${(r[2]/tot*100).toFixed(1)}%</td></tr>`).join('')+`</table>`;
+ card('⏸️ نتيجة الشوط الأول: 1-0 أكتر سكور و0-0 في 29%',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${tot}</b> ماتش في السامبل، <b dir="ltr">${zero?zero[2]:0}</b> ماتش (<b>${zero?(zero[2]/tot*100).toFixed(0):0}%</b>) خلصوا الشوط الأول 0-0، و<b dir="ltr">${draw}</b> ماتش (<b>${(draw/tot*100).toFixed(0)}%</b>) كانوا متعادلين بأي نتيجة. البيت كان متقدم في <b>${(home/tot*100).toFixed(0)}%</b> والضيف في <b>${(away/tot*100).toFixed(0)}%</b>.</div>`+
+  tbl+
+  `<div class="mut" style="font-size:11px;line-height:1.7">النتايج مكتوبة الأكبر الأول (2-1 معناها فوز 2-1 سواء على أرضه أو بره). الأرقام من نتيجة الشوط الأول الرسمية لكل ماتش، مش تقدير.</div>`);
+};
