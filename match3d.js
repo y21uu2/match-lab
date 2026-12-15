@@ -681,3 +681,16 @@ window.mkVHT=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">لما كان فيه فريق متقدم بهدف، الرقم نزل لـ<b dir="ltr">${one[2].toFixed(2)}</b> و<b dir="ltr">${one[3]}%</b> بس. ولما الفرق كان هدفين أو أكتر رجع <b dir="ltr">${two[2].toFixed(2)}</b>. الفرق بين أعلى وأقل حالة <b dir="ltr">${(lvl[2]-one[2]).toFixed(2)}</b> هدف بس، يعني نص الشوط الأول بيشرح جزء صغير من اللي بيحصل في التاني.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف من أحداث ESPN الرسمية، والدقيقة 45 وما قبلها شوط أول والباقي شوط تاني (الوقت بدل الضايع محسوب). السامبل <b dir="ltr">${D.n}</b> ماتش من <b dir="ltr">617</b>، مش الموسم كامل، وده وصف للسامبل مش قاعدة.</div>`);
 };
+window.SCORE={"n": 617, "top": [["2-1", 98, 15.9], ["1-0", 86, 13.9], ["2-0", 75, 12.2], ["1-1", 59, 9.6], ["3-1", 44, 7.1], ["0-0", 39, 6.3]], "m0": 145, "m1": 230, "m2": 128};
+window.mkSCORE=function(card,hn,an,s,gh,ga){
+ const D=window.SCORE||null;
+ if(!D||!D.top||D.top.length<5)return;
+ const t=`<table><tr><th>النتيجة</th><th style="white-space:nowrap">ماتشات</th><th style="white-space:nowrap">٪</th></tr>`+
+  D.top.map(o=>`<tr><td dir="ltr" style="white-space:nowrap">${o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[1]}</td><td dir="ltr" style="white-space:nowrap">${o[2]}</td></tr>`).join('')+`</table>`;
+ const dr=Math.round(100*D.m0/D.n), one=Math.round(100*D.m1/D.n);
+ card('📊 توزيع النتايج: 2-1 هي الأكثر',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> ماتش، أكتر نتيجة اتكررت هي <b dir="ltr">${D.top[0][0]}</b> في <b dir="ltr">${D.top[0][1]}</b> ماتش (<b dir="ltr">${D.top[0][2]}%</b>)، وبعدها <b dir="ltr">${D.top[1][0]}</b> و<b dir="ltr">${D.top[2][0]}</b>. يعني النتايج الضيقة هي الغالبة، مش الماتشات الكبيرة.</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">التعادل في <b dir="ltr">${D.m0}</b> ماتش (<b dir="ltr">${dr}%</b>)، والماتشات اللي فرقها هدف واحد <b dir="ltr">${D.m1}</b> (<b dir="ltr">${one}%</b>)، وفرق هدفين <b dir="ltr">${D.m2}</b>. النتيجة اللي فيها 4 أهداف أو أكتر للفريق الواحد نادرة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">النتايج من نتيجة الماتش الرسمية عند ESPN. السامبل <b dir="ltr">617</b> ماتش في ٥ دوريات، مش الموسم كامل ولا كل الكورة، فالتوزيع ده بيوصف السامبل بس.</div>`);
+};
