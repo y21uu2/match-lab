@@ -505,3 +505,24 @@ window.mkSOS=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">متوسط الخصوم محسوب من تقييم Elo التقديري للفرق في السامبل، فهو تقدير مش تصنيف رسمي. عدد الماتشات بيأثر (الفرق لعبت من 11 لـ16 ماتش)، والسامبل مش الموسم كامل.</div>`);
 };
+window.LGX={"ألمانيا":[108,3.43,3.63,10.42,31.21],"إسبانيا":[135,3.11,4.7,9.88,27.38],"إيطاليا":[117,3.1,3.16,10.0,28.86],"فرنسا":[107,2.99,3.64,9.43,27.02],"إنجلترا":[135,2.7,4.2,9.73,27.66]};
+window.mkLGX=function(card,hn,an,s,gh,ga){
+ const D=window.LGX||null;
+ if(!D)return;
+ const rows=Object.keys(D).map(k=>({k:k,m:D[k][0],g:D[k][1],c:D[k][2],co:D[k][3],sh:D[k][4]})).filter(o=>o.m>=50);
+ if(rows.length<5)return;
+ const byG=rows.slice().sort((a,b)=>b.g-a.g);
+ const byC=rows.slice().sort((a,b)=>b.c-a.c);
+ const byCo=rows.slice().sort((a,b)=>b.co-a.co);
+ const t1=`<div style="font-size:13px;margin-top:10px">أهداف وكروت في الماتش:</div>`+
+  `<table><tr><th>الدوري</th><th style="white-space:nowrap">أهداف</th><th style="white-space:nowrap">كروت</th></tr>`+
+  byG.map(o=>`<tr><td>${o.k}</td><td dir="ltr" style="white-space:nowrap">${o.g.toFixed(2)}</td><td dir="ltr" style="white-space:nowrap">${o.c.toFixed(2)}</td></tr>`).join('')+`</table>`;
+ const t2=`<div style="font-size:13px;margin-top:10px">ركنيات وتسديدات في الماتش:</div>`+
+  `<table><tr><th>الدوري</th><th style="white-space:nowrap">ركنيات</th><th style="white-space:nowrap">تسديدات</th></tr>`+
+  byCo.map(o=>`<tr><td>${o.k}</td><td dir="ltr" style="white-space:nowrap">${o.co.toFixed(2)}</td><td dir="ltr" style="white-space:nowrap">${o.sh.toFixed(2)}</td></tr>`).join('')+`</table>`;
+ const tot=rows.reduce((a,o)=>a+o.m,0);
+ card('🌍 الدوريات الخمسة: مين بيلعب هجومي ومين بيلعب خشن',
+  `<div style="font-size:14px;line-height:1.95">قارنت <b dir="ltr">${tot}</b> ماتش من الدوريات الخمسة في السامبل على الخشونة وحجم اللعب: أكتر كروت <b>${byC[0].k}</b> بـ <b dir="ltr">${byC[0].c.toFixed(2)}</b> كارت في الماتش وأقلها <b>${byC[byC.length-1].k}</b> بـ <b dir="ltr">${byC[byC.length-1].c.toFixed(2)}</b>. أكتر ركنيات <b>${byCo[0].k}</b> بـ <b dir="ltr">${byCo[0].co.toFixed(2)}</b> وأقلها <b>${byCo[byCo.length-1].k}</b> بـ <b dir="ltr">${byCo[byCo.length-1].co.toFixed(2)}</b>.</div>`+
+  t1+t2+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الأرقام من جدول ESPN الرسمي لكل ماتش، والكروت = أصفر + أحمر. <b>15</b> ماتش في السامبل مش متصنفين تحت الخمس دوريات فمش داخلين الحساب، وعدد الماتشات مختلف من دوري لدوري (من 107 لـ135)، والسامبل مش الموسم كامل.</div>`);
+};
