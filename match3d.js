@@ -540,3 +540,24 @@ window.mkCG=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">الماتشات اللي فيها <b>${hi[0]}</b> ركنية جابت <b dir="ltr">${hi[2].toFixed(2)}</b> هدف في الماتش، واللي فيها <b>${lo[0]}</b> ركنية جابت <b dir="ltr">${lo[2].toFixed(2)}</b>. الفرق صغير ومش ماشي في اتجاه واحد.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">الركنيات = مجموع الفريقين في الماتش من جدول ESPN الرسمي، والأهداف من أحداث الماتش. ده ارتباط على مستوى الماتش، مش سبب ونتيجة. السامبل 617 ماتش مش الموسم كامل.</div>`);
 };
+window.REST={"<=4":[107,1.36,1.69,1.66],"5-6":[229,1.42,1.46,1.45],"7-9":[570,1.37,1.52,1.52],"10+":[232,1.38,1.53,1.53]};
+window.RESTL=["<=4","5-6","7-9","10+"];
+window.mkREST=function(card,hn,an,s,gh,ga){
+ const D=window.REST||{}, L=window.RESTL||[];
+ if(!L.length)return;
+ const rows=L.map(k=>({k:k,v:D[k]})).filter(o=>o.v&&o.v[0]>0);
+ if(rows.length<4)return;
+ const lab={'<=4':'4 أيام أو أقل','5-6':'من 5 لـ6','7-9':'من 7 لـ9','10+':'10 أيام أو أكتر'};
+ const t1=`<table><tr><th>الراحة</th><th style="white-space:nowrap">ماتشات</th><th style="white-space:nowrap">نقاط</th></tr>`+
+  rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${lab[o.k]||o.k}</td><td dir="ltr" style="white-space:nowrap">${o.v[0]}</td><td dir="ltr" style="white-space:nowrap">${o.v[1].toFixed(2)}</td></tr>`).join('')+`</table>`;
+ const t2=`<div style="font-size:13px;margin-top:10px">الأهداف في الماتش:</div>`+
+  `<table><tr><th>الراحة</th><th style="white-space:nowrap">بيسجل</th><th style="white-space:nowrap">بيستقبل</th></tr>`+
+  rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${lab[o.k]||o.k}</td><td dir="ltr" style="white-space:nowrap">${o.v[2].toFixed(2)}</td><td dir="ltr" style="white-space:nowrap">${(o.v[3]||0).toFixed(2)}</td></tr>`).join('')+`</table>`;
+ const short=rows[0], long=rows[rows.length-1];
+ const tot=rows.reduce((a,o)=>a+o.v[0],0);
+ card('😴 الراحة بين الماتشات: بتفرق في النتيجة؟',
+  `<div style="font-size:14px;line-height:1.95">حسبت <b dir="ltr">${tot}</b> حالة ماتش-فريق عندها ماتش سابق في السامبل، وقسمتهم حسب أيام الراحة. النقاط لكل ماتش شبه ثابتة: <b dir="ltr">${short.v[1].toFixed(2)}</b> بعد <b>${lab[short.k]}</b> مقابل <b dir="ltr">${long.v[1].toFixed(2)}</b> بعد <b>${lab[long.k]}</b>. يعني الراحة في السامبل مش بتفرق في النقاط.</div>`+
+  t1+t2+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفرق الوحيد اللي بيبان في الأهداف: بعد <b>${lab[short.k]}</b> الفريق بيسجل <b dir="ltr">${short.v[2].toFixed(2)}</b> وبيستقبل <b dir="ltr">${(short.v[3]||0).toFixed(2)}</b>، مقابل <b dir="ltr">${long.v[2].toFixed(2)}</b> و<b dir="ltr">${(long.v[3]||0).toFixed(2)}</b> بعد راحة أطول.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الراحة محسوبة من تواريخ الماتشات في السامبل، ولو فيه ماتش للفريق مش موجود في السامبل الفجوة بتظهر أكبر من الحقيقة. ده ارتباط في السامبل مش سبب ونتيجة، والسامبل 617 ماتش مش الموسم كامل.</div>`);
+};
