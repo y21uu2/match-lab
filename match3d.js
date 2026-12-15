@@ -526,3 +526,17 @@ window.mkLGX=function(card,hn,an,s,gh,ga){
   t1+t2+
   `<div class="mut" style="font-size:11px;line-height:1.7">الأرقام من جدول ESPN الرسمي لكل ماتش، والكروت = أصفر + أحمر. <b>15</b> ماتش في السامبل مش متصنفين تحت الخمس دوريات فمش داخلين الحساب، وعدد الماتشات مختلف من دوري لدوري (من 107 لـ135)، والسامبل مش الموسم كامل.</div>`);
 };
+window.CG={"r":0.028,"n":617,"avgC":9.84,"avgG":3.04,"b":[["أقل من 8",168,3.16],["من 8 لـ10",197,2.73],["من 11 لـ13",154,3.21],["14 أو أكتر",98,3.2]]};
+window.mkCG=function(card,hn,an,s,gh,ga){
+ const D=window.CG||null;
+ if(!D||!D.b||D.b.length<4)return;
+ const b=D.b;
+ const tbl=`<table><tr><th>الركنيات</th><th style="white-space:nowrap">ماتشات</th><th style="white-space:nowrap">أهداف</th></tr>`+
+  b.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[1]}</td><td dir="ltr" style="white-space:nowrap">${o[2].toFixed(2)}</td></tr>`).join('')+`</table>`;
+ const hi=b[b.length-1], lo=b[0];
+ card('⛳ الركنيات مش بتيجي بأهداف',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> ماتش، متوسط الركنيات <b dir="ltr">${D.avgC}</b> ومتوسط الأهداف <b dir="ltr">${D.avgG}</b>. الارتباط بين عدد الركنيات وعدد الأهداف في نفس الماتش <b dir="ltr">${D.r}</b>، وده يعني عمليًا <b>مفيش علاقة</b>: الماتش اللي فيه ركنيات أكتر مش بالضرورة فيه أهداف أكتر.</div>`+
+  tbl+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الماتشات اللي فيها <b>${hi[0]}</b> ركنية جابت <b dir="ltr">${hi[2].toFixed(2)}</b> هدف في الماتش، واللي فيها <b>${lo[0]}</b> ركنية جابت <b dir="ltr">${lo[2].toFixed(2)}</b>. الفرق صغير ومش ماشي في اتجاه واحد.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الركنيات = مجموع الفريقين في الماتش من جدول ESPN الرسمي، والأهداف من أحداث الماتش. ده ارتباط على مستوى الماتش، مش سبب ونتيجة. السامبل 617 ماتش مش الموسم كامل.</div>`);
+};
