@@ -440,3 +440,28 @@ window.mkBIG=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">الشوط الأول لحد الدقيقة 45 والشوط التاني بعدها، والوقت بدل الضايع محسوب. الأرقام من أهداف الماتشات الرسمية. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة، والسامبل 617 ماتش مش الموسم كامل.</div>`);
 };
+window.ELO={"Barcelona":2090,"Lazio":1856,"Internazionale":1843,"Paris Saint-Germain":1842,"Real Madrid":1828,"Bayern Munich":1820,"AC Milan":1794,"AS Roma":1768,"Atlético Madrid":1757,"Arsenal":1747,"Borussia Dortmund":1742,"SC Freiburg":1687,"Manchester City":1674,"Brighton & Hove Albion":1672,"Bologna":1668,"AS Monaco":1667,"Brentford":1653,"Paris FC":1647,"Como":1646,"Lyon":1639,"RB Leipzig":1626,"Bayer Leverkusen":1624,"Real Betis":1611,"Liverpool":1605,"FC Augsburg":1599,"Sevilla":1595,"Werder Bremen":1593,"Marseille":1591,"Newcastle United":1575,"Lille":1573,"Hull City":1569,"Lorient":1565,"Juventus":1565,"Leeds United":1564,"Athletic Club":1560,"Toulouse":1553,"AFC Bournemouth":1553,"Napoli":1553,"Stade Rennais":1553,"Frosinone":1551,"Brest":1549,"Nice":1547,"Chelsea":1533,"Eintracht Frankfurt":1527,"Alavés":1523,"Aston Villa":1522,"Villarreal":1510,"Deportivo":1484,"SV Elversberg":1477,"Lens":1476,"VfB Stuttgart":1473,"Tottenham Hotspur":1469,"Le Mans":1467,"Everton":1466,"Mainz":1465,"Genoa":1445,"Cagliari":1441,"Real Sociedad":1438,"Espanyol":1433,"SC Paderborn 07":1432,"Lecce":1428,"Nottingham Forest":1421,"Valencia":1411,"Elche":1408,"FC Cologne":1407,"Strasbourg":1402,"Fulham":1400,"Atalanta":1397,"TSG Hoffenheim":1389,"Hamburg SV":1386,"Racing Santander":1385,"Rayo Vallecano":1381,"Celta Vigo":1378,"Levante":1361,"Manchester United":1357,"Torino":1356,"Getafe":1351,"Osasuna":1350,"Sunderland":1347,"Parma":1321,"Coventry City":1315,"Schalke 04":1307,"Fiorentina":1302,"AJ Auxerre":1299,"Monza":1298,"Ipswich Town":1297,"Troyes":1284,"Udinese":1273,"Crystal Palace":1262,"1. FC Union Berlin":1261,"Sassuolo":1255,"Angers":1251,"Venezia":1241,"Borussia Mönchengladbach":1187,"Málaga":1145,"Le Havre AC":1094};
+window.mkELO=function(card,hn,an,s,gh,ga){
+ const D=window.ELO||{};
+ const rows=Object.keys(D).map(k=>({t:k,r:D[k]})).filter(o=>o.r>0);
+ if(rows.length<20)return;
+ const top=rows.slice().sort((a,b)=>b.r-a.r).slice(0,5);
+ const bot=rows.slice().sort((a,b)=>a.r-b.r).slice(0,5);
+ const tbl=(label,list)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">تقييم</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${o.r}</td></tr>`).join('')+`</table>`;
+ const rh=D[hn], ra=D[an];
+ let line='';
+ if(rh>0&&ra>0){
+  const diff=rh+60-ra;
+  const we=1/(1+Math.pow(10,-diff/400));
+  const home=hn, away=an;
+  line=`<div style="font-size:13px;line-height:1.95;margin-top:8px">في الماتش ده: <b>${home}</b> <b dir="ltr">${rh}</b> و<b>${away}</b> <b dir="ltr">${ra}</b>، الفرق <b dir="ltr">${Math.abs(rh-ra)}</b> نقطة. الحساب بيدي <b>${home}</b> حصة متوقعة <b>${Math.round(we*100)}%</b> من النقاط (فوز كامل = 100%، تعادل = 50%).</div>`;
+ }
+ card('📈 ترتيب القوة: مين أقوى فعلاً في السامبل',
+  `<div style="font-size:14px;line-height:1.95">ده تقييم محسوب بنظام Elo على <b dir="ltr">617</b> ماتش: كل فريق بدأ من <b dir="ltr">1500</b>، وكل ماتش بيحرك التقييم حسب النتيجة وقوة الخصم وفارق الأهداف، وميزة الأرض <b dir="ltr">60</b> نقطة. <b>ده تقدير من نتايج السامبل، مش تصنيف رسمي.</b></div>`+
+  tbl('أقوى 5 في الحساب:',top)+
+  tbl('أضعف 5 في الحساب:',bot)+
+  line+
+  `<div class="mut" style="font-size:11px;line-height:1.7">التقييم بيتأثر بعدد الماتشات وقوة الخصوم في السامبل، والسامبل 617 ماتش مش الموسم كامل، فالأرقام دي للمقارنة داخل السامبل بس.</div>`);
+};
