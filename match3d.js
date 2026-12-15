@@ -608,3 +608,18 @@ window.mkH12=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">الماتشات اللي خلص شوطها الأول من غير أهداف جابت <b dir="ltr">${lo[2].toFixed(2)}</b> هدف في المتوسط في الشوط التاني، واللي كان فيها <b>${lab[hi[0]]||hi[0]}</b> في الأول جابت <b dir="ltr">${hi[2].toFixed(2)}</b>. الفرق موجود بس مش كبير.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف من أحداث ESPN الرسمية، والدقيقة 45 وما قبلها شوط أول والباقي شوط تاني (الوقت بدل الضايع محسوب). ده ارتباط في السامبل مش سبب ونتيجة. السامبل 617 ماتش مش الموسم كامل.</div>`);
 };
+window.YEL=[["الليجا",135,4.44,24.9,49.0],["البريميرليج",135,4.01,23.6,39.0],["الدوري الفرنسي",114,3.53,24.9,25.0],["البوندسليجا",108,3.5,21.8,20.0],["الكالتشيو",125,3.11,21.8,23.0]];
+window.mkYEL=function(card,hn,an,s,gh,ga){
+ const D=window.YEL||null;
+ if(!D||D.length<5)return;
+ const t=`<table><tr><th>الدوري</th><th style="white-space:nowrap">كروت/ماتش</th><th style="white-space:nowrap">أخطاء/ماتش</th></tr>`+
+  D.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[2].toFixed(2)}</td><td dir="ltr" style="white-space:nowrap">${o[3].toFixed(1)}</td></tr>`).join('')+`</table>`;
+ const hi=D[0], lo=D[D.length-1], fr=D[2];
+ const max5=D.slice().sort((a,b)=>b[4]-a[4])[0], min5=D.slice().sort((a,b)=>a[4]-b[4])[0];
+ card('🟨 الكروت مش على قد العنف',
+  `<div style="font-size:14px;line-height:1.95"><b>${hi[0]}</b> بيطلع أكتر كروت صفراء: <b dir="ltr">${hi[2].toFixed(2)}</b> في الماتش، و<b>${lo[0]}</b> أقل واحد بـ<b dir="ltr">${lo[2].toFixed(2)}</b>. الفرق بينهم كارت وربع تقريبًا في كل ماتش.</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">والغريب إن العنف مش هو السبب: ${hi[0]} بيعمل <b dir="ltr">${hi[3].toFixed(1)}</b> خطأ في الماتش و${fr[0]} <b dir="ltr">${fr[3].toFixed(1)}</b>، يعني نفس العدد تقريبًا، بس الكروت <b dir="ltr">${hi[2].toFixed(2)}</b> ضد <b dir="ltr">${fr[2].toFixed(2)}</b>. الفرق في طريقة التحكيم مش في خشونة اللعب.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">وفي <b dir="ltr">${max5[4].toFixed(0)}%</b> من ماتشات ${max5[0]} وصل الماتش لـ٥ كروت أو أكتر، مقابل <b dir="ltr">${min5[4].toFixed(0)}%</b> في ${min5[0]}.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الكروت والأخطاء من boxscore ESPN الرسمي. السامبل <b dir="ltr">617</b> ماتش في ٥ دوريات (${D.map(o=>o[1]).join(' + ')} ماتش لكل دوري)، مش الموسم كامل، والأرقام دي وصف للسامبل مش قاعدة ثابتة.</div>`);
+};
