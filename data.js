@@ -699,3 +699,25 @@ window.mkSHT=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">التسديدات والتسديدات على المرمى من إحصائيات الماتشات الرسمية، والدقة محسوبة منهم (على المرمى ÷ التسديدات) لأنهم نفس الإحصائية. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة.</div>`);
 };
+window.DRW={"AS Roma":[11,3,1],"Monza":[13,1,0],"Frosinone":[13,3,0],"Torino":[11,3,0],"Napoli":[14,4,1],"Lecce":[11,1,0],"Cagliari":[12,1,0],"Atalanta":[11,3,0],"Sassuolo":[14,3,1],"Internazionale":[13,3,0],"Como":[13,2,1],"Lazio":[12,3,0],"Venezia":[13,1,1],"Udinese":[11,3,1],"Juventus":[14,3,0],"Genoa":[14,2,0],"Fiorentina":[12,2,0],"Parma":[12,2,1],"Bologna":[12,4,1],"AC Milan":[14,3,0],"Nottingham Forest":[14,5,2],"Brighton & Hove Albion":[14,3,2],"Newcastle United":[12,4,0],"Sunderland":[14,3,2],"Tottenham Hotspur":[13,5,2],"Fulham":[13,7,1],"Brentford":[14,7,0],"Arsenal":[13,4,0],"Aston Villa":[13,7,2],"Everton":[14,6,1],"Ipswich Town":[14,3,0],"Manchester City":[14,3,0],"Liverpool":[14,4,1],"Manchester United":[14,5,0],"Leeds United":[13,5,2],"AFC Bournemouth":[14,4,1],"Hull City":[14,6,1],"Coventry City":[12,0,0],"Chelsea":[13,1,0],"Crystal Palace":[14,2,1],"Real Sociedad":[14,0,0],"Real Madrid":[16,1,0],"Barcelona":[14,0,0],"Atlético Madrid":[16,1,0],"Villarreal":[13,3,1],"Sevilla":[13,3,1],"Málaga":[13,4,1],"Rayo Vallecano":[12,1,0],"Levante":[13,4,2],"Racing Santander":[15,2,0],"Deportivo":[13,4,1],"Osasuna":[11,3,0],"Elche":[13,4,2],"Getafe":[11,2,1],"Valencia":[15,4,2],"Celta Vigo":[12,5,4],"Real Betis":[13,3,1],"Athletic Club":[14,5,2],"Alavés":[14,4,2],"Espanyol":[15,5,2],"Troyes":[13,2,2],"Lyon":[12,2,1],"Toulouse":[12,5,1],"Paris Saint-Germain":[12,2,0],"Strasbourg":[13,1,0],"Lorient":[12,4,2],"Stade Rennais":[13,2,0],"Brest":[12,3,0],"Paris FC":[13,3,3],"Le Mans":[13,6,1],"AS Monaco":[13,5,0],"Angers":[13,2,2],"Marseille":[13,0,0],"Nice":[13,2,1],"Lille":[12,4,0],"AJ Auxerre":[13,3,0],"Lens":[13,2,0],"Le Havre AC":[13,2,1],"SV Elversberg":[12,1,1],"VfB Stuttgart":[12,2,1],"Schalke 04":[12,4,4],"Borussia Dortmund":[12,3,1],"1. FC Union Berlin":[12,4,1],"Hamburg SV":[12,1,1],"FC Augsburg":[12,3,0],"FC Cologne":[12,4,1],"Eintracht Frankfurt":[12,4,0],"Werder Bremen":[12,4,0],"SC Freiburg":[12,3,0],"TSG Hoffenheim":[12,1,0],"Bayer Leverkusen":[12,1,0],"Borussia Mönchengladbach":[12,2,1],"RB Leipzig":[12,1,0],"Mainz":[12,1,1],"Bayern Munich":[12,5,2],"SC Paderborn 07":[12,4,2]};
+
+window.mkDRW=function(card,hn,an,s,gh,ga){
+ const D=window.DRW||{};
+ const rows=Object.keys(D).map(k=>({t:k,m:D[k][0],d:D[k][1],n:D[k][2]})).filter(o=>o.m>=8);
+ if(rows.length<20)return;
+ rows.forEach(o=>{o.pc=o.d/o.m*100;});
+ const most=rows.slice().sort((a,b)=>b.pc-a.pc||b.d-a.d).slice(0,5);
+ const few=rows.slice().sort((a,b)=>a.pc-b.pc||a.m-b.m).slice(0,5);
+ const td=rows.reduce((a,o)=>a+o.d,0), tm=rows.reduce((a,o)=>a+o.m,0), tn=rows.reduce((a,o)=>a+o.n,0);
+ const tbl=(label,list)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">تعادل</th><th style="white-space:nowrap">نسبة</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${o.d}/${o.m}</td><td dir="ltr" style="white-space:nowrap">${Math.round(o.pc)}%</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';return `اتعادل في <b dir="ltr">${o.d}</b> من ${o.m} ماتش (<b dir="ltr">${Math.round(o.pc)}%</b>)`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('🤝 التعادل: مين بيعقّد الماتشات ومين بيحسمها',
+  `<div style="font-size:14px;line-height:1.95">في السامبل <b dir="ltr">${td}</b> تعادل في <b dir="ltr">${tm}</b> ماتش-فريق (<b>${Math.round(td/tm*100)}%</b>)، و<b dir="ltr">${tn}</b> منهم كانوا 0-0. الفرق بتختلف جدًا: فيه فرق بتتعادل في نص ماتشاتها وفيه فرق ما بتتعادلش خالص.</div>`+
+  tbl('أكتر 5 فرق بتتعادل:',most)+
+  tbl('أقل 5 فرق بتتعادل:',few)+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الأرقام من نتايج الماتشات الرسمية في السامبل. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة، والسامبل مش الموسم كامل.</div>`);
+};
