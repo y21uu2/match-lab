@@ -639,3 +639,19 @@ window.mkHTS=function(card,hn,an,s,gh,ga){
   tbl+
   `<div class="mut" style="font-size:11px;line-height:1.7">النتايج مكتوبة الأكبر الأول (2-1 معناها فوز 2-1 سواء على أرضه أو بره). الأرقام من نتيجة الشوط الأول الرسمية لكل ماتش، مش تقدير.</div>`);
 };
+window.GW=[ [0,309,0,78,231],[1,374,86,118,170],[2,311,173,78,60],[3,240,213,16,11] ];
+
+window.mkGW=function(card,hn,an,s,gh,ga){
+ const R=window.GW||[];
+ if(R.length!==4)return;
+ const tot=R.reduce((a,r)=>a+r[1],0);
+ const lab=i=>i===3?'3 أو أكتر':String(i);
+ const tbl=`<table><tr><th>أهداف الفريق</th><th style="white-space:nowrap">ماتشات</th><th style="white-space:nowrap">كسب</th></tr>`+
+  R.map(r=>`<tr><td dir="ltr" style="white-space:nowrap">${lab(r[0])}</td><td dir="ltr" style="white-space:nowrap">${r[1]}</td><td dir="ltr" style="white-space:nowrap">${Math.round(r[2]/r[1]*100)}%</td></tr>`).join('')+`</table>`;
+ const three=R[3], one=R[1];
+ card('🎯 كام هدف يكفي عشان تكسب؟',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${tot}</b> ماتش-فريق في السامبل: اللي سجل هدف واحد كسب <b>${Math.round(one[2]/one[1]*100)}%</b> من ماتشاته، واللي سجل هدفين كسب <b>${Math.round(R[2][2]/R[2][1]*100)}%</b>، واللي سجل 3 أو أكتر كسب <b>${Math.round(three[2]/three[1]*100)}%</b> (<b dir="ltr">${three[2]}</b> من <b dir="ltr">${three[1]}</b>).</div>`+
+  tbl+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">واللي مسجلش ولا هدف ما كسبش ولا ماتش: <b dir="ltr">${R[0][3]}</b> تعادل و<b dir="ltr">${R[0][4]}</b> خسارة من <b dir="ltr">${R[0][1]}</b>.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الأرقام من نتايج الماتشات الرسمية في السامبل (617 ماتش)، و3 أو أكتر مجموعة في سطر واحد. دي معدلات حصلت فعلًا مش توقعات.</div>`);
+};
