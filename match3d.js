@@ -638,3 +638,18 @@ window.mkVST=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">يعني التسديد على المرمى مؤشر على السيطرة، لكن مش ضمان. وفي <b dir="ltr">${D.eq}</b> ماتش الفريقين سددوا على المرمى بنفس العدد، دول مستبعدين من الجدول.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">التسديد على المرمى من boxscore ESPN، والنتيجة من نتيجة الماتش الرسمية. السامبل <b dir="ltr">617</b> ماتش في ٥ دوريات، مش الموسم كامل. ده وصف للسامبل مش قاعدة ولا سبب ونتيجة.</div>`);
 };
+window.YCR={"win":1.72,"draw":2.05,"loss":1.92,"n":617,"more":{"loser_more":209,"equal":111,"winner_more":152},"cw":472,"cd":290,"cl":472};
+window.mkYCR=function(card,hn,an,s,gh,ga){
+ const D=window.YCR||null;
+ if(!D||!D.more)return;
+ const M=D.more, dec=M.loser_more+M.winner_more+M.equal;
+ const pct=v=>Math.round(100*v/dec);
+ const t=`<table><tr><th>حالة الفريق</th><th style="white-space:nowrap">ماتشات</th><th style="white-space:nowrap">كروت/ماتش</th></tr>`+
+  [['كسب',D.win,D.cw],['تعادل',D.draw,D.cd],['خسر',D.loss,D.cl]].map(o=>`<tr><td>${o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[2]}</td><td dir="ltr" style="white-space:nowrap">${o[1].toFixed(2)}</td></tr>`).join('')+`</table>`;
+ card('🟨 الكروت بتيجي من الشد مش من الخسارة',
+  `<div style="font-size:14px;line-height:1.95">الفريق اللي بيكسب بياخد <b dir="ltr">${D.win.toFixed(2)}</b> كارت في الماتش في المتوسط، واللي بيخسر <b dir="ltr">${D.loss.toFixed(2)}</b>، لكن أعلى رقم بيجي في <b>التعادل</b>: <b dir="ltr">${D.draw.toFixed(2)}</b>.</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">وفي <b dir="ltr">${dec}</b> ماتش محسوم، الفريق اللي خسر أخد كروت أكتر من اللي كسب في <b dir="ltr">${pct(M.loser_more)}%</b> من الماتشات، واللي كسب أخد أكتر في <b dir="ltr">${pct(M.winner_more)}%</b>، والباقي <b dir="ltr">${pct(M.equal)}%</b> بالتساوي.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الخلاصة: مفيش فريق بياخد كروت لأنه بيكسب أو بيخسر، الفريقين قريبين من بعض. الرقم الأعلى في التعادل يقول إن الكروت بتطلع لما الماتش يفضل مفتوح ومحدش قادر يحسمه، مش لما حد بيتأخر في النتيجة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الكروت من boxscore ESPN والنتيجة من نتيجة الماتش الرسمية. السامبل <b dir="ltr">${D.n}</b> ماتش (${D.win?'':''}<b dir="ltr">1234</b> فريق-ماتش)، مش الموسم كامل. ده وصف للسامبل مش قاعدة.</div>`);
+};
