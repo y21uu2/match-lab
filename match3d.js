@@ -417,3 +417,26 @@ window.mkAFT=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">الرد هنا يعني هدف للخصم في 10 دقايق أو أقل بعد هدف الفريق، بالدقايق الرسمية. الفرق اللي لعبت 8 ماتشات وسجلت 5 أهداف على الأقل بس داخلة، والسامبل 617 ماتش مش الموسم كامل.</div>`);
 };
+window.BIG={"Barcelona":[14,8,8,11],"Real Madrid":[16,5,5,9],"Atlético Madrid":[16,5,4,9],"RB Leipzig":[12,5,5,7],"Internazionale":[13,4,3,11],"AS Roma":[11,4,3,9],"Brighton & Hove Albion":[14,3,3,7],"Manchester City":[14,3,3,6],"Athletic Club":[14,3,3,5],"Como":[13,3,3,6],"Frosinone":[13,3,2,7],"Toulouse":[12,3,3,6],"SV Elversberg":[12,3,3,5],"FC Augsburg":[12,3,2,7],"Bayern Munich":[12,3,3,5],"Atalanta":[11,2,0,5],"Racing Santander":[15,2,2,7],"Juventus":[14,2,2,6],"Alavés":[14,2,2,3],"Real Betis":[13,2,2,3],"Manchester United":[14,2,2,4],"Aston Villa":[13,2,1,5],"AC Milan":[14,2,2,9],"Chelsea":[13,2,2,7],"Paris Saint-Germain":[12,2,2,8],"Strasbourg":[13,2,2,4],"Paris FC":[13,2,2,5],"Marseille":[13,2,2,6],"Lens":[13,2,2,5],"FC Cologne":[12,2,2,2],"Werder Bremen":[12,2,2,8],"Bayer Leverkusen":[12,2,2,6],"Mainz":[12,2,2,5],"Lecce":[11,1,1,3],"Lazio":[12,1,1,8],"Fiorentina":[12,1,1,3],"Levante":[13,1,1,3],"Brentford":[14,1,1,4],"Everton":[14,1,1,3],"Getafe":[11,1,1,1],"Real Sociedad":[14,1,1,6],"Bologna":[12,1,1,4],"Villarreal":[13,1,1,6],"Celta Vigo":[12,1,1,2],"Valencia":[15,1,1,2],"Sassuolo":[14,1,1,3],"Sevilla":[13,1,1,4],"Crystal Palace":[14,1,0,4],"Napoli":[14,1,1,5],"Leeds United":[13,1,1,2],"Stade Rennais":[13,1,1,8],"Brest":[12,1,1,2],"Le Mans":[13,1,1,4],"Nice":[13,1,1,4],"Le Havre AC":[13,1,0,2],"VfB Stuttgart":[12,1,1,3],"Borussia Dortmund":[12,1,1,5],"SC Freiburg":[12,1,1,5],"TSG Hoffenheim":[12,1,1,3],"SC Paderborn 07":[12,1,1,3],"Genoa":[14,0,0,4],"Parma":[12,0,0,1],"Nottingham Forest":[14,0,0,3],"Arsenal":[13,0,0,3],"Osasuna":[11,0,0,2],"Elche":[13,0,0,4],"Deportivo":[13,0,0,4],"Hull City":[14,0,0,6],"AFC Bournemouth":[14,0,0,2],"Fulham":[13,0,0,1],"Udinese":[11,0,0,2],"Rayo Vallecano":[12,0,0,3],"Newcastle United":[12,0,0,4],"Tottenham Hotspur":[13,0,0,2],"Ipswich Town":[14,0,0,2],"Málaga":[13,0,0,2],"Espanyol":[15,0,0,2],"Liverpool":[14,0,0,7],"Sunderland":[14,0,0,1],"Coventry City":[12,0,0,2],"Venezia":[13,0,0,3],"Monza":[13,0,0,3],"Torino":[11,0,0,2],"Cagliari":[12,0,0,0],"Troyes":[13,0,0,2],"Lyon":[12,0,0,4],"Lorient":[12,0,0,2],"AS Monaco":[13,0,0,3],"Angers":[13,0,0,1],"Lille":[12,0,0,1],"AJ Auxerre":[13,0,0,3],"Schalke 04":[12,0,0,1],"1. FC Union Berlin":[12,0,0,1],"Hamburg SV":[12,0,0,2],"Eintracht Frankfurt":[12,0,0,5],"Borussia Mönchengladbach":[12,0,0,4]};
+window.BIGX=[121,404];
+window.mkBIG=function(card,hn,an,s,gh,ga){
+ const D=window.BIG||{}, X=window.BIGX||[];
+ const rows=Object.keys(D).map(k=>({t:k,m:D[k][0],b:D[k][1],w:D[k][2],b2:D[k][3]})).filter(o=>o.m>=8);
+ if(rows.length<20||X.length!==2)return;
+ rows.forEach(o=>{o.pc=o.b/o.m*100;});
+ const most=rows.slice().sort((a,b)=>b.b-a.b||a.m-b.m).slice(0,5);
+ const none=rows.filter(o=>o.b===0);
+ const zero=none.slice(0,5);
+ const cnt=n=>n===1?'مرة واحدة':n===2?'مرتين':(n>=3&&n<=10?`${n} مرات`:`${n} مرة`);
+ const tbl=(label,list)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">مرات</th><th style="white-space:nowrap">نسبة</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${o.b}/${o.m}</td><td dir="ltr" style="white-space:nowrap">${Math.round(o.pc)}%</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';if(o.b===0)return `ما سجلش 3 في شوط واحد في ${o.m} ماتش`;return `سجل 3 أو أكتر في شوط واحد <b>${cnt(o.b)}</b> من ${o.m} ماتش (<b>${Math.round(o.pc)}%</b>) وكسب <b dir="ltr">${o.w}</b> منهم`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('💥 نص شوط بيكفي: مين بيسجل 3 في شوط واحد',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${X[0]}</b> من <b dir="ltr">1234</b> ماتش-فريق (<b>${(X[0]/1234*100).toFixed(0)}%</b>) الفريق سجل 3 أهداف أو أكتر في شوط واحد. الأسهل بكتير إنه يسجل هدفين في شوط: ده حصل في <b dir="ltr">${X[1]}</b> حالة (33%).</div>`+
+  tbl('أكتر 5 بيسجلوا 3 في شوط واحد:',most)+
+  tbl('فرق ماعملتهاش خالص ('+none.length+' فريق، منهم):',zero)+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الشوط الأول لحد الدقيقة 45 والشوط التاني بعدها، والوقت بدل الضايع محسوب. الأرقام من أهداف الماتشات الرسمية. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة، والسامبل 617 ماتش مش الموسم كامل.</div>`);
+};
