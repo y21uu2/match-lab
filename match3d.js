@@ -579,3 +579,18 @@ window.mkHALF=function(card,hn,an,s,gh,ga){
   tbl('أكتر 5 في الشوط التاني:',s2,'b')+
   `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف من أحداث ESPN الرسمية، والدقيقة 45 وما قبلها شوط أول والباقي شوط تاني (الوقت بدل الضايع محسوب). اللاعبين اللي عندهم 3 أهداف على الأقل في شوط واحد بس داخلة، والأسماء زي ما ESPN كتبتها. السامبل 617 ماتش مش الموسم كامل.</div>`);
 };
+window.CT={"b":[["1-15",140],["16-30",223],["31-45",359],["46-60",445],["61-75",425],["76-90",536],["90+",320]],"t":2448};
+window.mkCTIME=function(card,hn,an,s,gh,ga){
+ const D=window.CT||null;
+ if(!D||!D.b||D.b.length<7)return;
+ const t=D.t;
+ const row=(o)=>`<tr><td dir="ltr" style="white-space:nowrap">${o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[1]}</td><td dir="ltr" style="white-space:nowrap">${(o[1]/t*100).toFixed(1)}%</td></tr>`;
+ const h1=D.b[0][1]+D.b[1][1]+D.b[2][1], h2=D.b[3][1]+D.b[4][1]+D.b[5][1]+D.b[6][1];
+ const top=D.b.slice().sort((a,b)=>b[1]-a[1])[0];
+ card('🟨 إمتى بتطلع الكروت: الكروت بتزيد في الآخر',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${t}</b> كارت (أصفر وأحمر) على 617 ماتش. الشوط الأول <b dir="ltr">${h1}</b> كارت (<b>${Math.round(h1/t*100)}%</b>) والشوط التاني <b dir="ltr">${h2}</b> (<b>${Math.round(h2/t*100)}%</b>). أعلى شريحة <b dir="ltr">${top[0]}</b> بـ <b dir="ltr">${top[1]}</b> كارت.</div>`+
+  `<div style="font-size:13px;margin-top:10px">توزيع الكروت على دقايق الماتش:</div>`+
+  `<table><tr><th>الدقايق</th><th style="white-space:nowrap">كروت</th><th style="white-space:nowrap">نسبة</th></tr>`+
+  D.b.map(row).join('')+`</table>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الكروت من أحداث ESPN الرسمية (أصفر + أحمر) بتوقيتاتها، والدقيقة 45 وما قبلها شوط أول. شريحة 90+ فيها الوقت بدل الضايع. السامبل 617 ماتش مش الموسم كامل.</div>`);
+};
