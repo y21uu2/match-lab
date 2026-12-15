@@ -771,3 +771,24 @@ window.mkLATE=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">دي حسابات افتراضية (لو) على أهداف رسمية بتوقيتاتها، مش نتايج حقيقية. الدقيقة 86 وماليها داخلة والوقت بدل الضايع محسوب. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة، والسامبل مش الموسم كامل.</div>`);
 };
+window.COL={"Lecce":[11,1],"Genoa":[14,4],"Atalanta":[11,2],"Parma":[12,4],"Nottingham Forest":[14,1],"Brighton & Hove Albion":[14,3],"Arsenal":[13,0],"Manchester City":[14,0],"Lazio":[12,2],"Osasuna":[11,2],"Elche":[13,5],"Internazionale":[13,4],"Racing Santander":[15,7],"Deportivo":[13,2],"Athletic Club":[14,2],"Real Madrid":[16,1],"Hull City":[14,2],"AFC Bournemouth":[14,2],"Fulham":[13,1],"Udinese":[11,2],"Fiorentina":[12,5],"Rayo Vallecano":[12,2],"Levante":[13,0],"Como":[13,1],"Juventus":[14,1],"Alavés":[14,1],"Brentford":[14,1],"Newcastle United":[12,0],"Everton":[14,1],"Tottenham Hotspur":[13,1],"Ipswich Town":[14,4],"Getafe":[11,2],"Atlético Madrid":[16,2],"Real Sociedad":[14,6],"Málaga":[13,6],"Bologna":[12,0],"AS Roma":[11,0],"Espanyol":[15,1],"Barcelona":[14,2],"Villarreal":[13,2],"Celta Vigo":[12,1],"Valencia":[15,3],"Real Betis":[13,4],"Manchester United":[14,4],"Aston Villa":[13,3],"Sassuolo":[14,5],"Liverpool":[14,2],"Sevilla":[13,3],"Sunderland":[14,0],"Coventry City":[12,4],"Venezia":[13,4],"Frosinone":[13,5],"Monza":[13,4],"Crystal Palace":[14,5],"AC Milan":[14,1],"Chelsea":[13,3],"Torino":[11,3],"Napoli":[14,2],"Cagliari":[12,2],"Leeds United":[13,1],"Troyes":[13,3],"Lyon":[12,0],"Toulouse":[12,3],"Paris Saint-Germain":[12,0],"Strasbourg":[13,5],"Lorient":[12,1],"Stade Rennais":[13,1],"Brest":[12,2],"Paris FC":[13,0],"Le Mans":[13,3],"AS Monaco":[13,1],"Angers":[13,5],"Marseille":[13,2],"Nice":[13,2],"Lille":[12,1],"AJ Auxerre":[13,5],"Lens":[13,1],"Le Havre AC":[13,3],"SV Elversberg":[12,3],"VfB Stuttgart":[12,2],"Schalke 04":[12,1],"Borussia Dortmund":[12,2],"1. FC Union Berlin":[12,4],"Hamburg SV":[12,4],"FC Augsburg":[12,3],"FC Cologne":[12,1],"Eintracht Frankfurt":[12,2],"Werder Bremen":[12,2],"SC Freiburg":[12,0],"TSG Hoffenheim":[12,2],"Bayer Leverkusen":[12,5],"Borussia Mönchengladbach":[12,3],"RB Leipzig":[12,2],"Mainz":[12,1],"Bayern Munich":[12,0],"SC Paderborn 07":[12,3]};
+window.COLX=[222,178,26,18];
+window.mkCOL=function(card,hn,an,s,gh,ga){
+ const D=window.COL||{}, X=window.COLX||[];
+ const rows=Object.keys(D).map(k=>({t:k,m:D[k][0],b:D[k][1]})).filter(o=>o.m>=8);
+ if(rows.length<20||X.length!==4)return;
+ rows.forEach(o=>{o.pc=o.b/o.m*100;});
+ const most=rows.slice().sort((a,b)=>b.b-a.b||a.m-b.m).slice(0,5);
+ const none=rows.filter(o=>o.b===0).slice(0,5);
+ const tbl=(label,list)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">مرات</th><th style="white-space:nowrap">نسبة</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${o.b}/${o.m}</td><td dir="ltr" style="white-space:nowrap">${Math.round(o.pc)}%</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';return `اكل <b dir="ltr">${o.b}</b> في <b dir="ltr">${o.m}</b> ماتش (<b>${Math.round(o.pc)}%</b>)`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('💥 الانهيار: مين بياكل هدفين ورا بعض في 10 دقايق',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${X[0]}</b> من <b dir="ltr">1234</b> ماتش-فريق (<b>${(X[0]/1234*100).toFixed(0)}%</b>) الفريق دخل عليه هدفين في 10 دقايق أو أقل. من الـ<b dir="ltr">${X[0]}</b> دول، <b dir="ltr">${X[1]}</b> خسروا الماتش (<b>${Math.round(X[1]/X[0]*100)}%</b>)، و<b dir="ltr">${X[2]}</b> تعادلوا، و<b dir="ltr">${X[3]}</b> كسبوا رغم الانهيار.</div>`+
+  tbl('أكتر 5 بيدخل عليهم هدفين ورا بعض:',most)+
+  tbl('فرق ماعمرها ما اكلت هدفين في 10 دقايق ('+rows.filter(o=>o.b===0).length+' فريق، منهم):',none)+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الانهيار هنا يعني هدفين داخلين في 10 دقايق أو أقل من بعض، بالدقايق الرسمية للأهداف. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة، والسامبل مش الموسم كامل.</div>`);
+};
