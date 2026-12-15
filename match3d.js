@@ -653,3 +653,18 @@ window.mkYCR=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">الخلاصة: مفيش فريق بياخد كروت لأنه بيكسب أو بيخسر، الفريقين قريبين من بعض. الرقم الأعلى في التعادل يقول إن الكروت بتطلع لما الماتش يفضل مفتوح ومحدش قادر يحسمه، مش لما حد بيتأخر في النتيجة.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">الكروت من boxscore ESPN والنتيجة من نتيجة الماتش الرسمية. السامبل <b dir="ltr">${D.n}</b> ماتش (${D.win?'':''}<b dir="ltr">1234</b> فريق-ماتش)، مش الموسم كامل. ده وصف للسامبل مش قاعدة.</div>`);
 };
+window.FG={"b":[["1-15",204,69,16,15],["16-30",143,64,20,17],["31-45",92,64,24,12],["46-75",105,72,19,9],["76+",34,88,12,0]],"all":["الكل",578,69,18,13],"n":617,"skip":39};
+window.mkFG=function(card,hn,an,s,gh,ga){
+ const D=window.FG||null;
+ if(!D||!D.b||D.b.length<5)return;
+ const t=`<table><tr><th>دقيقة الهدف الأول</th><th style="white-space:nowrap">ماتشات</th><th style="white-space:nowrap">كسب٪</th></tr>`+
+  D.b.map(o=>`<tr><td dir="ltr" style="white-space:nowrap">${o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[1]}</td><td dir="ltr" style="white-space:nowrap">${o[2]}</td></tr>`).join('')+
+  `<tr><td>${D.all[0]}</td><td dir="ltr" style="white-space:nowrap">${D.all[1]}</td><td dir="ltr" style="white-space:nowrap">${D.all[2]}</td></tr></table>`;
+ const a=D.all, late=D.b[4], early=D.b[0];
+ card('⚡ اللي بيسجل الأول بيكسب 69%',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${a[1]}</b> ماتش من <b dir="ltr">${D.n}</b> فيه هدف أول معروف، الفريق اللي سجل الأول كسب <b dir="ltr">${a[2]}%</b>، واتعادل <b dir="ltr">${a[3]}%</b>، وخسر <b dir="ltr">${a[4]}%</b>.</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">المفاجئ إن التوقيت مش هو اللي بيفرق: اللي سجل في أول ربع ساعة كسب <b dir="ltr">${early[2]}%</b> من <b dir="ltr">${early[1]}</b> ماتش، واللي سجل بين الدقيقة 46 و75 كسب <b dir="ltr">${D.b[3][2]}%</b>. يعني الهدف المبكر مش بيأمّن أكتر، لأن الخصم عنده وقت يرد.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الحالة الواضحة هي الهدف الأول المتأخر: بعد الدقيقة 76 الفريق كسب <b dir="ltr">${late[2]}%</b> وخسر <b dir="ltr">0%</b>، بس دي <b dir="ltr">${late[1]}</b> ماتش بس، عينة صغيرة ومتاخدش كقاعدة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">ترتيب الأهداف من أحداث ESPN الرسمية (keyEvents، بدون ركلات الترجيح)، والنتيجة من نتيجة الماتش الرسمية. <b dir="ltr">${D.skip}</b> ماتش مستبعد (مفيش هدف أو فريق الهدف مش متطابق). السامبل <b dir="ltr">${D.n}</b> ماتش مش الموسم كامل، وده وصف للسامبل مش قاعدة.</div>`);
+};
