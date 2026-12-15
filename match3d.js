@@ -694,3 +694,17 @@ window.mkSCORE=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">التعادل في <b dir="ltr">${D.m0}</b> ماتش (<b dir="ltr">${dr}%</b>)، والماتشات اللي فرقها هدف واحد <b dir="ltr">${D.m1}</b> (<b dir="ltr">${one}%</b>)، وفرق هدفين <b dir="ltr">${D.m2}</b>. النتيجة اللي فيها 4 أهداف أو أكتر للفريق الواحد نادرة.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">النتايج من نتيجة الماتش الرسمية عند ESPN. السامبل <b dir="ltr">617</b> ماتش في ٥ دوريات، مش الموسم كامل ولا كل الكورة، فالتوزيع ده بيوصف السامبل بس.</div>`);
 };
+window.XCR={"b": [["أقل من 6", 123, 3.33], ["6-9", 277, 2.9], ["10-13", 166, 3.13], ["14 أو أكتر", 51, 2.86]], "n": 617, "ac": 8.5, "cr": 34.6, "gpc": 0.358, "r": -0.139};
+window.mkXCR=function(card,hn,an,s,gh,ga){
+ const D=window.XCR||null;
+ if(!D||!D.b||D.b.length<4)return;
+ const t=`<table><tr><th>عرضيات دقيقة</th><th style="white-space:nowrap">ماتشات</th><th style="white-space:nowrap">أهداف/ماتش</th></tr>`+
+  D.b.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[1]}</td><td dir="ltr" style="white-space:nowrap">${o[2].toFixed(2)}</td></tr>`).join('')+`</table>`;
+ const lo=D.b[0], hi=D.b[3];
+ card('🧲 العرضيات مش بتجيب أهداف',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> ماتش، متوسط العرضيات <b dir="ltr">${D.cr}</b> في الماتش، منها <b dir="ltr">${D.ac}</b> دقيقة. يعني تقريبًا كل <b dir="ltr">3</b> عرضيات دقيقة في السامبل فيهم هدف.</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">المفاجئ إن الاتجاه معكوس شوية: الماتشات اللي فيها <b>أقل من 6</b> عرضيات دقيقة جابت <b dir="ltr">${lo[2].toFixed(2)}</b> هدف في المتوسط، واللي فيها <b>14 أو أكتر</b> جابت <b dir="ltr">${hi[2].toFixed(2)}</b> بس. الارتباط بين عدد العرضيات وإجمالي الأهداف <b dir="ltr">${D.r}</b>، سلبي وضعيف.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفكرة إن العرضية وسيلة نقل مش مصدر أهداف لوحدها: الفريق اللي بيعرض كتير غالبًا بيلعب على الأطراف لأنه مش قادر يخترق من النص، وده مش بيزود أهدافه.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">العرضيات (كلها والدقيقة) من boxscore ESPN، والأهداف من نتيجة الماتش الرسمية. السامبل <b dir="ltr">${D.n}</b> ماتش في ٥ دوريات، مش الموسم كامل. ده ارتباط في السامبل مش سبب ونتيجة، ومفيش هنا بيانات عن نوع العرضية أو مكانها.</div>`);
+};
