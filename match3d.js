@@ -623,3 +623,18 @@ window.mkYEL=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">وفي <b dir="ltr">${max5[4].toFixed(0)}%</b> من ماتشات ${max5[0]} وصل الماتش لـ٥ كروت أو أكتر، مقابل <b dir="ltr">${min5[4].toFixed(0)}%</b> في ${min5[0]}.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">الكروت والأخطاء من boxscore ESPN الرسمي. السامبل <b dir="ltr">617</b> ماتش في ٥ دوريات (${D.map(o=>o[1]).join(' + ')} ماتش لكل دوري)، مش الموسم كامل، والأرقام دي وصف للسامبل مش قاعدة ثابتة.</div>`);
 };
+window.SOT={"b":[["1-2",245,46,27,27],["3-5",215,61,21,17],["6+",101,84,11,5]],"all":["ALL",561,59,22,19],"eq":56,"n":617};
+window.mkVST=function(card,hn,an,s,gh,ga){
+ const D=window.SOT||null;
+ if(!D||!D.b||D.b.length<3)return;
+ const t=`<table><tr><th>فرق التسديد على المرمى</th><th style="white-space:nowrap">كسب٪</th><th style="white-space:nowrap">خسر٪</th></tr>`+
+  D.b.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]} تسديدة</td><td dir="ltr" style="white-space:nowrap">${o[2]}</td><td dir="ltr" style="white-space:nowrap">${o[4]}</td></tr>`).join('')+
+  `<tr><td>الكل</td><td dir="ltr" style="white-space:nowrap">${D.all[2]}</td><td dir="ltr" style="white-space:nowrap">${D.all[4]}</td></tr></table>`;
+ const a=D.all, small=D.b[0], big=D.b[2];
+ card('🎯 التسديد على المرمى مش بيضمن الفوز',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${a[1]}</b> ماتش من <b dir="ltr">${D.n}</b> كان فيه فريق سدد على المرمى أكتر من التاني. الفريق اللي سدد أكتر كسب <b dir="ltr">${a[2]}%</b> بس، واتعادل <b dir="ltr">${a[3]}%</b> وخسر <b dir="ltr">${a[4]}%</b>.</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">لما الفرق يكون تسديدة أو اتنين بس، الماتش بيبقى شبه متساوي: كسب <b dir="ltr">${small[2]}%</b> وخسر <b dir="ltr">${small[4]}%</b> من <b dir="ltr">${small[1]}</b> ماتش. الفارق بيبان لما يكبر: مع <b>6 تسديدات أو أكتر</b> على المرمى، الكسب بيطلع <b dir="ltr">${big[2]}%</b> والخسارة <b dir="ltr">${big[4]}%</b> بس.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">يعني التسديد على المرمى مؤشر على السيطرة، لكن مش ضمان. وفي <b dir="ltr">${D.eq}</b> ماتش الفريقين سددوا على المرمى بنفس العدد، دول مستبعدين من الجدول.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">التسديد على المرمى من boxscore ESPN، والنتيجة من نتيجة الماتش الرسمية. السامبل <b dir="ltr">617</b> ماتش في ٥ دوريات، مش الموسم كامل. ده وصف للسامبل مش قاعدة ولا سبب ونتيجة.</div>`);
+};
