@@ -721,3 +721,32 @@ window.mkDRW=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">الأرقام من نتايج الماتشات الرسمية في السامبل. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة، والسامبل مش الموسم كامل.</div>`);
 };
+window.AD={"Lecce":[11,13,17],"Genoa":[14,15,22],"Atalanta":[11,19,24],"Parma":[12,9,21],"Nottingham Forest":[14,13,18],"Brighton & Hove Albion":[14,26,10],"Arsenal":[13,20,11],"Manchester City":[14,27,17],"Lazio":[12,29,11],"Osasuna":[11,13,21],"Elche":[13,14,22],"Internazionale":[13,35,18],"Racing Santander":[15,24,35],"Deportivo":[13,17,21],"Athletic Club":[14,25,14],"Real Madrid":[16,39,14],"Hull City":[14,19,14],"AFC Bournemouth":[14,20,17],"Fulham":[13,13,15],"Udinese":[11,9,21],"Fiorentina":[12,18,24],"Rayo Vallecano":[12,14,21],"Levante":[13,16,24],"Como":[13,21,11],"Juventus":[14,23,15],"Alavés":[14,21,20],"Brentford":[14,26,13],"Newcastle United":[12,16,12],"Everton":[14,16,19],"Tottenham Hotspur":[13,13,12],"Ipswich Town":[14,18,28],"Getafe":[11,6,20],"Atlético Madrid":[16,35,20],"Real Sociedad":[14,23,32],"Málaga":[13,11,30],"Bologna":[12,18,13],"AS Roma":[11,30,12],"Espanyol":[15,16,16],"Barcelona":[14,55,16],"Villarreal":[13,20,17],"Celta Vigo":[12,11,15],"Valencia":[15,13,21],"Real Betis":[13,24,21],"Manchester United":[14,18,30],"Aston Villa":[13,21,22],"Sassuolo":[14,17,33],"Liverpool":[14,21,15],"Sevilla":[13,23,20],"Sunderland":[14,10,21],"Coventry City":[12,11,23],"Venezia":[13,9,23],"Frosinone":[13,27,23],"Monza":[13,18,29],"Crystal Palace":[14,18,35],"AC Milan":[14,30,14],"Chelsea":[13,24,22],"Torino":[11,13,19],"Napoli":[14,19,15],"Cagliari":[12,10,17],"Leeds United":[13,15,11],"Troyes":[13,12,24],"Lyon":[12,19,11],"Toulouse":[12,19,18],"Paris Saint-Germain":[12,27,12],"Strasbourg":[13,21,26],"Lorient":[12,12,9],"Stade Rennais":[13,28,28],"Brest":[12,21,16],"Paris FC":[13,21,11],"Le Mans":[13,17,22],"AS Monaco":[13,19,14],"Angers":[13,12,30],"Marseille":[13,27,17],"Nice":[13,21,17],"Lille":[12,15,11],"AJ Auxerre":[13,15,28],"Lens":[13,23,19],"Le Havre AC":[13,12,28],"SV Elversberg":[12,22,26],"VfB Stuttgart":[12,19,22],"Schalke 04":[12,6,20],"Borussia Dortmund":[12,19,9],"1. FC Union Berlin":[12,10,30],"Hamburg SV":[12,12,25],"FC Augsburg":[12,29,21],"FC Cologne":[12,16,17],"Eintracht Frankfurt":[12,20,23],"Werder Bremen":[12,25,20],"SC Freiburg":[12,24,13],"TSG Hoffenheim":[12,17,23],"Bayer Leverkusen":[12,29,19],"Borussia Mönchengladbach":[12,16,32],"RB Leipzig":[12,35,19],"Mainz":[12,24,24],"Bayern Munich":[12,31,10],"SC Paderborn 07":[12,16,17]};
+window.mkAD=function(card,hn,an,s,gh,ga){
+ const D=window.AD||{};
+ const rows=Object.keys(D).map(k=>({t:k,m:D[k][0],gf:D[k][1],ga:D[k][2]})).filter(o=>o.m>=8);
+ if(rows.length<20)return;
+ rows.forEach(o=>{o.f=o.gf/o.m;o.a=o.ga/o.m;});
+ const gm=rows.reduce((a,o)=>a+o.m,0);
+ const gpm=rows.reduce((a,o)=>a+o.gf,0)/gm, capm=rows.reduce((a,o)=>a+o.ga,0)/gm;
+ const both=rows.filter(o=>o.f>=gpm&&o.a<=capm);
+ const atk=rows.filter(o=>o.f>=gpm&&o.a>capm);
+ const dfn=rows.filter(o=>o.f<gpm&&o.a<=capm);
+ const weak=rows.filter(o=>o.f<gpm&&o.a>capm);
+ const fmt=x=>x.toFixed(2);
+ const tbl=(label,list)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">بيسجل</th><th style="white-space:nowrap">بيستقبل</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${fmt(o.f)}</td><td dir="ltr" style="white-space:nowrap">${fmt(o.a)}</td></tr>`).join('')+`</table>`;
+ const best=both.slice().sort((x,y)=>(y.f-y.a)-(x.f-x.a)||y.f-x.f).slice(0,5);
+ const leaky=atk.slice().sort((x,y)=>y.f-x.f).slice(0,5);
+ const topF=rows.slice().sort((x,y)=>y.f-x.f)[0];
+ const lowA=rows.slice().sort((x,y)=>x.a-y.a)[0];
+ const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';const g=o.f>=gpm&&o.a<=capm?'قوي في الاتنين':o.f>=gpm?'هجوم عالي ودفاع مفتوح':o.a<=capm?'دفاع محترم وهجوم قليل':'ضعيف في الاتنين';return `بيسجل <b dir="ltr">${fmt(o.f)}</b> وبيستقبل <b dir="ltr">${fmt(o.a)}</b> في الماتش (${g})`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('⚖️ الهجوم والدفاع: مين بيسجل ومين بيستقبل',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${rows.length}</b> فريق في السامبل، متوسط اللي بيسجلوه <b dir="ltr">${fmt(gpm)}</b> هدف والمتوسط اللي بيدخل مرماهم <b dir="ltr">${fmt(capm)}</b> لكل ماتش. على الخطين دول: <b dir="ltr">${both.length}</b> فريق قوي في الاتنين، <b dir="ltr">${atk.length}</b> هجومهم أقوى من دفاعهم، <b dir="ltr">${dfn.length}</b> دفاعهم أقوى من هجومهم، و<b dir="ltr">${weak.length}</b> الاتنين ضعيفين. أعلى تسجيل <bdi>${topF.t}</bdi> بـ <b dir="ltr">${fmt(topF.f)}</b> هدف في الماتش، وأقل استقبال <bdi>${lowA.t}</bdi> بـ <b dir="ltr">${fmt(lowA.a)}</b>.</div>`+
+  tbl('أقوى 5 في الاتنين (أكبر فرق بين اللي بيسجلوه واللي بيدخل):',best)+
+  tbl('أخطر 5: هجوم عالي ودفاع مفتوح:',leaky)+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الأرقام من أهداف الماتشات الرسمية في السامبل لكل ماتش-فريق، مش تقديرات. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة، والسامبل مش الموسم كامل.</div>`);
+};
