@@ -486,3 +486,22 @@ window.mkCARDZ=function(card,hn,an,s,gh,ga){
   mline+
   `<div class="mut" style="font-size:11px;line-height:1.7">الكروت = أصفر + أحمر من جدول ESPN الرسمي لكل ماتش. ده ارتباط في السامبل، مش سبب ونتيجة: الفريق اللي بيخسر غالبًا بيلعب أعنف في الآخر. الفرق اللي لعبت 8 ماتشات على الأقل بس داخلة، والسامبل مش الموسم كامل.</div>`);
 };
+window.SOSTR={"Cagliari":[12,1582],"Parma":[12,1575],"Atalanta":[11,1556],"1. FC Union Berlin":[12,1556],"Venezia":[13,1552],"Le Mans":[13,1550],"Atlético Madrid":[16,1549],"Elche":[13,1543],"Sunderland":[14,1541],"Sevilla":[13,1539],"Brentford":[14,1536],"Getafe":[11,1536],"Genoa":[14,1534],"Stade Rennais":[13,1533],"Schalke 04":[12,1532],"Nottingham Forest":[14,1531],"Sassuolo":[14,1531],"Arsenal":[13,1528],"Villarreal":[13,1527],"Torino":[11,1527],"Barcelona":[14,1526],"Valencia":[15,1526],"Borussia Mönchengladbach":[12,1525],"Brighton & Hove Albion":[14,1524],"Deportivo":[13,1524],"Real Sociedad":[14,1521],"Alavés":[14,1520],"Celta Vigo":[12,1518],"SC Paderborn 07":[12,1517],"Napoli":[14,1516],"SV Elversberg":[12,1516],"Le Havre AC":[13,1515],"FC Augsburg":[12,1515],"Manchester United":[14,1514],"Chelsea":[13,1514],"Monza":[13,1513],"Strasbourg":[13,1513],"Nice":[13,1512],"Troyes":[13,1511],"Toulouse":[12,1511],"AFC Bournemouth":[14,1510],"Real Betis":[13,1510],"Levante":[13,1506],"Crystal Palace":[14,1506],"Málaga":[13,1505],"Eintracht Frankfurt":[12,1505],"Real Madrid":[16,1504],"Angers":[13,1499],"Udinese":[11,1497],"Newcastle United":[12,1497],"Liverpool":[14,1497],"AJ Auxerre":[13,1497],"TSG Hoffenheim":[12,1497],"Lecce":[11,1495],"Internazionale":[13,1494],"Hamburg SV":[12,1494],"RB Leipzig":[12,1494],"Werder Bremen":[12,1493],"AS Monaco":[13,1492],"VfB Stuttgart":[12,1491],"Everton":[14,1490],"Brest":[12,1489],"Bayern Munich":[12,1488],"Paris Saint-Germain":[12,1487],"SC Freiburg":[12,1487],"Mainz":[12,1487],"Leeds United":[13,1485],"Hull City":[14,1484],"Paris FC":[13,1484],"Lorient":[12,1482],"Coventry City":[12,1481],"Manchester City":[14,1480],"Rayo Vallecano":[12,1480],"Bayer Leverkusen":[12,1479],"Aston Villa":[13,1474],"Frosinone":[13,1474],"AC Milan":[14,1474],"Racing Santander":[15,1473],"Tottenham Hotspur":[13,1473],"Espanyol":[15,1472],"Lille":[12,1472],"FC Cologne":[12,1470],"Marseille":[13,1468],"AS Roma":[11,1467],"Ipswich Town":[14,1466],"Juventus":[14,1464],"Bologna":[12,1464],"Lens":[13,1464],"Osasuna":[11,1463],"Fulham":[13,1462],"Lyon":[12,1458],"Fiorentina":[12,1456],"Borussia Dortmund":[12,1456],"Athletic Club":[14,1454],"Como":[13,1453],"Lazio":[12,1424]};
+window.mkSOS=function(card,hn,an,s,gh,ga){
+ const D=window.SOSTR||{}, E=window.ELO||{};
+ const rows=Object.keys(D).map(k=>({t:k,m:D[k][0],o:D[k][1],r:E[k]||0})).filter(o=>o.m>=8);
+ if(rows.length<20)return;
+ const hard=rows.slice().sort((a,b)=>b.o-a.o).slice(0,5);
+ const easy=rows.slice().sort((a,b)=>a.o-b.o).slice(0,5);
+ const tbl=(label,list)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">متوسط الخصوم</th><th style="white-space:nowrap">تقييمه</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${o.o}</td><td dir="ltr" style="white-space:nowrap">${o.r||'-'}</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';return `متوسط خصومه <b dir="ltr">${o.o}</b> في ${o.m} ماتش وتقييمه <b dir="ltr">${o.r||'-'}</b>`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('🧭 مين لعب جدول أصعب: متوسط قوة الخصوم',
+  `<div style="font-size:14px;line-height:1.95">لكل فريق حسبت متوسط تقييم خصومه في السامبل (نفس تقييم Elo اللي في كارت ترتيب القوة). أصعب جدول <bdi>${hard[0].t}</bdi> بمتوسط <b dir="ltr">${hard[0].o}</b>، وأسهل جدول <bdi>${easy[0].t}</bdi> بمتوسط <b dir="ltr">${easy[0].o}</b>، يعني فرق <b dir="ltr">${hard[0].o-easy[0].o}</b> نقطة في متوسط قوة اللي قابلوه.</div>`+
+  tbl('أصعب 5 جداول:',hard)+
+  tbl('أسهل 5 جداول:',easy)+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">متوسط الخصوم محسوب من تقييم Elo التقديري للفرق في السامبل، فهو تقدير مش تصنيف رسمي. عدد الماتشات بيأثر (الفرق لعبت من 11 لـ16 ماتش)، والسامبل مش الموسم كامل.</div>`);
+};
