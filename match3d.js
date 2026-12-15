@@ -668,3 +668,16 @@ window.mkFG=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">الحالة الواضحة هي الهدف الأول المتأخر: بعد الدقيقة 76 الفريق كسب <b dir="ltr">${late[2]}%</b> وخسر <b dir="ltr">0%</b>، بس دي <b dir="ltr">${late[1]}</b> ماتش بس، عينة صغيرة ومتاخدش كقاعدة.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">ترتيب الأهداف من أحداث ESPN الرسمية (keyEvents، بدون ركلات الترجيح)، والنتيجة من نتيجة الماتش الرسمية. <b dir="ltr">${D.skip}</b> ماتش مستبعد (مفيش هدف أو فريق الهدف مش متطابق). السامبل <b dir="ltr">${D.n}</b> ماتش مش الموسم كامل، وده وصف للسامبل مش قاعدة.</div>`);
 };
+window.H2M={"b":[["متعادلين",211,1.96,60],["متقدم بهدف",243,1.77,52],["متقدم بهدفين+",124,1.81,56]],"n":578,"avg":1.85};
+window.mkVHT=function(card,hn,an,s,gh,ga){
+ const D=window.H2M||null;
+ if(!D||!D.b||D.b.length<3)return;
+ const t=`<table><tr><th>الحالة في نص الشوط</th><th style="white-space:nowrap">ماتشات</th><th style="white-space:nowrap">أهداف التاني</th></tr>`+
+  D.b.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[1]}</td><td dir="ltr" style="white-space:nowrap">${o[2].toFixed(2)}</td></tr>`).join('')+`</table>`;
+ const lvl=D.b[0], one=D.b[1], two=D.b[2];
+ card('⏱️ نص الشوط الأول بيفرق في التاني؟',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> ماتش، الشوط التاني جاب <b dir="ltr">${D.avg}</b> هدف في المتوسط. لما الفريقين خلصوا الشوط الأول <b>متعادلين</b>، التاني جاب <b dir="ltr">${lvl[2].toFixed(2)}</b> هدف، و<b dir="ltr">${lvl[3]}%</b> من الماتشات شافت هدفين أو أكتر.</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">لما كان فيه فريق متقدم بهدف، الرقم نزل لـ<b dir="ltr">${one[2].toFixed(2)}</b> و<b dir="ltr">${one[3]}%</b> بس. ولما الفرق كان هدفين أو أكتر رجع <b dir="ltr">${two[2].toFixed(2)}</b>. الفرق بين أعلى وأقل حالة <b dir="ltr">${(lvl[2]-one[2]).toFixed(2)}</b> هدف بس، يعني نص الشوط الأول بيشرح جزء صغير من اللي بيحصل في التاني.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف من أحداث ESPN الرسمية، والدقيقة 45 وما قبلها شوط أول والباقي شوط تاني (الوقت بدل الضايع محسوب). السامبل <b dir="ltr">${D.n}</b> ماتش من <b dir="ltr">617</b>، مش الموسم كامل، وده وصف للسامبل مش قاعدة.</div>`);
+};
