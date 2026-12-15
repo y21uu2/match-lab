@@ -394,3 +394,26 @@ window.mkBOOK=function(card,hn,an,s,gh,ga){
   line+
   `<div class="mut" style="font-size:11px;line-height:1.7">الأرقام من أحداث الماتشات الرسمية (الكروت المسجلة لكل لاعب). اللاعب اللي عنده كارت أو اتنين بس مش في الجدول. السامبل 617 ماتش مش الموسم كامل.</div>`);
 };
+window.AFT={"VfB Stuttgart":[12,19,7],"Venezia":[13,9,3],"Strasbourg":[13,21,7],"Atalanta":[11,19,6],"1. FC Union Berlin":[12,10,3],"Málaga":[13,11,3],"Manchester City":[14,27,7],"Levante":[13,16,4],"Borussia Mönchengladbach":[12,16,4],"SC Paderborn 07":[12,16,4],"Sassuolo":[14,17,4],"Le Mans":[13,17,4],"Udinese":[11,9,2],"Real Sociedad":[14,23,5],"Lens":[13,23,5],"Stade Rennais":[13,28,6],"Napoli":[14,19,4],"Borussia Dortmund":[12,19,4],"Athletic Club":[14,25,5],"Cagliari":[12,10,2],"AJ Auxerre":[13,15,3],"Everton":[14,16,3],"Coventry City":[12,11,2],"Sevilla":[13,23,4],"Bologna":[12,18,3],"Real Betis":[13,24,4],"Manchester United":[14,18,3],"Monza":[13,18,3],"Crystal Palace":[14,18,3],"Angers":[13,12,2],"Le Havre AC":[13,12,2],"Werder Bremen":[12,25,4],"Hull City":[14,19,3],"Toulouse":[12,19,3],"Osasuna":[11,13,2],"AFC Bournemouth":[14,20,3],"Villarreal":[13,20,3],"Frosinone":[13,27,4],"Aston Villa":[13,21,3],"Liverpool":[14,21,3],"SV Elversberg":[12,22,3],"Genoa":[14,15,2],"Lille":[12,15,2],"Newcastle United":[12,16,2],"Espanyol":[15,16,2],"Chelsea":[13,24,3],"SC Freiburg":[12,24,3],"TSG Hoffenheim":[12,17,2],"Atlético Madrid":[16,35,4],"AS Monaco":[13,19,2],"FC Augsburg":[12,29,3],"Sunderland":[14,10,1],"AC Milan":[14,30,3],"Eintracht Frankfurt":[12,20,2],"Como":[13,21,2],"Alavés":[14,21,2],"Nice":[13,21,2],"Barcelona":[14,55,5],"Juventus":[14,23,2],"Racing Santander":[15,24,2],"Lorient":[12,12,1],"Hamburg SV":[12,12,1],"Mainz":[12,24,2],"Lecce":[11,13,1],"Nottingham Forest":[14,13,1],"Brentford":[14,26,2],"Valencia":[15,13,1],"Torino":[11,13,1],"Paris Saint-Germain":[12,27,2],"Elche":[13,14,1],"AS Roma":[11,30,2],"Leeds United":[13,15,1],"FC Cologne":[12,16,1],"Deportivo":[13,17,1],"Internazionale":[13,35,2],"Fiorentina":[12,18,1],"Ipswich Town":[14,18,1],"Lyon":[12,19,1],"Arsenal":[13,20,1],"Brest":[12,21,1],"Paris FC":[13,21,1],"Marseille":[13,27,1],"Lazio":[12,29,1],"Bayer Leverkusen":[12,29,1],"Bayern Munich":[12,31,1],"Real Madrid":[16,39,1],"Parma":[12,9,0],"Brighton & Hove Albion":[14,26,0],"Fulham":[13,13,0],"Rayo Vallecano":[12,14,0],"Tottenham Hotspur":[13,13,0],"Getafe":[11,6,0],"Celta Vigo":[12,11,0],"Troyes":[13,12,0],"Schalke 04":[12,6,0],"RB Leipzig":[12,35,0]};
+window.AFTX=[229,96];
+window.mkAFT=function(card,hn,an,s,gh,ga){
+ const D=window.AFT||{}, X=window.AFTX||[];
+ const rows=Object.keys(D).map(k=>({t:k,m:D[k][0],g:D[k][1],h:D[k][2]})).filter(o=>o.m>=8&&o.g>=5);
+ if(rows.length<20||X.length!==2)return;
+ rows.forEach(o=>{o.pc=o.h/o.g*100;});
+ const worst=rows.slice().sort((a,b)=>b.pc-a.pc||b.h-a.h).slice(0,5);
+ const clean=rows.filter(o=>o.h===0).sort((a,b)=>b.g-a.g);
+ const zero=clean.slice(0,5);
+ const cnt=n=>n===1?'مرة واحدة':n===2?'مرتين':(n>=3&&n<=10?`${n} مرات`:`${n} مرة`);
+ const tbl=(label,list)=>`<div style="font-size:13px;margin-top:10px">${label}</div>`+
+  `<table><tr><th>الفريق</th><th style="white-space:nowrap">رد/أهداف</th><th style="white-space:nowrap">نسبة</th></tr>`+
+  list.map(o=>`<tr${(o.t===hn||o.t===an)?' style="background:#0f2a1d"':''}><td style="overflow-wrap:anywhere"><bdi>${o.t}</bdi></td><td dir="ltr" style="white-space:nowrap">${o.h}/${o.g}</td><td dir="ltr" style="white-space:nowrap">${Math.round(o.pc)}%</td></tr>`).join('')+`</table>`;
+ const one=k=>{const o=rows.find(r=>r.t===k);if(!o)return '';return `سجل <b dir="ltr">${o.g}</b> هدف واترد عليه في 10 دقايق <b>${cnt(o.h)}</b> (<b>${Math.round(o.pc)}%</b>)`;};
+ const mline=(!one(hn)&&!one(an))?'':`<div style="font-size:13px;line-height:1.95;margin-top:8px">في السامبل: <b>${hn}</b> ${one(hn)||'مش في الجدول'}؛ و<b>${an}</b> ${one(an)||'مش في الجدول'}.</div>`;
+ card('🎯 بعد ما بيسجل: مين بياخد رد في 10 دقايق',
+  `<div style="font-size:14px;line-height:1.95">من <b dir="ltr">1878</b> هدف في السامبل، <b dir="ltr">${X[0]}</b> هدف (<b>${(X[0]/1878*100).toFixed(1)}%</b>) اترد عليه بهدف تاني في <b dir="ltr">10</b> دقايق أو أقل. في الـ<b dir="ltr">${X[1]}</b> فريق اللي في الجدول، فيه فرق بتسجل وبعديها بتنام وفرق بتقفل على طول.</div>`+
+  tbl('أكتر 5 بياخدوا رد سريع بعد التسجيل:',worst)+
+  tbl('فرق ماعمرها ما اترد عليها في 10 دقايق ('+clean.length+' فريق، منهم):',zero)+
+  mline+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الرد هنا يعني هدف للخصم في 10 دقايق أو أقل بعد هدف الفريق، بالدقايق الرسمية. الفرق اللي لعبت 8 ماتشات وسجلت 5 أهداف على الأقل بس داخلة، والسامبل 617 ماتش مش الموسم كامل.</div>`);
+};
