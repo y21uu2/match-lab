@@ -765,3 +765,17 @@ window.mkHTF=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">اللي يهمك: نتيجة نص الشوط مش حكم نهائي، لكن في أكتر من نص الماتشات هي اللي بتفضل. لو بتتابع ماتش متقدم فيه فريق بهدف، الأرجح إنه يخلص كده.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">"نتيجة نص الشوط" هنا معناها مين كان متقدم (أو تعادل) عند الدقيقة 45، مش النتيجة بالظبط. الأهداف من أحداث ESPN الرسمية. السامبل <b dir="ltr">${D.n}</b> ماتش مش الموسم كامل.</div>`);
 };
+window.PEN2={"n": 617, "mp": 143, "t": 180, "g": 0, "conv": 0, "w": 87, "d": 33, "l": 40, "tot": 160};
+window.mkPEN2=function(card,hn,an,s,gh,ga){
+ const D=window.PEN2||null;
+ if(!D||!D.tot)return;
+ const pct=v=>Math.round(100*v/D.tot);
+ const t=`<table><tr><th>الفريق اللي أخد البنالتي</th><th style="white-space:nowrap">ماتشات</th><th style="white-space:nowrap">٪</th></tr>`+
+  [['كسب',D.w],['تعادل',D.d],['خسر',D.l]].map(o=>`<tr><td>${o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[1]}</td><td dir="ltr" style="white-space:nowrap">${pct(o[1])}</td></tr>`).join('')+`</table>`;
+ card('⚽ البنالتي مش ضمان للفوز',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.mp}</b> ماتش من <b dir="ltr">${D.n}</b> (<b dir="ltr">${Math.round(100*D.mp/D.n)}%</b>) كان فيهم بنالتي واحد على الأقل، وإجمالي البنالتي في السامبل <b dir="ltr">${D.t}</b>. في <b dir="ltr">${D.tot}</b> فريق-ماتش الفريق أخد بنالتي على الأقل.</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفريق اللي أخد البنالتي كسب <b dir="ltr">${pct(D.w)}%</b> من حالاته وخسر <b dir="ltr">${pct(D.l)}%</b>. يعني البنالتي بيدي دفعة واضحة لكنه مش بيحسم الماتش لوحده: ربع الحالات تقريبًا الفريق خسرها رغم البنالتي.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">خد بالك من حد البيانات: ESPN عندها عدد البنالتي اللي اتاخد بس، مش عدد اللي دخل، فالكارت ده بيتكلم عن الماتش اللي فيه بنالتي مش عن نسبة تحويله.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">عدد البنالتي والنتيجة من boxscore ESPN ونتيجة الماتش الرسمية. السامبل <b dir="ltr">${D.n}</b> ماتش في ٥ دوريات، مش الموسم كامل. ده وصف للسامبل مش قاعدة.</div>`);
+};
