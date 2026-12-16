@@ -779,3 +779,17 @@ window.mkPEN2=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">خد بالك من حد البيانات: ESPN عندها عدد البنالتي اللي اتاخد بس، مش عدد اللي دخل، فالكارت ده بيتكلم عن الماتش اللي فيه بنالتي مش عن نسبة تحويله.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">عدد البنالتي والنتيجة من boxscore ESPN ونتيجة الماتش الرسمية. السامبل <b dir="ltr">${D.n}</b> ماتش في ٥ دوريات، مش الموسم كامل. ده وصف للسامبل مش قاعدة.</div>`);
 };
+window.M90={"n":1878,"m90":145,"m45":62,"m44":16,"top":[[90,145],[45,62],[65,31],[48,28]],"m89":26,"e15":243};
+window.mkM90=function(card,hn,an,s,gh,ga){
+ const D=window.M90||null;
+ if(!D||!D.n)return;
+ const pct=v=>(100*v/D.n).toFixed(1);
+ const t=`<table><tr><th>الدقيقة</th><th style="white-space:nowrap">أهداف</th><th style="white-space:nowrap">٪</th></tr>`+
+  [['90 (الوقت بدل الضايع)',D.m90],['45',D.m45],['89',D.m89],['أول 15 دقيقة كلها',D.e15]].map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[1]}</td><td dir="ltr" style="white-space:nowrap">${pct(o[1])}</td></tr>`).join('')+`</table>`;
+ card('⏱️ الدقيقة 90 لوحدها فيها 145 هدف',
+  `<div style="font-size:14px;line-height:1.95">من <b dir="ltr">${D.n}</b> هدف في السامبل، <b dir="ltr">${D.m90}</b> اتسجلوا في الدقيقة <b dir="ltr">90</b> لوحدها، يعني <b dir="ltr">${pct(D.m90)}%</b> من كل الأهداف. الدقيقة دي فيها أكتر من نص أهداف أول ربع ساعة كامل (<b dir="ltr">${D.e15}</b>).</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">السبب مش إن اللاعيبة بتسجل أكتر في الثانية 90: ESPN بتسجل أي هدف في الوقت بدل الضايع على الدقيقة 90، فالدقيقة دي في الحقيقة بتجمع 4 لـ6 دقايق لعب. نفس الحكاية في الدقيقة 45 (<b dir="ltr">${D.m45}</b> هدف).</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">اللي يهمك: الوقت بدل الضايع بيستاهل المتابعة، خصوصًا لو الماتش متعادل أو الفرق هدف. جزء كبير من الأهداف بييجي في الدقايق اللي الناس بتقوم فيها.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الدقايق من أحداث ESPN الرسمية (clock.value بتقف عند 90، فالوقت بدل الضايع داخل في خانة 90). السامبل <b dir="ltr">617</b> ماتش و<b dir="ltr">${D.n}</b> هدف، مش الموسم كامل.</div>`);
+};
