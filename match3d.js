@@ -884,7 +884,7 @@ window.mkOFF274=function(card,hn,an,s,gh,ga){
 };
 
 /* ===== v290: five more cards from the same fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
-window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274'];
+window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291'];
 window.CARD290A={n:96,tm:4.6,five:70.1,top:[["Rayo Vallecano",5.33,6],["Athletic Club",5.14,7],["AFC Bournemouth",5.0,6],["Manchester United",5.0,6],["Elche",5.0,6],["Real Sociedad",5.0,7]],low:[["Sunderland",2.67,6],["Manchester City",3.5,6],["Getafe",3.67,6],["Marseille",3.67,6],["Brest",3.67,6]]};
 window.mkSUB274=function(card,hn,an,s,gh,ga){
  const D=window.CARD290A;if(!D)return;
@@ -934,4 +934,53 @@ window.mkSHT2H274=function(card,hn,an,s,gh,ga){
   `<table style="margin-top:8px"><tr><th>الفريق</th><th>٪ تسديداته في التاني</th><th>ماتشات</th></tr>${rows}</table>`+
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">في القاع: ${D.low.map(o=>o[0]+' ('+o[1]+'%)').join('، ')}. ليل 77.5% من تسديده في التاني — فريق بيلعب على الشوط التاني، وبارما 43.1% بيسدد أكتر في الأول وبيخلص الماتش بأقل.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. النسب من أحداث ESPN الرسمية لكل فريق (5-7 ماتشات للفريق، فالأرقام الفردية تقريبية).</div>`);
+};
+
+/* ===== v291: five sample-level cards from the fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
+window.CARD291A={n:274,gpm:3.0,shots:29.0,sot:9.3,cards:4.12,corn:10.2,off:3.64,fouls:22.4,subs:9.2,hw:43.8,dr:24.1,aw:32.1};
+window.mkSNAP291=function(card,hn,an,s,gh,ga){
+ const D=window.CARD291A;if(!D)return;
+ const rows=[['أهداف لكل ماتش',D.gpm],['تسديدات لكل ماتش',D.shots],['تسديد على المرمى',D.sot],['كروت لكل ماتش',D.cards],['ركنيات لكل ماتش',D.corn],['تسلل لكل ماتش',D.off],['أخطاء لكل ماتش',D.fouls],['تبديلات لكل ماتش',D.subs]].map(o=>`<tr><td class="mut">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('📋 بطاقة السامبل الجديد: 3.0 هدف للماتش',
+  `<div style="font-size:13px;line-height:1.9">دي الأرقام اللي كل كروت السامبل الجديد مبنية عليها: <b dir="ltr">274</b> ماتش في 5 دوريات (إنجليزي، إسباني، إيطالي، ألماني، فرنسي) من 1 نوفمبر لـ14 ديسمبر 2026.</div>`+
+  `<table style="margin-top:8px">${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">نتايج السامبل: صاحب الأرض كسب <b dir="ltr">${D.hw}%</b>، تعادل <b dir="ltr">${D.dr}%</b>، والضيف كسب <b dir="ltr">${D.aw}%</b>.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ملاحظة مهمة: ده سامبل مختلف عن سامبل الـ617 القديم اللي كروت تانية في الصفحة مبنية عليه — الأرقام هنا محدّثة بس مش مقارنة مباشرة، والسامبل مش الموسم كامل.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف والنتايج من نتايج ESPN الرسمية، والباقي من أحداث الماتشات بعد إزالة الأحداث المكررة. أي رقم هنا تقدير محسوب مش إحصائية رسمية.</div>`);
+};
+window.CARD291B={sh:7939,sot:2550,pct:32.1,g:822,gps:3.1};
+window.mkSOT291=function(card,hn,an,s,gh,ga){
+ const D=window.CARD291B;if(!D)return;
+ card('🎯 التسديد على المرمى: 32% بس',
+  `<div style="font-size:14px;line-height:1.95">من <b dir="ltr">${D.sh}</b> تسديدة في السامبل، <b dir="ltr">${D.sot}</b> بس على المرمى (<b dir="ltr">${D.pct}%</b>)، و<b dir="ltr">${D.g}</b> هدف. يعني هدف واحد لكل <b dir="ltr">${D.gps}</b> تسديدة على المرمى.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">التفصيل: تلت التسديدات بتوصل للمرمى، وتلت اللي بيوصل بيدخل. عشان كده الفريق اللي بيسدد 15 مرة بيسجل في المتوسط هدف ونص بس، والفرق بين فريق بيسجل وفريق لأ هو اللي بيحصل في الـ6 تسديدات اللي على المرمى مش في الـ15.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 1 نوفمبر–14 ديسمبر 2026. التسديدات من أحداث ESPN الرسمية (على المرمى، برا، ومتصدية)، والأهداف العكسية (29) مش محسوبة كتسديدة.</div>`);
+};
+window.CARD291C={n:274,five:47,pct:17.2,avg:6.0,dist:[[0,5.5],[1,14.2],[2,23.7],[3,22.3],[4,17.2],[5,7.3]]};
+window.mkGOALS291=function(card,hn,an,s,gh,ga){
+ const D=window.CARD291C;if(!D)return;
+ const rows=D.dist.map(o=>`<tr><td dir="ltr">${o[0]}${o[0]===5?'+':''}</td><td dir="ltr">${o[1]}%</td></tr>`).join('');
+ card('🔥 الماتشات المفتوحة: 17% فيها 5 أهداف أو أكتر',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.five}</b> ماتش من <b dir="ltr">${D.n}</b> (<b dir="ltr">${D.pct}%</b>) خلصوا بـ5 أهداف أو أكتر، ومتوسط الأهداف فيهم <b dir="ltr">${D.avg}</b>.</div>`+
+  `<table style="margin-top:8px"><tr><th>أهداف الماتش</th><th>٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أغلب الماتشات (46%) بتخلص بـ2 أو 3 أهداف. الماتش الهادي (0 أو هدف) 19.7% بس، والماتش المجنون (6+) 9.9%. يعني لو بتتفرج على ماتش وبتقول «ده هيكون مفتوح»، الاحتمال الأكبر إنه يخلص 2-1 أو 1-1 مش 5-3.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 1 نوفمبر–14 ديسمبر 2026، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD291D={th:1096,z:50.2,o:33.9,t:11.0,tt:4.8};
+window.mkHALFD291=function(card,hn,an,s,gh,ga){
+ const D=window.CARD291D;if(!D)return;
+ card('📊 توزيع أهداف الفريق في الشوط: نص الأنصاف بتنتهي صفر',
+  `<table><tr><th>أهداف الفريق في الشوط</th><th>٪ من أنصاف الشوطين</th></tr><tr><td>0</td><td dir="ltr">${D.z}</td><td></td></tr><tr><td>1</td><td dir="ltr">${D.o}</td><td></td></tr><tr><td>2</td><td dir="ltr">${D.t}</td><td></td></tr><tr><td>3+</td><td dir="ltr">${D.tt}</td><td></td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">من <b dir="ltr">${D.th}</b> نصف شوط (فريق × شوط)، <b dir="ltr">${D.z}%</b> خلصوا من غير هدف، و<b dir="ltr">${D.t+D.tt}%</b> بس فيهم هدفين أو أكتر. الشوط اللي فيه 3 أهداف أو أكتر نادر: <b dir="ltr">${D.tt}%</b>.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الاستخدام العملي: لو فريقك استقبل هدف، الاحتمال الأكبر إن الشوط يخلص بهدف واحد لكل فريق أو بلا زيادة — مش انهيار. واللي بيسجل هدفين في شوط واحد بيكسب 86% (كارت تاني في الصفحة).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية. الأهداف العكسية مش محسوبة للفريق.</div>`);
+};
+window.CARD291E={n:154,tot:548,w:132,d:10,l:12,pct:85.7};
+window.mkHALF2G291=function(card,hn,an,s,gh,ga){
+ const D=window.CARD291E;if(!D)return;
+ card('⚽ هدفين في شوط واحد = 86% فوز',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> حالة فريق سجل هدفين أو أكتر في شوط واحد (من <b dir="ltr">${D.tot}</b> مشاركة فريق في السامبل)، الفريق كسب <b dir="ltr">${D.w}</b>، تعادل <b dir="ltr">${D.d}</b>، وخسر <b dir="ltr">${D.l}</b> بس — يعني <b dir="ltr">${D.pct}%</b> فوز.</div>`+
+  `<table style="margin-top:8px"><tr><th>النتيجة</th><th>عدد</th></tr><tr><td>فوز</td><td dir="ltr">${D.w}</td></tr><tr><td>تعادل</td><td dir="ltr">${D.d}</td></tr><tr><td>خسارة</td><td dir="ltr">${D.l}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الشوط اللي فيه هدفين هو الفرق بين ماتش متعادل وماتش محسوم: 12 خسارة بس من 154. عشان كده أخطر حاجة في الماتش مش الهدف الأول — هي الدقايق اللي الفريق بياخد فيها هدفين ورا بعض.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية. الحالة محسوبة لكل فريق في كل ماتش (548 مشاركة فريق).</div>`);
 };
