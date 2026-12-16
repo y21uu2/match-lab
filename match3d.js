@@ -708,3 +708,17 @@ window.mkXCR=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفكرة إن العرضية وسيلة نقل مش مصدر أهداف لوحدها: الفريق اللي بيعرض كتير غالبًا بيلعب على الأطراف لأنه مش قادر يخترق من النص، وده مش بيزود أهدافه.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">العرضيات (كلها والدقيقة) من boxscore ESPN، والأهداف من نتيجة الماتش الرسمية. السامبل <b dir="ltr">${D.n}</b> ماتش في ٥ دوريات، مش الموسم كامل. ده ارتباط في السامبل مش سبب ونتيجة، ومفيش هنا بيانات عن نوع العرضية أو مكانها.</div>`);
 };
+window.E10={"b":[["فيه",138,4.2,61],["مفيش",479,2.71,29]],"n":617};
+window.mkE10=function(card,hn,an,s,gh,ga){
+ const D=window.E10||null;
+ if(!D||!D.b||D.b.length<2)return;
+ const y=D.b[0], no=D.b[1];
+ const t=`<table><tr><th>هدف في أول 10 دقايق</th><th style="white-space:nowrap">ماتشات</th><th style="white-space:nowrap">أهداف/ماتش</th></tr>`+
+  D.b.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[1]}</td><td dir="ltr" style="white-space:nowrap">${o[2].toFixed(2)}</td></tr>`).join('')+`</table>`;
+ card('⚡ هدف بدري = ماتش مفتوح',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${y[1]}</b> ماتش من <b dir="ltr">${D.n}</b> (حوالي <b dir="ltr">${Math.round(100*y[1]/D.n)}%</b>) اتسجل فيهم هدف في أول 10 دقايق. الماتشات دي جابت <b dir="ltr">${y[2].toFixed(2)}</b> هدف في المتوسط، واللي من غير هدف بدري جابت <b dir="ltr">${no[2].toFixed(2)}</b>.</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">والفرق مش بسيط: <b dir="ltr">${y[3]}%</b> من الماتشات اللي فيها هدف بدري وصلت 4 أهداف أو أكتر، مقابل <b dir="ltr">${no[3]}%</b> في اللي من غير هدف بدري. الفرق <b dir="ltr">${(y[2]-no[2]).toFixed(2)}</b> هدف، وجزء منه هو الهدف المبكر نفسه، فخد الرقم على إنه مؤشر مش سبب.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">اللي يهمك كمتابع: لو الماتش جاب هدف في أول 10 دقايق، احتمال إنه يفضل مفتوح ويجيب أهداف أكتر بيزيد بشكل واضح في السامبل ده.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف من أحداث ESPN الرسمية، والدقيقة من ساعة الماتش. السامبل <b dir="ltr">${D.n}</b> ماتش في ٥ دوريات، مش الموسم كامل. ده ارتباط في السامبل مش سبب ونتيجة.</div>`);
+};
