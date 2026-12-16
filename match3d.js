@@ -750,3 +750,18 @@ window.mkSAVN=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">يعني لو شفت حارس بيعمل إنقاذات كتير في ماتش، الأرجح إن فريقه كان تحت ضغط وبيستقبل تسديدات، مش إنه هو اللي بيصنع الفوز.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">الإنقاذات من boxscore ESPN والنتيجة من نتيجة الماتش الرسمية. <b dir="ltr">${D.eq}</b> ماتش الفريقين أنقذوا نفس العدد واستُبعدوا. السامبل <b dir="ltr">617</b> ماتش مش الموسم كامل، وده ارتباط في السامبل مش سبب ونتيجة.</div>`);
 };
+window.HTF={"n": 617, "same": 360, "diff": 257, "cb": 32, "ll": 32};
+window.mkHTF=function(card,hn,an,s,gh,ga){
+ const D=window.HTF||null;
+ if(!D||!D.n)return;
+ const pct=v=>Math.round(100*v/D.n);
+ const t=`<table><tr><th>الحالة</th><th style="white-space:nowrap">ماتشات</th><th style="white-space:nowrap">٪</th></tr>`+
+  [['خلصت زي نص الشوط',D.same],['اتغيرت بعد نص الشوط',D.diff],['كان متأخر وكسب',D.cb],['كان متقدم وخسر',D.ll]]
+   .map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[1]}</td><td dir="ltr" style="white-space:nowrap">${pct(o[1])}</td></tr>`).join('')+`</table>`;
+ card('🔄 42% من الماتشات بتتغير بعد نص الشوط',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> ماتش، <b dir="ltr">${D.same}</b> (<b dir="ltr">${pct(D.same)}%</b>) خلصوا على نفس اللي كانوا عليه في نص الشوط: نفس الفريق متقدم أو نفس التعادل. و<b dir="ltr">${D.diff}</b> (<b dir="ltr">${pct(D.diff)}%</b>) النتيجة فيهم اتقلبت بعد الاستراحة.</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">التقلب الحقيقي نادر: <b dir="ltr">${D.cb}</b> ماتش بس (<b dir="ltr">${pct(D.cb)}%</b>) الفريق اللي كان متأخر في نص الشوط كسبهم، و<b dir="ltr">${D.ll}</b> ماتش الفريق اللي كان متقدم خسرهم. يعني اللي بيحصل غالبًا هو تعادل بيقلب لكسب أو خسارة، مش قلب كامل للماتش.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">اللي يهمك: نتيجة نص الشوط مش حكم نهائي، لكن في أكتر من نص الماتشات هي اللي بتفضل. لو بتتابع ماتش متقدم فيه فريق بهدف، الأرجح إنه يخلص كده.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">"نتيجة نص الشوط" هنا معناها مين كان متقدم (أو تعادل) عند الدقيقة 45، مش النتيجة بالظبط. الأهداف من أحداث ESPN الرسمية. السامبل <b dir="ltr">${D.n}</b> ماتش مش الموسم كامل.</div>`);
+};
