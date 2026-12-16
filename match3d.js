@@ -882,3 +882,56 @@ window.mkOFF274=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">يعني التسلل مش بيتأثر بالوقت ولا بالتعب زي الكروت (69% منها في التاني): هو أسلوب لعب. الفرق اللي بتلعب بخط دفاع عالي ومهاجمين بيجروا بدري بتاخد تسلل أكتر في أي وقت. <b>Celta Vigo</b> و<b>Málaga</b> في القمة بـ4.6 و4.0 تسلل في الماتش.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية. الفرق اللي لعبت ماتشات قليلة في السامبل (5-7) أرقامها أقل ثباتًا.</div>`);
 };
+
+/* ===== v290: five more cards from the same fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
+window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274'];
+window.CARD290A={n:96,tm:4.6,five:70.1,top:[["Rayo Vallecano",5.33,6],["Athletic Club",5.14,7],["AFC Bournemouth",5.0,6],["Manchester United",5.0,6],["Elche",5.0,6],["Real Sociedad",5.0,7]],low:[["Sunderland",2.67,6],["Manchester City",3.5,6],["Getafe",3.67,6],["Marseille",3.67,6],["Brest",3.67,6]]};
+window.mkSUB274=function(card,hn,an,s,gh,ga){
+ const D=window.CARD290A;if(!D)return;
+ const rows=D.top.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ const lows=D.low.map(o=>`${o[0]} (${o[1]})`).join('، ');
+ card('🔁 الدكة: 70% من الفرق بتستخدم الخمسة',
+  `<div style="font-size:14px;line-height:1.95">متوسط التبديلات لكل فريق في الماتش <b dir="ltr">${D.tm}</b>، و<b dir="ltr">${D.five}%</b> من مشاركات الفرق (من <b dir="ltr">${D.n}</b> فريق في السامبل) الفريق استخدم 5 تبديلات أو أكتر.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>تبديل/ماتش</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">في القاع: ${lows}. الفرق اللي بتستنى في التبديل (زي سندرلاند 2.67) بتخلص الماتش بنفس التشكيلة تقريبًا، واللي بيبدل بدري (رايو 5.33) بيحاول يغير شكل الماتش.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية. الفرق اللي لعبت 5-7 ماتشات بس أرقامها أقل ثباتًا.</div>`);
+};
+window.CARD290B={c1:1321,c2:1474,pct:52.7,per:10.2};
+window.mkCRN274=function(card,hn,an,s,gh,ga){
+ const D=window.CARD290B;if(!D)return;
+ card('⛳ الركنيات بتزيد في التاني: 52.7%',
+  `<table><tr><th></th><th>ركنيات</th><th>٪</th></tr><tr><td>الشوط الأول</td><td dir="ltr">${D.c1}</td><td dir="ltr">${(100*D.c1/(D.c1+D.c2)).toFixed(1)}</td></tr><tr><td>الشوط التاني</td><td dir="ltr">${D.c2}</td><td dir="ltr">${D.pct}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">متوسط <b dir="ltr">${D.per}</b> ركنية لكل ماتش. الفرق بترمي أكتر في التاني لأن اللي ورا بيدفع ناس للأمام والكرات بتبقى في آخر تلت الملعب أكتر.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفارق مش ضخم (2.7 نقطة)، فلو فريقك مسيطر على الركنيات في الأول، التوقع إنه يكمل مش مضمون — الرقم بيقرب من النص في التاني.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD290C={n:274,avg:4.0,s5:71.5,s10:93.1};
+window.mkH2S274=function(card,hn,an,s,gh,ga){
+ const D=window.CARD290C;if(!D)return;
+ card('⏱️ الشوط التاني بيبدأ أسرع: أول تسديدة بعد 4 دقايق',
+  `<div style="font-size:14px;line-height:1.95">أول تسديدة في الشوط التاني بتيجي بعد <b dir="ltr">${D.avg}</b> دقيقة من بداية الشوط (يعني الدقيقة 49 تقريبًا) في المتوسط. و<b dir="ltr">${D.s5}%</b> من الماتشات فيها تسديدة في أول 5 دقايق من التاني، و<b dir="ltr">${D.s10}%</b> في أول 10.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">يعني الاستراحة مش بتوقف الإيقاع: الفريقين بيرجعوا بنفس الضغط تقريبًا من أول دقيقة. لو فريقك كان بيدخل الشوط التاني بهدوء، الأرقام بتقول إن الخصم غالبًا هيسدد قبله.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">المقارنة: أول تسديدة في الماتش كله بتيجي بعد <b dir="ltr">4.7</b> دقيقة — يعني نفس السرعة تقريبًا من غير أي إحماء.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. أول تسديدة بعد الاستراحة من أحداث ESPN الرسمية (كل التسديدات).</div>`);
+};
+window.CARD290D={h:1.95,a:2.17,away:[["Villarreal",1.67,6.0],["Lille",1.0,4.0],["AS Roma",1.0,3.67],["Frosinone",1.33,4.0]],home:[["Levante",4.0,1.0],["Valencia",4.0,1.5],["Málaga",3.67,1.5]]};
+window.mkCARDHA274=function(card,hn,an,s,gh,ga){
+ const D=window.CARD290D;if(!D)return;
+ const aw=D.away.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ const hm=D.home.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🟨 بره أرضك بتاخد كروت أكتر',
+  `<div style="font-size:14px;line-height:1.95">متوسط الكروت: <b dir="ltr">${D.a}</b> للفريق الضيف مقابل <b dir="ltr">${D.h}</b> لصاحب الأرض — يعني الضيف بياخد <b dir="ltr">11%</b> كروت أكتر. الفارق صغير لكنه ثابت في اتجاهه.</div>`+
+  `<table style="margin-top:8px"><tr><th>فريق</th><th>كروت على أرضه</th><th>بره</th></tr>${aw}${hm}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أوضح الحالات: فياريال 1.67 على أرضه مقابل 6.0 بره، وليل 1.0 مقابل 4.0. وفي الاتجاه العكسي ليفانتي 4.0 على أرضه مقابل 1.0 بره. الفارق هنا فردي أكتر منه ظاهرة، لأن الأرقام من 5-7 ماتشات للفريق.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية. الكروت الصفراء والحمراء والصفراء التانية محسوبة.</div>`);
+};
+window.CARD290E={pct:56.6,top:[["Lille",77.5,5],["Mainz",71.4,5],["SC Paderborn 07",71.1,5],["Fiorentina",67.0,6],["Werder Bremen",66.7,5],["Newcastle United",65.9,7]],low:[["Parma",43.1,6],["Osasuna",44.3,6],["Deportivo",44.4,6],["Hull City",44.4,6]]};
+window.mkSHT2H274=function(card,hn,an,s,gh,ga){
+ const D=window.CARD290E;if(!D)return;
+ const rows=D.top.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🔁 مين بيجمع تسديده في الشوط التاني',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.pct}%</b> من كل التسديدات في السامبل بتيجي في الشوط التاني. بس فيه فرق بين الفرق: اللي بيسيب شغله للآخر وبيضغط متأخر، واللي بيوزع مجهوده على الماتش.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>٪ تسديداته في التاني</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">في القاع: ${D.low.map(o=>o[0]+' ('+o[1]+'%)').join('، ')}. ليل 77.5% من تسديده في التاني — فريق بيلعب على الشوط التاني، وبارما 43.1% بيسدد أكتر في الأول وبيخلص الماتش بأقل.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. النسب من أحداث ESPN الرسمية لكل فريق (5-7 ماتشات للفريق، فالأرقام الفردية تقريبية).</div>`);
+};
