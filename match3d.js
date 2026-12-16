@@ -737,3 +737,16 @@ window.mkREDC=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">تحفظ مهم: ده ارتباط مش تجربة. الفريق اللي متأخر أو تحت ضغط بياخد كروت أكتر أصلاً، فجزء من الفرق مش سببه الكارت الأحمر نفسه.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">الكروت من boxscore ESPN والنتيجة من نتيجة الماتش الرسمية. السامبل <b dir="ltr">617</b> ماتش (1234 فريق-ماتش)، والكروت الحمراء <b dir="ltr">105</b> في السامبل كله. مش الموسم كامل.</div>`);
 };
+window.SAVN={"n":549,"w":33,"d":23,"l":44,"sw":3.1,"sl":3.52,"eq":68,"sd":3.01};
+window.mkSAVN=function(card,hn,an,s,gh,ga){
+ const D=window.SAVN||null;
+ if(!D||!D.n)return;
+ const t=`<table><tr><th>حالة الفريق</th><th style="white-space:nowrap">إنقاذ/ماتش</th></tr>`+
+  [['كسب',D.sw],['تعادل',D.sd],['خسر',D.sl]].map(o=>`<tr><td>${o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[1].toFixed(2)}</td></tr>`).join('')+`</table>`;
+ card('🧤 الإنقاذ مش بيكسب',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> ماتش الفريقين مابيساووش في عدد الإنقاذات. الفريق اللي حارسه أنقذ أكتر كسب <b dir="ltr">${D.w}%</b> بس، واتعادل <b dir="ltr">${D.d}%</b>، وخسر <b dir="ltr">${D.l}%</b>.</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفريق الخاسر أنقذ <b dir="ltr">${D.sl.toFixed(2)}</b> في الماتش في المتوسط، والكاسب <b dir="ltr">${D.sw.toFixed(2)}</b> بس. السبب بسيط: الإنقاذ بيزيد لما الخصم بيسدد على مرماك أكتر، فهو مؤشر على الضغط اللي عليك مش على قوة حارسك.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">يعني لو شفت حارس بيعمل إنقاذات كتير في ماتش، الأرجح إن فريقه كان تحت ضغط وبيستقبل تسديدات، مش إنه هو اللي بيصنع الفوز.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الإنقاذات من boxscore ESPN والنتيجة من نتيجة الماتش الرسمية. <b dir="ltr">${D.eq}</b> ماتش الفريقين أنقذوا نفس العدد واستُبعدوا. السامبل <b dir="ltr">617</b> ماتش مش الموسم كامل، وده ارتباط في السامبل مش سبب ونتيجة.</div>`);
+};
