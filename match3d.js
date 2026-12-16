@@ -807,3 +807,16 @@ window.mkSUBG=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">اللي يهمك: لما ماتش يفضل متعادل، التبديلات بتبقى أهم من التشكيلة الأساسية. لو فريقك بيدخل بلاعيبة هجومية من الدكة، ده بيفرق في تلت الماتشات تقريبًا.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">التبديلات والأهداف من أحداث ESPN الرسمية. الهدف بيتحسب لبديل لو اللاعب دخل قبل الهدف في نفس الماتش. السامبل <b dir="ltr">${D.m}</b> ماتش مش الموسم كامل.</div>`);
 };
+window.CARDSUB={"y": 2343, "ys": 396, "yp": 16.9, "r": 105, "rs": 20, "rp": 19.0};
+window.mkCSUB=function(card,hn,an,s,gh,ga){
+ const D=window.CARDSUB||null;
+ if(!D||!D.y)return;
+ const t=`<table><tr><th>الكارت</th><th style="white-space:nowrap">للبدلاء</th><th style="white-space:nowrap">٪</th></tr>`+
+  [['أصفر',D.ys,D.yp],['أحمر أو أصفر تاني',D.rs,D.rp]].map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[1]}</td><td dir="ltr" style="white-space:nowrap">${o[2].toFixed(1)}</td></tr>`).join('')+`</table>`;
+ card('🟨 البدلاء بياخدوا 17% من الكروت',
+  `<div style="font-size:14px;line-height:1.95">من <b dir="ltr">${D.y}</b> كارت أصفر في السامبل، <b dir="ltr">${D.ys}</b> (<b dir="ltr">${D.yp}%</b>) على لاعبين دخلوا بدلاء. وفي الكروت الحمراء (والصفراء التانية) <b dir="ltr">${D.rs}</b> من <b dir="ltr">${D.r}</b> (<b dir="ltr">${D.rp}%</b>).</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">يعني البدلاء طرف في الكروت زي ما هما طرف في الأهداف (16.3% من الأهداف). اللاعب اللي بيدخل في آخر 20 دقيقة بيلعب بأعصاب مختلفة وبيبقى في وسط المعركة، فبياخد كارت زي ما بيسجل.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">خد بالك من حد البيانات: مفيش عندنا دقايق لعب لكل لاعب، فمينفعش نقول إن البديل بياخد كروت أكتر في الدقيقة من الأساسي. الأرقام دي أعداد ونسب من الإجمالي بس.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الكروت والتبديلات من أحداث ESPN الرسمية. الكارت بيتحسب لبديل لو اللاعب دخل قبل الكارت في نفس الماتش. السامبل <b dir="ltr">617</b> ماتش مش الموسم كامل.</div>`);
+};
