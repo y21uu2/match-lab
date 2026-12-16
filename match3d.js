@@ -793,3 +793,17 @@ window.mkM90=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">اللي يهمك: الوقت بدل الضايع بيستاهل المتابعة، خصوصًا لو الماتش متعادل أو الفرق هدف. جزء كبير من الأهداف بييجي في الدقايق اللي الناس بتقوم فيها.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">الدقايق من أحداث ESPN الرسمية (clock.value بتقف عند 90، فالوقت بدل الضايع داخل في خانة 90). السامبل <b dir="ltr">617</b> ماتش و<b dir="ltr">${D.n}</b> هدف، مش الموسم كامل.</div>`);
 };
+window.SUBG={"m": 617, "g": 1878, "sg": 307, "p": 16.3, "mw": 228, "mp": 37, "sub": 9.3};
+window.mkSUBG=function(card,hn,an,s,gh,ga){
+ const D=window.SUBG||null;
+ if(!D||!D.g)return;
+ const t=`<table><tr><th>الحالة</th><th style="white-space:nowrap">العدد</th><th style="white-space:nowrap">٪</th></tr>`+
+  [['أهداف سجلها بدلاء',D.sg,D.p],['أهداف سجلها أساسيين',D.g-D.sg,100-D.p],['ماتشات دخل فيها بديل وسجل',D.mw,D.mp]]
+   .map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr" style="white-space:nowrap">${o[1]}</td><td dir="ltr" style="white-space:nowrap">${o[2].toFixed(1)}</td></tr>`).join('')+`</table>`;
+ card('🔁 البدلاء بيسجلوا سدس الأهداف',
+  `<div style="font-size:14px;line-height:1.95">من <b dir="ltr">${D.g}</b> هدف في السامبل، <b dir="ltr">${D.sg}</b> سجلها لاعب دخل بديل (<b dir="ltr">${D.p}%</b>). وفي <b dir="ltr">${D.mw}</b> ماتش من <b dir="ltr">${D.m}</b> (<b dir="ltr">${D.mp}%</b>) دخل بديل وسجل.</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">كل ماتش فيه <b dir="ltr">${D.sub}</b> تبديل في المتوسط، وده بيخلي البدلاء طرف حقيقي في النتيجة مش مجرد تغيير شكلي. أكتر من تلت الماتشات شافت هدف من لاعب دخل بديل.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">اللي يهمك: لما ماتش يفضل متعادل، التبديلات بتبقى أهم من التشكيلة الأساسية. لو فريقك بيدخل بلاعيبة هجومية من الدكة، ده بيفرق في تلت الماتشات تقريبًا.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">التبديلات والأهداف من أحداث ESPN الرسمية. الهدف بيتحسب لبديل لو اللاعب دخل قبل الهدف في نفس الماتش. السامبل <b dir="ltr">${D.m}</b> ماتش مش الموسم كامل.</div>`);
+};
