@@ -722,3 +722,18 @@ window.mkE10=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">اللي يهمك كمتابع: لو الماتش جاب هدف في أول 10 دقايق، احتمال إنه يفضل مفتوح ويجيب أهداف أكتر بيزيد بشكل واضح في السامبل ده.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">الأهداف من أحداث ESPN الرسمية، والدقيقة من ساعة الماتش. السامبل <b dir="ltr">${D.n}</b> ماتش في ٥ دوريات، مش الموسم كامل. ده ارتباط في السامبل مش سبب ونتيجة.</div>`);
 };
+window.REDC={"n": 103, "w": 21, "d": 14, "l": 68, "gc": 2.13, "nn": 1131, "nw": 451, "nd": 276, "nl": 404, "ngc": 1.47};
+window.mkREDC=function(card,hn,an,s,gh,ga){
+ const D=window.REDC||null;
+ if(!D||!D.n)return;
+ const pct=(a,b)=>Math.round(100*a/b);
+ const t=`<table><tr><th>الفريق</th><th style="white-space:nowrap">كسب٪</th><th style="white-space:nowrap">خسر٪</th></tr>`+
+  `<tr><td>خد كارت أحمر</td><td dir="ltr" style="white-space:nowrap">${pct(D.w,D.n)}</td><td dir="ltr" style="white-space:nowrap">${pct(D.l,D.n)}</td></tr>`+
+  `<tr><td>من غير كارت أحمر</td><td dir="ltr" style="white-space:nowrap">${pct(D.nw,D.nn)}</td><td dir="ltr" style="white-space:nowrap">${pct(D.nl,D.nn)}</td></tr></table>`;
+ card('🟥 الكارت الأحمر: خسارة في تلتين الحالات',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> فريق-ماتش الفريق أخد فيهم كارت أحمر. الفريق ده كسب <b dir="ltr">${pct(D.w,D.n)}%</b> بس، واتعادل <b dir="ltr">${pct(D.d,D.n)}%</b>، وخسر <b dir="ltr">${pct(D.l,D.n)}%</b>. واستقبل <b dir="ltr">${D.gc.toFixed(2)}</b> هدف في الماتش في المتوسط.</div>`+
+  t+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">للمقارنة، الفريق اللي ماخدش أحمر في <b dir="ltr">${D.nn}</b> فريق-ماتش كسب <b dir="ltr">${pct(D.nw,D.nn)}%</b> وخسر <b dir="ltr">${pct(D.nl,D.nn)}%</b>، واستقبل <b dir="ltr">${D.ngc.toFixed(2)}</b> هدف. يعني الأحمر بيقلل فرص الكسب للنص تقريبًا، وبيزود الأهداف اللي بتتجاب في مرماك بـ<b dir="ltr">${(D.gc-D.ngc).toFixed(2)}</b> هدف.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">تحفظ مهم: ده ارتباط مش تجربة. الفريق اللي متأخر أو تحت ضغط بياخد كروت أكتر أصلاً، فجزء من الفرق مش سببه الكارت الأحمر نفسه.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">الكروت من boxscore ESPN والنتيجة من نتيجة الماتش الرسمية. السامبل <b dir="ltr">617</b> ماتش (1234 فريق-ماتش)، والكروت الحمراء <b dir="ltr">105</b> في السامبل كله. مش الموسم كامل.</div>`);
+};
