@@ -1154,7 +1154,7 @@ window.CARD295B={up:[["Chelsea",0.0,2.33],["Aston Villa",1.0,2.33],["Newcastle U
 window.mkFORM295=function(card,hn,an,s,gh,ga){
  const D=window.CARD295B;if(!D)return;
  const rows=D.up.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
- const dn=D.down.map(o=>`${o[0]} (${o[1]} ← ${o[2]})`).join('، ');
+ const dn=D.down.map(o=>`${o[0]} (من ${o[1]} لـ${o[2]})`).join('، ');
  card('📅 الفرق اللي اتحسنت في ديسمبر: تشيلسي من 0 لـ2.33',
   `<div style="font-size:13px;line-height:1.9">نقاط لكل ماتش في نوفمبر مقابل ديسمبر، لـ<b dir="ltr">${D.n}</b> فريق لعب 3 ماتشات على الأقل في كل شهر.</div>`+
   `<table style="margin-top:8px"><tr><th>الفريق</th><th>نوفمبر</th><th>ديسمبر</th></tr>${rows}</table>`+
