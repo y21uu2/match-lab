@@ -884,7 +884,7 @@ window.mkOFF274=function(card,hn,an,s,gh,ga){
 };
 
 /* ===== v290: five more cards from the same fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
-window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291'];
+window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292'];
 window.CARD290A={n:96,tm:4.6,five:70.1,top:[["Rayo Vallecano",5.33,6],["Athletic Club",5.14,7],["AFC Bournemouth",5.0,6],["Manchester United",5.0,6],["Elche",5.0,6],["Real Sociedad",5.0,7]],low:[["Sunderland",2.67,6],["Manchester City",3.5,6],["Getafe",3.67,6],["Marseille",3.67,6],["Brest",3.67,6]]};
 window.mkSUB274=function(card,hn,an,s,gh,ga){
  const D=window.CARD290A;if(!D)return;
@@ -983,4 +983,54 @@ window.mkHALF2G291=function(card,hn,an,s,gh,ga){
   `<table style="margin-top:8px"><tr><th>النتيجة</th><th>عدد</th></tr><tr><td>فوز</td><td dir="ltr">${D.w}</td></tr><tr><td>تعادل</td><td dir="ltr">${D.d}</td></tr><tr><td>خسارة</td><td dir="ltr">${D.l}</td></tr></table>`+
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">الشوط اللي فيه هدفين هو الفرق بين ماتش متعادل وماتش محسوم: 12 خسارة بس من 154. عشان كده أخطر حاجة في الماتش مش الهدف الأول — هي الدقايق اللي الفريق بياخد فيها هدفين ورا بعض.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية. الحالة محسوبة لكل فريق في كل ماتش (548 مشاركة فريق).</div>`);
+};
+
+/* ===== v292: five more cards from the fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
+window.CARD292A={n:2521,b:[[10.3,'قبل الاستراحة (≤45)'],[9.4,'46-60'],[39.9,'61-75'],[40.3,'76+']],after60:80.2,med:71.9};
+window.mkSUBT292=function(card,hn,an,s,gh,ga){
+ const D=window.CARD292A;if(!D)return;
+ const rows=D.b.map(o=>`<tr><td class="mut" style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[0]}%</td></tr>`).join('');
+ card('🔁 التبديلات: 80% بعد الدقيقة 60',
+  `<div style="font-size:14px;line-height:1.95">من <b dir="ltr">${D.n}</b> تبديل في السامبل، <b dir="ltr">${D.after60}%</b> حصلوا بعد الدقيقة 60، والدقيقة المتوسطة للتبديل <b dir="ltr">${D.med}</b>.</div>`+
+  `<table style="margin-top:8px"><tr><th>وقت التبديل</th><th>٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">التوزيع بيقول حاجة مهمة: المدربين بيستنوا لآخر تلت الماتش. التبديل قبل الاستراحة نادر (10.3%)، وأغلب الشغل بيحصل في آخر 30 دقيقة. يعني لو فريقك محتاج تغيير بدري، هو بيعمل حاجة الأغلبية مش بتعملها.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية (بعد إزالة الأحداث المكررة).</div>`);
+};
+window.CARD292B={n:48,b:[[16.7,'≤30'],[18.8,'31-60'],[18.8,'61-80'],[45.8,'81+']]};
+window.mkREDT292=function(card,hn,an,s,gh,ga){
+ const D=window.CARD292B;if(!D)return;
+ const rows=D.b.map(o=>`<tr><td dir="ltr">${o[1]}</td><td dir="ltr">${o[0]}%</td></tr>`).join('');
+ card('🟥 الكروت الحمراء بتطلع في الآخر: 46% بعد 81',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.n}</b> كارت أحمر في السامبل (كارت أحمر مباشر أو أصفر تاني). <b dir="ltr">45.8%</b> منهم بعد الدقيقة 81 — يعني آخر 10 دقايق فيها ضعف نص الكروت الحمراء المتوقعة لو كانوا متوزعين بالتساوي.</div>`+
+  `<table style="margin-top:8px"><tr><th>الدقيقة</th><th>٪ من الحمراء</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">السبب مش غامض: التعب، والفريق اللي ورا بيدخل بتدخلات متأخرة، والوقت بدل الضائع بيطول. عشان كده الفريق اللي متقدم بهدف في آخر 10 دقايق لازم يلعب بذكاء — الخطر مش بس هدف، ده كمان نقص لاعب.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD292C=[["Raphinha","Barcelona",7,18],["Donyell Malen","AS Roma",6,22],["Amine Gouiri","Marseille",6,19],["Patrik Schick","Bayer Leverkusen",6,18],["Francesco Pio Esposito","Internazionale",6,12],["Yassir Zabiri","Racing Santander",5,27],["Felix Nmecha","Borussia Dortmund",5,18],["Esteban Lepaul","Stade Rennais",5,17]];
+window.mkTOPCLUB292=function(card,hn,an,s,gh,ga){
+ const D=window.CARD292C||[];if(!D.length)return;
+ const rows=D.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td class="mut" style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('👟 هداف كل فريق: رافينيا 7 مع برشلونة',
+  `<div style="font-size:13px;line-height:1.9">أعلى هداف لكل نادي في السامبل (96 فريق، أعلى 8). العمود الأخير: عدد التسديدات.</div>`+
+  `<table style="margin-top:8px"><tr><th>اللاعب</th><th>الفريق</th><th>أهداف</th><th>تسديد</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">رافينيا في القمة بـ7 أهداف من 18 تسديدة، وإسبوزيتو 6 أهداف من 12 تسديدة بس (أعلى تحويل بين الكبار). زابيري محتاج 27 تسديدة لـ5 أهداف — فريق بيوصله الكورة كتير من غير نتيجة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. الأهداف من أحداث ESPN الرسمية (الأهداف العكسية مش محسوبة للاعب).</div>`);
+};
+window.CARD292D={n:87,sc:67,sv:13,mi:7,pct:77.0,every:3.1};
+window.mkPEN292=function(card,hn,an,s,gh,ga){
+ const D=window.CARD292D;if(!D)return;
+ card('⚽ البنالتي: 87 ضربة، 77% دخلت',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.n}</b> ضربة جزاء في <b dir="ltr">274</b> ماتش — واحدة كل <b dir="ltr">${D.every}</b> ماتش. <b dir="ltr">${D.sc}</b> دخلت (<b dir="ltr">${D.pct}%</b>)، <b dir="ltr">${D.sv}</b> اتصدت، و<b dir="ltr">${D.mi}</b> بره.</div>`+
+  `<table style="margin-top:8px"><tr><th>النتيجة</th><th>عدد</th><th>٪</th></tr><tr><td>هدف</td><td dir="ltr">${D.sc}</td><td dir="ltr">${D.pct}</td></tr><tr><td>تصدي</td><td dir="ltr">${D.sv}</td><td dir="ltr">14.9</td></tr><tr><td>بره</td><td dir="ltr">${D.mi}</td><td dir="ltr">8.0</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">يعني كل 4 بنالتي فيهم واحدة بتضيع. الرقم ده بيخلي البنالتي مش «هدف مضمون» زي ما الناس فاكرة، وأي فريق بيعتمد على البنالتي كخطة هجومية بيخسر فرص.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD292E={g:29,m:27,n:274,pct:9.9};
+window.mkOG292=function(card,hn,an,s,gh,ga){
+ const D=window.CARD292E;if(!D)return;
+ card('🥅 الأهداف العكسية: 29 هدف في 27 ماتش',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.g}</b> هدف عكسي في <b dir="ltr">${D.m}</b> ماتش من <b dir="ltr">${D.n}</b> — يعني <b dir="ltr">${D.pct}%</b> من الماتشات فيها هدف عكسي، وهدف من كل 28 هدف في السامبل تقريبًا.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ده رقم مش صغير: الهدف العكسي مش حادثة نادرة، هو تقريبًا هدف كل 9 ماتشات. وأغلبها بيحصل من كرات مشتركة بين المدافع والحارس أو تشتيت متسرع.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">عشان كده أي تحليل بيحسب نقاط فريق لازم يفصل الهدف العكسي: مش مؤشر على هجوم قوي، ومش بالضرورة غلطة دفاعية كبيرة — ساعات هو رد فعل على كورة في مكان صعب.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية.</div>`);
 };
