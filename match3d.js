@@ -884,7 +884,7 @@ window.mkOFF274=function(card,hn,an,s,gh,ga){
 };
 
 /* ===== v290: five more cards from the same fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
-window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295','mkSHB296','mkCAB296','mkCOB296','mkPOB296','mkOFB296'];
+window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295','mkSHB296','mkCAB296','mkCOB296','mkPOB296','mkOFB296','mkEARLY297','mkLATE297','mkCARD1H297','mkLRSH297','mkSETP297'];
 window.CARD290A={n:96,tm:4.6,five:70.1,top:[["Rayo Vallecano",5.33,6],["Athletic Club",5.14,7],["AFC Bournemouth",5.0,6],["Manchester United",5.0,6],["Elche",5.0,6],["Real Sociedad",5.0,7]],low:[["Sunderland",2.67,6],["Manchester City",3.5,6],["Getafe",3.67,6],["Marseille",3.67,6],["Brest",3.67,6]]};
 window.mkSUB274=function(card,hn,an,s,gh,ga){
  const D=window.CARD290A;if(!D)return;
@@ -1236,4 +1236,56 @@ window.mkOFB296=function(card,hn,an,s,gh,ga){
   `<table><tr><th>تسلل الفريق</th><th>حالات</th><th>فوز٪</th><th>تعادل٪</th></tr>${rows}</table>`+
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">عكس اللي الناس فاكرة، التسلل الكتير مش بيضر: الفريق اللي بيتسلل 5+ مرات بيكسب 46.9%. السبب إن التسلل مؤشر على مهاجمين بيجروا في العمق وبيوصلوا لكرات بينية — الفريق ده بياخد فرص أكتر، وكمان بياخد التسلسل الصح في مرة من كام.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية. خانة 5+ فيها 32 حالة بس، فالرقم أقل ثباتًا.</div>`);
+};
+
+/* ===== v297: per-team leaderboards (early/late goals, 1st-half cards, long-range shots, set pieces) ===== */
+window.CARD297A={rows:[["Atlético Madrid",0.83,6],["Villarreal",0.6,5],["Internazionale",0.6,5],["Nice",0.6,5],["Liverpool",0.57,7],["Aston Villa",0.5,6]]};
+window.mkEARLY297=function(card,hn,an,s,gh,ga){
+ const D=window.CARD297A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('⏱️ الفرق اللي بتسجل بدري: أتلتيكو 0.83',
+  `<div style="font-size:13px;line-height:1.9">أهداف كل فريق في أول 15 دقيقة لكل ماتش (فرق لعبت 5 ماتشات أو أكتر).</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>هدف/ماتش</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أتلتيكو بيسجل هدف في أول ربع ساعة في 5 من 6 ماتشات تقريبًا — فريق بيدخل الماتش بضغط من أول دقيقة. الفرق اللي في القايمة دي بتلعب على فرض الإيقاع بدري، وده بيخلي الخصم يفتح من غير خطة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية (الأهداف العكسية مش محسوبة).</div>`);
+};
+window.CARD297B={rows:[["Bayer Leverkusen",1.2,5],["Chelsea",1.0,6],["Aston Villa",1.0,6],["Barcelona",1.0,6],["Brentford",0.83,6],["Sevilla",0.83,6]]};
+window.mkLATE297=function(card,hn,an,s,gh,ga){
+ const D=window.CARD297B;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('⏱️ الفرق اللي بتسجل في الآخر: ليفركوزن 1.2',
+  `<div style="font-size:13px;line-height:1.9">أهداف كل فريق بعد الدقيقة 75 لكل ماتش.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>هدف/ماتش</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ليفركوزن بيسجل 1.2 هدف بعد الدقيقة 75 في الماتش — يعني في أغلب ماتشاته بيجيب هدف في آخر ربع ساعة. الفرق دي بتحسم من الدكة واللياقة، ومش بالضرورة من الشوط الأول.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية. الفرق اللي لعبت 5-7 ماتشات أرقامها أقل ثباتًا.</div>`);
+};
+window.CARD297C={rows:[["Fulham",1.5,6],["Werder Bremen",1.4,5],["Hull City",1.33,6],["Mainz",1.2,5],["RB Leipzig",1.2,5],["Osasuna",1.17,6]],low:[["Nice",0.0],["Lorient",0.0],["SC Paderborn 07",0.0],["Marseille",0.17]]};
+window.mkCARD1H297=function(card,hn,an,s,gh,ga){
+ const D=window.CARD297C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🟨 الشوط الأول: فولهام 1.5 كارت قبل الاستراحة',
+  `<div style="font-size:13px;line-height:1.9">كروت كل فريق في الشوط الأول لكل ماتش.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>كارت/ماتش</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">فولهام بياخد 1.5 كارت قبل الاستراحة في المتوسط — ده فريق بيدخل بخشونة من الأول. في المقابل ${D.low.map(o=>o[0]).join('، ')} صفر كروت في الشوط الأول. الفارق مش عشوائي: أسلوب الضغط والتدخلات.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية (أصفر + أحمر + أصفر تاني).</div>`);
+};
+window.CARD297D={rows:[["Rayo Vallecano",5.2,6],["Levante",4.8,6],["Manchester United",4.7,6],["Fiorentina",4.7,6],["Werder Bremen",4.6,5],["Atlético Madrid",4.5,6]]};
+window.mkLRSH297=function(card,hn,an,s,gh,ga){
+ const D=window.CARD297D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🎯 التسديد من برا: رايو 5.2 تسديدة في الماتش',
+  `<div style="font-size:13px;line-height:1.9">تسديدات كل فريق من برا 25 متر لكل ماتش.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>تسديدة/ماتش</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">رايو 5.2 تسديدة من برا في الماتش — تقريبًا خمس تسديداته كلها من بعيد. التحويل من برا في السامبل 2.3% بس، يعني الفريق ده بيضيع تسديدات كتير على حاجة نادرًا ما بتسجل (شوف كارت «التسديد من برا»).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026. المسافة من مكان التسديدة على ملعب 105×68 في أحداث ESPN.</div>`);
+};
+window.CARD297E={rows:[["Sunderland",40.0],["Alavés",40.0],["Lecce",33.3],["Troyes",33.3],["Atlético Madrid",28.6],["Brighton & Hove Albion",25.0]]};
+window.mkSETP297=function(card,hn,an,s,gh,ga){
+ const D=window.CARD297E;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('⚽ الكرات الثابتة: سندرلاند وألافيس 40% من أهدافهم',
+  `<div style="font-size:13px;line-height:1.9">نسبة أهداف كل فريق اللي جت من ضربة جزاء أو ضربة حرة مباشرة.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>٪ من أهدافه</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">سندرلاند وألافيس 40% من أهدافهم من كرات ثابتة مباشرة — يعني أهدافهم مش بتيجي من لعب مفتوح. الفريق اللي بيعتمد على الثابتة بيبقى صعب تقفله، بس كمان بيبقى أسهل توقعه: من غير فاول في مكان خطر، مفيش خطة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. البنالتي والضربة الحرة المباشرة بس (الركنيات والعرضيات مش محسوبة هنا).</div>`);
 };
