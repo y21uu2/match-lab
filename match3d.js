@@ -884,7 +884,7 @@ window.mkOFF274=function(card,hn,an,s,gh,ga){
 };
 
 /* ===== v290: five more cards from the same fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
-window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293'];
+window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294'];
 window.CARD290A={n:96,tm:4.6,five:70.1,top:[["Rayo Vallecano",5.33,6],["Athletic Club",5.14,7],["AFC Bournemouth",5.0,6],["Manchester United",5.0,6],["Elche",5.0,6],["Real Sociedad",5.0,7]],low:[["Sunderland",2.67,6],["Manchester City",3.5,6],["Getafe",3.67,6],["Marseille",3.67,6],["Brest",3.67,6]]};
 window.mkSUB274=function(card,hn,an,s,gh,ga){
  const D=window.CARD290A;if(!D)return;
@@ -1085,4 +1085,56 @@ window.mkFOULT293=function(card,hn,an,s,gh,ga){
   `<table style="margin-top:8px"><tr><th>الفريق</th><th>خطأ/ماتش</th><th>ماتشات</th></tr>${rows}</table>`+
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">في القاع: ${D.low.map(o=>o[0]+' ('+o[1]+')').join('، ')}. الفرق الكبيرة بتعمل نص الأخطاء: بايرن 7 في الماتش مقابل 17.3 لأوكسير — الفرق إن الكبيرة بتوصل للكورة من غير تدخل، والصغيرة بتلعب على قطعها.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. الفرق اللي لعبت 5-7 ماتشات بس أرقامها أقل ثباتًا.</div>`);
+};
+
+/* ===== v294: possession, passing accuracy, saves (sample 274 matches, 1 Nov - 14 Dec 2026) ===== */
+window.CARD294A={top:[["Bayern Munich",66.8],["Como",66.0],["Strasbourg",64.8],["RB Leipzig",62.9],["Tottenham Hotspur",62.5],["AS Roma",62.4]],low:[["Hull City",30.1],["Sunderland",31.2],["Parma",36.4],["Getafe",37.3],["Angers",37.9]]};
+window.mkPOSS294=function(card,hn,an,s,gh,ga){
+ const D=window.CARD294A;if(!D)return;
+ const rows=D.top.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🧭 الاستحواذ: بايرن 67% في القمة',
+  `<div style="font-size:13px;line-height:1.9">متوسط الاستحواذ لكل فريق في السامبل (فرق لعبت 5 ماتشات أو أكتر).</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>استحواذ٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">في القاع: ${D.low.map(o=>o[0]+' ('+o[1]+'%)').join('، ')} — فرق بتسيب الكورة وبتلعب على المرتدة. هال سيتي 30% بس ومع كده بيكسب ماتشات (شوف كارت «اللي بيكسب بأقل كورة»).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من إحصائيات ESPN الرسمية لكل ماتش.</div>`);
+};
+window.CARD294B={w:67,tw:208,pct:32.2,ex:[["Hull City","20.4","2-0 ضد توتنهام"],["Nottingham Forest","22.0","3-1 ضد مان سيتي"],["Alavés","25.7","2-1 بره ريال مدريد"]]};
+window.mkLOWP294=function(card,hn,an,s,gh,ga){
+ const D=window.CARD294B;if(!D)return;
+ const rows=D.ex.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}%</td><td class="mut" style="overflow-wrap:anywhere">${o[2]}</td></tr>`).join('');
+ card('🧭 اللي بيكسب بأقل كورة: 32% من الانتصارات',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.w}</b> انتصار من <b dir="ltr">${D.tw}</b> في السامبل (<b dir="ltr">${D.pct}%</b>) كان الفريق اللي كسب فيه مستحوذ أقل من 45% من الكورة.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>استحواذ</th><th>الماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">تلت الانتصارات تقريبًا بتيجي من غير سيطرة. الفريق اللي بيسيب الكورة بيلعب على المساحات والكرات الطويلة، وده أسلوب ناجح مش عيب — بس محتاج دفاع منظم وحارس بيشتغل.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. الاستحواذ من إحصائيات ESPN الرسمية.</div>`);
+};
+window.CARD294C={rows:[["Tottenham Hotspur",69.5,70.2],["Como",67.9,62.1],["Strasbourg",64.9,64.7],["Bayern Munich",64.0,61.6],["RB Leipzig",65.8,64.8],["AS Roma",64.4,59.6]]};
+window.mkPOSW294=function(card,hn,an,s,gh,ga){
+ const D=window.CARD294C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🧭 الاستحواذ مش بيتغير مع النتيجة',
+  `<div style="font-size:13px;line-height:1.9">نفس الفرق، استحواذهم في الماتشات اللي كسبوها مقابل اللي خسروها. لو الاستحواذ بيصنع الفوز، المفروض يبقى أعلى بكتير في الانتصارات.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>في الفوز٪</th><th>في الخسارة٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">توتنهام استحوذ <b dir="ltr">70.2%</b> في الخسارة مقابل <b dir="ltr">69.5%</b> في الفوز — أكتر في الخسارة! الفرق الكبيرة بتحتفظ بنفس أسلوبها مهما كانت النتيجة، والفارق بيبقى في اللمسة الأخيرة والدفاع مش في الكورة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من إحصائيات ESPN الرسمية.</div>`);
+};
+window.CARD294D={top:[["Paris Saint-Germain",91.6],["Barcelona",91.5],["Como",90.1],["Bayern Munich",90.1],["Paris FC",90.1],["Strasbourg",89.8]],low:[["Hull City",62.7],["Sunderland",69.3],["Getafe",70.4],["Borussia Mönchengladbach",73.9]],avg:82.5};
+window.mkPASS294=function(card,hn,an,s,gh,ga){
+ const D=window.CARD294D;if(!D)return;
+ const rows=D.top.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🎯 أدق الفرق في التمرير: باريس سان جيرمان 91.6%',
+  `<div style="font-size:13px;line-height:1.9">نسبة التمريرات الصحيحة لكل فريق (محسوبة من عدد التمريرات الصح ÷ الإجمالي، مش من رقم ESPN المختصر). متوسط السامبل <b dir="ltr">${D.avg}%</b>.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>دقة٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">في القاع: ${D.low.map(o=>o[0]+' ('+o[1]+'%)').join('، ')}. الفرق بين باريس 91.6% وهال سيتي 62.7% هو 29 نقطة — تقريبًا تمريرة غلط من كل 3 في هال مقابل واحدة من كل 12 في باريس.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. الدقة محسوبة من إجمالي التمريرات الصح والإجمالي في إحصائيات ESPN الرسمية.</div>`);
+};
+window.CARD294E={top:[["Hull City",5.67],["Borussia Mönchengladbach",5.4],["Marseille",5.17],["Crystal Palace",5.0],["Parma",5.0],["Mainz",5.0]],low:[["Stade Rennais",1.4],["Como",1.5],["Strasbourg",1.5],["Paris FC",1.67]]};
+window.mkSAV294=function(card,hn,an,s,gh,ga){
+ const D=window.CARD294E;if(!D)return;
+ const rows=D.top.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🧤 الحراس: هال سيتي 5.7 تصدي في الماتش',
+  `<div style="font-size:13px;line-height:1.9">متوسط التصديات لكل فريق في الماتش — الرقم بيقيس شغل الحارس وكم الكورة اللي بتوصل لمرماه.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>تصدي/ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">هال سيتي 5.7 تصدي في الماتش — منطقي مع 30% استحواذ: الفريق بيسيب الكورة وبيستقبل تسديد، وحارسه بيشتغل أكتر من أي حارس تاني. في القاع: ${D.low.map(o=>o[0]+' ('+o[1]+')').join('، ')} — فرق بتستحوذ وبتقفل الماتش من بعيد.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من إحصائيات ESPN الرسمية (تصديات الفريق).</div>`);
 };
