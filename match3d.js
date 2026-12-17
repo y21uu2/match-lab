@@ -884,7 +884,7 @@ window.mkOFF274=function(card,hn,an,s,gh,ga){
 };
 
 /* ===== v290: five more cards from the same fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
-window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292'];
+window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293'];
 window.CARD290A={n:96,tm:4.6,five:70.1,top:[["Rayo Vallecano",5.33,6],["Athletic Club",5.14,7],["AFC Bournemouth",5.0,6],["Manchester United",5.0,6],["Elche",5.0,6],["Real Sociedad",5.0,7]],low:[["Sunderland",2.67,6],["Manchester City",3.5,6],["Getafe",3.67,6],["Marseille",3.67,6],["Brest",3.67,6]]};
 window.mkSUB274=function(card,hn,an,s,gh,ga){
  const D=window.CARD290A;if(!D)return;
@@ -1033,4 +1033,56 @@ window.mkOG292=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">ده رقم مش صغير: الهدف العكسي مش حادثة نادرة، هو تقريبًا هدف كل 9 ماتشات. وأغلبها بيحصل من كرات مشتركة بين المدافع والحارس أو تشتيت متسرع.</div>`+
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">عشان كده أي تحليل بيحسب نقاط فريق لازم يفصل الهدف العكسي: مش مؤشر على هجوم قوي، ومش بالضرورة غلطة دفاعية كبيرة — ساعات هو رد فعل على كورة في مكان صعب.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية.</div>`);
+};
+
+/* ===== v293: shot zones, long-range goals, fouls (sample 274 matches, 1 Nov - 14 Dec 2026) ===== */
+window.CARD293A={z:[["جوه 6 متر",350,144],["6–16.5 متر",3673,488],["16.5–25 متر",2387,126],["برا 25 متر",1529,35]],sh:7939,g:793};
+window.mkZONE293=function(card,hn,an,s,gh,ga){
+ const D=window.CARD293A;if(!D)return;
+ const rows=D.z.map(o=>{const c=(100*o[2]/o[1]);return `<tr><td class="mut" style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${c.toFixed(1)}</td></tr>`}).join('');
+ const inShots=D.z[0][1]+D.z[1][1], inGoals=D.z[0][2]+D.z[1][2];
+ card('🎯 من فين بتدخل الأهداف: 80% من جوه 16 متر',
+  `<div style="font-size:13px;line-height:1.9">توزيع <b dir="ltr">${D.sh}</b> تسديدة و<b dir="ltr">${D.g}</b> هدف على مسافات التسديد. العمود الأخير: كام تسديدة بقت هدف.</div>`+
+  `<table style="margin-top:8px"><tr><th>المسافة</th><th>تسديد</th><th>هدف</th><th>تحويل٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">التسديد من جوه 16.5 متر هو <b dir="ltr">${(100*inShots/D.sh).toFixed(1)}%</b> من التسديدات بس بيسجل <b dir="ltr">${(100*inGoals/D.g).toFixed(1)}%</b> من الأهداف. جوه 6 متر التحويل <b dir="ltr">${(100*D.z[0][2]/D.z[0][1]).toFixed(1)}%</b> — كل 2.4 تسديدة هدف.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026. المسافات محسوبة على محاور ملعب 105×68 من مكان التسديدة في أحداث ESPN، والبنالتي مش داخل (مكانه ثابت).</div>`);
+};
+window.CARD293B={sh:1529,pct:19.3,g:35,gpct:4.4,teams:["Villarreal","Atlético Madrid","Deportivo","Genoa","Hamburg SV","Marseille"]};
+window.mkLONG293=function(card,hn,an,s,gh,ga){
+ const D=window.CARD293B;if(!D)return;
+ card('🎯 التسديد من برا: 19% من التسديدات و4.4% من الأهداف',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.sh}</b> تسديدة من برا 25 متر (<b dir="ltr">${D.pct}%</b> من كل التسديدات) سجلت <b dir="ltr">${D.g}</b> هدف بس (<b dir="ltr">${D.gpct}%</b> من كل الأهداف).</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">والـ35 هدف دول جايين من <b>35 لاعب مختلف</b> — مفيش لاعب سجل أكتر من هدف واحد من برا المنطقة في السامبل كله. على مستوى الفرق، أعلى رقم هدفين لكل فريق: ${D.teams.join('، ')}.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">القراءة: التسديد من بعيد مش خطة، هو لحظة فردية. الفريق اللي بيسدد كتير من برا (زي اللي بيلاقي نفسه مقفول) نادرًا ما بياخد منها نتيجة — التحويل 2.3% يعني 44 تسديدة لكل هدف.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية. المسافة من مكان التسديدة على ملعب 105×68.</div>`);
+};
+window.CARD293C=[["Ilario Monterisi","Frosinone",22],["Antoine Mille","Troyes",17],["Umar Sadiq","Valencia",16],["Jayden Bogle","Leeds United",15],["Liam Delap","Nottingham Forest",15],["Trai Hume","Sunderland",15],["Álex Berenguer","Athletic Club",15],["Patrizio Masini","Frosinone",15]];
+window.mkFOULP293=function(card,hn,an,s,gh,ga){
+ const D=window.CARD293C||[];if(!D.length)return;
+ const rows=D.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td class="mut" style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🟨 مين بيعمل أخطاء أكتر: مونتيريزي 22',
+  `<div style="font-size:13px;line-height:1.9">أكتر اللاعبين عملًا للأخطاء في السامبل. الرقم = عدد الأخطاء اللي اتحسبت عليه.</div>`+
+  `<table style="margin-top:8px"><tr><th>اللاعب</th><th>الفريق</th><th>أخطاء</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">مونتيريزي 22 خطأ — يعني 4 في الماتش تقريبًا لو لعب 5-6 ماتشات. ده مش بالضرورة لاعب عنيف: المدافع اللي بيلعب على المهاجم في الكرات الطويلة بيعمل أخطاء كتير، والوسط اللي بيقطع بيعمل أكتر.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026. الأخطاء من أحداث ESPN الرسمية، واللاعب من صاحب الحدث.</div>`);
+};
+window.CARD293D=[["Gessime Yassine","Angers",24],["Gustav Isaksen","AS Roma",22],["Jack Grealish","Brighton & Hove Albion",19],["Nicolò Cambiaghi","Como",19],["Johan Manzambi","Coventry City",17],["Lamine Camara","Stade Rennais",17],["Vinícius Júnior","Osasuna",16],["Bruno Guimarães","AFC Bournemouth",15]];
+window.mkFOULW293=function(card,hn,an,s,gh,ga){
+ const D=window.CARD293D||[];if(!D.length)return;
+ const rows=D.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td class="mut" style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🟨 مين بيكسب أخطاء أكتر: ياسين 24',
+  `<div style="font-size:13px;line-height:1.9">اللاعبين اللي اتعمل عليهم أخطاء أكتر في السامبل — الوجه التاني لكارت الأخطاء.</div>`+
+  `<table style="margin-top:8px"><tr><th>اللاعب</th><th>الفريق</th><th>أخطاء ليه</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ياسين 24 خطأ ليه في 5-6 ماتشات — لاعب بيستدرج الخصم وبيوقف اللعب. اللاعيبة دي بتكسب فاولات وبتشيل كروت للخصم، وده جزء من قيمتهم مش مذكور في الأهداف والصناعة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD293E={top:[["AJ Auxerre",17.3,6],["Alavés",16.2,5],["Le Havre AC",16.0,5],["Valencia",15.8,6],["Sevilla",15.7,6],["Osasuna",15.0,6]],low:[["Bayern Munich",7.0,5],["Como",7.3,6],["FC Cologne",7.7,6],["Real Madrid",7.7,7]]};
+window.mkFOULT293=function(card,hn,an,s,gh,ga){
+ const D=window.CARD293E;if(!D)return;
+ const rows=D.top.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🟨 الفرق: أوكسير بيعمل 17 خطأ في الماتش',
+  `<div style="font-size:13px;line-height:1.9">متوسط الأخطاء لكل فريق في الماتش. الفرق اللي بتلعب ضغط عالي أو دفاع فردي بتعمل أخطاء أكتر.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>خطأ/ماتش</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">في القاع: ${D.low.map(o=>o[0]+' ('+o[1]+')').join('، ')}. الفرق الكبيرة بتعمل نص الأخطاء: بايرن 7 في الماتش مقابل 17.3 لأوكسير — الفرق إن الكبيرة بتوصل للكورة من غير تدخل، والصغيرة بتلعب على قطعها.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. الفرق اللي لعبت 5-7 ماتشات بس أرقامها أقل ثباتًا.</div>`);
 };
