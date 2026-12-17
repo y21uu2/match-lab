@@ -840,13 +840,13 @@ window.mkHST274=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفارق مش كبير في الدقايق، لكنه ثابت في اتجاهه: الضغط الأول على أرضك بيخلي الخصم يبدأ متأخر خطوة. اللي يهمك كمدرب ضيف: أول 10 دقايق من غير تسديدة بيسيب الأرض تكسب الوقت.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية.</div>`);
 };
-window.CARD274C={n:145,w:117,d:17,l:11,pct:80.7};
+window.CARD274C={n:145,w:103,d:31,l:11,pct:71.0,dp:21.4,lp:7.6};
 window.mkBH274=function(card,hn,an,s,gh,ga){
  const D=window.CARD274C;if(!D)return;
- card('🥅 اللي بيسجل في الشوطين بيكسب 81%',
+ card('🥅 اللي بيسجل في الشوطين بيكسب 71%',
   `<div style="font-size:14px;line-height:1.95">في السامبل، <b dir="ltr">${D.n}</b> حالة فريق سجل هدف في الشوط الأول وهدف في التاني في نفس الماتش. منهم <b dir="ltr">${D.w}</b> كسبوا، <b dir="ltr">${D.d}</b> تعادلوا، و<b dir="ltr">${D.l}</b> بس خسروا — يعني <b dir="ltr">${D.pct}%</b> فوز.</div>`+
-  `<table style="margin-top:8px"><tr><th>الحالة</th><th>عدد</th><th>٪</th></tr><tr><td>كسب</td><td dir="ltr">${D.w}</td><td dir="ltr">${D.pct}</td></tr><tr><td>تعادل</td><td dir="ltr">${D.d}</td><td dir="ltr">11.7</td></tr><tr><td>خسر</td><td dir="ltr">${D.l}</td><td dir="ltr">7.6</td></tr></table>`+
-  `<div style="font-size:13px;line-height:1.95;margin-top:8px">التسجيل في الشوطين مش مجرد حظ: معناه إن الفريق قدر يفرض أسلوبه مرتين، قبل الاستراحة وبعد تعديلات الخصم. الخسارة بعد كده بتحصل في 7.6% بس من الحالات.</div>`+
+  `<table style="margin-top:8px"><tr><th>الحالة</th><th>عدد</th><th>٪</th></tr><tr><td>كسب</td><td dir="ltr">${D.w}</td><td dir="ltr">${D.pct}</td></tr><tr><td>تعادل</td><td dir="ltr">${D.d}</td><td dir="ltr">${D.dp}</td></tr><tr><td>خسر</td><td dir="ltr">${D.l}</td><td dir="ltr">${D.lp}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">التسجيل في الشوطين معناه إن الفريق قدر يفرض أسلوبه مرتين، قبل الاستراحة وبعد تعديلات الخصم. الخسارة بعد كده بتحصل في 7.6% بس من الحالات.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية. الأهداف العكسية مش محسوبة للفريق اللي استفاد.</div>`);
 };
 window.CARD274D=[["Kylian Mbappé","Real Madrid",31,14,4],["Yassir Zabiri","Racing Santander",27,13,5],["Mateo Pellegrino","Fiorentina",25,11,4],["Nikola Krstovic","Atalanta",24,13,4],["Farès Ghedjemis","Frosinone",24,11,3],["Ludovic Ajorque","Brest",23,12,3],["Donyell Malen","AS Roma",22,9,6],["Lukas Petkov","SV Elversberg",22,9,1]];
@@ -884,7 +884,7 @@ window.mkOFF274=function(card,hn,an,s,gh,ga){
 };
 
 /* ===== v290: five more cards from the same fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
-window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295'];
+window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295','mkSHB296','mkCAB296','mkCOB296','mkPOB296','mkOFB296'];
 window.CARD290A={n:96,tm:4.6,five:70.1,top:[["Rayo Vallecano",5.33,6],["Athletic Club",5.14,7],["AFC Bournemouth",5.0,6],["Manchester United",5.0,6],["Elche",5.0,6],["Real Sociedad",5.0,7]],low:[["Sunderland",2.67,6],["Manchester City",3.5,6],["Getafe",3.67,6],["Marseille",3.67,6],["Brest",3.67,6]]};
 window.mkSUB274=function(card,hn,an,s,gh,ga){
  const D=window.CARD290A;if(!D)return;
@@ -975,16 +975,15 @@ window.mkHALFD291=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">الاستخدام العملي: لو فريقك استقبل هدف، الاحتمال الأكبر إن الشوط يخلص بهدف واحد لكل فريق أو بلا زيادة — مش انهيار. واللي بيسجل هدفين في شوط واحد بيكسب 86% (كارت تاني في الصفحة).</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية. الأهداف العكسية مش محسوبة للفريق.</div>`);
 };
-window.CARD291E={n:154,tot:548,w:132,d:10,l:12,pct:85.7};
+window.CARD291E={n:154,tot:548,w:118,d:24,l:12,pct:76.6,dp:15.6,lp:7.8};
 window.mkHALF2G291=function(card,hn,an,s,gh,ga){
  const D=window.CARD291E;if(!D)return;
- card('⚽ هدفين في شوط واحد = 86% فوز',
+ card('⚽ هدفين في شوط واحد = 77% فوز',
   `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> حالة فريق سجل هدفين أو أكتر في شوط واحد (من <b dir="ltr">${D.tot}</b> مشاركة فريق في السامبل)، الفريق كسب <b dir="ltr">${D.w}</b>، تعادل <b dir="ltr">${D.d}</b>، وخسر <b dir="ltr">${D.l}</b> بس — يعني <b dir="ltr">${D.pct}%</b> فوز.</div>`+
-  `<table style="margin-top:8px"><tr><th>النتيجة</th><th>عدد</th></tr><tr><td>فوز</td><td dir="ltr">${D.w}</td></tr><tr><td>تعادل</td><td dir="ltr">${D.d}</td></tr><tr><td>خسارة</td><td dir="ltr">${D.l}</td></tr></table>`+
-  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الشوط اللي فيه هدفين هو الفرق بين ماتش متعادل وماتش محسوم: 12 خسارة بس من 154. عشان كده أخطر حاجة في الماتش مش الهدف الأول — هي الدقايق اللي الفريق بياخد فيها هدفين ورا بعض.</div>`+
+  `<table style="margin-top:8px"><tr><th>النتيجة</th><th>عدد</th><th>٪</th></tr><tr><td>فوز</td><td dir="ltr">${D.w}</td><td dir="ltr">${D.pct}</td></tr><tr><td>تعادل</td><td dir="ltr">${D.d}</td><td dir="ltr">${D.dp}</td></tr><tr><td>خسارة</td><td dir="ltr">${D.l}</td><td dir="ltr">${D.lp}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الشوط اللي فيه هدفين هو الفرق بين ماتش متعادل وماتش محسوم: 12 خسارة بس من 154، و24 تعادل. عشان كده أخطر حاجة في الماتش مش الهدف الأول — هي الدقايق اللي الفريق بياخد فيها هدفين ورا بعض.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: <b dir="ltr">274</b> ماتش، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية. الحالة محسوبة لكل فريق في كل ماتش (548 مشاركة فريق).</div>`);
 };
-
 /* ===== v292: five more cards from the fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
 window.CARD292A={n:2521,b:[[10.3,'قبل الاستراحة (≤45)'],[9.4,'46-60'],[39.9,'61-75'],[40.3,'76+']],after60:80.2,med:71.9};
 window.mkSUBT292=function(card,hn,an,s,gh,ga){
@@ -1189,4 +1188,52 @@ window.mkLGP295=function(card,hn,an,s,gh,ga){
   `<table style="margin-top:8px"><tr><th>الدوري</th><th>دقة٪</th></tr>${rows}</table>`+
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفارق بين فرنسا (86.0%) وإنجلترا (81.2%) قريب من 5 نقاط — يعني تمريرة غلط زيادة كل 20 تمريرة في الإنجليزي. الأرقام دي بتقول إن أسلوب الدوري مش بس في الأهداف: الإنجليزي أسرع وأقل دقة، والفرنسي أهدى وأدق.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026، من إحصائيات ESPN الرسمية (تمريرات صح ÷ إجمالي).</div>`);
+};
+
+/* ===== v296: how the numbers translate to results (buckets), sample 274 matches ===== */
+window.CARD296A={b:[["0-7 تسديدة",64,23.4,25.0],["8-12",151,31.1,21.2],["13-17",171,35.7,30.4],["18+",162,52.5,19.8]]};
+window.mkSHB296=function(card,hn,an,s,gh,ga){
+ const D=window.CARD296A;if(!D)return;
+ const rows=D.b.map(o=>`<tr><td class="mut" style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('📊 التسديدات: 18 تسديدة أو أكتر = 52% فوز',
+  `<div style="font-size:13px;line-height:1.9">كل مشاركة فريق في السامبل (548) مقسومة على عدد تسديداته، ومعاها نسبة الفوز والتعادل.</div>`+
+  `<table style="margin-top:8px"><tr><th>تسديدات</th><th>حالات</th><th>فوز٪</th><th>تعادل٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفرق واضح في القمة بس: اللي بيسدد 18+ بيكسب 52.5%، واللي أقل من 8 بيكسب 23.4%. في النص (8-17 تسديدة) الفرق صغير (31% لـ36%) — يعني مش كل تسديدة زيادة بتفرق، اللي بيفرق هو إنك توصل لعدد كبير من التسديدات.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. التسديدات من أحداث ESPN الرسمية، والنتايج من نتايج ESPN.</div>`);
+};
+window.CARD296B={b:[["0 كارت",59,47.5,13.6],["1-2 كارت",303,42.9,25.4],["3 كروت",102,25.5,25.5],["4+ كروت",84,28.6,25.0]]};
+window.mkCAB296=function(card,hn,an,s,gh,ga){
+ const D=window.CARD296B;if(!D)return;
+ const rows=D.b.map(o=>`<tr><td class="mut" style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🟨 الكروت: 3 كروت تنزّل فرصك لـ25%',
+  `<table><tr><th>كروت الفريق</th><th>حالات</th><th>فوز٪</th><th>تعادل٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفريق اللي بياخد 3 كروت أو أكتر بيكسب في 25-29% بس، مقابل 43-47% لو أخد كروت أقل. ملاحظة مهمة: الكروت مش سبب الخسارة دايمًا — الفريق اللي بيتعرض للضغط بيعمل أخطاء وبياخد كروت، فالاتنين نتيجة لنفس السبب.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية (أصفر + أحمر + أصفر تاني).</div>`);
+};
+window.CARD296C={b:[["0-3 ركنية",198,33.8,21.2],["4-6",184,37.5,29.3],["7-8",95,43.2,23.2],["9+",71,43.7,19.7]]};
+window.mkCOB296=function(card,hn,an,s,gh,ga){
+ const D=window.CARD296C;if(!D)return;
+ const rows=D.b.map(o=>`<tr><td class="mut" style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('⛳ الركنيات: 7+ ركنية = 43% فوز',
+  `<table><tr><th>ركنيات الفريق</th><th>حالات</th><th>فوز٪</th><th>تعادل٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">العلاقة موجودة بس أضعف من التسديدات: من 33.8% (0-3 ركنية) لـ43.7% (9+). الركنية مؤشر على إن الفريق واصل لآخر تلت الملعب، مش إنها هي اللي بتكسب — عشان كده الزيادة 10 نقاط بس.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD296D={b:[["أقل من 40%",126,33.3,21.4],["40-49%",146,39.0,25.3],["50-59%",150,34.7,27.3],["60%+",126,45.2,21.4]]};
+window.mkPOB296=function(card,hn,an,s,gh,ga){
+ const D=window.CARD296D;if(!D)return;
+ const rows=D.b.map(o=>`<tr><td class="mut" style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🧭 الاستحواذ: 60%+ = 45% فوز',
+  `<table><tr><th>استحواذ الفريق</th><th>حالات</th><th>فوز٪</th><th>تعادل٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الاستحواذ مش خط مستقيم: من أقل من 40% لـ50-59% النسبة ثابتة تقريبًا (33% لـ35%)، والفارق بيبان بس فوق 60% (45.2%). يعني مش «كل ما تملك أكتر تكسب أكتر» — لكن الفريق اللي بيملك 60%+ فعلًا بيفرض أسلوبه.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026، الاستحواذ من إحصائيات ESPN الرسمية.</div>`);
+};
+window.CARD296E={b:[["0 تسلل",111,34.2,23.4],["1-2",292,38.4,25.7],["3-4",113,38.1,22.1],["5+",32,46.9,18.8]]};
+window.mkOFB296=function(card,hn,an,s,gh,ga){
+ const D=window.CARD296E;if(!D)return;
+ const rows=D.b.map(o=>`<tr><td class="mut" style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🚩 التسلل: 5+ تسلل = 47% فوز',
+  `<table><tr><th>تسلل الفريق</th><th>حالات</th><th>فوز٪</th><th>تعادل٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">عكس اللي الناس فاكرة، التسلل الكتير مش بيضر: الفريق اللي بيتسلل 5+ مرات بيكسب 46.9%. السبب إن التسلل مؤشر على مهاجمين بيجروا في العمق وبيوصلوا لكرات بينية — الفريق ده بياخد فرص أكتر، وكمان بياخد التسلسل الصح في مرة من كام.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية. خانة 5+ فيها 32 حالة بس، فالرقم أقل ثباتًا.</div>`);
 };
