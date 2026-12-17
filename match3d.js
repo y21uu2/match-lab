@@ -884,7 +884,7 @@ window.mkOFF274=function(card,hn,an,s,gh,ga){
 };
 
 /* ===== v290: five more cards from the same fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
-window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294'];
+window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295'];
 window.CARD290A={n:96,tm:4.6,five:70.1,top:[["Rayo Vallecano",5.33,6],["Athletic Club",5.14,7],["AFC Bournemouth",5.0,6],["Manchester United",5.0,6],["Elche",5.0,6],["Real Sociedad",5.0,7]],low:[["Sunderland",2.67,6],["Manchester City",3.5,6],["Getafe",3.67,6],["Marseille",3.67,6],["Brest",3.67,6]]};
 window.mkSUB274=function(card,hn,an,s,gh,ga){
  const D=window.CARD290A;if(!D)return;
@@ -1137,4 +1137,56 @@ window.mkSAV294=function(card,hn,an,s,gh,ga){
   `<table style="margin-top:8px"><tr><th>الفريق</th><th>تصدي/ماتش</th></tr>${rows}</table>`+
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">هال سيتي 5.7 تصدي في الماتش — منطقي مع 30% استحواذ: الفريق بيسيب الكورة وبيستقبل تسديد، وحارسه بيشتغل أكتر من أي حارس تاني. في القاع: ${D.low.map(o=>o[0]+' ('+o[1]+')').join('، ')} — فرق بتستحوذ وبتقفل الماتش من بعيد.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من إحصائيات ESPN الرسمية (تصديات الفريق).</div>`);
+};
+
+/* ===== v295: time trend, league splits (sample 274 matches, 1 Nov - 14 Dec 2026) ===== */
+window.CARD295A={nov:{n:165,g:2.93,c:4.07,co:9.77,d:21.2},dec:{n:109,g:3.10,c:4.19,co:10.85,d:28.4}};
+window.mkTIME295=function(card,hn,an,s,gh,ga){
+ const D=window.CARD295A;if(!D)return;
+ const row=(k,a,b)=>`<tr><td class="mut" style="overflow-wrap:anywhere">${k}</td><td dir="ltr">${a}</td><td dir="ltr">${b}</td></tr>`;
+ card('📅 نوفمبر مقابل ديسمبر: الأهداف زادت والركنيات 11%',
+  `<div style="font-size:13px;line-height:1.9">السامبل مقسوم على شهرين: <b dir="ltr">${D.nov.n}</b> ماتش في نوفمبر و<b dir="ltr">${D.dec.n}</b> في ديسمبر (لحد 14 ديسمبر).</div>`+
+  `<table style="margin-top:8px"><tr><th></th><th>نوفمبر</th><th>ديسمبر</th></tr>${row('أهداف/ماتش',D.nov.g,D.dec.g)}${row('كروت/ماتش',D.nov.c,D.dec.c)}${row('ركنيات/ماتش',D.nov.co,D.dec.co)}${row('تعادل٪',D.nov.d,D.dec.d)}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ديسمبر شاف أهداف أكتر (3.10 مقابل 2.93) وركنيات أكتر بـ11% (10.85 مقابل 9.77)، والتعادل طلع من 21.2% لـ28.4%. الأخطاء والكروت تقريبًا زي ما هما، يعني الفرق مش بقت أخشن — بقت بتضغط أكتر وبتوصل أكتر.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية ونتايجها. شهرين مش موسم، والفرق في الأعداد صغيرة.</div>`);
+};
+window.CARD295B={up:[["Chelsea",0.0,2.33],["Aston Villa",1.0,2.33],["Newcastle United",1.25,2.0],["Manchester City",0.67,1.67],["Crystal Palace",0.0,1.33]],down:[["AFC Bournemouth",3.0,0.33],["Atlético Madrid",2.0,0.33],["Everton",1.75,0.33],["Tottenham Hotspur",2.0,0.67],["Leeds United",3.0,1.33]],n:26};
+window.mkFORM295=function(card,hn,an,s,gh,ga){
+ const D=window.CARD295B;if(!D)return;
+ const rows=D.up.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ const dn=D.down.map(o=>`${o[0]} (${o[1]} ← ${o[2]})`).join('، ');
+ card('📅 الفرق اللي اتحسنت في ديسمبر: تشيلسي من 0 لـ2.33',
+  `<div style="font-size:13px;line-height:1.9">نقاط لكل ماتش في نوفمبر مقابل ديسمبر، لـ<b dir="ltr">${D.n}</b> فريق لعب 3 ماتشات على الأقل في كل شهر.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>نوفمبر</th><th>ديسمبر</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أكبر نزول: ${dn}. تشيلسي وأستون فيلا الأكتر تحسنًا (فيلا من 1.0 لـ2.33)، وبورنموث وأتلتيكو نزلوا من 3.0 و2.0 لـ0.33 — ده مش انهيار فريق، ده 3 ماتشات في شهر.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026. 3 ماتشات لكل شهر = عينة صغيرة جدًا، فالأرقام دي للاستئناس مش حكم على الفريق.</div>`);
+};
+window.CARD295C={rows:[["ألمانيا",3.47,32.2],["إسبانيا",3.12,28.1],["إنجلترا",2.87,28.3],["إيطاليا",2.84,29.1],["فرنسا",2.76,27.6]]};
+window.mkLGG295=function(card,hn,an,s,gh,ga){
+ const D=window.CARD295C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🌍 أهداف الدوريات: ألمانيا 3.47 وفرنسا 2.76',
+  `<table><tr><th>الدوري</th><th>أهداف/ماتش</th><th>تسديدات/ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الألماني أعلى أهداف وأكتر تسديد (32.2 في الماتش)، والفرنسي أقل أهداف وأقل تسديد (27.6). الفرق بينهم 0.7 هدف في الماتش — رقم بيبان على مدار الموسم.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ملاحظة: ده السامبل بتاعنا (47-62 ماتش لكل دوري) مش جدول رسمي، والأرقام بتتأثر بالفرق اللي لعبت في الفترة دي.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026، من نتايج وأحداث ESPN الرسمية.</div>`);
+};
+window.CARD295D={rows:[["إيطاليا",50.9,22.8,26.3],["ألمانيا",48.9,21.3,29.8],["فرنسا",44.0,14.0,42.0],["إنجلترا",43.5,32.3,24.2],["إسبانيا",32.8,27.6,39.6]]};
+window.mkLGH295=function(card,hn,an,s,gh,ga){
+ const D=window.CARD295D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🌍 الأرض: إيطاليا 51% فوز لأصحاب الأرض وإسبانيا 33%',
+  `<table><tr><th>الدوري</th><th>أرض٪</th><th>تعادل٪</th><th>ضيف٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">إيطاليا أعلى أفضلية أرض (50.9% فوز)، وإسبانيا أقلها (32.8%) — الضيف في إسبانيا بيكسب 39.6%. إنجلترا أكتر دوري تعادلات (32.3%)، وفرنسا أقلها (14%) وضيفها بيكسب 42%.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026، من نتايج ESPN الرسمية (47-62 ماتش لكل دوري).</div>`);
+};
+window.CARD295E={rows:[["فرنسا",86.0],["إسبانيا",84.2],["إيطاليا",83.5],["ألمانيا",82.1],["إنجلترا",81.2]]};
+window.mkLGP295=function(card,hn,an,s,gh,ga){
+ const D=window.CARD295E;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🎯 التمرير: فرنسا أدق دوري بـ86%',
+  `<div style="font-size:13px;line-height:1.9">دقة التمرير لكل دوري، محسوبة من التمريرات الصح ÷ إجمالي التمريرات في كل ماتشات السامبل.</div>`+
+  `<table style="margin-top:8px"><tr><th>الدوري</th><th>دقة٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفارق بين فرنسا (86.0%) وإنجلترا (81.2%) قريب من 5 نقاط — يعني تمريرة غلط زيادة كل 20 تمريرة في الإنجليزي. الأرقام دي بتقول إن أسلوب الدوري مش بس في الأهداف: الإنجليزي أسرع وأقل دقة، والفرنسي أهدى وأدق.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026، من إحصائيات ESPN الرسمية (تمريرات صح ÷ إجمالي).</div>`);
 };
