@@ -884,7 +884,7 @@ window.mkOFF274=function(card,hn,an,s,gh,ga){
 };
 
 /* ===== v290: five more cards from the same fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
-window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295','mkSHB296','mkCAB296','mkCOB296','mkPOB296','mkOFB296','mkEARLY297','mkLATE297','mkCARD1H297','mkLRSH297','mkSETP297','mkGDIST298','mkSOTD298','mkSCOREALL298','mkCONCALL298','mkTWOALL298'];
+window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295','mkSHB296','mkCAB296','mkCOB296','mkPOB296','mkOFB296','mkEARLY297','mkLATE297','mkCARD1H297','mkLRSH297','mkSETP297','mkGDIST298','mkSOTD298','mkSCOREALL298','mkCONCALL298','mkTWOALL298','mkLRSHP299','mkGK299','mkMATCHSC299','mkEFF299'];
 window.CARD290A={n:96,tm:4.6,five:70.1,top:[["Rayo Vallecano",5.33,6],["Athletic Club",5.14,7],["AFC Bournemouth",5.0,6],["Manchester United",5.0,6],["Elche",5.0,6],["Real Sociedad",5.0,7]],low:[["Sunderland",2.67,6],["Manchester City",3.5,6],["Getafe",3.67,6],["Marseille",3.67,6],["Brest",3.67,6]]};
 window.mkSUB274=function(card,hn,an,s,gh,ga){
  const D=window.CARD290A;if(!D)return;
@@ -1340,4 +1340,46 @@ window.mkTWOALL298=function(card,hn,an,s,gh,ga){
   `<table style="margin-top:8px"><tr><th>الفريق</th><th>سجل 2+ في</th></tr>${rows}</table>`+
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">فياريال وبرشلونة وإنتر وليفركوزن: هدفين في كل ماتش. الفرق دي بتحول كل ماتش لماتش مفتوح، ومعدل أهدافها ثابت — عكس فرق بتسجل 4 في ماتش وتصفّر في اللي بعده.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من نتايج ESPN الرسمية.</div>`);
+};
+
+/* ===== v299: player-level cards (sample 274 matches, 1 Nov - 14 Dec 2026) ===== */
+window.CARD299A=[["Julio Enciso","Ipswich Town",13],["Bruno Fernandes","Manchester United",12],["Nico Paz","Como",10],["Armand Laurienté","Sassuolo",8],["Victor Torp","Coventry City",7],["Tom Bischof","Bayern Munich",7],["Rayan","AFC Bournemouth",7],["Pedro Díaz","Rayo Vallecano",7]];
+window.mkLRSHP299=function(card,hn,an,s,gh,ga){
+ const D=window.CARD299A||[];if(!D.length)return;
+ const rows=D.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td class="mut" style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🎯 التسديد من برا لكل لاعب: إنيسو 13',
+  `<div style="font-size:13px;line-height:1.9">أكتر اللاعبين تسديدًا من برا 25 متر في السامبل.</div>`+
+  `<table style="margin-top:8px"><tr><th>اللاعب</th><th>الفريق</th><th>تسديد من برا</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">إنيسو 13 تسديدة من برا في 6 ماتشات — أكتر من تسديدتين في الماتش من مسافة بعيدة. التحويل من برا في السامبل 2.3% بس، فالأرقام دي بتقول إن اللاعب بياخد قرارات صعبة كتير. برونو فيرنانديز 12، وبرونو بيسجل من برا فعلًا أكتر من غيره.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. المسافة من مكان التسديدة في أحداث ESPN على ملعب 105×68.</div>`);
+};
+window.CARD299B=[["Konstantinos Tzolakis","Hull City",34,6],["Jeffrey de Lange","Marseille",31,6],["Giovanni Daffara","Parma",30,6],["Dean Henderson","Crystal Palace",30,6],["Frederik Ronnow","1. FC Union Berlin",29,6],["Caoimhín Kelleher","Brentford",28,6]];
+window.mkGK299=function(card,hn,an,s,gh,ga){
+ const D=window.CARD299B||[];if(!D.length)return;
+ const rows=D.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td class="mut" style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🧤 الحراس: تزولاكيس 34 تصدي',
+  `<div style="font-size:13px;line-height:1.9">أكتر الحراس تصديًا في السامبل (حراس لعبوا 5 ماتشات أو أكتر).</div>`+
+  `<table style="margin-top:8px"><tr><th>الحارس</th><th>الفريق</th><th>تصديات</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">تزولاكيس (هال سيتي) 34 تصدي في 6 ماتشات — 5.7 في الماتش، وده متسق مع فريق بيستحوذ 30% وبيستقبل تسديد كتير. الرقم ده مش بالضرورة مدح للحارس: أكتر تصدي غالبًا معناه دفاع بيسمح بفرص.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، تصديات من إحصائيات ESPN لكل حارس.</div>`);
+};
+window.CARD299C=[["Amine Gouiri","Marseille",5,6],["Yassir Zabiri","Racing Santander",4,6],["Rodrigo Muniz","Fulham",4,6],["Raphinha","Barcelona",4,6],["Patrik Schick","Bayer Leverkusen",4,5],["Nikola Krstovic","Atalanta",4,6],["Nick Woltemade","Juventus",4,6],["Oliver McBurnie","Hull City",4,6]];
+window.mkMATCHSC299=function(card,hn,an,s,gh,ga){
+ const D=window.CARD299C||[];if(!D.length)return;
+ const rows=D.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td class="mut" style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}/${o[3]}</td></tr>`).join('');
+ card('⚽ اللاعبين اللي بيسجلوا في أكتر ماتشات: جويري 5',
+  `<div style="font-size:13px;line-height:1.9">عدد الماتشات اللي سجل فيها اللاعب (مش عدد الأهداف) — مقياس الاستمرارية.</div>`+
+  `<table style="margin-top:8px"><tr><th>اللاعب</th><th>الفريق</th><th>ماتشات سجل فيها</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">جويري سجل في 5 ماتشات من 6 — استمرارية أعلى من أي حد. الفرق بين ده وبين «أكتر هداف» مهم: لاعب ممكن يسجل هاتريك في ماتش ويصفّر في 5. اللاعيبة دي بتسجل كل ماتش تقريبًا، وده اللي بيفرق في جدول الدوري.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD299D={best:[["Petar Ratkov","RB Leipzig",3,3],["Oliver McBurnie","Hull City",5,8],["Alejandro Grimaldo","Bayer Leverkusen",4,7],["Amine El Ouazzani","SC Paderborn 07",4,8],["Pio Esposito","Internazionale",6,12]],worst:[["Farès Ghedjemis","Frosinone",3,24],["Kylian Mbappé","Real Madrid",4,31],["Ludovic Ajorque","Brest",3,23],["Arda Güler","Real Madrid",3,21]]};
+window.mkEFF299=function(card,hn,an,s,gh,ga){
+ const D=window.CARD299D;if(!D)return;
+ const row=o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td class="mut" style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td><td dir="ltr">${(o[3]/o[2]).toFixed(1)}</td></tr>`;
+ card('🎯 مين محتاج أقل تسديدات لكل هدف: راتكوف 3 من 3',
+  `<div style="font-size:13px;line-height:1.9">لاعبين سجلوا 3 أهداف أو أكتر، مرتّبين على عدد التسديدات لكل هدف. العمود الأخير: كام تسديدة لكل هدف.</div>`+
+  `<table style="margin-top:8px"><tr><th>اللاعب</th><th>الفريق</th><th>أهداف</th><th>تسديد</th><th>تسديدة/هدف</th></tr>${D.best.map(row).join('')}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">في القاع: ${D.worst.map(o=>o[0]+' ('+o[3]+' تسديدة لـ'+o[2]+' أهداف)').join('، ')}. مبابي محتاج 7.8 تسديدة لكل هدف في السامبل — رقم عالي جدًا للاعب بمستواه، وسنة الفريق نفسها بتأثر عليه.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. الأهداف العكسية مش محسوبة للاعب، واللاعب اللي بيسدد 3 ويسجل 3 رقمه مش ثابت إحصائيًا.</div>`);
 };
