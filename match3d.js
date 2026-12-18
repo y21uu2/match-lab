@@ -884,7 +884,7 @@ window.mkOFF274=function(card,hn,an,s,gh,ga){
 };
 
 /* ===== v290: five more cards from the same fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
-window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295','mkSHB296','mkCAB296','mkCOB296','mkPOB296','mkOFB296','mkEARLY297','mkLATE297','mkCARD1H297','mkLRSH297','mkSETP297','mkGDIST298','mkSOTD298','mkSCOREALL298','mkCONCALL298','mkTWOALL298','mkLRSHP299','mkGK299','mkMATCHSC299','mkEFF299','mkSTOPG300','mkSTOPC300','mkCORNG300','mkCORNT300','mkF10300','mkUCLG301','mkUCLH301','mkUCLBIG301','mkUCLTOP301','mkUCLH2301','mkUELG302','mkUELH302','mkUELBIG302','mkUELTOP302','mkUELD302'];
+window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295','mkSHB296','mkCAB296','mkCOB296','mkPOB296','mkOFB296','mkEARLY297','mkLATE297','mkCARD1H297','mkLRSH297','mkSETP297','mkGDIST298','mkSOTD298','mkSCOREALL298','mkCONCALL298','mkTWOALL298','mkLRSHP299','mkGK299','mkMATCHSC299','mkEFF299','mkSTOPG300','mkSTOPC300','mkCORNG300','mkCORNT300','mkF10300','mkUCLG301','mkUCLH301','mkUCLBIG301','mkUCLTOP301','mkUCLH2301','mkUELG302','mkUELH302','mkUELBIG302','mkUELTOP302','mkUELD302','mkCLG303','mkCLH303','mkCLD303','mkCLBIG303','mkCLTOP303'];
 window.CARD290A={n:96,tm:4.6,five:70.1,top:[["Rayo Vallecano",5.33,6],["Athletic Club",5.14,7],["AFC Bournemouth",5.0,6],["Manchester United",5.0,6],["Elche",5.0,6],["Real Sociedad",5.0,7]],low:[["Sunderland",2.67,6],["Manchester City",3.5,6],["Getafe",3.67,6],["Marseille",3.67,6],["Brest",3.67,6]]};
 window.mkSUB274=function(card,hn,an,s,gh,ga){
  const D=window.CARD290A;if(!D)return;
@@ -1526,4 +1526,52 @@ window.mkUELD302=function(card,hn,an,s,gh,ga){
   `<table><tr><th></th><th>الأوروبي</th><th>الأبطال</th><th>الدوريات الخمسة</th></tr><tr><td>كروت/ماتش</td><td dir="ltr">${D.cards}</td><td dir="ltr">${D.uclc}</td><td dir="ltr">${D.lgc}</td></tr><tr><td>أخطاء/ماتش</td><td dir="ltr">${D.fouls}</td><td dir="ltr">${D.uclf}</td><td dir="ltr">${D.lgf}</td></tr></table>`+
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">الأوروبي أخشن مسابقة في التلاتة: 4.25 كارت في الماتش مقابل 3.69 في الأبطال و4.12 في الدوريات، و23.7 خطأ مقابل 21.4 و22.4. الفرق اللي بتلعب على نتيجة واحدة بتحاول توقف الماتش بأي طريقة، والحكام في المسابقات الأوروبية بيطلعوا كروت أسرع.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأوروبي: 80 ماتش، 17 سبتمبر–10 ديسمبر 2026، من أحداث ESPN الرسمية.</div>`);
+};
+
+/* ===== v303: five Conference League cards from a fresh ESPN sample (72 matches, 4 rounds) ===== */
+window.CARD303A={n:72,g:202,gpm:2.81,lg:3.0,uel:3.35,ucl:3.58};
+window.mkCLG303=function(card,hn,an,s,gh,ga){
+ const D=window.CARD303A;if(!D)return;
+ card('🥉 دوري المؤتمر: 2.81 هدف في الماتش',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.g}</b> هدف في <b dir="ltr">${D.n}</b> ماتش = <b dir="ltr">${D.gpm}</b> هدف للماتش — أقل مسابقة في السامبل كله.</div>`+
+  `<table style="margin-top:8px"><tr><th>المسابقة</th><th>أهداف/ماتش</th><th>ماتشات</th></tr><tr><td>الأبطال</td><td dir="ltr">${D.ucl}</td><td dir="ltr">36</td></tr><tr><td>الأوروبي</td><td dir="ltr">${D.uel}</td><td dir="ltr">80</td></tr><tr><td>الدوريات الخمسة</td><td dir="ltr">${D.lg}</td><td dir="ltr">274</td></tr><tr><td>المؤتمر</td><td dir="ltr">${D.gpm}</td><td dir="ltr">${D.n}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفرق الصغيرة بتلعب على نتيجة واحدة وبتحافظ عليها، فالماتشات بتقفل. لو بتحلل ماتش مؤتمر، توقع أقل أهداف من أي مسابقة تانية في الصفحة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد للمؤتمر: <b dir="ltr">72</b> ماتش، 4 جولات (22 أكتوبر–10 ديسمبر 2026)، من نتايج ESPN. سامبل منفصل عن الـ274 وعن الأبطال (36) والأوروبي (80). الرقم تقدير محسوب مش إحصائية رسمية.</div>`);
+};
+window.CARD303B={n:72,home:47.2,draw:19.4,away:33.3,ucl:41.7,uel:40.0,lg:43.8};
+window.mkCLH303=function(card,hn,an,s,gh,ga){
+ const D=window.CARD303B;if(!D)return;
+ card('🥉 المؤتمر: الأرض بترجع تفرق',
+  `<table><tr><th></th><th>٪</th></tr><tr><td>فوز صاحب الأرض</td><td dir="ltr">${D.home}</td></tr><tr><td>تعادل</td><td dir="ltr">${D.draw}</td></tr><tr><td>فوز الضيف</td><td dir="ltr">${D.away}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أعلى نسبة فوز لأصحاب الأرض في أي مسابقة أوروبية هنا: 47.2% مقابل 41.7% في الأبطال و40% في الأوروبي، والتعادل 19.4% بس. السبب غالبًا السفر: فرق من دوريات صغيرة بتمشي مسافات طويلة وتلعب في ملاعب مش متعودة عليها، وصاحب الأرض بياخد النقاط.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">في الدوريات المحلية (274 ماتش) الأرض بتدي 43.8% — يعني في المؤتمر ميزة الأرض أقوى بـ3.4 نقطة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل المؤتمر: <b dir="ltr">72</b> ماتش، 4 جولات، من نتايج ESPN. نسبة على 72 ماتش = تقدير، والفرق بين 47% و44% جوّه هامش الخطأ.</div>`);
+};
+window.CARD303C={cards:4.39,fouls:24.72,uelc:4.25,uelf:23.68,uclc:3.69,uclf:21.39,lgc:4.12,lgf:22.4};
+window.mkCLD303=function(card,hn,an,s,gh,ga){
+ const D=window.CARD303C;if(!D)return;
+ card('🥉 المؤتمر أخشن مسابقة: 4.39 كارت و24.7 خطأ',
+  `<table><tr><th></th><th>المؤتمر</th><th>الأوروبي</th><th>الأبطال</th><th>الدوريات</th></tr><tr><td>كروت/ماتش</td><td dir="ltr">${D.cards}</td><td dir="ltr">${D.uelc}</td><td dir="ltr">${D.uclc}</td><td dir="ltr">${D.lgc}</td></tr><tr><td>أخطاء/ماتش</td><td dir="ltr">${D.fouls}</td><td dir="ltr">${D.uelf}</td><td dir="ltr">${D.uclf}</td><td dir="ltr">${D.lgf}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أعلى رقمين في الصفحة كلها. 24.7 خطأ في الماتش يعني خطأ كل 3.6 دقيقة — ماتش متقطع. الفرق اللي مستواها أقل بتعوّض بالفاول، والحكام في المسابقة بيطلعوا كروت أسرع من الدوريات الكبيرة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل المؤتمر: <b dir="ltr">72</b> ماتش، من أحداث ESPN الرسمية بعد إزالة الأحداث المكررة. الكروت الصفراء والحمراء والصفراء التانية محسوبة.</div>`);
+};
+window.CARD303D={rows:[["FC Midtjylland","1-6","Ajax Amsterdam"],["Riga FC","1-6","Atalanta"],["Kairat Almaty","1-5","Panathinaikos"],["Ajax Amsterdam","4-0","FC Thun"],["Brighton & Hove Albion","4-0","Universitatea Craiova"],["Braga","4-0","KuPS Kuopio"]]};
+window.mkCLBIG303=function(card,hn,an,s,gh,ga){
+ const D=window.CARD303D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td style="overflow-wrap:anywhere">${o[2]}</td></tr>`).join('');
+ card('🥉 أكبر نتيجة في المؤتمر: 1-6 مرتين',
+  `<div style="font-size:13px;line-height:1.9">أكبر 6 نتايج في سامبل المؤتمر (72 ماتش).</div>`+
+  `<table style="margin-top:8px"><tr><th>صاحب الأرض</th><th>النتيجة</th><th>الضيف</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">مرتين 1-6: أياكس في ميتيولاند وأتالانتا في ريجا. الفرق الكبيرة بتنزل المؤتمر وبتاخد الماتشات بره بسهولة، وده اللي بيرفع نسبة فوز الضيف في الماتشات دي — بس المتوسط العام لسه في صالح الأرض.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل المؤتمر: <b dir="ltr">72</b> ماتش، 22 أكتوبر–10 ديسمبر 2026، من نتايج ESPN.</div>`);
+};
+window.CARD303E={rows:[["Tolu Arokodare","Ajax Amsterdam",3],["Santiago Godoy","CSKA Sofia",3],["Samed Bazdar","Sint-Truidense",3],["Noah Holm","SK Brann",3],["Ibrahim Osman","Brighton & Hove Albion",3],["Ibrahim Adel","FC Nordsjælland",3],["Elmin Rastoder","Panathinaikos",3],["Edan Diop","AS Monaco",3]],dist:152,g:202};
+window.mkCLTOP303=function(card,hn,an,s,gh,ga){
+ const D=window.CARD303E;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td class="mut" style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🥉 هدافو المؤتمر: مفيش هداف — 8 لاعبين بـ3',
+  `<div style="font-size:13px;line-height:1.9">أعلى رصيد في سامبل المؤتمر 3 أهداف بس، ومتقاسم بين 8 لاعبين.</div>`+
+  `<table style="margin-top:8px"><tr><th>اللاعب</th><th>الفريق</th><th>أهداف</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px"><b dir="ltr">${D.dist}</b> لاعب مختلف سجلوا الـ<b dir="ltr">${D.g}</b> هدف — أعلى توزيع في أي مسابقة هنا. في الأوروبي الهداف وصل 6 وفي الأبطال 4؛ المؤتمر مالوش نجم بياخد الأهداف لوحده.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل المؤتمر: 72 ماتش، من أحداث ESPN الرسمية. الأهداف العكسية مش محسوبة للاعب. 4 جولات بس، فالترتيب بيتغير بسرعة.</div>`);
 };
