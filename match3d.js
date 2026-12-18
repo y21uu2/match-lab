@@ -884,7 +884,7 @@ window.mkOFF274=function(card,hn,an,s,gh,ga){
 };
 
 /* ===== v290: five more cards from the same fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
-window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295','mkSHB296','mkCAB296','mkCOB296','mkPOB296','mkOFB296','mkEARLY297','mkLATE297','mkCARD1H297','mkLRSH297','mkSETP297','mkGDIST298','mkSOTD298','mkSCOREALL298','mkCONCALL298','mkTWOALL298','mkLRSHP299','mkGK299','mkMATCHSC299','mkEFF299','mkSTOPG300','mkSTOPC300','mkCORNG300','mkCORNT300','mkF10300'];
+window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295','mkSHB296','mkCAB296','mkCOB296','mkPOB296','mkOFB296','mkEARLY297','mkLATE297','mkCARD1H297','mkLRSH297','mkSETP297','mkGDIST298','mkSOTD298','mkSCOREALL298','mkCONCALL298','mkTWOALL298','mkLRSHP299','mkGK299','mkMATCHSC299','mkEFF299','mkSTOPG300','mkSTOPC300','mkCORNG300','mkCORNT300','mkF10300','mkUCLG301','mkUCLH301','mkUCLBIG301','mkUCLTOP301','mkUCLH2301'];
 window.CARD290A={n:96,tm:4.6,five:70.1,top:[["Rayo Vallecano",5.33,6],["Athletic Club",5.14,7],["AFC Bournemouth",5.0,6],["Manchester United",5.0,6],["Elche",5.0,6],["Real Sociedad",5.0,7]],low:[["Sunderland",2.67,6],["Manchester City",3.5,6],["Getafe",3.67,6],["Marseille",3.67,6],["Brest",3.67,6]]};
 window.mkSUB274=function(card,hn,an,s,gh,ga){
  const D=window.CARD290A;if(!D)return;
@@ -1430,4 +1430,52 @@ window.mkF10300=function(card,hn,an,s,gh,ga){
   `<table style="margin-top:8px"><tr><th>الفريق</th><th>تسديدة/ماتش</th><th>ماتشات</th></tr>${rows}</table>`+
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">بولونيا وليفركوزن وباريس سان جيرمان 2.4 تسديدة في أول 10 دقايق — يعني بيدخلوا الماتش بضغط فوري. في القاع: ${D.low.map(o=>o[0]).join('، ')} بـ0.2 تسديدة بس — فرق بتستنى وتقرأ الخصم قبل ما تهاجم.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية (كل التسديدات).</div>`);
+};
+
+/* ===== v301: Champions League sample (36 matches, 4 matchdays, 16 Sep - 10 Dec 2026) ===== */
+window.CARD301A={n:36,g:129,gpm:3.58,lggpm:3.0,home:41.7,draw:16.7,away:41.7};
+window.mkUCLG301=function(card,hn,an,s,gh,ga){
+ const D=window.CARD301A;if(!D)return;
+ card('🏆 دوري الأبطال: 3.58 هدف في الماتش',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> ماتش من دوري أبطال أوروبا (4 جولات، 16 سبتمبر–10 ديسمبر 2026)، اتسجل <b dir="ltr">${D.g}</b> هدف — <b dir="ltr">${D.gpm}</b> هدف في الماتش.</div>`+
+  `<table style="margin-top:8px"><tr><th></th><th>الأبطال</th><th>الدوريات الخمسة</th></tr><tr><td>أهداف/ماتش</td><td dir="ltr">${D.gpm}</td><td dir="ltr">${D.lggpm}</td></tr><tr><td>فوز الأرض٪</td><td dir="ltr">${D.home}</td><td dir="ltr">43.8</td></tr><tr><td>تعادل٪</td><td dir="ltr">${D.draw}</td><td dir="ltr">24.1</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الأبطال أعلى أهداف بنص هدف تقريبًا من الدوريات المحلية — طبيعي في مسابقة بتجمع فرق من مستويات مختلفة. والتعادل أقل بكتير (16.7% مقابل 24.1%)، لأن الفرق بتحاول تحسم.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد للأبطال: 36 ماتش (4 جولات) من نتايج ESPN الرسمية. السامبل ده منفصل عن سامبل الـ274 ماتش بتاع الدوريات الخمسة.</div>`);
+};
+window.CARD301B={n:36,home:41.7,draw:16.7,away:41.7,lg:[43.8,24.1,32.1]};
+window.mkUCLH301=function(card,hn,an,s,gh,ga){
+ const D=window.CARD301B;if(!D)return;
+ card('🏆 الأرض مش بتفرق في الأبطال: 42% لكل فريق',
+  `<table><tr><th></th><th>الأبطال</th><th>الدوريات الخمسة</th></tr><tr><td>فوز صاحب الأرض</td><td dir="ltr">${D.home}%</td><td dir="ltr">${D.lg[0]}%</td></tr><tr><td>تعادل</td><td dir="ltr">${D.draw}%</td><td dir="ltr">${D.lg[1]}%</td></tr><tr><td>فوز الضيف</td><td dir="ltr">${D.away}%</td><td dir="ltr">${D.lg[2]}%</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">في الأبطال، صاحب الأرض والضيف بيكسبوا بنفس النسبة بالظبط (41.7%). في الدوريات المحلية صاحب الأرض بيكسب 43.8% والضيف 32.1% — فرق 11.7 نقطة اختفى في الأبطال.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">السبب المنطقي: في الأبطال بتلعب فرق من دوريات مختلفة، والسفر والجمهور بيبقى عامل جديد، وكمان الفرق الكبيرة بتعرف تكسب بره. مش معناه إن الأرض مش مهمة — بس مش هي اللي بتحسم.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأبطال: 36 ماتش (4 جولات)، 16 سبتمبر–10 ديسمبر 2026، من نتايج ESPN.</div>`);
+};
+window.CARD301C={rows:[["Lens","1-9","Como"],["Lille","2-4","Galatasaray"],["Arsenal","2-4","Real Madrid"],["Como","4-1","Manchester United"],["Real Madrid","4-1","RB Leipzig"]]};
+window.mkUCLBIG301=function(card,hn,an,s,gh,ga){
+ const D=window.CARD301C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td style="overflow-wrap:anywhere">${o[2]}</td></tr>`).join('');
+ card('🏆 أكبر نتيجة في الأبطال: لانس 1-9 كومو',
+  `<div style="font-size:13px;line-height:1.9">أكبر 5 نتايج في سامبل الأبطال.</div>`+
+  `<table style="margin-top:8px"><tr><th>صاحب الأرض</th><th>النتيجة</th><th>الضيف</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">1-9 رقم استثنائي حتى في الأبطال: كومو سجل 9 أهداف في ماتش واحد بره أرضه. باقي النتايج (2-4، 4-1) بتأكد إن الأبطال بيفتح الماتشات — الأهداف مش بتتوزع بالتساوي على الماتشات، فيه ماتشات بتتسع لـ6 و7 أهداف.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأبطال: 36 ماتش (4 جولات)، 16 سبتمبر–10 ديسمبر 2026، من نتايج ESPN.</div>`);
+};
+window.CARD301D={rows:[["Tasos Douvikas","Como",4],["Luis Suárez","Sporting CP",4],["Kylian Mbappé","Real Madrid",4],["Nico Paz","Como",3],["Alexander Isak","Liverpool",3],["Viktor Gyökeres","Arsenal",2],["Yan Diomande","Real Madrid",2],["Vedat Muriqi","Fenerbahce",2]]};
+window.mkUCLTOP301=function(card,hn,an,s,gh,ga){
+ const D=window.CARD301D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td class="mut" style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🏆 هدافو الأبطال: دوفيكاس وسواريز ومبابي 4',
+  `<div style="font-size:13px;line-height:1.9">هدافو سامبل الأبطال (36 ماتش، 4 جولات).</div>`+
+  `<table style="margin-top:8px"><tr><th>اللاعب</th><th>الفريق</th><th>أهداف</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">دوفيكاس (كومو) ولويس سواريز (سبورتنج) ومبابي في القمة بـ4. كومو عندها اتنين من الهدّافين (دوفيكاس ونيكو باز) — فريق صاعد بقوة في السامبل ده، وده متسق مع فوزهم 9-1 على لانس.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأبطال: 36 ماتش، من أحداث ESPN الرسمية. الأهداف العكسية مش محسوبة للاعب.</div>`);
+};
+window.CARD301E={g1:48,g2:77,pct:61.6};
+window.mkUCLH2301=function(card,hn,an,s,gh,ga){
+ const D=window.CARD301E;if(!D)return;
+ card('🏆 الأبطال بيسجلوا في التاني: 62% من الأهداف',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.g1}</b> هدف في الشوط الأول مقابل <b dir="ltr">${D.g2}</b> في التاني — <b dir="ltr">${D.pct}%</b> من أهداف الأبطال بتيجي بعد الاستراحة.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ده أعلى من الدوريات المحلية (57%). في مسابقة بتحسم على فارق أهداف، الفرق بتفتح في التاني وبتدفع ناس للأمام. لو بتتفرج على ماتش أبطال 0-0 في الأول، الاحتمال الأكبر إنه يفتح بعد الاستراحة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأبطال: 36 ماتش (4 جولات)، 16 سبتمبر–10 ديسمبر 2026، من أحداث ESPN.</div>`);
 };
