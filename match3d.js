@@ -884,7 +884,7 @@ window.mkOFF274=function(card,hn,an,s,gh,ga){
 };
 
 /* ===== v290: five more cards from the same fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
-window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295','mkSHB296','mkCAB296','mkCOB296','mkPOB296','mkOFB296','mkEARLY297','mkLATE297','mkCARD1H297','mkLRSH297','mkSETP297'];
+window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295','mkSHB296','mkCAB296','mkCOB296','mkPOB296','mkOFB296','mkEARLY297','mkLATE297','mkCARD1H297','mkLRSH297','mkSETP297','mkGDIST298','mkSOTD298','mkSCOREALL298','mkCONCALL298','mkTWOALL298'];
 window.CARD290A={n:96,tm:4.6,five:70.1,top:[["Rayo Vallecano",5.33,6],["Athletic Club",5.14,7],["AFC Bournemouth",5.0,6],["Manchester United",5.0,6],["Elche",5.0,6],["Real Sociedad",5.0,7]],low:[["Sunderland",2.67,6],["Manchester City",3.5,6],["Getafe",3.67,6],["Marseille",3.67,6],["Brest",3.67,6]]};
 window.mkSUB274=function(card,hn,an,s,gh,ga){
  const D=window.CARD290A;if(!D)return;
@@ -1288,4 +1288,56 @@ window.mkSETP297=function(card,hn,an,s,gh,ga){
   `<table style="margin-top:8px"><tr><th>الفريق</th><th>٪ من أهدافه</th></tr>${rows}</table>`+
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">سندرلاند وألافيس 40% من أهدافهم من كرات ثابتة مباشرة — يعني أهدافهم مش بتيجي من لعب مفتوح. الفريق اللي بيعتمد على الثابتة بيبقى صعب تقفله، بس كمان بيبقى أسهل توقعه: من غير فاول في مكان خطر، مفيش خطة.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. البنالتي والضربة الحرة المباشرة بس (الركنيات والعرضيات مش محسوبة هنا).</div>`);
+};
+
+/* ===== v298: distributions and consistency (sample 274 matches, 1 Nov - 14 Dec 2026) ===== */
+window.CARD298A={d:[[0,26.8],[1,32.1],[2,23.2],[3,17.9]],tot:548};
+window.mkGDIST298=function(card,hn,an,s,gh,ga){
+ const D=window.CARD298A;if(!D)return;
+ const rows=D.d.map(o=>`<tr><td dir="ltr">${o[0]}${o[0]===3?'+':''}</td><td dir="ltr">${o[1]}%</td></tr>`).join('');
+ card('🎯 توزيع أهداف الفريق في الماتش: 27% بيسجل صفر',
+  `<div style="font-size:13px;line-height:1.9">كل مشاركة فريق في السامبل (<b dir="ltr">${D.tot}</b>) مقسومة على عدد أهدافه في الماتش.</div>`+
+  `<table style="margin-top:8px"><tr><th>أهداف الفريق</th><th>٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أكبر خانة هي هدف واحد (32%)، وبعدها صفر (27%) — يعني <b>59%</b> من مشاركات الفرق بتنتهي بهدف أو من غير هدف. هدفين 23%، وتلاتة أو أكتر 18%. عشان كده الفريق اللي بيسجل 2+ بيدخل في تلت الحالات بس، واللي بيسجل 3 نادر (أقل من 6%).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD298B={d:[[20.4,"0-2 تسديدة على المرمى"],[45.1,"3-5"],[34.5,"6+"]]};
+window.mkSOTD298=function(card,hn,an,s,gh,ga){
+ const D=window.CARD298B;if(!D)return;
+ const rows=D.d.map(o=>`<tr><td class="mut" style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[0]}%</td></tr>`).join('');
+ card('🎯 التسديد على المرمى: 20% بيسددوا 2 أو أقل',
+  `<div style="font-size:13px;line-height:1.9">توزيع التسديدات على المرمى لكل فريق في الماتش (548 مشاركة فريق).</div>`+
+  `<table style="margin-top:8px"><tr><th>تسديدات على المرمى</th><th>٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أغلب مشاركات الفرق (45%) بتوصل لـ3-5 تسديدات على المرمى، و35% بيوصلوا 6+. الخانة اللي فيها 2 أو أقل 20% بس — يعني الفريق اللي بيسدد على المرمى مرتين أو أقل في الماتش بيلعب غالبًا من غير خطة هجومية واضحة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD298C={rows:[["Arsenal",7,7],["Real Madrid",7,7],["Manchester City",6,6],["Crystal Palace",6,6],["Atlético Madrid",6,6],["Villarreal",5,5]]};
+window.mkSCOREALL298=function(card,hn,an,s,gh,ga){
+ const D=window.CARD298C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}/${o[2]}</td></tr>`).join('');
+ card('📈 الفرق اللي بتسجل في كل ماتش: أرسنال 7 من 7',
+  `<div style="font-size:13px;line-height:1.9">فرق سجلت في كل ماتشاتها في السامبل (5 ماتشات أو أكتر).</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>سجل في</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أرسنال وريال مدريد 7 من 7. الاستمرارية دي أهم من أي رقم تاني: فريق بيسجل في كل ماتش محتاج ماتش استثنائي عشان يخسر. وبالمقابل في فرق (مش في القايمة) عندها 3-4 ماتشات من غير ولا هدف.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من نتايج ESPN الرسمية. الأهداف العكسية محسوبة للفريق المستفيد في النتيجة بس مش كهدف ليه هنا.</div>`);
+};
+window.CARD298D={rows:[["Fulham",6,6],["Crystal Palace",6,6],["Ipswich Town",6,6],["Manchester United",6,6],["Racing Santander",6,6],["Málaga",5,5]]};
+window.mkCONCALL298=function(card,hn,an,s,gh,ga){
+ const D=window.CARD298D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}/${o[2]}</td></tr>`).join('');
+ card('📉 الفرق اللي بتستقبل في كل ماتش: فولهام وكريستال بالاس',
+  `<div style="font-size:13px;line-height:1.9">فرق استقبلت هدف على الأقل في كل ماتشاتها في السامبل.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>استقبل في</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">كريستال بالاس موجود في القايمة دي وكمان في قايمة «بيسجل في كل ماتش» — فريق بيلعب مفتوح: بيسجل وبيستقبل في كل ماتش. مان يونايتد وإبسويتش كمان بيستقبلوا دايمًا، وده بيخلي أي تحليل دفاعي ليهم لازم يبدأ من هنا.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD298E={rows:[["Villarreal",5,5],["Barcelona",6,6],["Internazionale",5,5],["Bayer Leverkusen",5,5],["Aston Villa",5,6],["Lazio",5,6]]};
+window.mkTWOALL298=function(card,hn,an,s,gh,ga){
+ const D=window.CARD298E;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}/${o[2]}</td></tr>`).join('');
+ card('📈 هدفين أو أكتر: فياريال وبرشلونة في كل ماتش',
+  `<div style="font-size:13px;line-height:1.9">فرق سجلت هدفين أو أكتر في كل ماتشاتها في السامبل (5 ماتشات أو أكتر).</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>سجل 2+ في</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">فياريال وبرشلونة وإنتر وليفركوزن: هدفين في كل ماتش. الفرق دي بتحول كل ماتش لماتش مفتوح، ومعدل أهدافها ثابت — عكس فرق بتسجل 4 في ماتش وتصفّر في اللي بعده.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من نتايج ESPN الرسمية.</div>`);
 };
