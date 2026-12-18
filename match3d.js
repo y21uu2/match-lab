@@ -884,7 +884,7 @@ window.mkOFF274=function(card,hn,an,s,gh,ga){
 };
 
 /* ===== v290: five more cards from the same fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
-window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295','mkSHB296','mkCAB296','mkCOB296','mkPOB296','mkOFB296','mkEARLY297','mkLATE297','mkCARD1H297','mkLRSH297','mkSETP297','mkGDIST298','mkSOTD298','mkSCOREALL298','mkCONCALL298','mkTWOALL298','mkLRSHP299','mkGK299','mkMATCHSC299','mkEFF299'];
+window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295','mkSHB296','mkCAB296','mkCOB296','mkPOB296','mkOFB296','mkEARLY297','mkLATE297','mkCARD1H297','mkLRSH297','mkSETP297','mkGDIST298','mkSOTD298','mkSCOREALL298','mkCONCALL298','mkTWOALL298','mkLRSHP299','mkGK299','mkMATCHSC299','mkEFF299','mkSTOPG300','mkSTOPC300','mkCORNG300','mkCORNT300','mkF10300'];
 window.CARD290A={n:96,tm:4.6,five:70.1,top:[["Rayo Vallecano",5.33,6],["Athletic Club",5.14,7],["AFC Bournemouth",5.0,6],["Manchester United",5.0,6],["Elche",5.0,6],["Real Sociedad",5.0,7]],low:[["Sunderland",2.67,6],["Manchester City",3.5,6],["Getafe",3.67,6],["Marseille",3.67,6],["Brest",3.67,6]]};
 window.mkSUB274=function(card,hn,an,s,gh,ga){
  const D=window.CARD290A;if(!D)return;
@@ -1382,4 +1382,52 @@ window.mkEFF299=function(card,hn,an,s,gh,ga){
   `<table style="margin-top:8px"><tr><th>اللاعب</th><th>الفريق</th><th>أهداف</th><th>تسديد</th><th>تسديدة/هدف</th></tr>${D.best.map(row).join('')}</table>`+
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">في القاع: ${D.worst.map(o=>o[0]+' ('+o[3]+' تسديدة لـ'+o[2]+' أهداف)').join('، ')}. مبابي محتاج 7.8 تسديدة لكل هدف في السامبل — رقم عالي جدًا للاعب بمستواه، وسنة الفريق نفسها بتأثر عليه.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. الأهداف العكسية مش محسوبة للاعب، واللاعب اللي بيسدد 3 ويسجل 3 رقمه مش ثابت إحصائيًا.</div>`);
+};
+
+/* ===== v300: stoppage time and corner sequences (sample 274 matches, 1 Nov - 14 Dec 2026) ===== */
+window.CARD300A={g:82,g1:25,g2:57,tot:793,pct:10.3};
+window.mkSTOPG300=function(card,hn,an,s,gh,ga){
+ const D=window.CARD300A;if(!D)return;
+ card('⏱️ الوقت بدل الضائع: 82 هدف = 10% من الأهداف',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.g}</b> هدف من <b dir="ltr">${D.tot}</b> (<b dir="ltr">${D.pct}%</b>) اتسجلوا في الوقت بدل الضائع: <b dir="ltr">${D.g1}</b> في 45+ و<b dir="ltr">${D.g2}</b> في 90+.</div>`+
+  `<table style="margin-top:8px"><tr><th>الوقت</th><th>أهداف</th></tr><tr><td>45+ (بدل ضائع الشوط الأول)</td><td dir="ltr">${D.g1}</td></tr><tr><td>90+ (بدل ضائع الماتش)</td><td dir="ltr">${D.g2}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الـ90+ لوحده فيه 57 هدف — أكتر من ضعف الـ45+. ده مش صدفة: الفريق اللي محتاج هدف بيرمي كل حاجة في الآخر، والحكم بيطول الوقت. لو فريقك متقدم بهدف في الدقيقة 88، الخطر الحقيقي لسه جاي.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. الوقت بدل الضائع محسوب من دقايق ESPN (45+ و90+) مش من لوحة الحكم الرابع.</div>`);
+};
+window.CARD300B={c:185,tot:1128,pct:16.4};
+window.mkSTOPC300=function(card,hn,an,s,gh,ga){
+ const D=window.CARD300B;if(!D)return;
+ card('🟨 كروت الوقت بدل الضائع: 16% من الكروت',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.c}</b> كارت من <b dir="ltr">${D.tot}</b> (<b dir="ltr">${D.pct}%</b>) طلعوا في الوقت بدل الضائع (45+ أو 90+).</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الوقت بدل الضائع في الماتش تقريبًا 4-6 دقايق من 90 (5-6% من الوقت)، بس بياخد <b>16.4%</b> من الكروت — يعني تركيز الكروت فيه 3 أضعاف المتوقع. السبب: تعب، أعصاب، وفريق بيحاول يوقف الوقت أو يضغط في آخر لحظة.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">عمليًا: لو فريقك بيدافع عن نتيجة، آخر 5 دقايق أخطر من أي وقت تاني — كارت أو خطأ في مكان خطر بيقلب الماتش.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية (أصفر + أحمر + أصفر تاني).</div>`);
+};
+window.CARD300C={n:164,gt:793,pct:20.7,corn:2795,cpct:5.9};
+window.mkCORNG300=function(card,hn,an,s,gh,ga){
+ const D=window.CARD300C;if(!D)return;
+ card('⛳ الركنية: 21% من الأهداف بعد ركنية',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.n}</b> هدف من <b dir="ltr">${D.gt}</b> (<b dir="ltr">${D.pct}%</b>) جت في أول حدثين بعد ركنية لنفس الفريق. وده من <b dir="ltr">${D.corn}</b> ركنية في السامبل — يعني <b dir="ltr">${D.cpct}%</b> من الركنيات بتخلص بهدف في التسلسل اللي بعدها.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الرقم مش معناه إن الركنية «بتعمل» الهدف — كتير منها بيرجع للعب مفتوح بعد التشتيت. بس خُمس الأهداف بتيجي في تسلسل مرتبط بركنية، وده بيخلي الكرات الثابتة أهم مما بيبان في الإحصائيات العادية.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026. التسلسل محسوب من ترتيب أحداث ESPN (هدف في الحدثين اللي بعد الركنية لنفس الفريق).</div>`);
+};
+window.CARD300D={rows:[["Eintracht Frankfurt",7,6],["Athletic Club",5,7],["Frosinone",5,6],["Lazio",5,6],["Borussia Dortmund",5,5],["Aston Villa",4,6]]};
+window.mkCORNT300=function(card,hn,an,s,gh,ga){
+ const D=window.CARD300D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('⛳ أهداف بعد الركنية: آينتراخت 7',
+  `<div style="font-size:13px;line-height:1.9">أكتر فرق سجلت من تسلسل بعد ركنية (هدف في أول حدثين بعد الركنية).</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>أهداف</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">آينتراخت 7 أهداف في 6 ماتشات — أكتر من هدف في الماتش من كرات ثابتة. بوروسيا دورتموند 5 في 5 ماتشات. الفرق دي بتستغل الركنية كسلاح أساسي مش كحاجة عابرة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026، من ترتيب أحداث ESPN. الأهداف العكسية مش محسوبة.</div>`);
+};
+window.CARD300E={rows:[["Bologna",2.4,6],["Bayer Leverkusen",2.4,5],["Paris Saint-Germain",2.4,5],["Eintracht Frankfurt",2.3,6],["Strasbourg",2.3,6],["TSG Hoffenheim",2.2,6]],low:[["SC Paderborn 07",0.2],["Crystal Palace",0.2],["Sunderland",0.2],["Osasuna",0.2]]};
+window.mkF10300=function(card,hn,an,s,gh,ga){
+ const D=window.CARD300E;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🎯 أول 10 دقايق: بولونيا وليفركوزن 2.4 تسديدة',
+  `<div style="font-size:13px;line-height:1.9">متوسط تسديدات كل فريق في أول 10 دقايق من الماتش.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>تسديدة/ماتش</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">بولونيا وليفركوزن وباريس سان جيرمان 2.4 تسديدة في أول 10 دقايق — يعني بيدخلوا الماتش بضغط فوري. في القاع: ${D.low.map(o=>o[0]).join('، ')} بـ0.2 تسديدة بس — فرق بتستنى وتقرأ الخصم قبل ما تهاجم.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 274 ماتش، 5 دوريات، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية (كل التسديدات).</div>`);
 };
