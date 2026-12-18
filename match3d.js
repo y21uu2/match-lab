@@ -884,7 +884,7 @@ window.mkOFF274=function(card,hn,an,s,gh,ga){
 };
 
 /* ===== v290: five more cards from the same fresh ESPN sample (274 matches, 1 Nov - 14 Dec 2026) ===== */
-window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295','mkSHB296','mkCAB296','mkCOB296','mkPOB296','mkOFB296','mkEARLY297','mkLATE297','mkCARD1H297','mkLRSH297','mkSETP297','mkGDIST298','mkSOTD298','mkSCOREALL298','mkCONCALL298','mkTWOALL298','mkLRSHP299','mkGK299','mkMATCHSC299','mkEFF299','mkSTOPG300','mkSTOPC300','mkCORNG300','mkCORNT300','mkF10300','mkUCLG301','mkUCLH301','mkUCLBIG301','mkUCLTOP301','mkUCLH2301'];
+window.MLNEXT=['mkFOT274','mkHST274','mkBH274','mkSHT274','mkSHTB274','mkOFF274','mkSUB274','mkCRN274','mkH2S274','mkCARDHA274','mkSHT2H274','mkSNAP291','mkSOT291','mkGOALS291','mkHALFD291','mkHALF2G291','mkSUBT292','mkREDT292','mkTOPCLUB292','mkPEN292','mkOG292','mkZONE293','mkLONG293','mkFOULP293','mkFOULW293','mkFOULT293','mkPOSS294','mkLOWP294','mkPOSW294','mkPASS294','mkSAV294','mkTIME295','mkFORM295','mkLGG295','mkLGH295','mkLGP295','mkSHB296','mkCAB296','mkCOB296','mkPOB296','mkOFB296','mkEARLY297','mkLATE297','mkCARD1H297','mkLRSH297','mkSETP297','mkGDIST298','mkSOTD298','mkSCOREALL298','mkCONCALL298','mkTWOALL298','mkLRSHP299','mkGK299','mkMATCHSC299','mkEFF299','mkSTOPG300','mkSTOPC300','mkCORNG300','mkCORNT300','mkF10300','mkUCLG301','mkUCLH301','mkUCLBIG301','mkUCLTOP301','mkUCLH2301','mkUELG302','mkUELH302','mkUELBIG302','mkUELTOP302','mkUELD302'];
 window.CARD290A={n:96,tm:4.6,five:70.1,top:[["Rayo Vallecano",5.33,6],["Athletic Club",5.14,7],["AFC Bournemouth",5.0,6],["Manchester United",5.0,6],["Elche",5.0,6],["Real Sociedad",5.0,7]],low:[["Sunderland",2.67,6],["Manchester City",3.5,6],["Getafe",3.67,6],["Marseille",3.67,6],["Brest",3.67,6]]};
 window.mkSUB274=function(card,hn,an,s,gh,ga){
  const D=window.CARD290A;if(!D)return;
@@ -1478,4 +1478,52 @@ window.mkUCLH2301=function(card,hn,an,s,gh,ga){
   `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.g1}</b> هدف في الشوط الأول مقابل <b dir="ltr">${D.g2}</b> في التاني — <b dir="ltr">${D.pct}%</b> من أهداف الأبطال بتيجي بعد الاستراحة.</div>`+
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">ده أعلى من الدوريات المحلية (57%). في مسابقة بتحسم على فارق أهداف، الفرق بتفتح في التاني وبتدفع ناس للأمام. لو بتتفرج على ماتش أبطال 0-0 في الأول، الاحتمال الأكبر إنه يفتح بعد الاستراحة.</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأبطال: 36 ماتش (4 جولات)، 16 سبتمبر–10 ديسمبر 2026، من أحداث ESPN.</div>`);
+};
+
+/* ===== v302: Europa League sample (80 matches, 5 matchdays, 17 Sep - 10 Dec 2026) ===== */
+window.CARD302A={n:80,g:268,gpm:3.35,ucl:3.58,lg:3.0,home:40.0,draw:18.8,away:41.2};
+window.mkUELG302=function(card,hn,an,s,gh,ga){
+ const D=window.CARD302A;if(!D)return;
+ card('🥈 الدوري الأوروبي: 3.35 هدف في الماتش',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.n}</b> ماتش من الدوري الأوروبي (5 جولات، 17 سبتمبر–10 ديسمبر 2026)، <b dir="ltr">${D.g}</b> هدف — <b dir="ltr">${D.gpm}</b> في الماتش.</div>`+
+  `<table style="margin-top:8px"><tr><th></th><th>الأوروبي</th><th>الأبطال</th><th>الدوريات الخمسة</th></tr><tr><td>أهداف/ماتش</td><td dir="ltr">${D.gpm}</td><td dir="ltr">${D.ucl}</td><td dir="ltr">${D.lg}</td></tr><tr><td>فوز الأرض٪</td><td dir="ltr">${D.home}</td><td dir="ltr">41.7</td><td dir="ltr">43.8</td></tr><tr><td>تعادل٪</td><td dir="ltr">${D.draw}</td><td dir="ltr">16.7</td><td dir="ltr">24.1</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الأوروبي في النص بين الأبطال والدوريات المحلية: أهداف أكتر من الدوريات وأقل من الأبطال. والتعادل 18.8% — أقل من الدوريات المحلية (24.1%)، زي الأبطال بالظبط: المسابقات الأوروبية بتحسم أكتر.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد للأوروبي: 80 ماتش (5 جولات) من نتايج ESPN. سامبل منفصل عن سامبل الـ274 وعن سامبل الأبطال (36).</div>`);
+};
+window.CARD302B={n:80,home:40.0,draw:18.8,away:41.2};
+window.mkUELH302=function(card,hn,an,s,gh,ga){
+ const D=window.CARD302B;if(!D)return;
+ card('🥈 الأوروبي: الضيف بيكسب أكتر من صاحب الأرض',
+  `<table><tr><th></th><th>٪</th></tr><tr><td>فوز صاحب الأرض</td><td dir="ltr">${D.home}</td></tr><tr><td>تعادل</td><td dir="ltr">${D.draw}</td></tr><tr><td>فوز الضيف</td><td dir="ltr">${D.away}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الضيف بيكسب أكتر من صاحب الأرض (41.2% مقابل 40%) — نفس اللي بيحصل في الأبطال (41.7% لكل فريق). في المسابقات الأوروبية، الأرض مش ميزة واضحة، وده مختلف عن الدوريات المحلية (43.8% للأرض).</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">السبب: فرق من دوريات مختلفة، سفر طويل، وجمهور الضيف بيبقى شايل فريقه. لو بتحلل ماتش أوروبي، متديش الأرض وزن زيادة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأوروبي: 80 ماتش (5 جولات)، 17 سبتمبر–10 ديسمبر 2026، من نتايج ESPN.</div>`);
+};
+window.CARD302C={rows:[["Benfica","6-1","OFI Crete"],["Lillestrom","0-6","Real Sociedad"],["Dinamo Zagreb","2-4","NEC Nijmegen"],["Olympiacos","2-4","AC Milan"],["Sparta Prague","2-4","AZ Alkmaar"]]};
+window.mkUELBIG302=function(card,hn,an,s,gh,ga){
+ const D=window.CARD302C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td style="overflow-wrap:anywhere">${o[2]}</td></tr>`).join('');
+ card('🥈 أكبر نتيجة في الأوروبي: بنفيكا 6-1',
+  `<div style="font-size:13px;line-height:1.9">أكبر 5 نتايج في سامبل الدوري الأوروبي (80 ماتش).</div>`+
+  `<table style="margin-top:8px"><tr><th>صاحب الأرض</th><th>النتيجة</th><th>الضيف</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أكبر نتيجة 7 أهداف (6-1)، وأكبر فوز بره الأرض 6-0 (ريال سوسيداد في ليلستروم). الأوروبي فيه فرق من مستويات مختلفة، فالماتشات بتتفتح أكتر من الدوريات المحلية.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأوروبي: 80 ماتش، 17 سبتمبر–10 ديسمبر 2026، من نتايج ESPN.</div>`);
+};
+window.CARD302D={rows:[["Bryan Linssen","NEC Nijmegen",6],["Randal Kolo Muani","Juventus",4],["Oumar Diakité","SK Sturm Graz",4],["Christophe Kabongo","Viktoria Plzen",4],["Camilo Durán","Celtic",4],["Taxiarchis Fountas","OFI Crete",3],["Sergio Gómez","Real Sociedad",3],["Rayan","AFC Bournemouth",3]]};
+window.mkUELTOP302=function(card,hn,an,s,gh,ga){
+ const D=window.CARD302D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td class="mut" style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🥈 هدافو الأوروبي: لينسن 6',
+  `<div style="font-size:13px;line-height:1.9">هدافو سامبل الدوري الأوروبي (80 ماتش، 5 جولات).</div>`+
+  `<table style="margin-top:8px"><tr><th>اللاعب</th><th>الفريق</th><th>أهداف</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">برايان لينسن (NEC نيميخن) 6 أهداف — أعلى من أي حد في الأبطال (4). وبعده 4 لاعبين بـ4 أهداف. الفرق الصغيرة في الأوروبي بتسجل من غير ضغط، والهدافين بيرفعوا أرقامهم.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأوروبي: 80 ماتش، من أحداث ESPN الرسمية. الأهداف العكسية مش محسوبة للاعب.</div>`);
+};
+window.CARD302E={cards:4.25,fouls:23.7,lgc:4.12,lgf:22.4,uclc:3.69,uclf:21.4};
+window.mkUELD302=function(card,hn,an,s,gh,ga){
+ const D=window.CARD302E;if(!D)return;
+ card('🥈 الأوروبي أخشن: 4.25 كارت و23.7 خطأ',
+  `<table><tr><th></th><th>الأوروبي</th><th>الأبطال</th><th>الدوريات الخمسة</th></tr><tr><td>كروت/ماتش</td><td dir="ltr">${D.cards}</td><td dir="ltr">${D.uclc}</td><td dir="ltr">${D.lgc}</td></tr><tr><td>أخطاء/ماتش</td><td dir="ltr">${D.fouls}</td><td dir="ltr">${D.uclf}</td><td dir="ltr">${D.lgf}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الأوروبي أخشن مسابقة في التلاتة: 4.25 كارت في الماتش مقابل 3.69 في الأبطال و4.12 في الدوريات، و23.7 خطأ مقابل 21.4 و22.4. الفرق اللي بتلعب على نتيجة واحدة بتحاول توقف الماتش بأي طريقة، والحكام في المسابقات الأوروبية بيطلعوا كروت أسرع.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأوروبي: 80 ماتش، 17 سبتمبر–10 ديسمبر 2026، من أحداث ESPN الرسمية.</div>`);
 };
