@@ -156,3 +156,52 @@ window.mkCLCONS306=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبلات: المؤتمر 108 ماتش والأوروبي 108 ماتش (6 جولات)، من نتايج ESPN. كل فريق لعب 6 ماتشات، فـ«كل ماتشاته» = 6.</div>`);
 };
 window.MLNEXT.push('mkUCLDEF306','mkUCLATT306','mkUCLPERF306','mkUELTOP6_306','mkCLCONS306');
+
+/* ===== v307: comebacks, blown leads and goal clusters from the 274-match league sample ===== */
+window.CARD307A={n:274,cb:33,pct:12.0,first:69};
+window.mkCMB307=function(card,hn,an,s,gh,ga){
+ const D=window.CARD307A;if(!D)return;
+ card('⚡ الريمونتادا: 12% بس من الماتشات',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> ماتش، <b dir="ltr">${D.cb}</b> ماتش (<b dir="ltr">${D.pct}%</b>) الفريق اللي استقبل الهدف الأول هو اللي كسب في الآخر.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">والناحية التانية: اللي سجل الأول كسب 69%. يعني التقدم المبكر مش ضمان، بس القاعدة إنه يكفي — والريمونتادا استثناء بيحصل مرة كل 8 ماتشات تقريبًا.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الاستخدام العملي: لو فريقك استقبل هدف بدري، الاحتمال الأكبر إنه ميكسبش — بس 12% مش صفر، وده اللي بيخلي الماتش يستاهل المتابعة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش (1 نوفمبر–14 ديسمبر 2026)، من أحداث ESPN الرسمية بعد إزالة المكرر. الهدف الأول محسوب من ترتيب الأهداف بالدقيقة. الرقم تقدير محسوب مش إحصائية رسمية.</div>`);
+};
+window.CARD307B={rows:[["Deportivo",2],["Racing Santander",2],["Barcelona",2],["Fiorentina",2],["Eintracht Frankfurt",2],["Bayer Leverkusen",2]]};
+window.mkCMBT307=function(card,hn,an,s,gh,ga){
+ const D=window.CARD307B;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('⚡ أكتر فرق عملت ريمونتادا: 6 فرق بـ2',
+  `<div style="font-size:13px;line-height:1.9">مين أكتر فريق كسب بعد ما استقبل الأول في سامبل الـ274 ماتش:</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>ريمونتادا</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ديبورتيفو وراسينج سانتاندير وبرشلونة وفيورنتينا وآينتراخت وليفركوزن — كل واحد مرتين. الرقم مش كبير، والفارق بين فريقين في العمود ده ممكن يكون ماتش واحد، فمتبنيش عليه حكم.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD307C={rows:[["Manchester City",3],["Borussia Mönchengladbach",3],["Newcastle United",2],["Aston Villa",2],["Fulham",2],["Chelsea",2]]};
+window.mkBLOWN307=function(card,hn,an,s,gh,ga){
+ const D=window.CARD307C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('💔 أكتر فريق ضيّع تقدمه: سيتي وبلادباخ 3',
+  `<div style="font-size:13px;line-height:1.9">الفرق اللي كانت متقدمة في الماتش ومسابتش الفوز (تعادل أو خسارة):</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>مرات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">مانشستر سيتي وبوروسيا مونشنغلادباخ 3 مرات لكل واحد في 6-7 ماتشات — رقم عالي لفريق بيمسك الكورة. واللي بعدهم 4 فرق بـ2. في المقابل اللي بيسجل الأول بيكسب 69%، فالفشل في الحفاظ على التقدم هو الاستثناء اللي بيفرق في الترتيب.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية. «تقدم» = الفريق كان قدام في أي لحظة من الماتش.</div>`);
+};
+window.CARD307D={pairs:81,goals:793,pct:10.2,ex:"مانشستر يونايتد 4-4 أستون فيلا — هدفين في نفس الدقيقة"};
+window.mkCLUST307=function(card,hn,an,s,gh,ga){
+ const D=window.CARD307D;if(!D)return;
+ card('🔥 هدفين في 5 دقايق: 10% من الأهداف',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.pairs}</b> مرة في السامبل هدف جاي في خلال 5 دقايق من الهدف اللي قبله — من <b dir="ltr">${D.goals}</b> هدف، يعني <b dir="ltr">${D.pct}%</b> من الأهداف بتفتح الباب للي بعده بسرعة.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أقرب مثال: ${D.ex}. لما فريق يستقبل، أول 5 دقايق بعده هي أخطر فترة في الماتش — التركيز بيروح والتشكيل لسه مش اتعدل.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">عمليًا: لو فريقك سجل، أحسن وقت يضغط فيه هو 5 دقايق بعده، ولو استقبل، أحسن وقت يهدي فيه هو نفس الـ5 دقايق.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026. الأهداف من أحداث ESPN الرسمية (793 هدف مسجّل للاعبين، الأهداف العكسية مش محسوبة).</div>`);
+};
+window.CARD307E={n:274,two:2,pct:0.7};
+window.mkLEADCH307=function(card,hn,an,s,gh,ga){
+ const D=window.CARD307E;if(!D)return;
+ card('🔄 التقدم مابيتقلبش مرتين: ماتشين بس في 274',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> ماتش، <b dir="ltr">${D.two}</b> ماتش بس (<b dir="ltr">${D.pct}%</b>) فيهم التقدم اتقلب مرتين — فريق تقدم، التاني قلب، والأول رجع قلب تاني.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">يعني الماتش اللي بيتقلب مرة، أغلب الوقت بيفضل في إيد اللي قلبه. الفريق اللي بيرجع في النتيجة نادرًا ما يحتاج يرجع تاني — وده متسق مع إن اللي بيسجل الأول بيكسب 69%.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية. «قلب التقدم» = تغيّر الفريق المتقدم في نتيجة الماتش.</div>`);
+};
+window.MLNEXT.push('mkCMB307','mkCMBT307','mkBLOWN307','mkCLUST307','mkLEADCH307');
