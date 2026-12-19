@@ -205,3 +205,55 @@ window.mkLEADCH307=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية. «قلب التقدم» = تغيّر الفريق المتقدم في نتيجة الماتش.</div>`);
 };
 window.MLNEXT.push('mkCMB307','mkCMBT307','mkBLOWN307','mkCLUST307','mkLEADCH307');
+
+/* ===== v308: card discipline by team and player across the three European samples ===== */
+window.CARD308A={rows:[["Villarreal",14,4,3.5],["Manchester United",13,4,3.25],["Napoli",11,4,2.75],["Galatasaray",11,4,2.75],["Internazionale",11,4,2.75]]};
+window.mkUCLCARDS308=function(card,hn,an,s,gh,ga){
+ const D=window.CARD308A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🏆 كروت الأبطال: فياريال 14 كارت في 4',
+  `<div style="font-size:13px;line-height:1.9">أكتر فرق بتاخد كروت في سامبل الأبطال (72 ماتش، 4 ماتشات لكل فريق).</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>كروت</th><th>ماتشات</th><th>لكل ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">فياريال 3.5 كارت في الماتش — أعلى من متوسط المسابقة (3.71) بفارق بسيط بس على مستوى الفريق، ومان يونايتد 3.25. الأرقام محسوبة من كروت اللاعبين، فكارت واحد ممكن يتحسب لاتنين لو اتنقلوا لنفس اللاعب.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأبطال: 72 ماتش (20 أكتوبر–9 ديسمبر 2026)، من أحداث ESPN الرسمية. 4 ماتشات للفريق سامبل صغير.</div>`);
+};
+window.CARD308B={rows:[["Ararat-Armenia",19,6,3.17],["Torreense",18,6,3.0],["Benfica",16,6,2.67],["Real Sociedad",16,6,2.67],["Sparta Prague",15,6,2.5]]};
+window.mkUELCARDS308=function(card,hn,an,s,gh,ga){
+ const D=window.CARD308B;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🥈 كروت الأوروبي: أرارات-أرمينيا 19 في 6',
+  `<div style="font-size:13px;line-height:1.9">أكتر فرق بتاخد كروت في سامبل الدوري الأوروبي (108 ماتش).</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>كروت</th><th>ماتشات</th><th>لكل ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أرارات-أرمينيا 3.17 كارت في الماتش — نفس الفريق اللي استقبل 19 هدف وسجل في كل ماتشاته. فريق بيلعب مفتوح وخشن. بنفيكا 16 رغم إنه من أقوى الفرق، وده بيفرق في الأدوار الإقصائية.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأوروبي: 108 ماتش (16 سبتمبر–10 ديسمبر 2026)، من أحداث ESPN الرسمية بعد إزالة المكرر.</div>`);
+};
+window.CARD308C={rows:[["Iberia 1999",21,6,3.5],["Red Star Belgrade",18,6,3.0],["Hajduk Split",17,6,2.83],["CSKA Sofia",16,6,2.67],["FC Lugano",16,6,2.67]]};
+window.mkCLCARDS308=function(card,hn,an,s,gh,ga){
+ const D=window.CARD308C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🥉 كروت المؤتمر: إيبيريا 1999 21 كارت',
+  `<div style="font-size:13px;line-height:1.9">أكتر فرق بتاخد كروت في سامبل المؤتمر (108 ماتش).</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>كروت</th><th>ماتشات</th><th>لكل ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">إيبيريا 1999 (جورجيا) 21 كارت في 6 ماتشات = 3.5 في الماتش، وريد ستار 18. الفرق الصغيرة في المؤتمر بتعوّض فارق المستوى بالاحتكاك، والمؤتمر أعلى مسابقة في الكروت (4.24 في الماتش).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل المؤتمر: 108 ماتش (15 أكتوبر–17 ديسمبر 2026)، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD308D={rows:[["Yéremy Pino","Crystal Palace",4],["Radoslaw Murawski","Lech Poznan",4],["Bafodé Diakité","AFC Bournemouth",4],["Artemijus Tutyskinas","NK Celje",4],["Oleksandr Romanchuk","Universitatea Craiova",4]],n:288};
+window.mkTOPCARDS308=function(card,hn,an,s,gh,ga){
+ const D=window.CARD308D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td class="mut" style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🟨 أكثر لاعب بياخد كروت في أوروبا: 4',
+  `<div style="font-size:13px;line-height:1.9">في المسابقات الأوروبية التلاتة مع بعض (288 ماتش)، أعلى رصيد كروت للاعب واحد 4.</div>`+
+  `<table style="margin-top:8px"><tr><th>اللاعب</th><th>الفريق</th><th>كروت</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">خمسة لاعبين وصلوا 4 كروت، وكلهم من فرق متوسطة أو صغيرة — مفيش نجم كبير في القايمة. الفرق الكبيرة بتدير الماتشات بهدوء أكتر، واللاعب اللي بياخد 4 كروت في 6 ماتشات بيلعب على الحافة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبلات مجمّعة: الأبطال 72 + الأوروبي 108 + المؤتمر 108 = 288 ماتش، من أحداث ESPN الرسمية. الكروت الصفراء والحمراء والصفراء التانية محسوبة.</div>`);
+};
+window.CARD308E={players:1201,one:622,two:185,three:48,four:8,zero:338,tot:1168};
+window.mkCARDIST308=function(card,hn,an,s,gh,ga){
+ const D=window.CARD308E;if(!D)return;
+ card('📊 الكروت بتتوزع إزاي: نص اللاعبين بكارت واحد',
+  `<table><tr><th>كروت اللاعب في السامبل</th><th>عدد اللاعبين</th></tr><tr><td dir="ltr">0</td><td dir="ltr">${D.zero}</td></tr><tr><td dir="ltr">1</td><td dir="ltr">${D.one}</td></tr><tr><td dir="ltr">2</td><td dir="ltr">${D.two}</td></tr><tr><td dir="ltr">3</td><td dir="ltr">${D.three}</td></tr><tr><td dir="ltr">4</td><td dir="ltr">${D.four}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">من <b dir="ltr">${D.players}</b> لاعب ظهروا في الـ288 ماتش، <b dir="ltr">${D.one}</b> (52%) أخدوا كارت واحد بس، و<b dir="ltr">${D.three+D.four}</b> بس وصلوا 3 كروت أو أكتر. إجمالي الكروت <b dir="ltr">${D.tot}</b>.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">يعني الإنذار التاني هو اللي بيقلب الماتش: أغلب اللاعبين بيقفوا عند كارت واحد، واللي بيوصل للتالت بيبقى عادةً مدافع أو لاعب ارتكاز في ماتش متوتر.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبلات مجمّعة: 288 ماتش أوروبي (أبطال 72، أوروبي 108، مؤتمر 108)، من أحداث ESPN الرسمية. اللاعبين اللي دخلوا بدلاء محسوبين لو أخدوا كارت.</div>`);
+};
+window.MLNEXT.push('mkUCLCARDS308','mkUELCARDS308','mkCLCARDS308','mkTOPCARDS308','mkCARDIST308');
