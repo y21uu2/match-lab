@@ -103,3 +103,56 @@ window.mkCLRND305=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل المؤتمر: 108 ماتش في 6 جولات، من نتايج ESPN. الجولة = 18 ماتش، فالفارق بين 2.33 و3.06 ممكن يكون ضوضاء مش اتجاه.</div>`);
 };
 window.MLNEXT.push('mkCLDEF305','mkUELDEF305','mkCLATT305','mkUELATT305','mkCLRND305');
+
+/* ===== v306: team-level cards from the full-season European samples ===== */
+window.CARD306A={rows:[["Como",2,4,0.5],["Internazionale",2,4,0.5],["Real Betis",2,4,0.5],["FC Porto",3,4,0.75],["Shakhtar Donetsk",3,4,0.75]],worst:[["Lens",15,4,3.75],["Sabah FK",14,4,3.5],["Slovan Bratislava",13,4,3.25],["Villarreal",12,4,3.0]]};
+window.mkUCLDEF306=function(card,hn,an,s,gh,ga){
+ const D=window.CARD306A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🏆 دفاع الأبطال: كومو وإنتر وبيتيس 0.5 هدف',
+  `<div style="font-size:13px;line-height:1.9">أفضل دفاعات سامبل الأبطال (72 ماتش، 4 ماتشات لكل فريق).</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>استقبل</th><th>ماتشات</th><th>لكل ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">كومو وإنتر وبيتيس استقبلوا هدفين في 4 ماتشات. وفي القاع: لانس 15 هدف في 4 (3.75 في الماتش) — نفس فريق الـ1-9 اللي خسرها من كومو، فالأرقام متسقة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأبطال: 72 ماتش (4 جولات، 20 أكتوبر–9 ديسمبر 2026)، من نتايج ESPN. 4 ماتشات للفريق سامبل صغير، فالترتيب تقديري.</div>`);
+};
+window.CARD306B={rows:[["Real Madrid",16,4,4.0],["Como",14,4,3.5],["Paris Saint-Germain",13,4,3.25],["Barcelona",11,4,2.75],["Manchester City",11,4,2.75]]};
+window.mkUCLATT306=function(card,hn,an,s,gh,ga){
+ const D=window.CARD306B;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🏆 هجوم الأبطال: ريال مدريد 16 في 4',
+  `<div style="font-size:13px;line-height:1.9">أقوى هجمات سامبل الأبطال (72 ماتش، 4 ماتشات لكل فريق).</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>أهداف</th><th>ماتشات</th><th>لكل ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ريال مدريد 4 أهداف في الماتش — أعلى متوسط في أي سامبل على الصفحة. كومو 3.5 (14 هدف) وسان جيرمان 3.25. كومو عندها أقوى دفاع وأقوى هجوم تاني في نفس الوقت، وده اللي بيفسر نتيجة 1-9.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأبطال: 72 ماتش (20 أكتوبر–9 ديسمبر 2026)، من نتايج ESPN. الأهداف العكسية مش محسوبة للفريق.</div>`);
+};
+window.CARD306C={n:36,perfect:[["Real Madrid",4,4,0,0]],rows:[["Real Madrid",4,0,0,4],["Como",3,1,0,4],["Paris Saint-Germain",3,1,0,4],["Internazionale",3,1,0,4],["Atalanta",3,1,0,4]]};
+window.mkUCLPERF306=function(card,hn,an,s,gh,ga){
+ const D=window.CARD306C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td><td dir="ltr">${o[4]}</td></tr>`).join('');
+ card('🏆 ريال مدريد الفريق الوحيد بـ4 انتصارات من 4',
+  `<div style="font-size:13px;line-height:1.9">في 36 فريق في سامبل الأبطال (72 ماتش)، ريال مدريد هو الوحيد اللي كسب كل ماتشاته الأربعة.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>فوز</th><th>تعادل</th><th>خسارة</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">وبعده 4 فرق بـ3 انتصارات وتعادل. مفيش فريق تاني كامل العلامة — في مسابقة بتحسم على فارق أهداف وبتجمع فرق من مستويات مختلفة، ده رقم صعب.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأبطال: 72 ماتش، 4 جولات، من نتايج ESPN. كل فريق لعب 4 ماتشات بس، فالترتيب بيتغير بسرعة.</div>`);
+};
+window.CARD306D={rows:[["Benfica",5,1,0],["Bayer Leverkusen",5,1,0],["AFC Bournemouth",5,1,0],["AZ Alkmaar",4,2,0]]};
+window.mkUELTOP6_306=function(card,hn,an,s,gh,ga){
+ const D=window.CARD306D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🥈 الأوروبي: 3 فرق كسبوا 5 من 6',
+  `<div style="font-size:13px;line-height:1.9">أفضل سجلات سامبل الدوري الأوروبي (108 ماتش، 6 ماتشات لكل فريق).</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>فوز</th><th>تعادل</th><th>خسارة</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">بنفيكا وليفركوزن وبورنموث 5 انتصارات وتعادل، وأز ألكمار 4 وتعادلين من غير خسارة. ليفركوزن استقبل هدف واحد في الستة (كارت الدفاع)، وبنفيكا سجل 19 — أحسن فريقين في السامبل من ناحيتين مختلفتين.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الأوروبي: 108 ماتش (6 جولات، 16 سبتمبر–10 ديسمبر 2026)، من نتايج ESPN.</div>`);
+};
+window.CARD306E={rows:[["AGF","المؤتمر",6,6],["FC Thun","المؤتمر",6,6],["Jablonec","المؤتمر",6,6],["Ararat-Armenia","الأوروبي",6,6],["Dinamo Zagreb","الأوروبي",6,6],["RB Salzburg","الأوروبي",6,6]]};
+window.mkCLCONS306=function(card,hn,an,s,gh,ga){
+ const D=window.CARD306E;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td class="mut">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🥉 فرق سجلت في كل ماتشاتها الستة',
+  `<div style="font-size:13px;line-height:1.9">في المؤتمر والأوروبي (108 ماتش لكل مسابقة)، الفرق دي سجلت في كل ماتش لعبتها:</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>المسابقة</th><th>أهداف</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أرارات-أرمينيا سجلت في الستة كلهم واستقبلت 19 هدف (أسوأ دفاع) — فريق بيلعب مفتوح دايمًا. وفي الأوروبي 6 فرق تانية عملوا نفس الحاجة، منهم ليش بوزنان وسيلتا فيجو.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبلات: المؤتمر 108 ماتش والأوروبي 108 ماتش (6 جولات)، من نتايج ESPN. كل فريق لعب 6 ماتشات، فـ«كل ماتشاته» = 6.</div>`);
+};
+window.MLNEXT.push('mkUCLDEF306','mkUCLATT306','mkUCLPERF306','mkUELTOP6_306','mkCLCONS306');
