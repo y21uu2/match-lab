@@ -349,3 +349,49 @@ window.mkLEAGSC310=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش (بين 46 و59 ماتش لكل دوري)، من نتايج ESPN الرسمية. كل دوري على حدة سامبل أصغر، فالترتيب تقديري.</div>`);
 };
 window.MLNEXT.push('mkSCORE310','mkZZ310','mkTHREE310','mkMARG310','mkLEAGSC310');
+
+/* ===== v311: scorelines, draws and margins across the three European samples (288 matches) ===== */
+window.CARD311A={n:288,rows:[["1-1",27,9.4],["1-0",24,8.3],["2-0",23,8.0],["2-1",23,8.0],["1-2",18,6.3],["0-1",17,5.9],["2-2",15,5.2],["0-0",13,4.5]]};
+window.mkEUSC311=function(card,hn,an,s,gh,ga){
+ const D=window.CARD311A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td dir="ltr">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}%</td></tr>`).join('');
+ card('📋 أشهر نتايج أوروبا: 1-1 برضه الأول',
+  `<table><tr><th>النتيجة</th><th>ماتشات</th><th>٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">في <b dir="ltr">${D.n}</b> ماتش أوروبي، 1-1 أشهر نتيجة (9.4%)، وبعدها 1-0 و2-0 و2-1. الفرق عن الدوريات المحلية إن 1-0 بيطلع أكتر (8.3% مقابل 6.9%) و2-2 بيبان (5.2%) — المسابقات الأوروبية بتفتح في نص الماتش.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبلات مجمّعة: الأبطال 72 + الأوروبي 108 + المؤتمر 108 = 288 ماتش، من نتايج ESPN الرسمية. النسب تقدير محسوب.</div>`);
+};
+window.CARD311B={n:288,zz:13,zp:4.5,dr:57,dp:19.8,lgz:5.5,lgd:24.1};
+window.mkEUZZ311=function(card,hn,an,s,gh,ga){
+ const D=window.CARD311B;if(!D)return;
+ card('😴 أوروبا أقل تعادل وأقل 0-0 من الدوريات',
+  `<table><tr><th></th><th>أوروبا (288)</th><th>الدوريات (274)</th></tr><tr><td>0-0</td><td dir="ltr">${D.zp}%</td><td dir="ltr">${D.lgz}%</td></tr><tr><td>تعادل</td><td dir="ltr">${D.dp}%</td><td dir="ltr">${D.lgd}%</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px"><b dir="ltr">${D.zz}</b> ماتش 0-0 بس في الـ288 (<b dir="ltr">${D.zp}%</b>)، والتعادل كله 19.8% مقابل 24.1% في الدوريات. المسابقات الأوروبية بتحسم أكتر لأن الفرق بتحسب فارق الأهداف — ومفيش فيها «نقطة كفاية» زي الدوري.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">أوروبا: 288 ماتش (أبطال 72، أوروبي 108، مؤتمر 108)؛ الدوريات: 274 ماتش. كل الأرقام من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD311C={cases:122,won:115,pct:94.3,lg:82.1};
+window.mkEU3G311=function(card,hn,an,s,gh,ga){
+ const D=window.CARD311C;if(!D)return;
+ card('⚽ في أوروبا: اللي بيسجل 3+ بيكسب 94%',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.cases}</b> حالة فريق سجل 3 أهداف أو أكتر في ماتش أوروبي، الفريق كسب <b dir="ltr">${D.won}</b> — <b dir="ltr">${D.pct}%</b>. في الدوريات المحلية نفس الحالة بتدي <b dir="ltr">${D.lg}%</b> بس.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفرق 12 نقطة: في أوروبا الفريق اللي بياخد الماتش بيسيبه محسوم، وفي الدوريات بيحصل إنه يسجل 3 ويتعادل أو يخسر (ماتشات 3-3 و4-3). ده مؤشر على إن مستوى الفرق الأوروبية أقرب لبعضها في القمة وأبعد في القاع.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">أوروبا: 288 ماتش (576 مشاركة فريق)، الدوريات: 274 ماتش. من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD311D={n:288,m1:105,pct:36.5,lgn:274,lgm:98,lgp:35.8};
+window.mkEUMARG311=function(card,hn,an,s,gh,ga){
+ const D=window.CARD311D;if(!D)return;
+ card('📏 الفارق هدف: 36.5% في أوروبا و35.8% محليًا',
+  `<div style="font-size:14px;line-height:1.95">في أوروبا <b dir="ltr">${D.m1}</b> ماتش من <b dir="ltr">${D.n}</b> (<b dir="ltr">${D.pct}%</b>) خلصوا بفارق هدف واحد، وفي الدوريات <b dir="ltr">${D.lgm}</b> من <b dir="ltr">${D.lgn}</b> (<b dir="ltr">${D.lgp}%</b>).</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الرقم شبه متطابق رغم إن الأوروبي فيه نتايج كبيرة زي 9-1 و6-0. السبب: الماتشات الكبيرة بتبان في العين، بس عددها صغير — أغلب الماتشات في أي مسابقة بتتحسم بفارق هدف.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">أوروبا 288 ماتش، الدوريات 274 ماتش، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD311E={n:30,rows:[["Como","9-1","Lens"],["Paris Saint-Germain","6-0","Villarreal"],["Real Sociedad","6-0","Lillestrom"],["Riga FC","6-0","Borac Banja Luka"],["Ajax Amsterdam","6-1","FC Midtjylland"]]};
+window.mkEUAWAY311=function(card,hn,an,s,gh,ga){
+ const D=window.CARD311E;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td style="overflow-wrap:anywhere">${o[2]}</td></tr>`).join('');
+ card('✈️ 30 فوز للضيف بفارق 3+ في أوروبا',
+  `<div style="font-size:13px;line-height:1.9">أكبر 5 انتصارات بره الأرض في الـ288 ماتش:</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>النتيجة</th><th>الخاسر</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">كومو 9-1 في لانس، وسان جيرمان وريال سوسيداد وريجا كلهم 6-0 بره. 30 فوز بفارق 3+ للضيف من 288 ماتش — تقريبًا ماتش من كل 10، أغلبها فرق كبيرة ضد فرق صغيرة في المؤتمر والأوروبي.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">أوروبا: 288 ماتش (أبطال 72، أوروبي 108، مؤتمر 108)، من نتايج ESPN الرسمية.</div>`);
+};
+window.MLNEXT.push('mkEUSC311','mkEUZZ311','mkEU3G311','mkEUMARG311','mkEUAWAY311');
