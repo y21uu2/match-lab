@@ -257,3 +257,49 @@ window.mkCARDIST308=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبلات مجمّعة: 288 ماتش أوروبي (أبطال 72، أوروبي 108، مؤتمر 108)، من أحداث ESPN الرسمية. اللاعبين اللي دخلوا بدلاء محسوبين لو أخدوا كارت.</div>`);
 };
 window.MLNEXT.push('mkUCLCARDS308','mkUELCARDS308','mkCLCARDS308','mkTOPCARDS308','mkCARDIST308');
+
+/* ===== v309: the 19 December round (17 completed matches, 5 leagues) ===== */
+window.CARD309A={n:17,g:57,gpm:3.35,base:3.0};
+window.mkRNDG309=function(card,hn,an,s,gh,ga){
+ const D=window.CARD309A;if(!D)return;
+ card('⚽ جولة 19 ديسمبر: 3.35 هدف في الماتش',
+  `<div style="font-size:14px;line-height:1.95">أول جولة كاملة بعد السامبل الكبير: <b dir="ltr">${D.n}</b> ماتش و<b dir="ltr">${D.g}</b> هدف — <b dir="ltr">${D.gpm}</b> هدف في الماتش مقابل <b dir="ltr">${D.base}</b> في سامبل الـ274 ماتش.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">يعني الجولة كانت أعلى من المتوسط بحوالي نص هدف. في 17 ماتش، ماتشين زيادة فيهم هدفين بيحركوا المتوسط كله — فده مش اتجاه، ده فرق طبيعي بين جولة وجولة.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الاستخدام: لو شفت رقم جولة واحدة بعيد عن المتوسط، مترميش السامبل كله — الجولة الواحدة ضوضاء، والـ274 أقرب للحقيقة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الجولة: 17 ماتش مكتمل من 19 ديسمبر 2026 (إنجليزي 5، إسباني 4، ألماني 5، إيطالي 3؛ الدوري الفرنسي مفيش له ماتشات). من نتايج ESPN الرسمية. الرقم تقدير محسوب مش إحصائية رسمية.</div>`);
+};
+window.CARD309B={n:17,hw:9,dr:4,aw:4,hp:52.9,dp:23.5,ap:23.5,base:43.8};
+window.mkRNDH309=function(card,hn,an,s,gh,ga){
+ const D=window.CARD309B;if(!D)return;
+ card('🏠 الأرض كسبت 9 من 17 في الجولة',
+  `<table><tr><th></th><th>ماتشات</th><th>٪</th></tr><tr><td>فوز صاحب الأرض</td><td dir="ltr">${D.hw}</td><td dir="ltr">${D.hp}</td></tr><tr><td>تعادل</td><td dir="ltr">${D.dr}</td><td dir="ltr">${D.dp}</td></tr><tr><td>فوز الضيف</td><td dir="ltr">${D.aw}</td><td dir="ltr">${D.ap}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">52.9% للأرض في الجولة مقابل 43.8% في سامبل الـ274 — بس الفرق هنا 9 ماتشات مقابل 120، فمتبنيش عليه. التعادل 23.5% قريب من متوسط السامبل (24.1%)، والضيف أقل (23.5% مقابل 32.1%).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الجولة: 17 ماتش من 19 ديسمبر 2026، من نتايج ESPN. 17 ماتش سامبل صغير جدًا للنسب.</div>`);
+};
+window.CARD309C={n:17,cards:4.88,fouls:20.94,cbase:4.12,fbase:22.4};
+window.mkRNDC309=function(card,hn,an,s,gh,ga){
+ const D=window.CARD309C;if(!D)return;
+ const r1=(D.cards/D.fouls).toFixed(2), r2=(D.cbase/D.fbase).toFixed(2);
+ card('🟨 الجولة: كارت كل 4.3 خطأ',
+  `<table><tr><th></th><th>الجولة</th><th>سامبل 274</th></tr><tr><td>كروت/ماتش</td><td dir="ltr">${D.cards}</td><td dir="ltr">${D.cbase}</td></tr><tr><td>أخطاء/ماتش</td><td dir="ltr">${D.fouls}</td><td dir="ltr">${D.fbase}</td></tr><tr><td>خطأ لكل كارت</td><td dir="ltr">${r1}</td><td dir="ltr">${r2}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">كروت أكتر (4.88 مقابل 4.12) على أخطاء أقل (20.9 مقابل 22.4): الحكام طلعوا كارت كل 4.3 خطأ في الجولة، مقابل 5.4 في السامبل. يعني الانضباط كان أقل والتحكيم أشد — أو ببساطة الجولة فيها ماتشات متوترة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الجولة: 17 ماتش من 19 ديسمبر 2026، من أحداث ESPN الرسمية بعد إزالة المكرر. الكروت الصفراء والحمراء والصفراء التانية محسوبة.</div>`);
+};
+window.CARD309D={rows:[["Sevilla","4-0","Racing Santander"],["Brentford","1-4","Newcastle United"],["Leeds United","3-0","Fulham"],["Barcelona","3-0","Real Sociedad"]]};
+window.mkRNDBIG309=function(card,hn,an,s,gh,ga){
+ const D=window.CARD309D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td style="overflow-wrap:anywhere">${o[2]}</td></tr>`).join('');
+ card('🔥 أكبر نتايج جولة 19 ديسمبر',
+  `<table><tr><th>صاحب الأرض</th><th>النتيجة</th><th>الضيف</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">إشبيلية 4-0 على راسينج سانتاندير أكبر نتيجة في الجولة، ونيوكاسل 4-1 بره أرضه في برينتفورد — أكبر فوز للضيف. ليدز وبرشلونة 3-0. مفيش نتيجة زي 1-9 كومو في الأبطال؛ الدوريات المحلية بتقفل أكتر.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الجولة: 17 ماتش من 19 ديسمبر 2026، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD309E={n:17,shots:30.0,sot:10.59,bshots:29.0,bsot:9.3};
+window.mkRNDS309=function(card,hn,an,s,gh,ga){
+ const D=window.CARD309E;if(!D)return;
+ card('🎯 الجولة كانت هجومية: 30 تسديدة للماتش',
+  `<div style="font-size:14px;line-height:1.95">متوسط التسديد في الجولة <b dir="ltr">${D.shots}</b> للماتش و<b dir="ltr">${D.sot}</b> على المرمى — أعلى من سامبل الـ274 (<b dir="ltr">${D.bshots}</b> و<b dir="ltr">${D.bsot}</b>).</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">تسديدة زيادة وهدف زيادة على المرمى في المتوسط، وده متسق مع 3.35 هدف في الماتش. الجولة كانت مفتوحة فعلًا، مش بس الحظ في الأهداف.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الجولة: 17 ماتش من 19 ديسمبر 2026. التسديدات من أحداث ESPN الرسمية (على المرمى وبرا ومتصدية)، والأهداف العكسية مش محسوبة كتسديدة.</div>`);
+};
+window.MLNEXT.push('mkRNDG309','mkRNDH309','mkRNDC309','mkRNDBIG309','mkRNDS309');
