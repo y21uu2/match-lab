@@ -303,3 +303,49 @@ window.mkRNDS309=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الجولة: 17 ماتش من 19 ديسمبر 2026. التسديدات من أحداث ESPN الرسمية (على المرمى وبرا ومتصدية)، والأهداف العكسية مش محسوبة كتسديدة.</div>`);
 };
 window.MLNEXT.push('mkRNDG309','mkRNDH309','mkRNDC309','mkRNDBIG309','mkRNDS309');
+
+/* ===== v310: scoreline distribution from the 274-match league sample ===== */
+window.CARD310A={n:274,rows:[[ "1-1",29,10.6],["2-0",25,9.1],["2-1",24,8.8],["1-2",22,8.0],["0-1",20,7.3],["1-0",19,6.9],["3-1",15,5.5],["0-0",15,5.5]]};
+window.mkSCORE310=function(card,hn,an,s,gh,ga){
+ const D=window.CARD310A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td dir="ltr">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}%</td></tr>`).join('');
+ card('📋 أشهر النتايج: 1-1 في 10.6% من الماتشات',
+  `<table><tr><th>النتيجة</th><th>ماتشات</th><th>٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">من <b dir="ltr">${D.n}</b> ماتش، أشهر نتيجة 1-1 (29 ماتش)، وبعدها 2-0 و2-1. الـ8 نتايج دي لوحدها بتغطي <b dir="ltr">62%</b> من كل الماتشات — يعني لو بتوقع نتيجة، دي أول 8 أرقام تفكر فيهم.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الملاحظة الأهم: النتايج الضيقة (فارق هدف أو تعادل) هي الأغلب، والنتايج الكبيرة نادرة. التوقع بـ3-0 أو 4-1 بيديك إحساس إنه ممكن، لكنه بيحصل أقل من مرة كل 10 ماتشات.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش (1 نوفمبر–14 ديسمبر 2026)، من نتايج ESPN الرسمية. النسب تقدير محسوب مش إحصائية رسمية.</div>`);
+};
+window.CARD310B={n:274,zz:15,pct:5.5,draws:66,dpct:24.1};
+window.mkZZ310=function(card,hn,an,s,gh,ga){
+ const D=window.CARD310B;if(!D)return;
+ card('😴 0-0: 15 ماتش من 274 (5.5%)',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> ماتش، <b dir="ltr">${D.zz}</b> ماتش خلصوا 0-0 — <b dir="ltr">${D.pct}%</b> بس. والتعادلات كلها <b dir="ltr">${D.draws}</b> (<b dir="ltr">${D.dpct}%</b>)، يعني تلت التعادلات تقريبًا سلبية والباقي فيه أهداف.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">يعني لو بتتفرج على ماتش متوقع يكون مقفول، الاحتمال الأكبر إنه يخلص 1-1 (10.6%) مش 0-0. الماتش السلبي بيحصل مرة كل 18 ماتش تقريبًا.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD310C={cases:106,won:87,pct:82.1,c4:48,w4:41,p4:85.4};
+window.mkTHREE310=function(card,hn,an,s,gh,ga){
+ const D=window.CARD310C;if(!D)return;
+ card('⚽ اللي بيسجل 3+ بيكسب 82%',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.cases}</b> حالة فريق سجل 3 أهداف أو أكتر (من 548 مشاركة فريق)، الفريق كسب <b dir="ltr">${D.won}</b> — <b dir="ltr">${D.pct}%</b>. ولو سجل 4+ (<b dir="ltr">${D.c4}</b> حالة) النسبة تطلع <b dir="ltr">${D.p4}%</b>.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الـ18% اللي مكسبوش: 19 حالة بين تعادل وخسارة — ماتشات الفريق سجل 3 وبرضه ماخدش الثلاث نقاط. في الدوريات المحلية ده نادر، بس بيحصل لما الفريقين يفتحوا (3-3، 4-3).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش (548 مشاركة فريق)، من أحداث ESPN الرسمية. الأهداف العكسية محسوبة لصالح الفريق المستفيد في النتيجة.</div>`);
+};
+window.CARD310D={n:274,m1:98,pct:35.8};
+window.mkMARG310=function(card,hn,an,s,gh,ga){
+ const D=window.CARD310D;if(!D)return;
+ card('📏 الفوز بفارق هدف: 36% من الماتشات',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.m1}</b> ماتش من <b dir="ltr">${D.n}</b> (<b dir="ltr">${D.pct}%</b>) خلصوا بفارق هدف واحد — أكتر من تلت الماتشات.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">مع التعادل (24.1%)، يعني حوالي 60% من الماتشات بتتحسم بفارق هدف أو تتعادل. عشان كده الهدف المتأخر بيفرق أكتر من أي حاجة تانية: هدف واحد بيحوّل تعادل لفوز.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD310E={rows:[["الإنجليزي","1-1",8],["الإسباني","1-1",8],["الإيطالي","1-0",7],["الألماني","3-1 و2-1",5],["الفرنسي","2-0",7]]};
+window.mkLEAGSC310=function(card,hn,an,s,gh,ga){
+ const D=window.CARD310E;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td>${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🗺️ أشهر نتيجة في كل دوري',
+  `<table><tr><th>الدوري</th><th>النتيجة</th><th>مرات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الإنجليزي والإسباني 1-1، الإيطالي 1-0 (دفاع أولًا)، الفرنسي 2-0، والألماني مختلف: 3-1 و2-1 — أهداف أكتر. الألماني هو أعلى دوري في الأهداف (3.47 للماتش) والإيطالي أقفلهم.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش (بين 46 و59 ماتش لكل دوري)، من نتايج ESPN الرسمية. كل دوري على حدة سامبل أصغر، فالترتيب تقديري.</div>`);
+};
+window.MLNEXT.push('mkSCORE310','mkZZ310','mkTHREE310','mkMARG310','mkLEAGSC310');
