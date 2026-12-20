@@ -395,3 +395,56 @@ window.mkEUAWAY311=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">أوروبا: 288 ماتش (أبطال 72، أوروبي 108، مؤتمر 108)، من نتايج ESPN الرسمية.</div>`);
 };
 window.MLNEXT.push('mkEUSC311','mkEUZZ311','mkEU3G311','mkEUMARG311','mkEUAWAY311');
+
+/* ===== v312: team-level late-game and timing cards from the 274-match league sample ===== */
+window.CARD312A={rows:[["Chelsea",6],["Aston Villa",6],["Barcelona",6],["Bayer Leverkusen",6],["Brentford",5],["Sevilla",5]]};
+window.mkLATESC312=function(card,hn,an,s,gh,ga){
+ const D=window.CARD312A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('⏱️ مين بيسجل بعد الدقيقة 75: 4 فرق بـ6',
+  `<div style="font-size:13px;line-height:1.9">أكتر فرق سجلت في آخر ربع ساعة في سامبل الـ274 ماتش:</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>أهداف بعد 75</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">تشيلسي وأستون فيلا وبرشلونة وليفركوزن 6 أهداف لكل واحد في آخر ربع ساعة — يعني هدف متأخر كل ماتش تقريبًا. ده النوع اللي بيحوّل تعادل لفوز في الدقيقة 85.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش (1 نوفمبر–14 ديسمبر 2026)، من أحداث ESPN الرسمية. الأهداف العكسية مش محسوبة للفريق.</div>`);
+};
+window.CARD312B={rows:[["Crystal Palace",8],["Borussia Mönchengladbach",7],["1. FC Union Berlin",6],["Málaga",5],["Angers",5]]};
+window.mkLATEC312=function(card,hn,an,s,gh,ga){
+ const D=window.CARD312B;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('💔 مين بيستقبل بعد 75: كريستال بالاس 8',
+  `<div style="font-size:13px;line-height:1.9">أكتر فرق استقبلت أهداف في آخر ربع ساعة:</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>استقبل بعد 75</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">كريستال بالاس 8 أهداف متأخرة في 6-7 ماتشات، وبلادباخ 7. الرقم ده بيفسر جزء من «ضيّع تقدمه» — بلادباخ في القايمة هناك كمان بـ3 مرات. الفريق اللي بيستقبل متأخر بيخسر نقاط مش بيستحقها.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD312C={fast:[["Manchester United",34.3,6],["Bologna",40.9,5],["Napoli",42.2,6],["Cagliari",42.6,6],["Bayern Munich",42.6,5]],slow:[["SC Freiburg",69.9,5],["Everton",69.1,7],["Real Madrid",68.4,7]]};
+window.mkSUB312=function(card,hn,an,s,gh,ga){
+ const D=window.CARD312C;if(!D)return;
+ const rows=D.fast.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🔁 أسرع فريق بيبدل: مان يونايتد عند 34',
+  `<div style="font-size:13px;line-height:1.9">متوسط دقيقة أول تبديل لكل فريق (5 ماتشات على الأقل):</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>أول تبديل (د)</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">مان يونايتد بيبدل أول تبديل قبل الدقيقة 35 في المتوسط، وبعده بولونيا ونابولي وكالياري وبايرن (41-43). في الطرف التاني: فريبورج 70 وإيفرتون 69 وريال مدريد 68 — مدربين بيسيبوا التشكيلة لحد آخر ربع ساعة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية. التبديلات اللي في الاستراحة بتتحسب بدقيقة 45.</div>`);
+};
+window.CARD312D={rows:[["Liverpool",6.14,7],["SC Paderborn 07",6.0,5],["Levante",6.0,5],["Internazionale",5.4,5],["Stade Rennais",5.2,5],["Manchester United",5.17,6]]};
+window.mkSH15_312=function(card,hn,an,s,gh,ga){
+ const D=window.CARD312D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🎯 التسديد في آخر ربع ساعة: ليفربول 6.1',
+  `<div style="font-size:13px;line-height:1.9">متوسط تسديدات الفريق في آخر 15 دقيقة (الدقيقة 75-90):</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>تسديد/آخر ربع</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ليفربول 6.1 تسديدة في آخر ربع ساعة — أعلى رقم في السامبل، وبعده بادربورن وليفانتي 6.0. دي أرقام الفرق اللي بتضغط للآخر، واللي بتخلي أهدافها المتأخرة مش صدفة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية (التسديدات مقسومة على 6 أرباع ربع ساعة).</div>`);
+};
+window.CARD312E={rows:[["Frosinone",2.4,6],["Paris Saint-Germain",4.0,5],["Bologna",4.3,5],["Manchester United",4.3,6],["TSG Hoffenheim",4.4,5],["Brighton & Hove Albion",4.9,6]]};
+window.mkFIRSTSH312=function(card,hn,an,s,gh,ga){
+ const D=window.CARD312E;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('⚡ أسرع أول تسديدة: فروزينوني بعد 2.4 دقيقة',
+  `<div style="font-size:13px;line-height:1.9">متوسط دقيقة أول تسديدة للفريق في الماتش:</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>أول تسديدة (د)</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">فروزينوني بيبدأ الماتش بتسديدة بعد دقيقتين ونص، وسان جيرمان بعد 4. المتوسط العام في السامبل 4.7 دقيقة، فالفرق دي بتدخل الماتش جاهزة من أول دقيقة — وده أول مؤشر على إن الفريق جاي يهجم مش يستنى.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية. الأرقام لكل فريق على 5-7 ماتشات.</div>`);
+};
+window.MLNEXT.push('mkLATESC312','mkLATEC312','mkSUB312','mkSH15_312','mkFIRSTSH312');
