@@ -498,3 +498,48 @@ window.mkMARGTEAM313=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من نتايج ESPN الرسمية. 6-7 ماتشات لكل فريق.</div>`);
 };
 window.MLNEXT.push('mkHTLEAD313','mkHTBEH313','mkHTLEVEL313','mkDRAWT313','mkMARGTEAM313');
+
+/* ===== v314: the 19-20 December rounds (32 completed matches, 4 leagues) ===== */
+window.CARD314A={n:32,g:105,gpm:3.28,base:3.0,hw:18,hp:56.2,dp:15.6,ap:28.1,bh:43.8,bd:24.1,ba:32.1};
+window.mkR2G314=function(card,hn,an,s,gh,ga){
+ const D=window.CARD314A;if(!D)return;
+ card('⚽ آخر جولتين: 3.28 هدف وأرض أقوى',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.n}</b> ماتش في 19 و20 ديسمبر، <b dir="ltr">${D.g}</b> هدف — <b dir="ltr">${D.gpm}</b> هدف في الماتش مقابل <b dir="ltr">${D.base}</b> في سامبل الـ274.</div>`+
+  `<table style="margin-top:8px"><tr><th></th><th>الجولتين</th><th>سامبل 274</th></tr><tr><td>فوز الأرض٪</td><td dir="ltr">${D.hp}</td><td dir="ltr">${D.bh}</td></tr><tr><td>تعادل٪</td><td dir="ltr">${D.dp}</td><td dir="ltr">${D.bd}</td></tr><tr><td>فوز الضيف٪</td><td dir="ltr">${D.ap}</td><td dir="ltr">${D.ba}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفرق مش في الأهداف بس — الأرض كسبت <b dir="ltr">${D.hw}</b> من <b dir="ltr">${D.n}</b> (56.2% مقابل 43.8%)، والتعادل نزل لـ15.6%. جولتين مش كفاية للحكم على اتجاه، بس دي أعلى نسبة أرض شفتها في السامبلات كلها.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الجولتين: 32 ماتش مكتمل (17 من 19 ديسمبر + 15 من 20 ديسمبر) في 4 دوريات — الدوري الفرنسي مفيش له ماتشات في الجولتين. ماتشين من 20 ديسمبر كانوا لسه شغالين وقت البناء. من نتايج ESPN الرسمية. الرقم تقدير محسوب.</div>`);
+};
+window.CARD314B={n:32,cards:4.91,fouls:21.22,cbase:4.12,fbase:22.4};
+window.mkR2C314=function(card,hn,an,s,gh,ga){
+ const D=window.CARD314B;if(!D)return;
+ card('🟨 الجولتين: 4.91 كارت على 21 خطأ',
+  `<table><tr><th></th><th>الجولتين</th><th>سامبل 274</th></tr><tr><td>كروت/ماتش</td><td dir="ltr">${D.cards}</td><td dir="ltr">${D.cbase}</td></tr><tr><td>أخطاء/ماتش</td><td dir="ltr">${D.fouls}</td><td dir="ltr">${D.fbase}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أعلى كروت (4.91 مقابل 4.12) على أخطاء أقل (21.2 مقابل 22.4) — نفس نمط جولة 19 ديسمبر لوحدها. الحكام بيطلعوا كروت أسرع في الجولات المتوترة، والجولتين دول فيهم ماتشات قمة كتير.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الجولتين: 32 ماتش (19-20 ديسمبر 2026)، من أحداث ESPN الرسمية بعد إزالة المكرر.</div>`);
+};
+window.CARD314C={n:32,zz:0,bs:5.5,open:100.0};
+window.mkR2ZZ314=function(card,hn,an,s,gh,ga){
+ const D=window.CARD314C;if(!D)return;
+ card('😴 صفر 0-0 في 32 ماتش',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> ماتش في الجولتين، مفيش ولا ماتش 0-0 — مقابل <b dir="ltr">${D.bs}%</b> في سامبل الـ274 (15 ماتش من 274).</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">احتمال إن 32 ماتش تعدي من غير 0-0 لو الاحتمال 5.5% هو حوالي 16% — يعني ممكن يحصل، بس مش مستحيل. ومع 3.28 هدف في الماتش، الجولتين كانوا مفتوحين فعلًا.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الجولتين: 32 ماتش (19-20 ديسمبر 2026)، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD314D={n:32,shots:28.84,sot:10.44,bshots:29.0,bsot:9.3,h2:58.4};
+window.mkR2S314=function(card,hn,an,s,gh,ga){
+ const D=window.CARD314D;if(!D)return;
+ card('🎯 الجولتين: تسديد أقل وهدف أكتر',
+  `<table><tr><th></th><th>الجولتين</th><th>سامبل 274</th></tr><tr><td>تسديدات/ماتش</td><td dir="ltr">${D.shots}</td><td dir="ltr">${D.bshots}</td></tr><tr><td>على المرمى</td><td dir="ltr">${D.sot}</td><td dir="ltr">${D.bsot}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">التسديد أقل شوية (28.8 مقابل 29) بس على المرمى أكتر (10.4 مقابل 9.3) — يعني التسديد كان أدق مش أكتر. وده اللي بيفسر 3.28 هدف: كل 3.2 تسديدة على المرمى دخلت هدف، مقابل 3.5 في السامبل. و<b dir="ltr">58.4%</b> من أهداف الجولتين جت في الشوط التاني.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الجولتين: 32 ماتش، من أحداث ESPN الرسمية. الأهداف العكسية مش محسوبة كتسديدة.</div>`);
+};
+window.CARD314E={rows:[["1. FC Union Berlin","1-5","TSG Hoffenheim"],["Brighton & Hove Albion","4-0","Ipswich Town"],["Sevilla","4-0","Racing Santander"],["Brentford","1-4","Newcastle United"],["Leeds United","3-0","Fulham"],["Sassuolo","4-1","Parma"]]};
+window.mkR2BIG314=function(card,hn,an,s,gh,ga){
+ const D=window.CARD314E;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td style="overflow-wrap:anywhere">${o[2]}</td></tr>`).join('');
+ card('🔥 أكبر نتايج الجولتين: هوفنهايم 5-1',
+  `<table><tr><th>صاحب الأرض</th><th>النتيجة</th><th>الضيف</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">هوفنهايم كسب 5-1 بره أرضه في برلين — أكبر نتيجة في الجولتين وأكبر فوز للضيف. برايتون وإشبيلية 4-0 على أرضهم، ونيوكاسل 4-1 في برينتفورد، وساسولو 4-1 بارما.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الجولتين: 32 ماتش (19-20 ديسمبر 2026)، من نتايج ESPN الرسمية.</div>`);
+};
+window.MLNEXT.push('mkR2G314','mkR2C314','mkR2ZZ314','mkR2S314','mkR2BIG314');
