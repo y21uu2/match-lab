@@ -279,7 +279,7 @@ window.mkRNDH309=function(card,hn,an,s,gh,ga){
 window.CARD309C={n:17,cards:4.88,fouls:20.94,cbase:4.12,fbase:22.4};
 window.mkRNDC309=function(card,hn,an,s,gh,ga){
  const D=window.CARD309C;if(!D)return;
- const r1=(D.cards/D.fouls).toFixed(2), r2=(D.cbase/D.fbase).toFixed(2);
+ const r1=(D.fouls/D.cards).toFixed(1), r2=(D.fbase/D.cbase).toFixed(1);
  card('🟨 الجولة: كارت كل 4.3 خطأ',
   `<table><tr><th></th><th>الجولة</th><th>سامبل 274</th></tr><tr><td>كروت/ماتش</td><td dir="ltr">${D.cards}</td><td dir="ltr">${D.cbase}</td></tr><tr><td>أخطاء/ماتش</td><td dir="ltr">${D.fouls}</td><td dir="ltr">${D.fbase}</td></tr><tr><td>خطأ لكل كارت</td><td dir="ltr">${r1}</td><td dir="ltr">${r2}</td></tr></table>`+
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">كروت أكتر (4.88 مقابل 4.12) على أخطاء أقل (20.9 مقابل 22.4): الحكام طلعوا كارت كل 4.3 خطأ في الجولة، مقابل 5.4 في السامبل. يعني الانضباط كان أقل والتحكيم أشد — أو ببساطة الجولة فيها ماتشات متوترة.</div>`+
