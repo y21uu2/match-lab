@@ -448,3 +448,53 @@ window.mkFIRSTSH312=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية. الأرقام لكل فريق على 5-7 ماتشات.</div>`);
 };
 window.MLNEXT.push('mkLATESC312','mkLATEC312','mkSUB312','mkSH15_312','mkFIRSTSH312');
+
+/* ===== v313: half-time state and one-goal results from the 274-match league sample ===== */
+window.CARD313A={cases:174,w:130,wp:74.7,d:27,dp:15.5,l:17,lp:9.8};
+window.mkHTLEAD313=function(card,hn,an,s,gh,ga){
+ const D=window.CARD313A;if(!D)return;
+ card('🕐 متقدم في الاستراحة: 75% فوز',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.cases}</b> ماتش كان فيه فريق متقدم في الاستراحة، الفريق ده كسب <b dir="ltr">${D.w}</b> (<b dir="ltr">${D.wp}%</b>)، تعادل <b dir="ltr">${D.d}</b>، وخسر <b dir="ltr">${D.l}</b> بس.</div>`+
+  `<table style="margin-top:8px"><tr><th>النتيجة النهائية للمتقدم</th><th>ماتشات</th><th>٪</th></tr><tr><td>فوز</td><td dir="ltr">${D.w}</td><td dir="ltr">${D.wp}</td></tr><tr><td>تعادل</td><td dir="ltr">${D.d}</td><td dir="ltr">${D.dp}</td></tr><tr><td>خسارة</td><td dir="ltr">${D.l}</td><td dir="ltr">${D.lp}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">التقدم في الاستراحة أقوى مؤشر من التقدم في أي وقت تاني — أعلى من «اللي بيسجل الأول» (69%). السبب إن الفريق المتقدم بيقدر يعدّل خطته في الاستراحة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026. الحالة من أحداث ESPN الرسمية (أهداف الشوط الأول). الرقم تقدير محسوب.</div>`);
+};
+window.CARD313B={cases:174,w:17,pct:9.8,d:27,dp:15.5};
+window.mkHTBEH313=function(card,hn,an,s,gh,ga){
+ const D=window.CARD313B;if(!D)return;
+ card('🕐 متأخر في الاستراحة: بيرجع في 10% بس',
+  `<div style="font-size:14px;line-height:1.95">من <b dir="ltr">${D.cases}</b> ماتش كان فيه فريق متأخر في الاستراحة، الفريق ده كسب <b dir="ltr">${D.w}</b> بس (<b dir="ltr">${D.pct}%</b>)، وتعادل <b dir="ltr">${D.d}</b> (<b dir="ltr">${D.dp}%</b>).</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">يعني الريمونتادا بعد الاستراحة بتحصل مرة كل 10 ماتشات تقريبًا — أقل من الريمونتادا العامة (12%) لأن الفريق اللي ورا بيبقى عنده 45 دقيقة بس. لو فريقك متأخر في الاستراحة، الاحتمال الأكبر إنه يخسر أو يعادل.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD313C={n:100,level:39,lp:39.0,dec:61,dp:61.0};
+window.mkHTLEVEL313=function(card,hn,an,s,gh,ga){
+ const D=window.CARD313C;if(!D)return;
+ card('🕐 متعادل في الاستراحة: 61% بتحسم في التاني',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> ماتش خلص الشوط الأول متعادل، <b dir="ltr">${D.dec}</b> ماتش (<b dir="ltr">${D.dp}%</b>) خلصوا بفايز، و<b dir="ltr">${D.level}</b> بس (<b dir="ltr">${D.lp}%</b>) فضلوا تعادل.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">يعني 0-0 أو 1-1 في الاستراحة مش معناه ماتش ميت: أغلب الحالات بتتحسم في الشوط التاني. والفرق اللي بتعدّل في الاستراحة هي اللي بتكسب الحالات دي.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية. الحالة محسوبة على نتيجة الشوط الأول (أهداف الدقيقة 45 أو أقل).</div>`);
+};
+window.CARD313D={rows:[["Fulham",4],["Aston Villa",4],["Manchester City",4],["Arsenal",4],["Espanyol",4]]};
+window.mkDRAWT313=function(card,hn,an,s,gh,ga){
+ const D=window.CARD313D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🤝 أكتر فريق بيتعادل: 5 فرق بـ4',
+  `<div style="font-size:13px;line-height:1.9">أكتر فرق جمعت تعادلات في السامبل (من 6-7 ماتشات لكل فريق):</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>تعادلات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">فولهام وأستون فيلا ومانشستر سيتي وأرسنال وإسبانيول — 4 تعادلات لكل واحد، يعني أكتر من نص ماتشاتهم. سيتي وأرسنال في القايمة دي مش لأنهم دفاعيين، بالعكس: فرق كبيرة بتلاقي خصوم بتقفل، فبتخلص 1-1 كتير.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، 1 نوفمبر–14 ديسمبر 2026، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD313E={loss:[["Crystal Palace",3],["Málaga",3],["Atlético Madrid",3],["Lecce",3],["1. FC Union Berlin",3]],win:[["Barcelona",3],["Lazio",3],["AC Milan",3],["Borussia Dortmund",3],["Marseille",3]]};
+window.mkMARGTEAM313=function(card,hn,an,s,gh,ga){
+ const D=window.CARD313E;if(!D)return;
+ const l=D.loss.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ const w=D.win.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('😤 مين بيخسر ومين بيكسب بفارق هدف',
+  `<div style="font-size:13px;line-height:1.9">الفرق اللي خسرت بفارق هدف 3 مرات (فوق) واللي كسبت بفارق هدف 3 مرات (تحت):</div>`+
+  `<table style="margin-top:8px"><tr><th>خسر بفارق هدف</th><th>مرات</th></tr>${l}</table>`+
+  `<table style="margin-top:6px"><tr><th>كسب بفارق هدف</th><th>مرات</th></tr>${w}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">كريستال بالاس ومالقة وأتلتيكو وليتشي ويونيون برلين خسروا 3 ماتشات بفارق هدف — نقطة الفارق بينهم وبين منطقة أمان. وبرشلونة ولاتسيو وميلان ودورتموند ومارسيليا كسبوا 3 بفارق هدف: الفرق اللي بتعرف تحسم الماتشات الضيقة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من نتايج ESPN الرسمية. 6-7 ماتشات لكل فريق.</div>`);
+};
+window.MLNEXT.push('mkHTLEAD313','mkHTBEH313','mkHTLEVEL313','mkDRAWT313','mkMARGTEAM313');
