@@ -749,3 +749,51 @@ window.mkCSDIST318=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من نتايج ESPN الرسمية. 7 فرق عندها صفر (كارت تاني في الصفحة).</div>`);
 };
 window.MLNEXT.push('mkCS318','mkCS0_318','mkSC2_318','mk4560_318','mkCSDIST318');
+
+/* ===== v319: very early goals from the 274-match league sample ===== */
+window.CARD319A={n:274,c:35,pct:12.8};
+window.mkFIRST5_319=function(card,hn,an,s,gh,ga){
+ const D=window.CARD319A;if(!D)return;
+ card('⚡ 35 ماتش فيهم هدف في أول 5 دقايق',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.c}</b> ماتش من <b dir="ltr">${D.n}</b> (<b dir="ltr">${D.pct}%</b>) كان فيهم هدف في أول 5 دقايق — يعني ماتش من كل 8 تقريبًا.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الهدف المبكر بيغيّر خطة الفريقين فورًا: اللي ورا بيفتح، واللي قدام بيدافع أعمق. الأرقام في السامبل بتقول إن الفريق اللي سجل الأول كسب 69%، فالهدف في أول 5 دقايق بيدّي أفضلية من أول دقيقة.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">عمليًا: لو بتتابع ماتش، أول 5 دقايق مش مضيعة وقت — فيهم 12.8% من احتمالات إن الماتش يتفتح بدري.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش (1 نوفمبر–14 ديسمبر 2026)، من أحداث ESPN الرسمية. الأهداف العكسية مش محسوبة. الرقم تقدير محسوب.</div>`);
+};
+window.CARD319B={n:274,c:65,pct:23.7};
+window.mkFIRST10_319=function(card,hn,an,s,gh,ga){
+ const D=window.CARD319B;if(!D)return;
+ card('⚡ 24% من الماتشات فيها هدف في أول 10 دقايق',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.c}</b> ماتش من <b dir="ltr">${D.n}</b> (<b dir="ltr">${D.pct}%</b>) فيهم هدف في أول 10 دقايق — قريب من ماتش من كل 4.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">بين أول 5 وأول 10 دقايق في 30 ماتش فرق (35 → 65): يعني نص الأهداف المبكرة بتيجي بين الدقيقة 5 و10. الماتش مش بيفتح من أول صافرة — بيفتح بعد ما الفريقين ياخدوا نفس واحد.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD319C={rows:[["Marseille",3],["Nottingham Forest",2],["Aston Villa",2],["Villarreal",2],["Atlético Madrid",2],["Frosinone",2]]};
+window.mkEARLYT319=function(card,hn,an,s,gh,ga){
+ const D=window.CARD319C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('⚡ مارسيليا أسرع فريق: 3 أهداف في أول 5 دقايق',
+  `<div style="font-size:13px;line-height:1.9">أهداف كل فريق في أول 5 دقايق من الماتش:</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>أهداف (0-5)</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">مارسيليا 3 أهداف في أول 5 دقايق في 6 ماتشات — فريق بيدخل الماتش بقوة من أول لمسة. بعده 5 فرق بهدفين لكل واحد، منهم أتلتيكو وفياريال ونوتنغهام وفروزينوني.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية. 5-7 ماتشات لكل فريق.</div>`);
+};
+window.CARD319D={rows:[["Atlético Madrid",5],["Liverpool",3],["Newcastle United",3],["Villarreal",3],["Frosinone",3],["Marseille",3]]};
+window.mkFIRST10T319=function(card,hn,an,s,gh,ga){
+ const D=window.CARD319D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('⚡ أتلتيكو مدريد 5 أهداف في أول 10 دقايق',
+  `<div style="font-size:13px;line-height:1.9">أهداف كل فريق في أول 10 دقايق:</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>أهداف (0-10)</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أتلتيكو 5 أهداف في 6 ماتشات — أعلى رقم في السامبل، وده متسق مع إنه بيسجل 1.5 هدف في الشوط الأول. ليفربول ونيوكاسل وفياريال وفروزينوني ومارسيليا 3 لكل واحد.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD319E={g45:5,tot:793,pct:0.6};
+window.mkG45_319=function(card,hn,an,s,gh,ga){
+ const D=window.CARD319E;if(!D)return;
+ card('⏱️ الوقت بدل الضائع للشوط الأول: 5 أهداف بس',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.g45}</b> أهداف بس في الدقيقة 45+ من <b dir="ltr">${D.tot}</b> هدف — <b dir="ltr">${D.pct}%</b> من أهداف السامبل.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الدقيقة 45+ مش خطيرة زي ما بيتقال: 5 أهداف في 274 ماتش. الوقت بدل الضائع للشوط التاني مختلف تمامًا — الدقيقة 90+ فيها أهداف أكتر بكتير (كارت تاني في الصفحة). السبب إن الفريقين بيدخلوا الاستراحة وهم عارفين إن الشوط خلص، والتعب لسه مأثرش.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية. الأهداف العكسية مش محسوبة.</div>`);
+};
+window.MLNEXT.push('mkFIRST5_319','mkFIRST10_319','mkEARLYT319','mkFIRST10T319','mkG45_319');
