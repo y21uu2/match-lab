@@ -700,3 +700,52 @@ window.mkHALFDIFF317=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش (5-7 ماتشات لكل فريق)، من أحداث ESPN الرسمية. الفروق الفردية على سامبل صغير.</div>`);
 };
 window.MLNEXT.push('mkHTSC317','mkHT2L317','mkFHTOP317','mkSHTOP317','mkHALFDIFF317');
+
+/* ===== v318: clean sheets, scoring 2+, and the first quarter after half-time ===== */
+window.CARD318A={rows:[["Real Madrid",4,7],["Brest",4,6],["Paris Saint-Germain",4,5],["Leeds United",3,6],["Brighton & Hove Albion",3,6],["Sunderland",3,6]]};
+window.mkCS318=function(card,hn,an,s,gh,ga){
+ const D=window.CARD318A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🧱 أكتر فريق حافظ على نظافة شباكه',
+  `<div style="font-size:13px;line-height:1.9">أكتر كلين شيت في سامبل الـ274 ماتش:</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>كلين شيت</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ريال مدريد وبريست وسان جيرمان 4 كلين شيت. ريال مدريد في 7 ماتشات (57%)، وبريست وسان جيرمان 4 من 5 و6 — أرقام عالية لفريقين مش من المرشحين دايمًا.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش (1 نوفمبر–14 ديسمبر 2026)، من نتايج ESPN الرسمية. 5-7 ماتشات لكل فريق.</div>`);
+};
+window.CARD318B={rows:[["Fulham",6],["Crystal Palace",6],["Ipswich Town",6],["Manchester United",6],["Racing Santander",6],["Torino",6],["Fiorentina",6]]};
+window.mkCS0_318=function(card,hn,an,s,gh,ga){
+ const D=window.CARD318B;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🧱 7 فرق ماعندهاش ولا كلين شيت',
+  `<div style="font-size:13px;line-height:1.9">فرق استقبلت في كل ماتشاتها في السامبل:</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">7 فرق استقبلت في كل ماتش لعبتها (6 ماتشات لكل واحد). مان يونايتد وفولهام وبالاس وإبسويتش وراسينج وتورينو وفيورنتينا — كلهم بيدخلوا الماتش وعارفين إنهم هيستقبلوا. ده مؤشر مباشر على مشكلة دفاعية مش على سوء حظ.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD318C={cases:233,w:169,wp:72.5,d:44,dp:18.9,l:20,lp:8.6};
+window.mkSC2_318=function(card,hn,an,s,gh,ga){
+ const D=window.CARD318C;if(!D)return;
+ card('⚽ سجل هدفين أو أكتر: 72.5% فوز',
+  `<table><tr><th>النتيجة</th><th>ماتشات</th><th>٪</th></tr><tr><td>فوز</td><td dir="ltr">${D.w}</td><td dir="ltr">${D.wp}</td></tr><tr><td>تعادل</td><td dir="ltr">${D.d}</td><td dir="ltr">${D.dp}</td></tr><tr><td>خسارة</td><td dir="ltr">${D.l}</td><td dir="ltr">${D.lp}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">في <b dir="ltr">${D.cases}</b> حالة فريق سجل هدفين أو أكتر، كسب <b dir="ltr">${D.w}</b> (<b dir="ltr">${D.wp}%</b>). و<b dir="ltr">${D.l}</b> حالة سجل هدفين وخسر برضه — ماتشات مفتوحة زي 2-3 و2-4.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش (548 مشاركة فريق)، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD318D={rows:[["RB Leipzig",1.0,5],["Barcelona",0.83,6],["Real Betis",0.8,5],["Internazionale",0.8,5],["Bayer Leverkusen",0.8,5],["Manchester City",0.67,6]]};
+window.mk4560_318=function(card,hn,an,s,gh,ga){
+ const D=window.CARD318D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🕐 أول ربع بعد الاستراحة: لايبزيغ 1.0',
+  `<div style="font-size:13px;line-height:1.9">أهداف كل فريق بين الدقيقة 45 و60 (متوسط لكل ماتش):</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>أهداف/ماتش (45-60)</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">لايبزيغ هدف كامل في أول ربع بعد الاستراحة — أعلى رقم في السامبل. برشلونة وريال بيتيس وإنتر وليفركوزن 0.8. دي الفرق اللي بتخرج من الاستراحة بضغط مباشر، وده بيرفع قيمة متابعة أول 15 دقيقة في الشوط التاني في ماتشاتهم.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية (أهداف مقسومة على 6 أرباع).</div>`);
+};
+window.CARD318E={four:3,three:12,two:30,one:29,teams:74};
+window.mkCSDIST318=function(card,hn,an,s,gh,ga){
+ const D=window.CARD318E;if(!D)return;
+ card('📊 توزيع الكلين شيت: نص الفرق بـ1 أو 2',
+  `<table><tr><th>كلين شيت في السامبل</th><th>عدد الفرق</th></tr><tr><td dir="ltr">4</td><td dir="ltr">${D.four}</td></tr><tr><td dir="ltr">3</td><td dir="ltr">${D.three}</td></tr><tr><td dir="ltr">2</td><td dir="ltr">${D.two}</td></tr><tr><td dir="ltr">1</td><td dir="ltr">${D.one}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">من <b dir="ltr">${D.teams}</b> فريق، <b dir="ltr">${D.two+D.one}</b> عندهم 1 أو 2 كلين شيت بس. الكلين شيت مش صفة ثابتة للفريق في 6 ماتشات — بيعتمد على الخصم والظروف، عشان كده الترتيب الفردي في القايمة بيتغير بسرعة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من نتايج ESPN الرسمية. 7 فرق عندها صفر (كارت تاني في الصفحة).</div>`);
+};
+window.MLNEXT.push('mkCS318','mkCS0_318','mkSC2_318','mk4560_318','mkCSDIST318');
