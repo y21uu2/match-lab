@@ -647,3 +647,56 @@ window.mkCLREC316=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل المؤتمر: 108 ماتش (6 جولات، 15 أكتوبر–17 ديسمبر 2026)، من نتايج ESPN الرسمية. 6 ماتشات لكل فريق.</div>`);
 };
 window.MLNEXT.push('mkALLSC316','mkBLANK316','mkHTL316','mkHTD316','mkCLREC316');
+
+/* ===== v317: half-time scorelines and first/second-half scoring per team ===== */
+window.CARD317A={n:274,rows:[["0-0",62,22.6],["1-0",55,20.1],["0-1",51,18.6],["1-1",36,13.1],["2-0",18,6.6],["0-2",14,5.1]]};
+window.mkHTSC317=function(card,hn,an,s,gh,ga){
+ const D=window.CARD317A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td dir="ltr">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}%</td></tr>`).join('');
+ card('🕐 نتيجة الشوط الأول الأشهر: 0-0',
+  `<div style="font-size:13px;line-height:1.9">توزيع نتايج الاستراحة في سامبل الـ274 ماتش:</div>`+
+  `<table style="margin-top:8px"><tr><th>الاستراحة</th><th>ماتشات</th><th>٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أشهر نتيجة في الاستراحة 0-0 (62 ماتش، 22.6%) — يعني في ماتش من كل 4 تقريبًا مفيش أهداف في الشوط الأول. بعدها 1-0 و0-1 (20.1% و18.6%): هدف واحد هو الحالة الأكثر شيوعًا.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">والنتيجة دي مش نهائية: 61% من الماتشات اللي بتنتهي 0-0 في الاستراحة بتحسم في الشوط التاني (كارت تاني في الصفحة).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش (1 نوفمبر–14 ديسمبر 2026)، من أحداث ESPN الرسمية. الأهداف العكسية مش محسوبة.</div>`);
+};
+window.CARD317B={cases:49,w:43,pct:87.8};
+window.mkHT2L317=function(card,hn,an,s,gh,ga){
+ const D=window.CARD317B;if(!D)return;
+ card('🕐 متقدم بـ2+ في الاستراحة: 88% فوز',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.cases}</b> ماتش كان فيه فريق متقدم بهدفين أو أكتر في الاستراحة، الفريق ده كسب <b dir="ltr">${D.w}</b> — <b dir="ltr">${D.pct}%</b>.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أعلى من التقدم بهدف واحد في الاستراحة (75%). الفارق بسيط في الأرقام (13 نقطة) بس معناه كبير: التقدم بهدفين في الاستراحة بيقفل الماتش تقريبًا، والتقدم بهدف واحد بيسيب باب للريمونتادا.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD317C={rows:[["Internazionale",1.8,5],["Marseille",1.5,6],["Atlético Madrid",1.5,6],["Paris Saint-Germain",1.4,5],["FC Augsburg",1.4,5],["Barcelona",1.33,6]]};
+window.mkFHTOP317=function(card,hn,an,s,gh,ga){
+ const D=window.CARD317C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('⚽ إنتر بيسجل 1.8 في الشوط الأول',
+  `<div style="font-size:13px;line-height:1.9">أهداف كل فريق في الشوط الأول (متوسط لكل ماتش، 5 ماتشات على الأقل):</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>أهداف الشوط الأول/ماتش</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">إنتر 1.8 هدف في الشوط الأول — أعلى رقم في السامبل، يعني بتوصل للاستراحة متقدمة في أغلب ماتشاتها. مارسيليا وأتلتيكو 1.5، وسان جيرمان وأوغسبورغ 1.4.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية (أهداف الدقيقة 45 أو أقل).</div>`);
+};
+window.CARD317D={rows:[["Bayer Leverkusen",2.2,5],["Barcelona",2.17,6],["Real Madrid",1.86,7],["Aston Villa",1.83,6],["Real Betis",1.8,5],["Juventus",1.67,6]]};
+window.mkSHTOP317=function(card,hn,an,s,gh,ga){
+ const D=window.CARD317D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('⚽ ليفركوزن بيسجل 2.2 في الشوط التاني',
+  `<div style="font-size:13px;line-height:1.9">أهداف كل فريق في الشوط التاني (متوسط لكل ماتش):</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>أهداف الشوط التاني/ماتش</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ليفركوزن 2.2 وبرشلونة 2.17 — أكتر من هدفين في الشوط التاني لكل ماتش. دي الفرق اللي بتفتح بعد الاستراحة، وده بيرفع قيمة متابعة الشوط التاني في ماتشاتهم.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية (أهداف الدقيقة 46+).</div>`);
+};
+window.CARD317E={up:[["Bayer Leverkusen",0.6,2.2,1.6,5],["Real Betis",0.2,1.8,1.6,5],["Juventus",0.33,1.67,1.33,6],["Real Madrid",0.86,1.86,1.0,7]],down:[["Marseille",1.5,0.33,-1.17,6],["Paris Saint-Germain",1.4,0.4,-1.0,5],["Atlético Madrid",1.5,0.83,-0.67,6]]};
+window.mkHALFDIFF317=function(card,hn,an,s,gh,ga){
+ const D=window.CARD317E;if(!D)return;
+ const u=D.up.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">+${o[3]}</td></tr>`).join('');
+ const dn=D.down.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('⚖️ مين بيكبر في التاني ومين بيقفل',
+  `<div style="font-size:13px;line-height:1.9">فرق بتسجل أكتر في الشوط التاني (فوق) وفرق بتسجل أكتر في الأول (تحت):</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>الشوط الأول</th><th>الشوط التاني</th><th>الفرق</th></tr>${u}${dn}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ليفركوزن وريال بيتيس +1.6 هدف لكل ماتش في التاني، وريال مدريد +1.0 — فرق بتحسن شغلها بعد الاستراحة. في المقابل مارسيليا (-1.17) وسان جيرمان (-1.0) وأتلتيكو (-0.67) بيسجلوا في الأول وبيهدوا في التاني.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش (5-7 ماتشات لكل فريق)، من أحداث ESPN الرسمية. الفروق الفردية على سامبل صغير.</div>`);
+};
+window.MLNEXT.push('mkHTSC317','mkHT2L317','mkFHTOP317','mkSHTOP317','mkHALFDIFF317');
