@@ -797,3 +797,53 @@ window.mkG45_319=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية. الأهداف العكسية مش محسوبة.</div>`);
 };
 window.MLNEXT.push('mkFIRST5_319','mkFIRST10_319','mkEARLYT319','mkFIRST10T319','mkG45_319');
+
+/* ===== v320: card timing by half and per team (274-match league sample) ===== */
+window.CARD320A={tot:1128,early:62,ep:5.5,late:410,lp:36.3};
+window.mkCARD15_320=function(card,hn,an,s,gh,ga){
+ const D=window.CARD320A;if(!D)return;
+ card('🟨 أول 15 دقيقة: 5.5% بس من الكروت',
+  `<div style="font-size:14px;line-height:1.95">من <b dir="ltr">${D.tot}</b> كارت في السامبل، <b dir="ltr">${D.early}</b> بس في أول 15 دقيقة (<b dir="ltr">${D.ep}%</b>)، و<b dir="ltr">${D.late}</b> في آخر 15 دقيقة (<b dir="ltr">${D.lp}%</b>).</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">يعني الكارت في أول ربع ساعة نادر 6 مرات ونص أكتر من الكارت في آخر ربع ساعة. الحكام بيسيبوا اللاعبين يلعبوا في البداية، والإنذارات بتيجي لما الماتش يسخن أو النتيجة تتقلب.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">عمليًا: لو بتراهن على «كارت في أول 15 دقيقة»، الاحتمال ضعيف جدًا — 62 كارت في 274 ماتش يعني ماتش من كل 4-5 بس.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش (1 نوفمبر–14 ديسمبر 2026)، من أحداث ESPN الرسمية. الكروت الصفراء والحمراء والصفراء التانية محسوبة.</div>`);
+};
+window.CARD320B={rows:[["Fulham",9],["Hull City",8],["Newcastle United",7],["Osasuna",7],["Parma",7],["1. FC Union Berlin",7]]};
+window.mkCARD1H_320=function(card,hn,an,s,gh,ga){
+ const D=window.CARD320B;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🟨 فولهام 9 كروت في الشوط الأول',
+  `<div style="font-size:13px;line-height:1.9">أكتر فرق بتاخد كروت قبل الاستراحة:</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>كروت الشوط الأول</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">فولهام 9 كروت في الشوط الأول من 6 ماتشات — كارت ونص قبل الاستراحة في المتوسط. هال سيتي 8، وبعده 4 فرق بـ7. الفرق دي بتدخل الماتش بخشونة من الأول، والحكم بيضطر ينذر بدري.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية. 5-7 ماتشات لكل فريق.</div>`);
+};
+window.CARD320C={rows:[["Getafe",15],["Alavés",15],["Newcastle United",14],["FC Cologne",14],["Liverpool",13],["Real Sociedad",13]]};
+window.mkCARD2H_320=function(card,hn,an,s,gh,ga){
+ const D=window.CARD320C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🟨 جيتافي وألافيس 15 كارت في الشوط التاني',
+  `<div style="font-size:13px;line-height:1.9">أكتر فرق بتاخد كروت بعد الاستراحة:</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>كروت الشوط التاني</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">جيتافي وألافيس 15 كارت لكل واحد في الشوط التاني — 2.5 كارت في كل شوط تاني. نيوكاسل وكولونيا 14. لاحظ إن فولهام (9 كروت في الأول) مش موجود هنا، ونيوكاسل الوحيد اللي في القايمتين: فريق بياخد كروت على مدار الماتش.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD320D={n:274,m:47,pct:17.2,rows:[["Getafe",3],["Newcastle United",2],["Valencia",2],["Real Madrid",2],["Cagliari",2],["Parma",2]]};
+window.mkREDT_320=function(card,hn,an,s,gh,ga){
+ const D=window.CARD320D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🟥 47 ماتش فيه طرد: 17% من السامبل',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.m}</b> ماتش من <b dir="ltr">${D.n}</b> (<b dir="ltr">${D.pct}%</b>) كان فيه كارت أحمر أو أصفر تاني — ماتش من كل 6 تقريبًا.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>طرد</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">جيتافي 3 حالات طرد في 6 ماتشات — أعلى رقم في السامبل، ونيوكاسل وبلنسية وريال مدريد وكالياري وبارما حالتين لكل واحد. الطرد بيغيّر الماتش أكتر من أي حاجة تانية، والفريق اللي بيلعب بعشرة بيكسب نسبة أقل بكتير.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية. الطرد = كارت أحمر مباشر أو أصفر تاني.</div>`);
+};
+window.CARD320E={n:274,one:0,two:0};
+window.mkCARDSUM320=function(card,hn,an,s,gh,ga){
+ const D=window.CARD320A;if(!D)return;
+ card('📊 توزيع الكروت على الماتش: 36% في آخر ربع',
+  `<table><tr><th>فترة الماتش</th><th>كروت</th><th>٪</th></tr><tr><td>0-15</td><td dir="ltr">${D.early}</td><td dir="ltr">${D.ep}</td></tr><tr><td>16-74</td><td dir="ltr">${D.tot-D.early-D.late}</td><td dir="ltr">${(100*(D.tot-D.early-D.late)/D.tot).toFixed(1)}</td></tr><tr><td>75-90+</td><td dir="ltr">${D.late}</td><td dir="ltr">${D.lp}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الكروت بتتوزع على الماتش بشكل غير متساوي: أول ربع ساعة 5.5%، والنص الكبير من الماتش 58.2%، وآخر ربع ساعة 36.3%. يعني تلت الكروت بتيجي في آخر 15 دقيقة — نفس الفترة اللي فيها أعلى نسبة أهداف (23%).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية. إجمالي الكروت ${D.tot}.</div>`);
+};
+window.MLNEXT.push('mkCARD15_320','mkCARD1H_320','mkCARD2H_320','mkREDT_320','mkCARDSUM320');
