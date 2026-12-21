@@ -595,3 +595,55 @@ window.mkR2SC315=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الجولات: 34 ماتش (19-21 ديسمبر 2026، 4 دوريات)، من نتايج ESPN الرسمية. 34 ماتش سامبل صغير للنسب.</div>`);
 };
 window.MLNEXT.push('mkGOALB315','mkFIRST30_315','mk6075_315','mkFH3_315','mkR2SC315');
+
+/* ===== v316: consistency and half-time records per team ===== */
+window.CARD316A={rows:[["Arsenal",7,7],["Real Madrid",7,7],["Manchester City",6,6],["Crystal Palace",6,6],["Atlético Madrid",6,6],["Barcelona",6,6],["Lazio",6,6],["Eintracht Frankfurt",6,6]]};
+window.mkALLSC316=function(card,hn,an,s,gh,ga){
+ const D=window.CARD316A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('⚽ أرسنال وريال مدريد سجلوا في كل ماتشاتهم',
+  `<div style="font-size:13px;line-height:1.9">فرق سجلت في كل ماتش لعبته (5 ماتشات على الأقل):</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>ماتشات سجل فيها</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أرسنال وريال مدريد 7 من 7، وبعدهما 6 فرق 6 من 6. دي الفرق اللي مضمونة إنها بتخلق فرصة حقيقية كل ماتش — حتى في ماتشات خسرتها. الرقم مفيد لو بتفكر في «الفريق بيسجل ولا لأ» بدل نتيجة الماتش.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش (1 نوفمبر–14 ديسمبر 2026)، من نتايج ESPN الرسمية. 6-7 ماتشات لكل فريق.</div>`);
+};
+window.CARD316B={rows:[["Getafe",5,6],["Brighton & Hove Albion",4,6],["Elche",4,6],["Rayo Vallecano",4,6],["Venezia",4,6],["Liverpool",3,7]]};
+window.mkBLANK316=function(card,hn,an,s,gh,ga){
+ const D=window.CARD316B;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🚫 جيتافي خرج صفر في 5 من 6',
+  `<div style="font-size:13px;line-height:1.9">أكتر فرق خرجت من ماتشاتها من غير هدف:</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>ماتشات بلا هدف</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">جيتافي 5 من 6 — أعلى رقم في السامبل، وده متسق مع إنها أقل فريق أهدافًا (كارت تاني في الصفحة). برايتون وإلتشي ورايو وفينيسيا 4 من 6، وليفربول 3 من 7 رغم إنه من أقوى الهجمات — التسجيل مش دايما بيرتبط بقوة الفريق.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من نتايج ESPN الرسمية. الأهداف العكسية محسوبة لصالح الفريق المستفيد.</div>`);
+};
+window.CARD316C={rows:[["Paris Saint-Germain",5,5],["Barcelona",4,6],["Marseille",4,6],["Arsenal",3,7],["Liverpool",3,7],["Tottenham Hotspur",3,6]]};
+window.mkHTL316=function(card,hn,an,s,gh,ga){
+ const D=window.CARD316C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🕐 باريس سان جيرمان متقدم في الاستراحة كل ماتش',
+  `<div style="font-size:13px;line-height:1.9">أكتر فرق كانت متقدمة في الاستراحة:</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>متقدم في الاستراحة</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">سان جيرمان متقدم في 5 من 5 — كل ماتشاته. وبرشلونة ومارسيليا 4 من 6. الفرق دي بتدخل الاستراحة وهي قدام، وده بيرفع احتمال فوزها لأن المتقدم في الاستراحة بيكسب 75% (كارت تاني في الصفحة).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية (نتيجة الشوط الأول من أهداف الدقيقة 45 أو أقل).</div>`);
+};
+window.CARD316D={rows:[["Ipswich Town",6,6],["Manchester United",4,6],["Málaga",4,5],["Lecce",4,6],["Mainz",4,5],["Manchester City",3,6]]};
+window.mkHTD316=function(card,hn,an,s,gh,ga){
+ const D=window.CARD316D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🕐 إبسويتش متأخر في الاستراحة في 6 من 6',
+  `<div style="font-size:13px;line-height:1.9">أكتر فرق كانت متأخرة في الاستراحة:</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>متأخر في الاستراحة</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">إبسويتش متأخر في كل ماتشاته الستة — الفريق اللي بيدخل الاستراحة ورا دايمًا. مان يونايتد 4 من 6، ومانشستر سيتي 3 من 6 رغم إنه من أقوى الفرق — سيتي بيسجل بدري بس بيستقبل بدري كمان في ماتشات معينة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات الخمسة: 274 ماتش، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD316E={rows:[["SC Freiburg",5,1,0,6],["AS Monaco",5,0,1,6],["Trabzonspor",4,0,2,6],["FC Twente",4,0,2,6],["FC Lugano",4,1,1,6]]};
+window.mkCLREC316=function(card,hn,an,s,gh,ga){
+ const D=window.CARD316E;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td><td dir="ltr">${o[4]}</td></tr>`).join('');
+ card('🏆 أفضل سجلات المؤتمر: فريبورج 5 فوز وتعادل',
+  `<table><tr><th>الفريق</th><th>فوز</th><th>تعادل</th><th>خسارة</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">فريبورج 5 انتصارات وتعادل (16 نقطة من 18)، وموناكو 5 انتصارات وتعادل من غير خسارة. الفريقين في القمة رغم إن فريبورج مش من أقوى الهجمات (موناكو سجل 18 هدف وفريبورج أقل بكتير) — فريبورج بيكسب بالدفاع والنتيجة الضيقة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل المؤتمر: 108 ماتش (6 جولات، 15 أكتوبر–17 ديسمبر 2026)، من نتايج ESPN الرسمية. 6 ماتشات لكل فريق.</div>`);
+};
+window.MLNEXT.push('mkALLSC316','mkBLANK316','mkHTL316','mkHTD316','mkCLREC316');
