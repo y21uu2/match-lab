@@ -41,7 +41,7 @@ window.pitchView=function(s){
  const sideOf=id=>teams.findIndex(t=>t.id==id);
  const pt=(p,key,k2)=>{ // pitch coords
   const X=p[key],Y=p[k2];if(X==null||Y==null)return null;const sd=sideOf(p._team);if(sd<0)return null;
-  return sd==0?[X*1.05,Y*0.68]:[105-X*1.05,68-Y*0.68]};
+  return sd==0?[105-X*1.05,68-Y*0.68]:[X*1.05,Y*0.68]};
  const subs=plays.filter(p=>p._t=='substitution');
  const nameKey=n=>(n||'').trim();
  // per-player index
@@ -72,7 +72,7 @@ window.pitchView=function(s){
    else if(/offside/.test(t)&&V.show.off){const a=pt(p,'fieldPositionX','fieldPositionY');if(a)parts.push(`<text x="${a[0]}" y="${a[1]}" font-size="3" text-anchor="middle" dominant-baseline="central">🚩<title>${p.text||''} ${p._m}'</title></text>`)}
   });
   const S=slotsAt(T);
-  S.forEach((sl,ti)=>sl.forEach((x,k)=>{const o=x.o;const X=ti==0?o.x:105-o.x,Y=ti==0?o.y:68-o.y;const b=badge(x.name,T);const on=V.sel===x.name;const jr=x.p.jersey||'';
+  S.forEach((sl,ti)=>sl.forEach((x,k)=>{const o=x.o;const X=ti==0?105-o.x:o.x,Y=ti==0?68-o.y:o.y;const b=badge(x.name,T);const on=V.sel===x.name;const jr=x.p.jersey||'';
    parts.push(`<g style="cursor:pointer" onclick="pvPick('${x.name.replace(/'/g,"\\'")}')"><circle cx="${X}" cy="${Y}" r="${on?3.9:3.2}" fill="${teams[ti].color}" stroke="${on?'#ffd45a':'#fff'}" stroke-width="${on?.9:.5}"/><text x="${X}" y="${Y}" font-size="2.7" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central" style="paint-order:stroke;stroke:#0008;stroke-width:.5px">${jr}</text>`+
    `<text x="${X}" y="${Y+5.6}" font-size="2.3" fill="#fff" text-anchor="middle" style="paint-order:stroke;stroke:#000b;stroke-width:.6px">${(x.p.athlete.shortName||x.name).split(' ').slice(-1)[0]}</text>`+
    (b.g?`<text x="${X+3.3}" y="${Y-3}" font-size="2.8">⚽${b.g>1?b.g:''}</text>`:'')+(b.y?`<rect x="${X-4.6}" y="${Y-4.2}" width="1.8" height="2.6" fill="#ffd45a"/>`:'')+(b.r?`<rect x="${X-4.6}" y="${Y-4.2}" width="1.8" height="2.6" fill="#ff3b3b"/>`:'')+(x.subbed?`<text x="${X-3.6}" y="${Y+3}" font-size="2.6">🔁</text>`:'')+`</g>`)}));
