@@ -94,3 +94,54 @@ window.mkR2BIG322=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الجولة: 36 ماتش (19-21 ديسمبر 2026، 4 دوريات)، من نتايج ESPN الرسمية.</div>`);
 };
 window.MLNEXT.push('mkR2LESS322','mkR2CS322','mkR2CB322','mkR2H2322','mkR2BIG322');
+
+/* ===== v323: possession, passing and saves across the 274-match league sample ===== */
+window.CARD323A={n:96,c:0.379,rows:[["Barcelona",68.0,100],["Bayern Munich",66.8,53],["Como",66.0,67],["Strasbourg",64.8,33],["Hull City",30.1,72],["Sunderland",31.2,44]]};
+window.mkPOSPTS323=function(card,hn,an,s,gh,ga){
+ const D=window.CARD323A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}%</td><td dir="ltr">${o[2]}%</td></tr>`).join('');
+ card('🧭 الاستحواذ والنقاط: الارتباط 0.38 بس',
+  `<div style="font-size:14px;line-height:1.95">في <b dir="ltr">${D.n}</b> فريق لعبوا 5 ماتشات على الأقل، الارتباط بين متوسط الاستحواذ ونسبة النقاط <b dir="ltr">${D.c}</b> — علاقة موجودة بس ضعيفة.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>استحواذ</th><th>٪ النقاط</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">برشلونة 68% استحواذ وكل النقاط، وبايرن 66.8% و53% بس، وستراسبورغ 64.8% و33%. وفي المقابل هال سيتي بـ30% استحواذ و72% من النقاط. الاستحواذ مؤشر على إنك مسيطر، مش على إنك بتكسب.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات: 274 ماتش (1 نوفمبر–14 ديسمبر 2026)، فرق لعبت 5 ماتشات أو أكتر بس. من إحصائيات ESPN الرسمية. الارتباط بيرسون محسوب على متوسطات الفرق. الرقم تقدير محسوب.</div>`);
+};
+window.CARD323B={n:96,c:0.407,rows:[["Barcelona",708,3.67],["Internazionale",621,3.4],["Bayer Leverkusen",631,2.8],["Paris Saint-Germain",749,2.17],["Paris FC",671,1.67]]};
+window.mkPASSGOAL323=function(card,hn,an,s,gh,ga){
+ const D=window.CARD323B;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🎯 التمرير بيجيب أهداف؟ الارتباط 0.41',
+  `<table><tr><th>الفريق</th><th>تمريرات/ماتش</th><th>أهداف/ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">باريس سان جيرمان أكتر فريق بيمرر (749) وبيسجل 2.17 بس، وباريس إف سي 671 تمريرة و1.67 هدف. برشلونة 708 و3.67، وإنتر 621 و3.4. الارتباط <b dir="ltr">${D.c}</b>: التمرير بيبني السيطرة، بس مش هو اللي بيحط الكورة في الشبكة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات: 274 ماتش، 96 فريق لعبوا 5+ ماتشات. من إحصائيات ESPN الرسمية (إجمالي التمريرات والأهداف).</div>`);
+};
+window.CARD323C={n:96,c:-0.479,rows:[["Hull City",5.67,30.1],["Borussia Mönchengladbach",5.4,36.1],["Marseille",5.17,53.7],["Real Madrid",1.86,60.1],["Como",1.5,66.0],["Stade Rennais",1.4,57.8]]};
+window.mkSAVEPOS323=function(card,hn,an,s,gh,ga){
+ const D=window.CARD323C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}%</td></tr>`).join('');
+ card('🧤 الإنقاذ والاستحواذ: ارتباط سالب -0.48',
+  `<div style="font-size:14px;line-height:1.95">كل ما الفريق بيستحوذ أقل، حارسه بيشتغل أكتر — الارتباط <b dir="ltr">${D.c}</b>، وهو أقوى ارتباط في السامبل بين الاستحواذ وأي حاجة تانية.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>إنقاذ/ماتش</th><th>استحواذ</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">هال سيتي 5.67 إنقاذ في الماتش باستحواذ 30%، وريال مدريد 1.86 باستحواذ 60%. الإنقاذ العالي مش علامة على حارس عظيم بالضرورة — في الغالب هو علامة على دفاع بيسمح بفرص كتير.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات: 274 ماتش، 96 فريق (5+ ماتشات). الإنقاذات والاستحواذ من إحصائيات ESPN الرسمية.</div>`);
+};
+window.CARD323D={n:96,med:318,rows:[["Hull City",149,1.67],["Frosinone",165,2.17],["Alavés",167,2.0],["Napoli",1086,0.5],["Elche",1099,0.5]]};
+window.mkPPG323=function(card,hn,an,s,gh,ga){
+ const D=window.CARD323D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🎯 كام تمريرة لكل هدف؟ من 149 لـ1099',
+  `<div style="font-size:14px;line-height:1.95">متوسط السامبل <b dir="ltr">${D.med}</b> تمريرة لكل هدف. أقل فريق <b dir="ltr">149</b> وأكترهم <b dir="ltr">1099</b> — فرق سبع مرات.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>تمريرة/هدف</th><th>أهداف/ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">هال سيتي بيسجل بهدف كل 149 تمريرة (كورة مباشرة)، ونابولي وإلتشي محتاجين أكتر من 1000 تمريرة للهدف الواحد — سيطرة من غير حسم. الرقم مش بيقول مين أحسن، بس بيقول إزاي كل فريق بيوصل.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات: 274 ماتش، 96 فريق لعبوا 5+ ماتشات. التمريرات من إحصاءات ESPN. الأهداف العكسية محسوبة للفريق المستفيد.</div>`);
+};
+window.CARD323E={rows:[["20-29%",26,26.9,26.9],["30-39%",99,35.4,20.2],["40-49%",146,39.0,25.3],["50-59%",150,34.7,27.3],["60-69%",99,44.4,20.2],["70%+",27,48.1,25.9]]};
+window.mkPOSBUCK323=function(card,hn,an,s,gh,ga){
+ const D=window.CARD323E;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td dir="ltr">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}%</td><td dir="ltr">${o[3]}%</td></tr>`).join('');
+ card('🧭 الاستحواذ: النص منطقة ميتة',
+  `<table><tr><th>الاستحواذ</th><th>حالات</th><th>فوز٪</th><th>تعادل٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">العلاقة مش خط مستقيم: 40-49% استحواذ بيكسب 39%، و50-59% بينزل لـ34.7% قبل ما يطلع تاني لـ44.4% عند 60-69%. الفريق اللي في النص (بيستحوذ شوية زيادة بس مش مسيطر) أسوأ من اللي بيسيب الكورة ويضرب. الاستحواذ بيفرق لما يكون كامل، مش نص.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات: 274 ماتش (1 نوفمبر–14 ديسمبر 2026)، 548 حالة فريق-ماتش. من إحصائيات ESPN الرسمية. الخانات سامبلات صغيرة (26 و27 حالة في الطرفين) فالنسب فيها تقلب.</div>`);
+};
+window.MLNEXT.push('mkPOSPTS323','mkPASSGOAL323','mkSAVEPOS323','mkPPG323','mkPOSBUCK323');
