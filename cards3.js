@@ -245,3 +245,53 @@ window.mkD2NB325=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 497 ماتش، 7 دوريات (1 نوفمبر–21 ديسمبر 2026)، فرق لعبت 7+ ماتشات. من نتايج ESPN الرسمية.</div>`);
 };
 window.MLNEXT.push('mkD2TAB325','mkD2ATT325','mkD2DEF325','mkD2DRW325','mkD2NB325');
+
+/* ===== v326: Saudi Pro League sample — 40 matches, 1 Nov – 22 Dec 2026 ===== */
+window.CARD326A={n:40,g:128,gpm:3.2,b5:3.0,d2:2.88};
+window.mkKSAG326=function(card,hn,an,s,gh,ga){
+ const D=window.CARD326A;if(!D)return;
+ card('🇸🇦 الدوري السعودي: 3.2 هدف في الماتش',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.n}</b> ماتش في الدوري السعودي من 1 نوفمبر لـ22 ديسمبر، <b dir="ltr">${D.g}</b> هدف — <b dir="ltr">${D.gpm}</b> في الماتش.</div>`+
+  `<table style="margin-top:8px"><tr><th>السامبل</th><th>هدف/ماتش</th></tr><tr><td>السعودي</td><td dir="ltr">${D.gpm}</td></tr><tr><td>الخمسة الكبار</td><td dir="ltr">${D.b5}</td></tr><tr><td>الدرجة التانية (7 دوريات)</td><td dir="ltr">${D.d2}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أعلى من الاتنين. 62.5% من الماتشات فيها 3 أهداف أو أكتر، و15% فيها 5 أو أكتر — دوري بيفتح بدري وبيسيب مساحات.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 40 ماتش مكتمل في الدوري السعودي (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية. إحصاءات الأحداث (تسديد/أخطاء/ركنيات) مش متاحة للدوري ده عند ESPN، فالكروت مبنية على النتايج والأهداف بس. الرقم تقدير محسوب.</div>`);
+};
+window.CARD326B={n:40,hw:20,dr:9,aw:11,hp:50.0,dp:22.5,ap:27.5,bh:43.8,bd:24.1,ba:32.1};
+window.mkKSAHA326=function(card,hn,an,s,gh,ga){
+ const D=window.CARD326B;if(!D)return;
+ card('🇸🇦 الأرض في السعودي بتكسب 50%',
+  `<table><tr><th></th><th>السعودي</th><th>الخمسة الكبار</th></tr><tr><td>فوز الأرض٪</td><td dir="ltr">${D.hp}</td><td dir="ltr">${D.bh}</td></tr><tr><td>تعادل٪</td><td dir="ltr">${D.dp}</td><td dir="ltr">${D.bd}</td></tr><tr><td>فوز الضيف٪</td><td dir="ltr">${D.ap}</td><td dir="ltr">${D.ba}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الأرض كسبت <b dir="ltr">${D.hw}</b> من 40 (50%) مقابل 43.8% في الكبار، والضيف أقل (27.5% مقابل 32.1%). الفرق مش ضخم بس في نفس الاتجاه: ميزة الأرض في السعودي أقوى شوية، والتعادل أقل.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 40 ماتش (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية. 40 ماتش سامبل صغير للنسب.</div>`);
+};
+window.CARD326C={n:40,rows:[["3-1",7],["1-0",7],["2-1",7],["2-2",3],["2-0",3],["1-1",3]],zz:2,zzp:5.0};
+window.mkKSASC326=function(card,hn,an,s,gh,ga){
+ const D=window.CARD326C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td dir="ltr">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🇸🇦 السعودي: 3-1 و1-0 و2-1 في القمة',
+  `<table><tr><th>النتيجة</th><th>مرات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">تلات نتايج متساوية في القمة (7 مرات لكل واحدة) — واحد مقفول (1-0) وواحد متوسط (2-1) وواحد مفتوح (3-1). و0-0 في <b dir="ltr">${D.zz}</b> ماتش بس (<b dir="ltr">${D.zzp}%</b>)، وهو أقل من نص نسبة الكبار (5.5%).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 40 ماتش (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية. النتايج من منظور صاحب الأرض.</div>`);
+};
+window.CARD326D={top:[["Al Hilal",13,5,2.6],["Al Ahli",12,5,2.4],["Al Shabab",11,5,2.2],["Al Qadsiah",10,4,2.5],["Al Ittihad",10,5,2.0]],big:[["Al Hazem","1-6","Al Qadsiah"],["Al Riyadh","2-6","Al Hazem"],["Al Khaleej","1-5","Al Diriyah"],["Al Riyadh","0-4","Al Hilal"]]};
+window.mkKSATEAM326=function(card,hn,an,s,gh,ga){
+ const D=window.CARD326D;if(!D)return;
+ const tp=D.top.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ const bg=D.big.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td style="overflow-wrap:anywhere">${o[2]}</td></tr>`).join('');
+ card('🇸🇦 الهلال 13 هدف في 5 و1-6 أكبر نتيجة',
+  `<div style="font-size:13px;line-height:1.9">أكتر فرق سجلوا في الـ40 ماتش:</div>`+
+  `<table style="margin-top:6px"><tr><th>الفريق</th><th>أهداف</th><th>ماتشات</th><th>لكل ماتش</th></tr>${tp}</table>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:10px">أكبر النتايج:</div>`+
+  `<table style="margin-top:6px"><tr><th>صاحب الأرض</th><th>النتيجة</th><th>الضيف</th></tr>${bg}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الهلال 13 هدف في 5 ماتشات (2.6) وأهلي 12. الحزم استقبل 6 مرتين — مرة من القادسية (1-6) ومرة سجل 6 بره في الرياض (2-6)، وهو أغرب سطر في السامبل.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 40 ماتش (1 نوفمبر–22 ديسمبر 2026)، 18 فريق، أقصى عدد ماتشات لفريق 5. من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD326E={g1:59,g2:67,pct:53.2,base:59.8};
+window.mkKSAH2326=function(card,hn,an,s,gh,ga){
+ const D=window.CARD326E;if(!D)return;
+ card('🇸🇦 53.2% من أهداف السعودي في الشوط التاني',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.g2}</b> هدف بعد الاستراحة مقابل <b dir="ltr">${D.g1}</b> في الأول — <b dir="ltr">${D.pct}%</b>، مقابل 59.8% في الخمسة الكبار.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أقل توزيعًا لصالح الشوط التاني من الكبار ومن الدرجة التانية (55.6%). يعني الأهداف في السعودي موزعة أكتر بين الشوطين، والفرق بتفتح من بدري.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 40 ماتش (1 نوفمبر–22 ديسمبر 2026)، من أحداث ESPN الرسمية (126 هدف مسجل بالشوط من 128 — هدفين مش مسجلين بالتوقيت).</div>`);
+};
+window.MLNEXT.push('mkKSAG326','mkKSAHA326','mkKSASC326','mkKSATEAM326','mkKSAH2326');
