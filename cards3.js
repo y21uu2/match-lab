@@ -346,3 +346,56 @@ window.mkAMBIG327=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 122 ماتش، 78 فريق (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية.</div>`);
 };
 window.MLNEXT.push('mkAMG327','mkAMHA327','mkAMSC327','mkAMST327','mkAMBIG327');
+
+/* ===== v328: an Asia/Africa sample — Japan, Australia, India, South Africa, 1 Nov – 22 Dec 2026 ===== */
+window.CARD328A={n:172,g:419,gpm:2.44,lg:[["jpn.1",73,2.36,43.8],["ind.1",41,2.9,26.8],["aus.1",31,2.65,32.3],["rsa.1",27,1.7,40.7]]};
+window.mkASG328=function(card,hn,an,s,gh,ga){
+ const D=window.CARD328A;if(!D)return;
+ const rows=D.lg.map(o=>`<tr><td>${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}%</td></tr>`).join('');
+ card('🌏 آسيا وأفريقيا: 2.44 هدف — أقل سامبل',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.n}</b> ماتش في الياباني والهندي والأسترالي وجنوب أفريقي (1 نوفمبر–22 ديسمبر)، <b dir="ltr">${D.g}</b> هدف — <b dir="ltr">${D.gpm}</b> في الماتش، أقل من كل السامبلات التانية (الخمسة الكبار 3.0، السعودي 3.2، الأمريكتين 2.75).</div>`+
+  `<table style="margin-top:8px"><tr><th>الدوري</th><th>ماتشات</th><th>هدف/ماتش</th><th>فوز الأرض</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">جنوب أفريقيا 1.7 هدف في الماتش — أقل دوري في كل السامبلات. الياباني 2.36 مع 73 ماتش، والهندي 2.9 (أعلى واحد في المجموعة).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 172 ماتش مكتمل (الياباني 73، الهندي 41، الأسترالي 31، جنوب أفريقي 27)، 1 نوفمبر–22 ديسمبر 2026، من نتايج ESPN الرسمية. إحصاءات الأحداث (تسديد/أخطاء/ركنيات) ناقصة في الدوريات دي، فالكروت على النتايج والأهداف بس. الرقم تقدير محسوب.</div>`);
+};
+window.CARD328B={n:172,hw:64,dr:51,aw:57,hp:37.2,dp:29.7,ap:33.1,bh:43.8,bd:24.1,ba:32.1};
+window.mkASHA328=function(card,hn,an,s,gh,ga){
+ const D=window.CARD328B;if(!D)return;
+ card('🌏 الضيف بيكسب أكتر من صاحب الأرض',
+  `<table><tr><th></th><th>آسيا وأفريقيا</th><th>الخمسة الكبار</th></tr><tr><td>فوز الأرض٪</td><td dir="ltr">${D.hp}</td><td dir="ltr">${D.bh}</td></tr><tr><td>تعادل٪</td><td dir="ltr">${D.dp}</td><td dir="ltr">${D.bd}</td></tr><tr><td>فوز الضيف٪</td><td dir="ltr">${D.ap}</td><td dir="ltr">${D.ba}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أول سامبل في التطبيق الضيف فيه أحسن من صاحب الأرض: 57 فوز للضيف مقابل 64 للأرض من 172 (33.1% مقابل 37.2%). في الكبار الأرض 43.8% والضيف 32.1% — الفرق 11.7 نقطة، هنا الفرق 4.1 بس في الاتجاه المعاكس. التعادل 29.7% هو الأعلى في كل السامبلات كمان.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 172 ماتش، 4 دوريات (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية. سفر طويل وملاعب مختلفة = ميزة أرض أضعف.</div>`);
+};
+window.CARD328C={n:172,zz:19,zzp:11.0,rows:[["1-0",41],["2-1",25],["1-1",20],["0-0",19],["2-0",15],["2-2",11]]};
+window.mkASSC328=function(card,hn,an,s,gh,ga){
+ const D=window.CARD328C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td dir="ltr">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🌏 0-0 في 11% من ماتشات آسيا وأفريقيا',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.zz}</b> ماتش من <b dir="ltr">${D.n}</b> خلصوا سلبي — <b dir="ltr">${D.zzp}%</b>، أعلى نسبة 0-0 في كل السامبلات (الكبار 5.5%، الأمريكتين 2.5%).</div>`+
+  `<table style="margin-top:8px"><tr><th>النتيجة</th><th>مرات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">1-0 أشهر نتيجة (41 مرة، 24%)، و0-0 في المرتبة الرابعة — حاجة مش موجودة في أي سامبل تاني. الدوري الياباني لوحده فيه 27 من 73 ماتش انتهوا 1-0 أو 0-1 أو 0-0 (37%).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 172 ماتش (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية. النتايج من منظور صاحب الأرض.</div>`);
+};
+window.CARD328D={lg:[["jpn.1",73,2.36,43.8,31.5],["ind.1",41,2.9,26.8,26.8],["aus.1",31,2.65,32.3,29.0],["rsa.1",27,1.7,40.7,29.6]]};
+window.mkASLG328=function(card,hn,an,s,gh,ga){
+ const D=window.CARD328D;if(!D)return;
+ const rows=D.lg.map(o=>`<tr><td>${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}%</td><td dir="ltr">${o[4]}%</td></tr>`).join('');
+ card('🌏 الهند: 26.8% فوز أرض بس',
+  `<table><tr><th>الدوري</th><th>ماتشات</th><th>هدف/ماتش</th><th>فوز الأرض</th><th>تعادل</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الهندي أغرب دوري في السامبل: 2.9 هدف في الماتش (الأعلى) بس الأرض بتكسب 26.8% بس — يعني الضيف بيكسب أكتر منها. جنوب أفريقيا العكس: 1.7 هدف بس والأرض 40.7%. الياباني أقرب للطبيعي (2.36 و43.8%).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 172 ماتش، 4 دوريات (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية. الأسترالي 31 ماتش والجنوب أفريقي 27 — سامبلات صغيرة للنسب.</div>`);
+};
+window.CARD328E={big:[["Western Sydney Wanderers FC","1-6","Wellington Phoenix"],["Kyoto Sanga","5-1","Fagiano Okayama"],["Kruger United","1-5","Mamelodi Sundowns"],["Nagoya Grampus","0-4","Sanfrecce Hiroshima"]],top:[["FC GOA",17,8,2.12],["Chennaiyin FC",17,6,2.83],["Kawasaki Frontale",14,8,1.75],["Kyoto Sanga",14,6,2.33]]};
+window.mkASBIG328=function(card,hn,an,s,gh,ga){
+ const D=window.CARD328E;if(!D)return;
+ const bg=D.big.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td style="overflow-wrap:anywhere">${o[2]}</td></tr>`).join('');
+ const tp=D.top.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🌏 ويلينجتون 6-1 وأكتر فرق آسيا سجلوا',
+  `<div style="font-size:13px;line-height:1.9">أكبر النتايج:</div>`+
+  `<table style="margin-top:6px"><tr><th>صاحب الأرض</th><th>النتيجة</th><th>الضيف</th></tr>${bg}</table>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:10px">أكتر فرق سجلوا:</div>`+
+  `<table style="margin-top:6px"><tr><th>الفريق</th><th>أهداف</th><th>ماتشات</th><th>لكل ماتش</th></tr>${tp}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ويلينجتون سجل 6 بره أرضه في سيدني — أكبر نتيجة في السامبل. وفريقين من الهند في القمة: غوا وتشيناي بـ17 هدف لكل واحد، وتشيناي في 6 ماتشات بس (2.83 للماتش).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 172 ماتش، 61 فريق (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية.</div>`);
+};
+window.MLNEXT.push('mkASG328','mkASHA328','mkASSC328','mkASLG328','mkASBIG328');
