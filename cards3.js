@@ -145,3 +145,54 @@ window.mkPOSBUCK323=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات: 274 ماتش (1 نوفمبر–14 ديسمبر 2026)، 548 حالة فريق-ماتش. من إحصائيات ESPN الرسمية. الخانات سامبلات صغيرة (26 و27 حالة في الطرفين) فالنسب فيها تقلب.</div>`);
 };
 window.MLNEXT.push('mkPOSPTS323','mkPASSGOAL323','mkSAVEPOS323','mkPPG323','mkPOSBUCK323');
+
+/* ===== v324: a second-tier sample — 497 matches across 7 leagues, 1 Nov – 21 Dec 2026 ===== */
+window.CARD324A={n:497,g:1431,gpm:2.88,base:3.0,lg:[["eng.2",108,2.72,45.4],["esp.2",84,2.64,45.2],["ger.2",57,3.02,50.9],["ita.2",85,2.73,47.1],["ned.1",56,3.45,37.5],["por.1",48,2.81,39.6],["tur.1",59,3.1,47.5]]};
+window.mkD2G324=function(card,hn,an,s,gh,ga){
+ const D=window.CARD324A;if(!D)return;
+ const rows=D.lg.map(o=>`<tr><td>${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}%</td></tr>`).join('');
+ card('🅱️ الدرجة التانية: 2.88 هدف في 497 ماتش',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.n}</b> ماتش في 7 دوريات (إنجليزي تاني، إسباني تاني، إيطالي تاني، ألماني تاني، هولندي، برتغالي، تركي) من 1 نوفمبر لـ21 ديسمبر، <b dir="ltr">${D.g}</b> هدف — <b dir="ltr">${D.gpm}</b> هدف في الماتش مقابل <b dir="ltr">${D.base}</b> في الدوريات الخمسة الكبيرة.</div>`+
+  `<table style="margin-top:8px"><tr><th>الدوري</th><th>ماتشات</th><th>هدف/ماتش</th><th>فوز الأرض</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الفروق بين الدوريات نفسها أكبر من الفرق بين الدرجة التانية والكبار: الهولندي 3.45 هدف في الماتش والإسباني التاني 2.64. يعني «الدرجة التانية» مش أسلوب واحد.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 497 ماتش مكتمل، 7 دوريات، 1 نوفمبر–21 ديسمبر 2026، من نتايج ESPN الرسمية. إحصاءات الأحداث (تسديد/أخطاء/ركنيات) في الدوريات دي ناقصة عند ESPN، فالكروت دي مبنية على النتايج والأهداف بس. الرقم تقدير محسوب مش إحصائية رسمية.</div>`);
+};
+window.CARD324B={n:497,hw:224,dr:135,aw:138,hp:45.1,dp:27.2,ap:27.8,bh:43.8,bd:24.1,ba:32.1};
+window.mkD2DRAW324=function(card,hn,an,s,gh,ga){
+ const D=window.CARD324B;if(!D)return;
+ card('🅱️ الدرجة التانية بتتعادل أكتر: 27.2%',
+  `<table><tr><th></th><th>الدرجة التانية</th><th>الخمسة الكبار</th></tr><tr><td>فوز الأرض٪</td><td dir="ltr">${D.hp}</td><td dir="ltr">${D.bh}</td></tr><tr><td>تعادل٪</td><td dir="ltr">${D.dp}</td><td dir="ltr">${D.bd}</td></tr><tr><td>فوز الضيف٪</td><td dir="ltr">${D.ap}</td><td dir="ltr">${D.ba}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">التعادل <b dir="ltr">${D.dp}%</b> مقابل 24.1% في الكبار — 135 تعادل من 497. وميزة الأرض شبه واحدة (45.1% مقابل 43.8%)، والضيف بيكسب أقل (27.8% مقابل 32.1%). الفرق الحقيقي إن الماتشات بتقفل أكتر، مش إن الأرض بقت أقوى.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 497 ماتش، 7 دوريات، 1 نوفمبر–21 ديسمبر 2026، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD324C={n:497,rows:[["1-0",82,16.5],["2-1",68,13.7],["1-1",64,12.9],["2-0",56,11.3],["3-1",36,7.2],["2-2",34,6.8]],zz:29,zzp:5.8,three:266,threep:53.5};
+window.mkD2SC324=function(card,hn,an,s,gh,ga){
+ const D=window.CARD324C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td dir="ltr">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}%</td></tr>`).join('');
+ card('🅱️ أشهر نتيجة في الدرجة التانية: 1-0',
+  `<table><tr><th>النتيجة</th><th>مرات</th><th>٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">1-0 أشهر نتيجة (82 مرة، 16.5%)، و0-0 في <b dir="ltr">${D.zz}</b> ماتش بس (<b dir="ltr">${D.zzp}%</b>). ومع كده <b dir="ltr">${D.threep}%</b> من الماتشات فيها 3 أهداف أو أكتر — يعني السامبل مش مقفول عمومًا، بس القمة بتتحسم بهدف.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 497 ماتش، 7 دوريات (1 نوفمبر–21 ديسمبر 2026)، من نتايج ESPN الرسمية. النتايج محسوبة من منظور صاحب الأرض.</div>`);
+};
+window.CARD324D={n:497,rows:[["Excelsior","0-9","FC Twente"],["Genclerbirligi","5-0","Alanyaspor"],["Çorum FK","0-5","Fenerbahce"],["Bristol City","0-5","Norwich City"]],top:[["Besiktas",22],["Palermo",22],["Norwich City",21],["Cardiff City",21],["FC Twente",20]]};
+window.mkD2BIG324=function(card,hn,an,s,gh,ga){
+ const D=window.CARD324D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td style="overflow-wrap:anywhere">${o[2]}</td></tr>`).join('');
+ const tp=D.top.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🅱️ أكبر نتيجة في الدرجة التانية: 0-9',
+  `<div style="font-size:13px;line-height:1.9">أكبر النتايج في الـ497 ماتش:</div>`+
+  `<table style="margin-top:6px"><tr><th>صاحب الأرض</th><th>النتيجة</th><th>الضيف</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:10px">أكتر فرق سجلوا في السامبل:</div>`+
+  `<table style="margin-top:6px"><tr><th>الفريق</th><th>أهداف</th></tr>${tp}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">إكسلسيور خسر 0-9 على أرضه من توينتي — أكبر نتيجة في السامبل كله، وأكبر من أي نتيجة في الدوريات الخمسة الكبيرة (6-0). والنتايج الكبيرة هنا بتيجي من فرق بتسيب الدفاع لما تتأخر.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 497 ماتش، 7 دوريات (1 نوفمبر–21 ديسمبر 2026)، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD324E={n:497,g:1390,g1:617,g2:773,pct:55.6,base:59.8};
+window.mkD2H2324=function(card,hn,an,s,gh,ga){
+ const D=window.CARD324E;if(!D)return;
+ card('🅱️ الدرجة التانية: 55.6% من الأهداف بعد الاستراحة',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.g2}</b> من <b dir="ltr">${D.g}</b> هدف مسجل بالشوط في الشوط التاني — <b dir="ltr">${D.pct}%</b> مقابل 59.8% في الخمسة الكبار.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">نفس الاتجاه (الشوط التاني فيه أهداف أكتر) بفارق أقل. الفرق 156 هدف بين الشوطين على 497 ماتش — يعني أقل من نص هدف زيادة في الماتش بعد الاستراحة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 497 ماتش، 7 دوريات (1 نوفمبر–21 ديسمبر 2026)، من أحداث ESPN الرسمية (أهداف مسجلة بالشوط). الأهداف العكسية مش محسوبة.</div>`);
+};
+window.MLNEXT.push('mkD2G324','mkD2DRAW324','mkD2SC324','mkD2BIG324','mkD2H2324');
