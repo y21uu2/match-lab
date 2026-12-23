@@ -196,3 +196,52 @@ window.mkD2H2324=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 497 ماتش، 7 دوريات (1 نوفمبر–21 ديسمبر 2026)، من أحداث ESPN الرسمية (أهداف مسجلة بالشوط). الأهداف العكسية مش محسوبة.</div>`);
 };
 window.MLNEXT.push('mkD2G324','mkD2DRAW324','mkD2SC324','mkD2BIG324','mkD2H2324');
+
+/* ===== v325: team-level tables from the 497-match second-tier sample ===== */
+window.CARD325A={n:86,rows:[["Castellón","esp.2",20,8,83],["Besiktas","tur.1",17,7,81],["Modena","ita.2",19,8,79],["Trabzonspor","tur.1",15,7,71],["Stoke City","eng.2",19,9,70],["Palermo","ita.2",18,9,67]]};
+window.mkD2TAB325=function(card,hn,an,s,gh,ga){
+ const D=window.CARD325A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td>${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td><td dir="ltr">${o[4]}%</td></tr>`).join('');
+ card('🅱️ جدول الدرجة التانية: كاستيون 83% من النقاط',
+  `<table><tr><th>الفريق</th><th>الدوري</th><th>نقاط</th><th>ماتشات</th><th>٪ النقاط</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">كاستيون (الإسباني التاني) جمع 20 نقطة من 24 — 83% من المتاح. بشكتاش 17 من 21 في التركي، ومودينا 19 من 24 في الإيطالي التاني. الأرقام من نتايج السامبل بس، مش جدول رسمي.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 497 ماتش، 7 دوريات، 1 نوفمبر–21 ديسمبر 2026. الجدول محسوب من نتايج السامبل لفرق لعبت 7 ماتشات أو أكتر (86 فريق). من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD325B={rows:[["Besiktas","tur.1",22,7,3.14],["Istanbul Basaksehir","tur.1",19,7,2.71],["Córdoba","esp.2",19,7,2.71],["Amed SFK","tur.1",18,7,2.57],["Palermo","ita.2",22,9,2.44],["Norwich City","eng.2",21,9,2.33]]};
+window.mkD2ATT325=function(card,hn,an,s,gh,ga){
+ const D=window.CARD325B;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td>${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td><td dir="ltr">${o[4]}</td></tr>`).join('');
+ card('🅱️ هجوم الدرجة التانية: بشكتاش 3.14 هدف',
+  `<table><tr><th>الفريق</th><th>الدوري</th><th>أهداف</th><th>ماتشات</th><th>لكل ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">بشكتاش سجل 22 هدف في 7 ماتشات — أعلى متوسط في السامبل (3.14). التركي مسيطر على القايمة: تلات فرق من أول خمسة. للمقارنة، أعلى هجوم في سامبل الخمسة الكبار كان 3.67 هدف في الماتش.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 497 ماتش، 7 دوريات (1 نوفمبر–21 ديسمبر 2026)، فرق لعبت 7+ ماتشات. من نتايج ESPN الرسمية. الأهداف العكسية محسوبة للفريق المستفيد.</div>`);
+};
+window.CARD325C={rows:[["Castellón","esp.2",2,8,0.25],["Modena","ita.2",2,8,0.25],["Wrexham","eng.2",5,9,0.56],["Trabzonspor","tur.1",4,7,0.57],["Granada","esp.2",5,8,0.62],["West Bromwich Albion","eng.2",6,9,0.67]]};
+window.mkD2DEF325=function(card,hn,an,s,gh,ga){
+ const D=window.CARD325C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td>${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td><td dir="ltr">${o[4]}</td></tr>`).join('');
+ card('🅱️ دفاع الدرجة التانية: هدفين في 8 ماتشات',
+  `<table><tr><th>الفريق</th><th>الدوري</th><th>استقبل</th><th>ماتشات</th><th>لكل ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">كاستيون ومودينا استقبلوا هدفين بس في 8 ماتشات — 0.25 هدف في الماتش. ريكسهام 5 في 9 برضه رقم قوي. الدفاع في الدرجة التانية مش بالضرورة أضعف من الكبار: أقل دفاع في الخمسة الكبار كان 0.8 هدف في الماتش.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 497 ماتش، 7 دوريات (1 نوفمبر–21 ديسمبر 2026)، فرق لعبت 7+ ماتشات. من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD325D={rows:[["CD Sabadell","esp.2",5,7,71],["Ascoli","ita.2",6,9,67],["Norwich City","eng.2",5,9,56],["Burnley","eng.2",5,9,56],["Tenerife","esp.2",4,8,50],["Mallorca","esp.2",4,8,50]]};
+window.mkD2DRW325=function(card,hn,an,s,gh,ga){
+ const D=window.CARD325D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td>${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td><td dir="ltr">${o[4]}%</td></tr>`).join('');
+ card('🅱️ أكتر فرق بتتعادل: ساباديل 5 من 7',
+  `<table><tr><th>الفريق</th><th>الدوري</th><th>تعادلات</th><th>ماتشات</th><th>٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ساباديل تعادل في 5 من 7 (71%) وأسكولي في 6 من 9 (67%). دي الفرق اللي بتقفل ماتشاتها — مش بالضرورة ضعيفة، بس مش بتاخد مخاطرة. متوسط السامبل 27.2%، فدول ضعف المتوسط مرتين.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 497 ماتش، 7 دوريات (1 نوفمبر–21 ديسمبر 2026)، فرق لعبت 7+ ماتشات. من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD325E={cnt:10,rows:[["Bolton Wanderers","eng.2",9],["Norwich City","eng.2",9],["Swansea City","eng.2",9],["Palermo","ita.2",9],["FC Andorra","esp.2",8],["FC Groningen","ned.1",7]]};
+window.mkD2NB325=function(card,hn,an,s,gh,ga){
+ const D=window.CARD325E;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td>${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🅱️ 10 فرق ماغابوش ولا ماتش من غير هدف',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.cnt}</b> فرق من 86 سجلوا في كل ماتشاتهم في السامبل.</div>`+
+  `<table style="margin-top:8px"><tr><th>الفريق</th><th>الدوري</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">بولتون ونوريتش وسوانزي وباليرمو سجلوا في 9 من 9. الفريق اللي بيسجل كل ماتش بيضمن نقطة على الأقل في الغالب — وده اللي بيفرق في دوري بيتحسم على فارق الأهداف.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 497 ماتش، 7 دوريات (1 نوفمبر–21 ديسمبر 2026)، فرق لعبت 7+ ماتشات. من نتايج ESPN الرسمية.</div>`);
+};
+window.MLNEXT.push('mkD2TAB325','mkD2ATT325','mkD2DEF325','mkD2DRW325','mkD2NB325');
