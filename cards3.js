@@ -295,3 +295,54 @@ window.mkKSAH2326=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 40 ماتش (1 نوفمبر–22 ديسمبر 2026)، من أحداث ESPN الرسمية (126 هدف مسجل بالشوط من 128 — هدفين مش مسجلين بالتوقيت).</div>`);
 };
 window.MLNEXT.push('mkKSAG326','mkKSAHA326','mkKSASC326','mkKSATEAM326','mkKSAH2326');
+
+/* ===== v327: an Americas sample — Mexico, Argentina and the USA, 1 Nov – 22 Dec 2026 ===== */
+window.CARD327A={n:122,g:336,gpm:2.75,b5:3.0,lg:[["usa.1",49,3.02,63.3],["arg.1",38,2.58,47.4],["mex.1",35,2.57,42.9]]};
+window.mkAMG327=function(card,hn,an,s,gh,ga){
+ const D=window.CARD327A;if(!D)return;
+ const rows=D.lg.map(o=>`<tr><td>${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}%</td></tr>`).join('');
+ card('🌎 الأمريكتين: 2.75 هدف في 122 ماتش',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.n}</b> ماتش في المكسيكي والأرجنتيني والأمريكي من 1 نوفمبر لـ22 ديسمبر، <b dir="ltr">${D.g}</b> هدف — <b dir="ltr">${D.gpm}</b> في الماتش مقابل <b dir="ltr">${D.b5}</b> في الخمسة الكبار.</div>`+
+  `<table style="margin-top:8px"><tr><th>الدوري</th><th>ماتشات</th><th>هدف/ماتش</th><th>فوز الأرض</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الأمريكي (MLS) أعلى بفارق واضح (3.02)، والمكسيكي والأرجنتيني متقاربين (2.57 و2.58). الفترة دي في التلاتة كانت أدوار حسم، وده اللي بيفرق في الأرقام.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 122 ماتش مكتمل (المكسيكي 35، الأرجنتيني 38، الأمريكي 49)، 1 نوفمبر–22 ديسمبر 2026، من نتايج ESPN الرسمية. الرقم تقدير محسوب مش إحصائية رسمية.</div>`);
+};
+window.CARD327B={n:122,hw:64,dr:26,aw:32,hp:52.5,dp:21.3,ap:26.2,bh:43.8,bd:24.1,ba:32.1,usa:63.3};
+window.mkAMHA327=function(card,hn,an,s,gh,ga){
+ const D=window.CARD327B;if(!D)return;
+ card('🌎 الأرض في الأمريكتين: 52.5%',
+  `<table><tr><th></th><th>الأمريكتين</th><th>الخمسة الكبار</th></tr><tr><td>فوز الأرض٪</td><td dir="ltr">${D.hp}</td><td dir="ltr">${D.bh}</td></tr><tr><td>تعادل٪</td><td dir="ltr">${D.dp}</td><td dir="ltr">${D.bd}</td></tr><tr><td>فوز الضيف٪</td><td dir="ltr">${D.ap}</td><td dir="ltr">${D.ba}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الأرض كسبت <b dir="ltr">${D.hw}</b> من 122 (52.5%) — أعلى من الكبار بـ8.7 نقطة، والضيف أقل (26.2% مقابل 32.1%). أعلى رقم في السامبل كله كان الأمريكي: <b dir="ltr">${D.usa}%</b> فوز لأصحاب الأرض، وده فرق سفر كبير بين الولايات.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 122 ماتش (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD327C={n:122,rows:[["1-0",24],["2-0",24],["2-1",19],["1-1",11],["3-1",11],["2-2",10]],zz:3,zzp:2.5,three:60,threep:49.2};
+window.mkAMSC327=function(card,hn,an,s,gh,ga){
+ const D=window.CARD327C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td dir="ltr">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🌎 أشهر نتايج الأمريكتين: 1-0 و2-0',
+  `<table><tr><th>النتيجة</th><th>مرات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">1-0 و2-0 في القمة (24 مرة لكل واحدة) — الشبكة النظيفة هي القاعدة: 0-0 في <b dir="ltr">${D.zz}</b> ماتش بس (<b dir="ltr">${D.zzp}%</b>)، و<b dir="ltr">${D.threep}%</b> من الماتشات 3 أهداف أو أكتر. يعني ماتشات بتتحسم من غير ما تفتح.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 122 ماتش (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية. النتايج من منظور صاحب الأرض.</div>`);
+};
+window.CARD327D={n:122,shots:28.34,sot:9.65,cards:4.66,fouls:24.26,corn:10.16,off:3.4,bshots:29.0,bcards:4.12,bfouls:22.4};
+window.mkAMST327=function(card,hn,an,s,gh,ga){
+ const D=window.CARD327D;if(!D)return;
+ card('🌎 الأمريكتين أخشن: 24.3 خطأ في الماتش',
+  `<table><tr><th></th><th>الأمريكتين</th><th>الخمسة الكبار</th></tr><tr><td>تسديدات</td><td dir="ltr">${D.shots}</td><td dir="ltr">${D.bshots}</td></tr><tr><td>على المرمى</td><td dir="ltr">${D.sot}</td><td dir="ltr">9.3</td></tr><tr><td>أخطاء</td><td dir="ltr">${D.fouls}</td><td dir="ltr">${D.bfouls}</td></tr><tr><td>كروت</td><td dir="ltr">${D.cards}</td><td dir="ltr">${D.bcards}</td></tr><tr><td>ركنيات</td><td dir="ltr">${D.corn}</td><td dir="ltr">9.6</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">نفس عدد التسديدات تقريبًا (28.3 مقابل 29.0)، بس أخطاء أكتر (24.3 مقابل 22.4) وكروت أكتر (4.66 مقابل 4.12) وركنيات أكتر (10.2 مقابل 9.6). اللعب بيقطع أكتر والكرة بتخرج أكتر — ومع 2.75 هدف بس، الفرص أقل جودة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 122 ماتش (1 نوفمبر–22 ديسمبر 2026)، من أحداث ESPN الرسمية بعد إزالة المكرر. الكروت = أصفر وأحمر وأصفر تانية.</div>`);
+};
+window.CARD327E={big:[["River Plate","6-1","Independiente"],["Vancouver Whitecaps","5-1","Seattle Sounders FC"],["Toluca","4-0","Monterrey"],["León","0-4","Cruz Azul"]],top:[["Cruz Azul",17,9,1.89],["Vancouver Whitecaps",17,7,2.43],["River Plate",12,6,2.0],["Guadalajara",11,8,1.38]]};
+window.mkAMBIG327=function(card,hn,an,s,gh,ga){
+ const D=window.CARD327E;if(!D)return;
+ const bg=D.big.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td style="overflow-wrap:anywhere">${o[2]}</td></tr>`).join('');
+ const tp=D.top.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🌎 ريفر بليت 6-1 وأكبر نتيجة في الأمريكتين',
+  `<div style="font-size:13px;line-height:1.9">أكبر النتايج:</div>`+
+  `<table style="margin-top:6px"><tr><th>صاحب الأرض</th><th>النتيجة</th><th>الضيف</th></tr>${bg}</table>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:10px">أكتر فرق سجلوا:</div>`+
+  `<table style="margin-top:6px"><tr><th>الفريق</th><th>أهداف</th><th>ماتشات</th><th>لكل ماتش</th></tr>${tp}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ريفر بليت 6-1 على إندبندنتي أكبر نتيجة في السامبل، وفانكوفر 5-1 في نصف نهائي MLS. كروز أزول وفانكوفر 17 هدف لكل واحد، بس فانكوفر في 7 ماتشات بس (2.43).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 122 ماتش، 78 فريق (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية.</div>`);
+};
+window.MLNEXT.push('mkAMG327','mkAMHA327','mkAMSC327','mkAMST327','mkAMBIG327');
