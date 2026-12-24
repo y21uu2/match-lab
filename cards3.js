@@ -522,3 +522,60 @@ window.mkDBG329=function(card,hn,an,s,gh,ga){
   `<div style="font-size:13px;line-height:1.95;margin-top:8px">من 3.67 في الأبطال لـ2.44 في آسيا وأفريقيا — فرق 1.23 هدف في الماتش بين أعلى وأقل مسابقة. إجمالي قاعدة البيانات: <b dir="ltr">${D.tot}</b> ماتش و<b dir="ltr">${D.goals}</b> هدف (<b dir="ltr">${D.gpm}</b> في الماتش).</div>`+
   `<div class="mut" style="font-size:11px;line-height:1.7">كل سامبل من نتايج ESPN الرسمية: الخمسة الكبار 274 (1 نوفمبر–14 ديسمبر 2026)، الأبطال 90، الأوروبي 108، المؤتمر 108، جولات 19-21 ديسمبر 36، الدرجة التانية 497، السعودي 40، الأمريكتين 122، آسيا وأفريقيا 172، أوروبا الأصغر 248. الأرقام تقديرات محسوبة مش إحصاءات رسمية.</div>`);
 };
+
+/* ===== v331: a national-team sample — UEFA Nations League, 104 matches ===== */
+window.CARD331A={n:104,g:287,gpm:2.76,clubs:3.0};
+window.mkNTG331=function(card,hn,an,s,gh,ga){
+ const D=window.CARD331A;if(!D)return;
+ card('🌍 المنتخبات: 2.76 هدف مقابل 3.0 في الأندية',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.n}</b> ماتش منتخبات في دوري الأمم الأوروبية (أكتوبر–ديسمبر)، <b dir="ltr">${D.g}</b> هدف — <b dir="ltr">${D.gpm}</b> في الماتش مقابل <b dir="ltr">${D.clubs}</b> في دوريات الأندية الخمسة الكبار.</div>`+
+  `<table style="margin-top:8px"><tr><th></th><th>هدف/ماتش</th></tr><tr><td>منتخبات (دوري الأمم)</td><td dir="ltr">${D.gpm}</td></tr><tr><td>أندية (الخمسة الكبار)</td><td dir="ltr">${D.clubs}</td></tr><tr><td>أندية (أوروبا الأصغر)</td><td dir="ltr">3.38</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">المنتخبات بتسجل أقل من الأندية. الفرق مش في الهجوم بس: 56.7% من الماتشات فيها 3 أهداف أو أكتر، بس 8.7% خلصت 0-0 — يعني الماتشات إما بتتفتح أو بتقفل تمامًا، مفيش وسط.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 104 ماتش منتخبات في دوري الأمم الأوروبية (1 أكتوبر–22 ديسمبر 2026)، من نتايج وأحداث ESPN الرسمية. الرقم تقدير محسوب مش إحصائية رسمية.</div>`);
+};
+window.CARD331B={n:104,hw:51,dr:25,aw:28,hp:49.0,dp:24.0,ap:26.9,bh:43.8,bd:24.1,ba:32.1};
+window.mkNTHA331=function(card,hn,an,s,gh,ga){
+ const D=window.CARD331B;if(!D)return;
+ card('🌍 المنتخبات: الأرض 49% والضيف 26.9%',
+  `<table><tr><th></th><th>منتخبات</th><th>أندية (الخمسة الكبار)</th></tr><tr><td>فوز الأرض٪</td><td dir="ltr">${D.hp}</td><td dir="ltr">${D.bh}</td></tr><tr><td>تعادل٪</td><td dir="ltr">${D.dp}</td><td dir="ltr">${D.bd}</td></tr><tr><td>فوز الضيف٪</td><td dir="ltr">${D.ap}</td><td dir="ltr">${D.ba}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الأرض في المنتخبات 49.0% مقابل 43.8% في الأندية، والضيف 26.9% مقابل 32.1%. يعني في المنتخبات الأرض بتفرق أكتر — عكس المتوقع إن السفر بالطيران والجمهور المحايد بيقلل ميزة الأرض. التعادل شبه ثابت (24.0% مقابل 24.1%).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 104 ماتش منتخبات (1 أكتوبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD331C={n:104,shots:27.19,sot:8.81,cards:4.04,fouls:22.28,corn:9.57,off:2.94,bshots:29.0,bsot:9.3,bcards:4.12,bfouls:22.4,boff:3.64};
+window.mkNTST331=function(card,hn,an,s,gh,ga){
+ const D=window.CARD331C;if(!D)return;
+ card('🌍 المنتخبات: أقل تسديد وأقل تسلل',
+  `<table><tr><th></th><th>منتخبات</th><th>أندية (الخمسة الكبار)</th></tr><tr><td>تسديدات</td><td dir="ltr">${D.shots}</td><td dir="ltr">${D.bshots}</td></tr><tr><td>على المرمى</td><td dir="ltr">${D.sot}</td><td dir="ltr">${D.bsot}</td></tr><tr><td>تسلل</td><td dir="ltr">${D.off}</td><td dir="ltr">${D.boff}</td></tr><tr><td>أخطاء</td><td dir="ltr">${D.fouls}</td><td dir="ltr">${D.bfouls}</td></tr><tr><td>كروت</td><td dir="ltr">${D.cards}</td><td dir="ltr">${D.bcards}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">المنتخبات بتسدد أقل (27.2 مقابل 29.0) وبتتسلل أقل بفارق واضح (2.94 مقابل 3.64) — فرق الانسجام: اللاعيبة بتلعب مع بعض مرات قليلة، فالتوقيت على خط الدفاع أقل دقة. الكروت والأخطاء شبه زي الأندية.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 104 ماتش منتخبات (1 أكتوبر–22 ديسمبر 2026)، من أحداث ESPN الرسمية بعد إزالة المكرر.</div>`);
+};
+window.CARD331D={n:104,rows:[["2-1",23],["1-0",15],["1-1",11],["2-0",10],["0-0",9],["3-0",8]],zz:9,zzp:8.7,three:56.7};
+window.mkNTSC331=function(card,hn,an,s,gh,ga){
+ const D=window.CARD331D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td dir="ltr">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🌍 المنتخبات: 2-1 أشهر نتيجة و0-0 في 8.7%',
+  `<table><tr><th>النتيجة</th><th>مرات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">2-1 في القمة (23 مرة، 22%)، و0-0 في <b dir="ltr">${D.zz}</b> ماتش (<b dir="ltr">${D.zzp}%</b>) — أعلى من الأندية (5.5%). ومع كده <b dir="ltr">${D.three}%</b> من الماتشات 3 أهداف أو أكتر. التوزيع مش طبيعي: قمة عند 2-1 وذيل عند 0-0، والقليل في النص.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 104 ماتش منتخبات (1 أكتوبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD331E={big:[["Croatia","0-7","England"],["Netherlands","7-0","Greece"],["Poland","6-0","Romania"],["Finland","7-2","San Marino"]],top:[["England",15,4,3.75],["Netherlands",11,4,2.75],["Iceland",11,4,2.75],["Portugal",10,4,2.5]]};
+window.mkNTBIG331=function(card,hn,an,s,gh,ga){
+ const D=window.CARD331E;if(!D)return;
+ const bg=D.big.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td style="overflow-wrap:anywhere">${o[2]}</td></tr>`).join('');
+ const tp=D.top.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🌍 إنجلترا 0-7 في كرواتيا و7-0 في اليونان',
+  `<div style="font-size:13px;line-height:1.9">أكبر النتايج:</div>`+
+  `<table style="margin-top:6px"><tr><th>صاحب الأرض</th><th>النتيجة</th><th>الضيف</th></tr>${bg}</table>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:10px">أكتر منتخبات سجلوا:</div>`+
+  `<table style="margin-top:6px"><tr><th>المنتخب</th><th>أهداف</th><th>ماتشات</th><th>لكل ماتش</th></tr>${tp}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">إنجلترا سجلت 7 بره أرضها في كرواتيا (0-7) و7 في اليونان — أكبر نتيجتين في السامبل. إنجلترا كمان أكتر منتخب تهديفًا: 15 هدف في 4 ماتشات (3.75).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 104 ماتش، 54 منتخب (1 أكتوبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية.</div>`);
+};
+window.MLNEXT.push('mkNTG331','mkNTHA331','mkNTST331','mkNTSC331','mkNTBIG331');
+
+/* dashboard: the national-team sample joins the tables */
+window.CARD329A={tot:1799,goals:5359,gpm:2.98,rows:[["دوري الأبطال",90,3.67],["أوروبا الأصغر",248,3.38],["جولات 19-21 ديسمبر",36,3.25],["السعودي",40,3.2],["الدوري الأوروبي",108,3.16],["الخمسة الكبار",274,3.0],["الدرجة التانية",497,2.88],["دوري المؤتمر",108,2.87],["المنتخبات",104,2.76],["الأمريكتين",122,2.75],["آسيا وأفريقيا",172,2.44]]};
+window.CARD329B={rows:[["جولات 19-21 ديسمبر",36,52.8],["الأمريكتين",122,52.5],["دوري المؤتمر",108,51.9],["السعودي",40,50.0],["المنتخبات",104,49.0],["دوري الأبطال",90,47.8],["أوروبا الأصغر",248,46.4],["الدرجة التانية",497,45.1],["الخمسة الكبار",274,43.8],["الدوري الأوروبي",108,40.7],["آسيا وأفريقيا",172,37.2]]};
+window.CARD329C={rows:[["آسيا وأفريقيا",172,29.7],["الدرجة التانية",497,27.2],["الخمسة الكبار",274,24.1],["المنتخبات",104,24.0],["السعودي",40,22.5],["أوروبا الأصغر",248,21.4],["الأمريكتين",122,21.3],["الدوري الأوروبي",108,19.4],["دوري المؤتمر",108,19.4],["دوري الأبطال",90,17.8],["جولات 19-21 ديسمبر",36,16.7]]};
+window.CARD329D={rows:[["آسيا وأفريقيا",172,19,11.0],["المنتخبات",104,9,8.7],["الدرجة التانية",497,29,5.8],["الخمسة الكبار",274,15,5.5],["السعودي",40,2,5.0],["الدوري الأوروبي",108,5,4.6],["دوري المؤتمر",108,5,4.6],["أوروبا الأصغر",248,10,4.0],["دوري الأبطال",90,3,3.3],["الأمريكتين",122,3,2.5],["جولات 19-21 ديسمبر",36,0,0.0]]};
+window.CARD329E={tot:1799,goals:5359,gpm:2.98,n:11};
