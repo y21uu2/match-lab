@@ -446,3 +446,62 @@ window.mkDTOT329=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">إجمالي من نتايج ESPN الرسمية على 9 سامبلات (1 نوفمبر–22 ديسمبر 2026). الرقم تقدير محسوب.</div>`);
 };
 window.MLNEXT.push('mkDBG329','mkDHA329','mkDDR329','mkDZZ329','mkDTOT329');
+
+/* ===== v330: a smaller-European-leagues sample — Belgium, Greece, Scotland, Austria, Denmark, Norway ===== */
+window.CARD330A={n:248,g:838,gpm:3.38,lg:[["nor.1",45,4.24,51.1],["aut.1",33,3.58,39.4],["sco.1",43,3.56,46.5],["bel.1",50,3.24,44.0],["den.1",29,2.86,44.8],["gre.1",48,2.73,50.0]]};
+window.mkEUG330=function(card,hn,an,s,gh,ga){
+ const D=window.CARD330A;if(!D)return;
+ const rows=D.lg.map(o=>`<tr><td>${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}%</td></tr>`).join('');
+ card('🇪🇺 أوروبا الأصغر: 3.38 هدف في الماتش',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.n}</b> ماتش في البلجيكي واليوناني والاسكتلندي والنمساوي والدنماركي والنرويجي (1 نوفمبر–22 ديسمبر)، <b dir="ltr">${D.g}</b> هدف — <b dir="ltr">${D.gpm}</b> في الماتش، أعلى من الخمسة الكبار (3.0) بفارق كبير.</div>`+
+  `<table style="margin-top:8px"><tr><th>الدوري</th><th>ماتشات</th><th>هدف/ماتش</th><th>فوز الأرض</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">النرويجي 4.24 هدف في الماتش — أعلى دوري في كل السامبلات. واليوناني أقل واحد (2.73) رغم إنه أعلى نسبة فوز أرض (50%). الفروق بين الدوريات دي أكبر من الفرق بينها وبين الكبار.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 248 ماتش مكتمل (البلجيكي 50، اليوناني 48، النرويجي 45، الاسكتلندي 43، النمساوي 33، الدنماركي 29)، 1 نوفمبر–22 ديسمبر 2026، من نتايج ESPN الرسمية. إحصاءات الأحداث (تسديد/أخطاء/ركنيات) ناقصة في الدوريات دي، فالكروت على النتايج والأهداف والتوقيت. الرقم تقدير محسوب.</div>`);
+};
+window.CARD330B={n:45,g:191,gpm:4.24,lgbase:3.0};
+window.mkEUNOR330=function(card,hn,an,s,gh,ga){
+ const D=window.CARD330B;if(!D)return;
+ card('🇪🇺 النرويجي 4.24 هدف — أعلى دوري في التطبيق',
+  `<div style="font-size:14px;line-height:1.95">الدوري النرويجي في السامبل: <b dir="ltr">${D.n}</b> ماتش، <b dir="ltr">${D.g}</b> هدف — <b dir="ltr">${D.gpm}</b> هدف في الماتش.</div>`+
+  `<table style="margin-top:8px"><tr><th></th><th>هدف/ماتش</th></tr><tr><td>النرويجي</td><td dir="ltr">${D.gpm}</td></tr><tr><td>دوري الأبطال (أعلى مسابقة أوروبية)</td><td dir="ltr">3.67</td></tr><tr><td>الخمسة الكبار</td><td dir="ltr">${D.lgbase}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">4.24 هدف في الماتش يعني ماتش من كل تلاتة فيه 5 أهداف أو أكتر تقريبًا. الدوري النرويجي بيلعب في الصيف وملاعب صغيرة وفرق متقاربة — النتيجة إن الدفاعات بتفتح أكتر من أي دوري تاني في السامبل.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 45 ماتش نرويجي (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية. 45 ماتش سامبل صغير — الرقم ممكن يتحرك.</div>`);
+};
+window.CARD330C={n:248,hw:115,dr:53,aw:80,hp:46.4,dp:21.4,ap:32.3,bh:43.8,bd:24.1,ba:32.1};
+window.mkEUHA330=function(card,hn,an,s,gh,ga){
+ const D=window.CARD330C;if(!D)return;
+ card('🇪🇺 أوروبا الأصغر: أرض 46.4% وتعادل 21.4%',
+  `<table><tr><th></th><th>أوروبا الأصغر</th><th>الخمسة الكبار</th></tr><tr><td>فوز الأرض٪</td><td dir="ltr">${D.hp}</td><td dir="ltr">${D.bh}</td></tr><tr><td>تعادل٪</td><td dir="ltr">${D.dp}</td><td dir="ltr">${D.bd}</td></tr><tr><td>فوز الضيف٪</td><td dir="ltr">${D.ap}</td><td dir="ltr">${D.ba}</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الأرض 46.4% (أعلى من الكبار بـ2.6 نقطة)، والتعادل 21.4% (أقل بـ2.7). الضيف بيكسب 32.3% زي الكبار تقريبًا. يعني الماتشات بتتحسم أكتر وبتتعادل أقل — وده متسق مع 3.38 هدف في الماتش.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 248 ماتش، 6 دوريات (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD330D={n:248,rows:[["2-1",35],["1-0",32],["2-0",27],["2-2",23],["3-0",21],["3-1",14]],zz:10,zzp:4.0,three:66.5};
+window.mkEUSC330=function(card,hn,an,s,gh,ga){
+ const D=window.CARD330D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td dir="ltr">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🇪🇺 أشهر نتايج أوروبا الأصغر: 2-1',
+  `<table><tr><th>النتيجة</th><th>مرات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">2-1 أشهر نتيجة (35 مرة) وبعدها 1-0 (32) و2-0 (27). 0-0 في <b dir="ltr">${D.zz}</b> ماتش بس (<b dir="ltr">${D.zzp}%</b>)، و<b dir="ltr">${D.three}%</b> من الماتشات 3 أهداف أو أكتر — أعلى من الخمسة الكبار بفارق واضح.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 248 ماتش (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية. النتايج من منظور صاحب الأرض.</div>`);
+};
+window.CARD330E={big:[["Dundee","0-8","Heart of Midlothian"],["Rapid Vienna","6-0","Wolfsberger"],["Bodo/Glimt","6-0","KFUM Oslo"],["Dundee United","2-7","St Johnstone"]],top:[["Heart of Midlothian",26,7,3.71],["Viking FK",22,5,4.4],["Rangers",18,7,2.57],["RB Salzburg",18,6,3.0]]};
+window.mkEUBIG330=function(card,hn,an,s,gh,ga){
+ const D=window.CARD330E;if(!D)return;
+ const bg=D.big.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td style="overflow-wrap:anywhere">${o[2]}</td></tr>`).join('');
+ const tp=D.top.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🇪🇺 دندي 0-8 هارتس وأكبر نتيجة',
+  `<div style="font-size:13px;line-height:1.9">أكبر النتايج:</div>`+
+  `<table style="margin-top:6px"><tr><th>صاحب الأرض</th><th>النتيجة</th><th>الضيف</th></tr>${bg}</table>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:10px">أكتر فرق سجلوا:</div>`+
+  `<table style="margin-top:6px"><tr><th>الفريق</th><th>أهداف</th><th>ماتشات</th><th>لكل ماتش</th></tr>${tp}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">هارتس سجل 8 في دندي (0-8) — أكبر نتيجة في كل السامبلات، وأكبر من أي نتيجة في الأمريكتين وآسيا. وفيكينج النرويجي 22 هدف في 5 ماتشات (4.4 للماتش).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 248 ماتش، 84 فريق (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية.</div>`);
+};
+window.MLNEXT.push('mkEUG330','mkEUNOR330','mkEUHA330','mkEUSC330','mkEUBIG330');
+
+/* dashboard update: the new sample joins the comparison tables */
+window.CARD329A={tot:1695,goals:5072,gpm:2.99,rows:[["دوري الأبطال",90,3.67],["أوروبا الأصغر",248,3.38],["جولات 19-21 ديسمبر",36,3.25],["السعودي",40,3.2],["الدوري الأوروبي",108,3.16],["الخمسة الكبار",274,3.0],["الدرجة التانية",497,2.88],["دوري المؤتمر",108,2.87],["الأمريكتين",122,2.75],["آسيا وأفريقيا",172,2.44]]};
+window.CARD329B={rows:[["جولات 19-21 ديسمبر",36,52.8],["الأمريكتين",122,52.5],["دوري المؤتمر",108,51.9],["السعودي",40,50.0],["دوري الأبطال",90,47.8],["أوروبا الأصغر",248,46.4],["الدرجة التانية",497,45.1],["الخمسة الكبار",274,43.8],["الدوري الأوروبي",108,40.7],["آسيا وأفريقيا",172,37.2]]};
+window.CARD329C={rows:[["آسيا وأفريقيا",172,29.7],["الدرجة التانية",497,27.2],["الخمسة الكبار",274,24.1],["السعودي",40,22.5],["أوروبا الأصغر",248,21.4],["الأمريكتين",122,21.3],["الدوري الأوروبي",108,19.4],["دوري المؤتمر",108,19.4],["دوري الأبطال",90,17.8],["جولات 19-21 ديسمبر",36,16.7]]};
+window.CARD329D={rows:[["آسيا وأفريقيا",172,19,11.0],["الدرجة التانية",497,29,5.8],["الخمسة الكبار",274,15,5.5],["السعودي",40,2,5.0],["الدوري الأوروبي",108,5,4.6],["دوري المؤتمر",108,5,4.6],["أوروبا الأصغر",248,10,4.0],["دوري الأبطال",90,3,3.3],["الأمريكتين",122,3,2.5],["جولات 19-21 ديسمبر",36,0,0.0]]};
+window.CARD329E={tot:1695,goals:5072,gpm:2.99,n:10};
