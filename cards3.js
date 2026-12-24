@@ -637,3 +637,51 @@ window.CARD329B={rows:[["جولات 19-21 ديسمبر",36,52.8],["الأمري�
 window.CARD329C={rows:[["آسيا وأفريقيا (دوري)",172,29.7],["الدرجة التانية",497,27.2],["الخمسة الكبار",274,24.1],["المنتخبات",104,24.0],["السعودي",40,22.5],["أوروبا الأصغر",248,21.4],["الأمريكتين",122,21.3],["آسيا وأفريقيا (قاري)",136,20.6],["الدوري الأوروبي",108,19.4],["دوري المؤتمر",108,19.4],["دوري الأبطال",90,17.8],["جولات 19-21 ديسمبر",36,16.7]]};
 window.CARD329D={rows:[["آسيا وأفريقيا (دوري)",172,19,11.0],["المنتخبات",104,9,8.7],["آسيا وأفريقيا (قاري)",136,10,7.4],["الدرجة التانية",497,29,5.8],["الخمسة الكبار",274,15,5.5],["السعودي",40,2,5.0],["الدوري الأوروبي",108,5,4.6],["دوري المؤتمر",108,5,4.6],["أوروبا الأصغر",248,10,4.0],["دوري الأبطال",90,3,3.3],["الأمريكتين",122,3,2.5],["جولات 19-21 ديسمبر",36,0,0.0]]};
 window.CARD329E={tot:1935,goals:5739,gpm:2.97,n:12};
+
+/* ===== v333: record holders across every sample ===== */
+window.CARD333A={rows:[["الخمسة الكبار","Barcelona",100,6],["الأبطال","Real Madrid",100,5],["الأوروبي","Juventus",89,6],["المؤتمر","AS Monaco",89,6],["الدرجة التانية","PSV Eindhoven",100,6],["السعودي","Al Hilal",87,5],["الأمريكتين","Vancouver Whitecaps",100,7],["آسيا وأفريقيا","Chennaiyin FC",89,6],["أوروبا الأصغر","Bodo/Glimt",100,5],["المنتخبات","England",100,4],["القاري","Al Nassr",100,4]]};
+window.mkRCBEST333=function(card,hn,an,s,gh,ga){
+ const D=window.CARD333A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td>${o[0]}</td><td style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}%</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🏅 أحسن فريق في كل سامبل',
+  `<table><tr><th>السامبل</th><th>الفريق</th><th>٪ النقاط</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">7 فرق من 11 عندها 100% من النقاط في سامبلها — يعني كسبوا كل ماتشاتهم في الفترة دي. برشلونة (6 من 6) وريال مدريد (5 من 5) وPSV (6 من 6) وفانكوفر (7 من 7) وبودو/جليمت (5 من 5) وإنجلترا (4 من 4) والنصر (4 من 4). الأرقام من نتايج السامبل مش جداول رسمية.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">كل سامبل من نتايج ESPN الرسمية (1 نوفمبر–22 ديسمبر 2026، والأبطال/الأوروبي/المؤتمر حتى 9-11 ديسمبر). الشرط: 4 ماتشات على الأقل للفريق. الرقم تقدير محسوب.</div>`);
+};
+window.CARD333B={rows:[["الخمسة الكبار","Paris Saint-Germain",2,5,0.4],["الأبطال","Atlético Madrid",4,5,0.8],["الأوروبي","Bayer Leverkusen",1,6,0.17],["المؤتمر","AGF",3,6,0.5],["الدرجة التانية","Castellón",2,8,0.25],["السعودي","Al Hilal",3,5,0.6],["الأمريكتين","Boca Juniors",2,5,0.4],["آسيا وأفريقيا","Marumo Gallants",1,4,0.25],["أوروبا الأصغر","Anderlecht",1,5,0.2],["المنتخبات","Iceland",0,4,0.0],["القاري","Kashima Antlers",1,5,0.2]]};
+window.mkRCDEF333=function(card,hn,an,s,gh,ga){
+ const D=window.CARD333B;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td>${o[0]}</td><td style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td><td dir="ltr">${o[4]}</td></tr>`).join('');
+ card('🏅 أقوى دفاع في كل سامبل',
+  `<table><tr><th>السامبل</th><th>الفريق</th><th>استقبل</th><th>ماتشات</th><th>لكل ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">آيسلندا في دوري الأمم: صفر أهداف في 4 ماتشات — الوحيد في كل السامبلات اللي مخدش ولا هدف. ليفركوزن 1 في 6 (0.17) وأندرلخت 1 في 5 وكاشيما 1 في 5. الدفاعات دي أقوى من أي دفاع في الخمسة الكبار (PSG 0.4).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">كل سامبل من نتايج ESPN الرسمية. الشرط: 4 ماتشات على الأقل للفريق. الأهداف العكسية محسوبة على الفريق المستفيد.</div>`);
+};
+window.CARD333C={rows:[["الخمسة الكبار","Barcelona",22,6,3.67],["الأبطال","Real Madrid",20,5,4.0],["الأوروبي","Juventus",20,6,3.33],["المؤتمر","AS Monaco",18,6,3.0],["الدرجة التانية","FC Twente",20,6,3.33],["السعودي","Al Hilal",13,5,2.6],["الأمريكتين","Vancouver Whitecaps",17,7,2.43],["آسيا وأفريقيا","Chennaiyin FC",17,6,2.83],["أوروبا الأصغر","Viking FK",22,5,4.4],["المنتخبات","England",15,4,3.75],["القاري","Al Wasl",14,4,3.5]]};
+window.mkRCATT333=function(card,hn,an,s,gh,ga){
+ const D=window.CARD333C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td>${o[0]}</td><td style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td><td dir="ltr">${o[4]}</td></tr>`).join('');
+ card('🏅 أكتر فريق سجل في كل سامبل',
+  `<table><tr><th>السامبل</th><th>الفريق</th><th>أهداف</th><th>ماتشات</th><th>لكل ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أعلى متوسط في التطبيق: فيكينج النرويجي 22 هدف في 5 ماتشات (4.4)، وريال مدريد 4.0 في الأبطال. أقل «أعلى هداف»: الهلال 2.6 في السعودي وفانكوفر 2.43 — يعني حتى أقوى هجوم في الدوريات دي أقل من متوسط الأبطال.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">كل سامبل من نتايج ESPN الرسمية. الشرط: 4 ماتشات على الأقل للفريق.</div>`);
+};
+window.CARD333D={rows:[["الخمسة الكبار","SC Paderborn 07","8-1","Schalke 04"],["الأبطال","Lens","1-9","Como"],["الأوروبي","Lillestrom","0-6","Real Sociedad"],["المؤتمر","AS Monaco","6-0","Lincoln Red Imps"],["الدرجة التانية","Excelsior","0-9","FC Twente"],["السعودي","Al Hazem","1-6","Al Qadsiah"],["الأمريكتين","River Plate","6-1","Independiente"],["آسيا وأفريقيا","Western Sydney Wanderers FC","1-6","Wellington Phoenix"],["أوروبا الأصغر","Dundee","0-8","Heart of Midlothian"],["المنتخبات","Croatia","0-7","England"],["القاري","Al Sadd","6-1","Al-Quwa Al-Jawiya"]]};
+window.mkRCBIG333=function(card,hn,an,s,gh,ga){
+ const D=window.CARD333D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td>${o[0]}</td><td style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}</td><td style="overflow-wrap:anywhere">${o[3]}</td></tr>`).join('');
+ card('🏅 أكبر نتيجة في كل سامبل',
+  `<table><tr><th>السامبل</th><th>صاحب الأرض</th><th>النتيجة</th><th>الضيف</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أكبر نتيجة في التطبيق: لانس 1-9 كومو في الأبطال — 8 أهداف فرق. وبعدها بادربورن 8-1 شالكه في الخمسة الكبار وإكسلسيور 0-9 توينتي في الدرجة التانية. الملفت إن أكبر نتيجة في الأبطال جت من فريق خسر 1-9 على أرضه، مش من فريق كبير.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">كل سامبل من نتايج ESPN الرسمية (1 نوفمبر–22 ديسمبر 2026). النتيجة بفارق الأهداف مش بعدد الأهداف.</div>`);
+};
+window.CARD333E={rows:[["الخمسة الكبار","Málaga",0,5],["الأبطال","Slovan Bratislava",0,5],["الأوروبي","Ararat-Armenia",0,6],["المؤتمر","KuPS Kuopio",6,6],["الدرجة التانية","Çorum FK",0,6],["السعودي","Al Riyadh",7,5],["الأمريكتين","América",17,4],["آسيا وأفريقيا","Inter Kashi",5,7],["أوروبا الأصغر","Lyngby Boldklub",8,4],["المنتخبات","Luxembourg",0,4],["القاري","Al-Gharafa",0,5]]};
+window.mkRCWR333=function(card,hn,an,s,gh,ga){
+ const D=window.CARD333E;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td>${o[0]}</td><td style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[2]}%</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🏅 أسوأ فريق في كل سامبل',
+  `<table><tr><th>السامبل</th><th>الفريق</th><th>٪ النقاط</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">6 فرق مخدوش ولا نقطة في سامبلاتهم: ملقة (5 ماتشات)، سلوفان براتيسلافا (5)، أرارات-أرمينيا (6)، تشوروم (6)، لوكسمبورغ (4)، الغرافة (5). المقابل: بعضهم في نفس السامبل اللي فيه فريق بـ100% من النقاط — الفروق في الدوريات دي أوسع من الكبار.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">كل سامبل من نتايج ESPN الرسمية. الشرط: 4 ماتشات على الأقل للفريق. النسبة محسوبة من 3 نقاط للفوز ونقطة للتعادل.</div>`);
+};
+window.MLNEXT.push('mkRCBEST333','mkRCDEF333','mkRCATT333','mkRCBIG333','mkRCWR333');
