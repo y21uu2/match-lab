@@ -399,3 +399,50 @@ window.mkASBIG328=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل جديد: 172 ماتش، 61 فريق (1 نوفمبر–22 ديسمبر 2026)، من نتايج ESPN الرسمية.</div>`);
 };
 window.MLNEXT.push('mkASG328','mkASHA328','mkASSC328','mkASLG328','mkASBIG328');
+
+/* ===== v329: the dashboard — every sample side by side (1,447 matches total) ===== */
+window.CARD329A={tot:1447,goals:4234,gpm:2.93,rows:[["دوري الأبطال",90,3.67],["جولات 19-21 ديسمبر",36,3.25],["السعودي",40,3.2],["الدوري الأوروبي",108,3.16],["الخمسة الكبار",274,3.0],["الدرجة التانية",497,2.88],["دوري المؤتمر",108,2.87],["الأمريكتين",122,2.75],["آسيا وأفريقيا",172,2.44]]};
+window.mkDBG329=function(card,hn,an,s,gh,ga){
+ const D=window.CARD329A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('📊 كل السامبلات: الأهداف جانب بعض',
+  `<table><tr><th>السامبل</th><th>ماتشات</th><th>هدف/ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">من 3.67 في الأبطال لـ2.44 في آسيا وأفريقيا — فرق 1.23 هدف في الماتش بين أعلى وأقل مسابقة. إجمالي قاعدة البيانات: <b dir="ltr">${D.tot}</b> ماتش و<b dir="ltr">${D.goals}</b> هدف (<b dir="ltr">${D.gpm}</b> في الماتش).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">كل سامبل من نتايج ESPN الرسمية: الخمسة الكبار 274 (1 نوفمبر–14 ديسمبر 2026)، الأبطال 90، الأوروبي 108، المؤتمر 108، جولات 19-21 ديسمبر 36، الدرجة التانية 497، السعودي 40، الأمريكتين 122، آسيا وأفريقيا 172. الأرقام تقديرات محسوبة مش إحصاءات رسمية.</div>`);
+};
+window.CARD329B={rows:[["جولات 19-21 ديسمبر",36,52.8],["الأمريكتين",122,52.5],["دوري المؤتمر",108,51.9],["السعودي",40,50.0],["دوري الأبطال",90,47.8],["الدرجة التانية",497,45.1],["الخمسة الكبار",274,43.8],["الدوري الأوروبي",108,40.7],["آسيا وأفريقيا",172,37.2]]};
+window.mkDHA329=function(card,hn,an,s,gh,ga){
+ const D=window.CARD329B;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}%</td></tr>`).join('');
+ card('📊 ميزة الأرض في كل السامبلات',
+  `<table><tr><th>السامبل</th><th>ماتشات</th><th>فوز الأرض</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">من 52.8% في جولات ديسمبر لـ37.2% في آسيا وأفريقيا. الخمسة الكبار (43.8%) في نص الجدول — يعني «الأرض بتفرق» مش قاعدة واحدة، هي رقم بيتغير من مسابقة لمسابقة. آسيا وأفريقيا هي الوحيدة اللي الضيف فيها بيكسب أكتر من صاحب الأرض.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">كل الأرقام من نتايج ESPN الرسمية على السامبلات المكتوبة (1 نوفمبر–22 ديسمبر 2026 للجديدة، و1 نوفمبر–14 ديسمبر للخمسة الكبار). السامبلات الصغيرة (36 و40) نسبها بتقلب أكتر.</div>`);
+};
+window.CARD329C={rows:[["آسيا وأفريقيا",172,29.7],["الدرجة التانية",497,27.2],["الخمسة الكبار",274,24.1],["السعودي",40,22.5],["الأمريكتين",122,21.3],["الدوري الأوروبي",108,19.4],["دوري المؤتمر",108,19.4],["دوري الأبطال",90,17.8],["جولات 19-21 ديسمبر",36,16.7]]};
+window.mkDDR329=function(card,hn,an,s,gh,ga){
+ const D=window.CARD329C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}%</td></tr>`).join('');
+ card('📊 التعادل: من 29.7% لـ16.7%',
+  `<table><tr><th>السامبل</th><th>ماتشات</th><th>تعادل</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">آسيا وأفريقيا أعلى نسبة تعادل (29.7%)، وجولات ديسمبر أقل واحدة (16.7%). المسابقات الأوروبية (الأبطال 17.8، الأوروبي والمؤتمر 19.4) أقل من الدوريات المحلية (24.1) — الفرق بتحسب الفارق هناك أكتر.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">من نتايج ESPN الرسمية على السامبلات المكتوبة. جولات ديسمبر 36 ماتش بس، فنسبتها أقل ثباتًا.</div>`);
+};
+window.CARD329D={rows:[["آسيا وأفريقيا",172,19,11.0],["الدرجة التانية",497,29,5.8],["الخمسة الكبار",274,15,5.5],["السعودي",40,2,5.0],["الدوري الأوروبي",108,5,4.6],["دوري المؤتمر",108,5,4.6],["دوري الأبطال",90,3,3.3],["الأمريكتين",122,3,2.5],["جولات 19-21 ديسمبر",36,0,0.0]]};
+window.mkDZZ329=function(card,hn,an,s,gh,ga){
+ const D=window.CARD329D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}%</td></tr>`).join('');
+ card('📊 الماتشات السلبية: من 11% لصفر',
+  `<table><tr><th>السامبل</th><th>0-0</th><th>٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">آسيا وأفريقيا 19 ماتش سلبي (11%) — ضعف أي سامبل تاني. الأمريكتين 2.5%، وجولات ديسمبر صفر من 36. الفرق بين 11% و2.5% هو الفرق بين دوري بيقفل ودوري بيفتح.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">من نتايج ESPN الرسمية. 0-0 = الماتش خلص بلا أهداف من الفريقين.</div>`);
+};
+window.CARD329E={tot:1447,goals:4234,gpm:2.93,n:9};
+window.mkDTOT329=function(card,hn,an,s,gh,ga){
+ const D=window.CARD329E;if(!D)return;
+ card('📊 قاعدة البيانات: 1,447 ماتش و4,234 هدف',
+  `<div style="font-size:14px;line-height:1.95">كل السامبلات مع بعض: <b dir="ltr">${D.tot}</b> ماتش مكتمل من <b dir="ltr">${D.n}</b> سامبل، <b dir="ltr">${D.goals}</b> هدف — <b dir="ltr">${D.gpm}</b> هدف في الماتش.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الرقم ده مش «متوسط كرة القدم»، هو متوسط اللي عندنا: 497 ماتش من الدرجة التانية و274 من الخمسة الكبار هو اللي بيسحب المتوسط. لو الوزن اتغير، الرقم يتغير — عشان كده كل كارت في التطبيق بيقول سامبله.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">إجمالي من نتايج ESPN الرسمية على 9 سامبلات (1 نوفمبر–22 ديسمبر 2026). الرقم تقدير محسوب.</div>`);
+};
+window.MLNEXT.push('mkDBG329','mkDHA329','mkDDR329','mkDZZ329','mkDTOT329');
