@@ -870,3 +870,86 @@ window.mkPLTOT337=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل أوروبا: الأبطال 90 + الأوروبي 108 + المؤتمر 108 = 306 ماتش (13 أكتوبر–11 ديسمبر 2026). عدد اللاعيبة = صفوف اللاعبين في بيانات الأحداث (لاعب + فريق).</div>`);
 };
 window.MLNEXT.push('mkPLTOP337','mkPLAST337','mkPLBOTH337','mkPLSHARE337','mkPLTOT337');
+
+/* ===== v338: Boxing Day round — 46 matches, 8 divisions, 125 goals (26 Dec 2025) ===== */
+window.CARD338A={n:46,g:125,gpm:2.72,rows:[["الإنجليزي الأول (League One)",12,37,3.08],["السعودي",3,10,3.33],["الإنجليزي التاني (League Two)",12,22,1.83],["التشامبيونشيب",12,27,2.25],["البلجيكي",4,16,4.0],["الإيطالي التاني",1,3,3.0],["الإنجليزي الممتاز",1,1,1.0],["الأسترالي",1,9,9.0]]};
+window.mkBXG338=function(card,hn,an,s,gh,ga){
+ const D=window.CARD338A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('🎁 بوكسينج داي: 46 ماتش و125 هدف في 8 دوريات',
+  `<div style="font-size:14px;line-height:1.95">يوم 26 ديسمبر: <b dir="ltr">${D.n}</b> ماتش مكتمل في 8 دوريات، <b dir="ltr">${D.g}</b> هدف — <b dir="ltr">${D.gpm}</b> هدف في الماتش، أقل من متوسط الخمسة الكبار (3.0).</div>`+
+  `<table style="margin-top:8px"><tr><th>الدوري</th><th>ماتشات</th><th>أهداف</th><th>هدف/ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أغرب رقم في اليوم: الإنجليزي الأول (League One) سجل 3.08 هدف في الماتش، والدرجة اللي تحته (League Two) 1.83 — نفس البلد ونفس اليوم وبينهم 1.25 هدف. البلجيكي 4 أهداف في الماتش من 4 ماتشات بس، والأسترالي ماتش واحد فيه 9 أهداف سحب رقمه لوحده.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل بوكسينج داي: 46 ماتش مكتمل (26 ديسمبر 2025) في 8 دوريات — الإنجليزي الممتاز 1، التشامبيونشيب 12، League One 12، League Two 12، البلجيكي 4، السعودي 3، الإيطالي التاني 1، الأسترالي 1. من نتايج ESPN الرسمية. الرقم تقدير محسوب مش إحصائية رسمية، والدوريات اللي فيها ماتش أو تلاتة أرقامها مش ثابتة.</div>`);
+};
+window.CARD338B={n:46,g:125,med:44,fh:69,sh:56,fhp:55.2,b:[["0-14",15,12.0],["15-29",30,24.0],["30-44",18,14.4],["45-59",19,15.2],["60-74",16,12.8],["75-89",27,21.6]],late:12,added:9};
+window.mkBXT338=function(card,hn,an,s,gh,ga){
+ const D=window.CARD338B;if(!D)return;
+ const rows=D.b.map(o=>`<tr><td dir="ltr">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}%</td></tr>`).join('');
+ card('🎁 أهداف بوكسينج داي: الشوط الأول أكتر من التاني',
+  `<table><tr><th>الدقيقة</th><th>أهداف</th><th>٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الشوط الأول فيه <b dir="ltr">${D.fh}</b> هدف (<b dir="ltr">${D.fhp}%</b>) والتاني <b dir="ltr">${D.sh}</b> — عكس السامبل الكبير اللي الشوط التاني فيه 59.8%. أعلى ربع ساعة هي 15-29 بـ<b dir="ltr">30</b> هدف (24%)، والوسيط دقيقة <b dir="ltr">${D.med}</b>. <b dir="ltr">${D.late}</b> هدف بعد الدقيقة 85 و<b dir="ltr">${D.added}</b> في الوقت بدل الضائع.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل بوكسينج داي: 46 ماتش، 125 هدف (26 ديسمبر 2025)، من أحداث ESPN الرسمية. التوقيت من الدقيقة المسجلة للحدث، وأهداف الوقت بدل الضائع محسوبة على دقيقتها الأساسية (45 أو 90).</div>`);
+};
+window.CARD338C={n:46,w:27,d:6,l:7,tot:40,wp:67.5,dp:15.0,lp:17.5,zz:6,htzz:11,htzzp:23.9,htw:20,htn:27,htwp:74.1,cmb:4};
+window.mkBXF338=function(card,hn,an,s,gh,ga){
+ const D=window.CARD338C;if(!D)return;
+ card('🎁 اللي بيسجل الأول في بوكسينج داي بيكسب 67.5%',
+  `<table><tr><th>اللي سجل الأول</th><th>ماتشات</th><th>٪</th></tr><tr><td>كسب</td><td dir="ltr">${D.w}</td><td dir="ltr">${D.wp}%</td></tr><tr><td>تعادل</td><td dir="ltr">${D.d}</td><td dir="ltr">${D.dp}%</td></tr><tr><td>خسر</td><td dir="ltr">${D.l}</td><td dir="ltr">${D.lp}%</td></tr></table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">من <b dir="ltr">${D.tot}</b> ماتش فيها أهداف، اللي سجل الأول كسب <b dir="ltr">${D.wp}%</b> وخسر <b dir="ltr">${D.lp}%</b> بس. الشوط الأول خلص 0-0 في <b dir="ltr">${D.htzz}</b> ماتش (<b dir="ltr">${D.htzzp}%</b>)، ومتصدر الشوط الأول كسب <b dir="ltr">${D.htw}</b> من <b dir="ltr">${D.htn}</b> (<b dir="ltr">${D.htwp}%</b>). <b dir="ltr">${D.cmb}</b> فرق كانت متأخرة في الشوط الأول وكسبت — منهم Wrexham اللي كان متأخر 1-2 عن شيفيلد يونايتد وخلصها 5-3.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل بوكسينج داي: 46 ماتش (26 ديسمبر 2025)، من نتايج وأحداث ESPN الرسمية. ${D.zz} ماتش خلص 0-0 فمش داخلين في حساب «اللي سجل الأول». الرقم تقدير محسوب.</div>`);
+};
+window.CARD338D={n:46,shots:1162,sot:404,conv:10.8,sotp:34.8,spg:9.3,per:[["تسديدات",12.6],["على المرمى",4.4],["ركنيات",5.1],["أخطاء",11.4],["إنذارات",2.0],["طرد",0.11]],yc:182,rc:10,pen:11,penshots:14};
+window.mkBXS338=function(card,hn,an,s,gh,ga){
+ const D=window.CARD338D;if(!D)return;
+ const rows=D.per.map(o=>`<tr><td>${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🎁 9.3 تسديدة لكل هدف في بوكسينج داي',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.shots}</b> تسديدة في 46 ماتش، <b dir="ltr">${D.sot}</b> على المرمى (<b dir="ltr">${D.sotp}%</b>)، و125 هدف — تحويل <b dir="ltr">${D.conv}%</b>. كل هدف كلف <b dir="ltr">${D.spg}</b> تسديدة.</div>`+
+  `<table style="margin-top:8px"><tr><th>لكل فريق في الماتش</th><th>متوسط</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">إجمالي اليوم: <b dir="ltr">${D.yc}</b> إنذار و<b dir="ltr">${D.rc}</b> طرد، و<b dir="ltr">${D.pen}</b> بلنتي من <b dir="ltr">${D.penshots}</b> (78.6%). الأرقام دي على مستوى الفريق في الماتش — 92 حالة فريق-ماتش في السامبل.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل بوكسينج داي: 46 ماتش (26 ديسمبر 2025)، إحصاءات الأحداث كاملة عند ESPN لكل ماتشات اليوم ده. الأهداف العكسية مش محسوبة كتسديدة. الرقم تقدير محسوب.</div>`);
+};
+window.CARD338E={big:[["Newcastle Jets","4-5","Macarthur FC"],["Wrexham","5-3","Sheffield United"],["Racing Genk","3-5","Club Brugge"],["Burton Albion","5-1","Northampton Town"],["Huddersfield Town","5-0","Port Vale"]],sc:[["1-0",10],["0-0",6],["1-2",6],["1-1",5],["2-1",5]],hg:72,ag:53,hgs:57.6,four:12,zz:6};
+window.mkBXB338=function(card,hn,an,s,gh,ga){
+ const D=window.CARD338E;if(!D)return;
+ const bg=D.big.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td style="overflow-wrap:anywhere">${o[2]}</td></tr>`).join('');
+ const sc=D.sc.map(o=>`<tr><td dir="ltr">${o[0]}</td><td dir="ltr">${o[1]}</td></tr>`).join('');
+ card('🎁 نيو كاسل جيتس 4-5 وأكبر نتايج بوكسينج داي',
+  `<table><tr><th>صاحب الأرض</th><th>النتيجة</th><th>الضيف</th></tr>${bg}</table>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:10px">أشهر نتايج اليوم:</div>`+
+  `<table style="margin-top:6px"><tr><th>النتيجة</th><th>مرات</th></tr>${sc}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ماتش واحد في أستراليا فيه 9 أهداف (4-5) هو أكبر ماتش في اليوم، و<b dir="ltr">${D.four}</b> ماتش فيه 4 أهداف أو أكتر (26.1%). أهداف الأرض <b dir="ltr">${D.hg}</b> مقابل <b dir="ltr">${D.ag}</b> للضيف (<b dir="ltr">${D.hgs}%</b>)، و<b dir="ltr">${D.zz}</b> ماتش خلص سلبي.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل بوكسينج داي: 46 ماتش في 8 دوريات (26 ديسمبر 2025)، من نتايج ESPN الرسمية. النتايج من منظور صاحب الأرض.</div>`);
+};
+window.MLNEXT.push('mkBXG338','mkBXT338','mkBXF338','mkBXS338','mkBXB338');
+
+/* ===== v338: dashboard refresh — 13 samples, 1,981 matches, 5,864 goals ===== */
+window.CARD329A={tot:1981,goals:5864,gpm:2.96,rows:[["دوري الأبطال",90,3.67],["أوروبا الأصغر",248,3.38],["جولات 19-21 ديسمبر",36,3.25],["السعودي",40,3.2],["الدوري الأوروبي",108,3.16],["الخمسة الكبار",274,3.0],["الدرجة التانية",497,2.88],["دوري المؤتمر",108,2.87],["آسيا وأفريقيا (قاري)",136,2.79],["المنتخبات",104,2.76],["الأمريكتين",122,2.75],["بوكسينج داي 26 ديس",46,2.72],["آسيا وأفريقيا (دوري)",172,2.44]]};
+window.CARD329B={rows:[["جولات 19-21 ديسمبر",36,52.8],["الأمريكتين",122,52.5],["دوري المؤتمر",108,51.9],["السعودي",40,50.0],["بوكسينج داي 26 ديس",46,47.8],["دوري الأبطال",90,47.8],["الدرجة التانية",497,45.1],["الخمسة الكبار",274,43.8],["الدوري الأوروبي",108,40.7],["آسيا وأفريقيا",172,37.2]]};
+window.CARD329C={rows:[["آسيا وأفريقيا",172,29.7],["الدرجة التانية",497,27.2],["بوكسينج داي 26 ديس",46,26.1],["الخمسة الكبار",274,24.1],["السعودي",40,22.5],["الأمريكتين",122,21.3],["الدوري الأوروبي",108,19.4],["دوري المؤتمر",108,19.4],["دوري الأبطال",90,17.8],["جولات 19-21 ديسمبر",36,16.7]]};
+window.CARD329D={rows:[["بوكسينج داي 26 ديس",46,6,13.0],["آسيا وأفريقيا",172,19,11.0],["الدرجة التانية",497,29,5.8],["الخمسة الكبار",274,15,5.5],["السعودي",40,2,5.0],["الدوري الأوروبي",108,5,4.6],["دوري المؤتمر",108,5,4.6],["دوري الأبطال",90,3,3.3],["الأمريكتين",122,3,2.5],["جولات 19-21 ديسمبر",36,0,0.0]]};
+window.CARD329E={tot:1981,goals:5864,gpm:2.96,n:13};
+window.CARD334A={rows:[["الخمسة الكبار",274,"1 نوف–14 ديس"],["دوري أبطال أوروبا",90,"13 أكتوبر–9 ديس"],["الدوري الأوروبي",108,"أكتوبر–11 ديس"],["دوري المؤتمر",108,"أكتوبر–11 ديس"],["جولات 19-21 ديسمبر",36,"19–21 ديس"],["الدرجة التانية (7 دوريات)",497,"1 نوف–21 ديس"],["الدوري السعودي",40,"1 نوف–22 ديس"],["الأمريكتين (3 دوريات)",122,"1 نوف–22 ديس"],["آسيا وأفريقيا (4 دوريات)",172,"1 نوف–22 ديس"],["أوروبا الأصغر (6 دوريات)",248,"1 نوف–22 ديس"],["المنتخبات (دوري الأمم)",104,"1 أكتوبر–22 ديس"],["قاري آسيا وأفريقيا",136,"1 أكتوبر–22 ديس"],["بوكسينج داي (8 دوريات)",46,"26 ديس"]],tot:1981};
+window.mkDBG329=function(card,hn,an,s,gh,ga){
+ const D=window.CARD329A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('📊 كل السامبلات: الأهداف جانب بعض',
+  `<table><tr><th>السامبل</th><th>ماتشات</th><th>هدف/ماتش</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">من 3.67 في الأبطال لـ2.44 في آسيا وأفريقيا — فرق 1.23 هدف في الماتش بين أعلى وأقل مسابقة. بوكسينج داي (2.72) قعد في نص الجدول: يوم كامل من 8 دوريات مش أهداف أكتر من الطبيعي. إجمالي قاعدة البيانات: <b dir="ltr">${D.tot}</b> ماتش و<b dir="ltr">${D.goals}</b> هدف (<b dir="ltr">${D.gpm}</b> في الماتش).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">كل سامبل من نتايج ESPN الرسمية: الخمسة الكبار 274 (1 نوفمبر–14 ديسمبر)، الأبطال 90، الأوروبي 108، المؤتمر 108، جولات 19-21 ديسمبر 36، الدرجة التانية 497، السعودي 40، الأمريكتين 122، آسيا وأفريقيا 172، أوروبا الأصغر 248، المنتخبات 104، قاري آسيا وأفريقيا 136، بوكسينج داي 46. الأرقام تقديرات محسوبة مش إحصاءات رسمية.</div>`);
+};
+window.mkDZZ329=function(card,hn,an,s,gh,ga){
+ const D=window.CARD329D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}%</td></tr>`).join('');
+ card('📊 الماتشات السلبية: من 13% لصفر',
+  `<table><tr><th>السامبل</th><th>0-0</th><th>٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">بوكسينج داي أعلى نسبة سلبي في كل السامبلات: 6 ماتشات 0-0 من 46 (13%) — أعلى من آسيا وأفريقيا (11%) اللي كانت القمة. الأمريكتين 2.5%، وجولات ديسمبر صفر من 36. الفرق بين 13% و2.5% هو الفرق بين دوري بيقفل ودوري بيفتح.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">من نتايج ESPN الرسمية. 0-0 = الماتش خلص بلا أهداف من الفريقين.</div>`);
+};
+window.mkDTOT329=function(card,hn,an,s,gh,ga){
+ const D=window.CARD329E;if(!D)return;
+ card('📊 قاعدة البيانات: 1,981 ماتش و5,864 هدف',
+  `<div style="font-size:14px;line-height:1.95">كل السامبلات مع بعض: <b dir="ltr">${D.tot}</b> ماتش مكتمل من <b dir="ltr">${D.n}</b> سامبل، <b dir="ltr">${D.goals}</b> هدف — <b dir="ltr">${D.gpm}</b> هدف في الماتش.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">الرقم ده مش «متوسط كرة القدم»، هو متوسط اللي عندنا: 497 ماتش من الدرجة التانية و274 من الخمسة الكبار هو اللي بيسحب المتوسط. لو الوزن اتغير، الرقم يتغير — عشان كده كل كارت في التطبيق بيقول سامبله.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">إجمالي من نتايج ESPN الرسمية على 13 سامبل (1 نوفمبر–26 ديسمبر 2025). الرقم تقدير محسوب.</div>`);
+};
