@@ -723,3 +723,51 @@ window.mkGDMATCH_334=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">لو لقيت رقم في كارت سامبل مش مطابق لكارت تاني، ابعتلي — ده بيبقى إما سامبل مختلف (ومكتوب) أو غلط محتاج تصحيح.</div>`);
 };
 window.MLNEXT.push('mkGD12_334','mkGDHOW_334','mkGDMISS_334','mkGDSIZE_334','mkGDMATCH_334');
+
+/* ===== v335: the goal environment of each team in the 274-match league sample ===== */
+window.CARD335A={n:96,rows:[["Internazionale",5.6,5],["Atlético Madrid",4.83,6],["Barcelona",4.67,6],["Aston Villa",4.5,6],["Crystal Palace",4.33,6]],avg:3.0};
+window.mkENVH335=function(card,hn,an,s,gh,ga){
+ const D=window.CARD335A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🧨 ماتشات مين فيها أكتر أهداف',
+  `<table><tr><th>الفريق</th><th>هدف/ماتش في ماتشاته</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ماتشات إنتر فيها 5.6 هدف في المتوسط — أعلى رقم في السامبل، وماتشات أتلتيكو 4.83 وبرشلونة 4.67. للمقارنة: متوسط السامبل كله <b dir="ltr">${D.avg}</b> هدف. يعني لو بتتابع ماتشات الفرق دي، احتمال «ماتش مفتوح» أعلى بكتير من المتوسط.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات: 274 ماتش (1 نوفمبر–14 ديسمبر 2026)، 96 فريق لعبوا 5+ ماتشات. الرقم = إجمالي أهداف الماتش (للفريقين) مقسوم على عدد ماتشات الفريق. من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD335B={rows:[["Brighton & Hove Albion",1.33,6],["Napoli",1.33,6],["Espanyol",1.4,5],["Bologna",1.8,5],["Bayern Munich",2.0,5]]};
+window.mkENVL335=function(card,hn,an,s,gh,ga){
+ const D=window.CARD335B;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🧊 ماتشات مين أقفل',
+  `<table><tr><th>الفريق</th><th>هدف/ماتش في ماتشاته</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ماتشات برايتون ونابولي 1.33 هدف في المتوسط — أقل من نص متوسط السامبل. مش معناها إنهم دفاع قوي: نابولي في 6 ماتشات سجل 3 بس واستقبل 5 — نتايجه 0-2 و1-1 و1-0 و0-0 و0-1 و1-1، يعني مفيش ماتش فيه أكتر من هدفين. برايتون نفس الحكاية من غير أهداف. الفريق اللي بيلعب ماتشات مقفولة بيقلل المخاطرة في الاتجاهين.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات: 274 ماتش، 96 فريق (5+ ماتشات). من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD335C={rows:[["SC Paderborn 07",3.0,5],["Málaga",2.8,5],["Coventry City",2.67,6],["Barcelona",2.67,6],["Real Madrid",2.43,7]]};
+window.mkENVM335=function(card,hn,an,s,gh,ga){
+ const D=window.CARD335C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('📏 مين ماتشاتها بتحسم بفارق كبير',
+  `<table><tr><th>الفريق</th><th>متوسط الفارق</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">بادربورن 3.0 هدف فرق في المتوسط (منها 8-1 على شالكه)، وملقة 2.8 — بس ملقة صفر نقاط! الفارق الكبير مش دليل قوة: الفريق الضعيف بيخسر بفارق كبير زي ما القوي بيكسب بفارق كبير.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات: 274 ماتش، 96 فريق (5+ ماتشات). متوسط |فارق الأهداف| في ماتشات الفريق. من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD335D={rows:[["Espanyol",0.2,5],["Fulham",0.5,6],["Alavés",0.6,5],["Levante",0.6,5],["Bologna",0.6,5]]};
+window.mkENVN335=function(card,hn,an,s,gh,ga){
+ const D=window.CARD335D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🧷 مين ماتشاتها متقاربة دايمًا',
+  `<table><tr><th>الفريق</th><th>متوسط الفارق</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">إسبانيول 0.2 هدف فرق في المتوسط — يعني ماتشاته بتخلص بتعادل أو بفارق هدف. فولهام وألافيس وليفانتي وبولونيا 0.5-0.6. ماتشات الفرق دي أقل عرضة للنتايج الكبيرة، وده مفيد لو بتختار ماتش تتفرج عليه وانت عايز إثارة متوازنة.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات: 274 ماتش، 96 فريق (5+ ماتشات). من نتايج ESPN الرسمية.</div>`);
+};
+window.CARD335E={rows:[["Rayo Vallecano",3,6,50],["Brest",3,6,50],["Newcastle United",3,7,43],["Sunderland",2,6,33],["Arsenal",2,7,29]]};
+window.mkENVNAR335=function(card,hn,an,s,gh,ga){
+ const D=window.CARD335E;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td><td dir="ltr">${o[3]}%</td></tr>`).join('');
+ card('🎯 مين ماتشاتها بتخلص 1-0',
+  `<table><tr><th>الفريق</th><th>1-0/0-1</th><th>ماتشات</th><th>٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">رايـو وبريست نص ماتشاتهم خلصت 1-0 (3 من 6)، ونيوكاسل 3 من 7. في المقابل 5 فرق في السامبل ماعندهاش ولا ماتش 1-0: كوفنتري وفولهام ونوتنجهام وسيتي وبرينتفورد — ماتشاتهم دايمًا فيها هدفين على الأقل.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات: 274 ماتش، 96 فريق (5+ ماتشات). 1-0 أو 0-1 من منظور الفريق. من نتايج ESPN الرسمية.</div>`);
+};
+window.MLNEXT.push('mkENVH335','mkENVL335','mkENVM335','mkENVN335','mkENVNAR335');
