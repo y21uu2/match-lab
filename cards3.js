@@ -771,3 +771,55 @@ window.mkENVNAR335=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل الدوريات: 274 ماتش، 96 فريق (5+ ماتشات). 1-0 أو 0-1 من منظور الفريق. من نتايج ESPN الرسمية.</div>`);
 };
 window.MLNEXT.push('mkENVH335','mkENVL335','mkENVM335','mkENVN335','mkENVNAR335');
+
+/* ===== v336: national teams at event level (Nations League, 104 matches) ===== */
+window.CARD336A={n:48,rows:[["Germany",23.25,4],["France",20.5,4],["Armenia",18.25,4],["Spain",18.25,4],["Austria",17.75,4]],avg:27.19};
+window.mkNTSH336=function(card,hn,an,s,gh,ga){
+ const D=window.CARD336A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🌍 المنتخبات: ألمانيا 23.25 تسديدة في الماتش',
+  `<table><tr><th>المنتخب</th><th>تسديدات/ماتش</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">ألمانيا أكتر منتخب بيسدد (23.25 في الماتش)، وفرنسا 20.5. المتوسط العام في دوري الأمم 27.19 للماتش للفريقين مع بعض — يعني ألمانيا لوحدها بتاخد 85% من متوسط الماتش كله.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل المنتخبات: 104 ماتش (دوري الأمم، 1 أكتوبر–22 ديسمبر 2026)، 48 منتخب لعبوا 4+ ماتشات. التسديدات من أحداث ESPN الرسمية بعد إزالة المكرر. الأهداف العكسية مش محسوبة كتسديدة.</div>`);
+};
+window.CARD336B={rows:[["Portugal",7.75,4],["France",7.25,4],["Belgium",7.0,4],["Germany",6.75,4],["Netherlands",6.25,4]],avg:8.81};
+window.mkNTSOT336=function(card,hn,an,s,gh,ga){
+ const D=window.CARD336B;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🌍 المنتخبات: البرتغال 7.75 تسديدة على المرمى',
+  `<table><tr><th>المنتخب</th><th>على المرمى/ماتش</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">البرتغال وفرنسا وبلجيكا فوق 7 تسديدات على المرمى في الماتش. متوسط السامبل <b dir="ltr">${D.avg}</b> لكل الماتش (الفريقين) — يعني الفرق دي لوحدها قريبة من متوسط الماتش كامل. الدقة أهم من الكمية: ألمانيا أكتر تسديد (23.25) بس 6.75 بس على المرمى (29%)، والبرتغال أقل تسديد وأكتر وصول للمرمى.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل المنتخبات: 104 ماتش، 48 منتخب (4+ ماتشات). من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD336C={rows:[["Romania",4.25,4],["San Marino",4.0,4],["Slovenia",3.5,4],["Montenegro",3.25,4],["Belarus",3.25,4]],avg:4.04};
+window.mkNTCARD336=function(card,hn,an,s,gh,ga){
+ const D=window.CARD336C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🌍 المنتخبات: رومانيا 4.25 كارت في الماتش',
+  `<table><tr><th>المنتخب</th><th>كروت/ماتش</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">رومانيا وسان مارينو فوق 4 كروت في الماتش — أعلى من متوسط السامبل (${D.avg}). سان مارينو معروف إنه بيستقبل كتير فبيلعب دفاع متأخر، ورومانيا في مبارياتها الحاسمة نفس الحكاية.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل المنتخبات: 104 ماتش، 48 منتخب (4+ ماتشات). الكروت = أصفر وأحمر وأصفر تانية من أحداث ESPN.</div>`);
+};
+window.CARD336D={rows:[["Belarus",17.5,4],["San Marino",16.0,4],["Romania",14.25,4],["Georgia",13.5,4],["Finland",13.5,4]],avg:22.28};
+window.mkNTSH336F=function(card,hn,an,s,gh,ga){
+ const D=window.CARD336D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🌍 المنتخبات: بيلاروسيا 17.5 خطأ في الماتش',
+  `<table><tr><th>المنتخب</th><th>أخطاء/ماتش</th><th>ماتشات</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أعلى 5 منتخبات في الأخطاء كلهم فوق 13.5 خطأ في الماتش، والمتوسط العام ${D.avg} للماتش للفريقين. بيلاروسيا وسان مارينو في القمة — فرق بتدافع كتير فبتوقف اللعب أكتر.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل المنتخبات: 104 ماتش، 48 منتخب (4+ ماتشات). الأخطاء من أحداث ESPN بعد إزالة المكرر.</div>`);
+};
+window.CARD336E={corn:[["Armenia",7.75,4],["Switzerland",7.5,4],["Albania",7.0,4],["Republic of Ireland",6.75,4]],off:[["Slovakia",3.75,4],["Portugal",2.75,4],["Italy",2.75,4],["Georgia",2.25,4]]};
+window.mkNTCOR336=function(card,hn,an,s,gh,ga){
+ const D=window.CARD336E;if(!D)return;
+ const rc=D.corn.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ const ro=D.off.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td dir="ltr">${o[1]}</td><td dir="ltr">${o[2]}</td></tr>`).join('');
+ card('🌍 المنتخبات: أرمينيا 7.75 ركنية وسلوفاكيا 3.75 تسلل',
+  `<div style="font-size:13px;line-height:1.9">أكتر ركنيات:</div>`+
+  `<table style="margin-top:6px"><tr><th>المنتخب</th><th>ركنيات/ماتش</th><th>ماتشات</th></tr>${rc}</table>`+
+  `<div style="font-size:13px;line-height:1.9;margin-top:10px">أكتر تسلل:</div>`+
+  `<table style="margin-top:6px"><tr><th>المنتخب</th><th>تسلل/ماتش</th><th>ماتشات</th></tr>${ro}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أرمينيا بتاخد 7.75 ركنية في الماتش — أعلى من أي منتخب تاني، وسويسرا 7.5. سلوفاكيا 3.75 تسلل: أعلى بفارق واضح عن البرتغال وإيطاليا (2.75).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل المنتخبات: 104 ماتش، 48 منتخب (4+ ماتشات). من أحداث ESPN الرسمية.</div>`);
+};
+window.MLNEXT.push('mkNTSH336','mkNTSOT336','mkNTCARD336','mkNTSH336F','mkNTCOR336');
