@@ -823,3 +823,50 @@ window.mkNTCOR336=function(card,hn,an,s,gh,ga){
   `<div class="mut" style="font-size:11px;line-height:1.7">سامبل المنتخبات: 104 ماتش، 48 منتخب (4+ ماتشات). من أحداث ESPN الرسمية.</div>`);
 };
 window.MLNEXT.push('mkNTSH336','mkNTSOT336','mkNTCARD336','mkNTSH336F','mkNTCOR336');
+
+/* ===== v337: player level across the three European competitions (306 matches, 981 goals) ===== */
+window.CARD337A={rows:[["Kylian Mbappé","Real Madrid","الأبطال",7],["Bryan Linssen","NEC Nijmegen","الأوروبي",6],["Ibrahim Adel","FC Nordsjælland","المؤتمر",6],["Luis Suárez","Sporting CP","الأبطال",5],["Tasos Douvikas","Como","الأبطال",5],["Camilo Durán","Celtic","الأوروبي",5]]};
+window.mkPLTOP337=function(card,hn,an,s,gh,ga){
+ const D=window.CARD337A;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td style="overflow-wrap:anywhere">${o[1]}</td><td>${o[2]}</td><td dir="ltr">${o[3]}</td></tr>`).join('');
+ card('⚽ أوروبا: مبابي 7 أهداف في 306 ماتش',
+  `<table><tr><th>اللاعب</th><th>الفريق</th><th>المسابقة</th><th>أهداف</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أعلى هداف في التلات مسابقات كلهم مع بعض: مبابي 7 في الأبطال، ولينسن 6 في الأوروبي، وعادل 6 في المؤتمر. 981 هدف في 306 ماتش، وأعلى هداف سجل 0.7% منهم — يعني مفيش هداف بيسحب المسابقة لوحده.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل أوروبا: الأبطال 90 + الأوروبي 108 + المؤتمر 108 = 306 ماتش (13 أكتوبر–11 ديسمبر 2026)، من أحداث ESPN الرسمية. الأهداف العكسية مش محسوبة للاعب.</div>`);
+};
+window.CARD337B={rows:[["Manuel Akanji","Internazionale","الأبطال"],["Yéremy Pino","Crystal Palace","الأوروبي"],["Radoslaw Murawski","Lech Poznan","الأوروبي"],["Bafodé Diakité","AFC Bournemouth","الأوروبي"],["Oleksandr Romanchuk","Universitatea Craiova","المؤتمر"]]};
+window.mkPLAST337=function(card,hn,an,s,gh,ga){
+ const D=window.CARD337B;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td style="overflow-wrap:anywhere">${o[1]}</td><td>${o[2]}</td><td dir="ltr">4</td></tr>`).join('');
+ card('⚽ صناعة الأهداف في أوروبا: 5 لاعيبة بـ4 أسيست',
+  `<table><tr><th>اللاعب</th><th>الفريق</th><th>المسابقة</th><th>أسيست</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">أعلى رقم في الصناعة 4 أسيست — ومن 5 لاعيبة، 3 منهم في الدوري الأوروبي. لاحظ إن المدافعين في القايمة: أكانجي (قلب دفاع إنتر) وديـاكيتي (ظهير بورنموث) — يعني الأسيست مش حكر على المهاجمين.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل أوروبا: 306 ماتش (الأبطال + الأوروبي + المؤتمر)، من أحداث ESPN الرسمية. الأسيست المسجل في الحدث الرسمي بس.</div>`);
+};
+window.CARD337C={rows:[["Ibrahim Adel","FC Nordsjælland","المؤتمر",6,3,9],["Yéremy Pino","Crystal Palace","الأوروبي",3,4,7],["Guilherme Smith","Union St.-Gilloise","الأوروبي",3,3,6]]};
+window.mkPLBOTH337=function(card,hn,an,s,gh,ga){
+ const D=window.CARD337C;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[3]}</td><td dir="ltr">${o[4]}</td><td dir="ltr">${o[5]}</td></tr>`).join('');
+ card('⚽ عادل 9 مساهمات: 6 أهداف و3 أسيست',
+  `<table><tr><th>اللاعب</th><th>الفريق</th><th>أهداف</th><th>أسيست</th><th>المجموع</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">3 لاعيبة بس في 306 ماتش عندهم 3 أهداف و3 أسيست على الأقل. إبراهيم عادل أعلى مساهمات (9)، وبعده ييريمي بينو (7). اللاعيبة دول بيشاركوا في نسبة كبيرة من أهداف فرقهم — مش بس بيخلصوا.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل أوروبا: 306 ماتش (13 أكتوبر–11 ديسمبر 2026)، من أحداث ESPN الرسمية.</div>`);
+};
+window.CARD337D={rows:[["Nicolo Tresoldi","Club Brugge","الأبطال",5,10,50],["Donyell Malen","AS Roma","الأبطال",5,11,45],["Camilo Durán","Celtic","الأوروبي",5,11,45],["Niklas Castro","SK Brann","المؤتمر",4,9,44],["Bryan Linssen","NEC Nijmegen","الأوروبي",6,14,43]]};
+window.mkPLSHARE337=function(card,hn,an,s,gh,ga){
+ const D=window.CARD337D;if(!D)return;
+ const rows=D.rows.map(o=>`<tr><td style="overflow-wrap:anywhere">${o[0]}</td><td style="overflow-wrap:anywhere">${o[1]}</td><td dir="ltr">${o[3]}</td><td dir="ltr">${o[4]}</td><td dir="ltr">${o[5]}%</td></tr>`).join('');
+ card('⚽ تريسولدي سجل نص أهداف فريقه',
+  `<table><tr><th>اللاعب</th><th>الفريق</th><th>أهدافه</th><th>أهداف الفريق</th><th>٪</th></tr>${rows}</table>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">تريسولدي سجل 5 من 10 أهداف كلوب بروج في الأبطال (50%)، ومالين 5 من 11 لروما. الفرق دي بتعتمد على لاعب واحد في نص أهدافها — لو اللاعب ده غاب أو اتغطى، الفريق بيبقى شبه مسلوب.</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل أوروبا: 306 ماتش. النسبة من أهداف الفريق في نفس المسابقة (الأهداف العكسية مش محسوبة للاعب).</div>`);
+};
+window.CARD337E={n:306,g:981,pl:1252};
+window.mkPLTOT337=function(card,hn,an,s,gh,ga){
+ const D=window.CARD337E;if(!D)return;
+ card('⚽ أوروبا: 981 هدف على 1,252 لاعب',
+  `<div style="font-size:14px;line-height:1.95"><b dir="ltr">${D.n}</b> ماتش في التلات مسابقات، <b dir="ltr">${D.g}</b> هدف، اتسجلوا بأسماء <b dir="ltr">${D.pl}</b> لاعب في بيانات ESPN.</div>`+
+  `<div style="font-size:13px;line-height:1.95;margin-top:8px">متوسط الهدف لكل لاعب مسجل: 0.78 — يعني أغلب اللاعيبة سجلوا هدف واحد بس في المسابقة. الهجوم في الكؤوس موزع على الفرق كلها، مش على نجم واحد: أعلى هداف 7 أهداف من 981 (0.7%).</div>`+
+  `<div class="mut" style="font-size:11px;line-height:1.7">سامبل أوروبا: الأبطال 90 + الأوروبي 108 + المؤتمر 108 = 306 ماتش (13 أكتوبر–11 ديسمبر 2026). عدد اللاعيبة = صفوف اللاعبين في بيانات الأحداث (لاعب + فريق).</div>`);
+};
+window.MLNEXT.push('mkPLTOP337','mkPLAST337','mkPLBOTH337','mkPLSHARE337','mkPLTOT337');
